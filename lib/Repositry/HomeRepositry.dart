@@ -1,0 +1,74 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'package:skycash/Utils/AppUrl.dart';
+import 'package:skycash/Utils/Common.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:skycash/Model/Response/HomeResponse/AppInfoResponse.dart';
+
+Future<http.Response> getAccountInfoApi() async {
+  try {
+
+    var url ="api/Account/GetAccountInfo";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(
+          scheme: "https",
+          host: AppUrl.AppDomain,
+          path: url),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      print("statusCode" + response.statusCode.toString());
+      print("res" + response.body.toString());
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+Future<http.Response> getBalanceApi() async {
+  try {
+
+    var url ="api/Account/GetBalance";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(
+          scheme: "https",
+          host: AppUrl.AppDomain,
+          path: url),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      print("statusCode" + response.statusCode.toString());
+      print("res" + response.body.toString());
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<AppInfoResponse> getAppInfoApi() async {
+  try {
+    var url = "api/V1/AppInfo/GetData";
+    var header = await Common.requestHeader();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      print("statusCode" + response.statusCode.toString());
+      print("res" + response.body.toString());
+      // UtilsFunctions.createToast(response.body.toString());
+
+      AppInfoResponse appInfoResponse =
+      AppInfoResponse.fromJson(json.decode(response.body));
+      return appInfoResponse;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}

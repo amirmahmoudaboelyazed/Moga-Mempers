@@ -1,0 +1,98 @@
+import 'package:flutter/material.dart';
+import 'package:skycash/Model/General/MainCategory.dart';
+import 'package:skycash/Ui/Screens/Authoriation/Login.dart';
+import 'package:skycash/Ui/Screens/Reports/BillsReports/BillsReports.dart';
+import 'package:skycash/Ui/Screens/Reports/CreditMovementsReport/CreditMovementsReport.dart';
+import 'package:skycash/Ui/Screens/Reports/PendingBills.dart';
+import 'package:skycash/Ui/Screens/Reports/ReportsCategory.dart';
+import 'package:skycash/Ui/Screens/SellersServices/SellersServicesCategory.dart';
+import 'package:skycash/Utils/Common.dart';
+import 'package:skycash/Utils/Language/translation_strings.dart';
+
+import 'package:skycash/Utils/Colors/GeneralColor.dart';
+import 'package:skycash/Utils/FontSizeFile.dart';
+import 'package:skycash/Ui/Screens/Services/Categories.dart';
+
+class MainCategoryTile extends StatefulWidget {
+  MainCategory mainCategory;
+
+  MainCategoryTile(this.mainCategory);
+
+  @override
+  _MainCategoryTile createState() => _MainCategoryTile(mainCategory);
+}
+
+class _MainCategoryTile extends State<MainCategoryTile> {
+  MainCategory mainCategory;
+
+  _MainCategoryTile(this.mainCategory);
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+        child: Container(
+            decoration: BoxDecoration(
+              border: Border.all(width: 2, color: GeneralColor.appColor),
+              borderRadius: BorderRadius.circular(15.0),
+            ),
+            margin: const EdgeInsets.fromLTRB(5, 10, 5, 5),
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(0, 10, 0, 5),
+                    child: Center(
+                      child: Image.asset(
+                        mainCategory.img!,
+                        height: 50.0,
+                        width: 50.0,
+                      ),
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
+                    child: Text(
+                      mainCategory.name!,
+                      textAlign: TextAlign.center,
+                      overflow: TextOverflow.visible,
+                      style: TextStyle(
+                          color: GeneralColor.appColor,
+                          fontSize: FontSizeFile.xs_size,
+                          fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ],
+              ),
+            )),
+        onTap: () {
+          onTap(mainCategory.name!);
+        });
+  }
+
+  onTap(String name) {
+    if (name == Translations.of(context)!.services) {
+      Navigator.push(
+          context, MaterialPageRoute(builder: (context) => Categories()));
+    } else if (name == Translations.of(context)!.reports) {
+      Navigator.push(
+          context, MaterialPageRoute(builder: (context) => ReportsCategory()));
+    } else if (name == Translations.of(context)!.sellersServices) {
+      Navigator.push(context,
+          MaterialPageRoute(builder: (context) => SellersServicesCategory()));
+    } else if (name == Translations.of(context)!.logout) {
+      Common.logout();
+      Navigator.push(context, MaterialPageRoute(builder: (context) => Login()));
+    } else if (name == Translations.of(context)!.transactionsReports) {
+      Navigator.push(context,
+          MaterialPageRoute(builder: (context) => CreditMovementsReport()));
+    } else if (name == Translations.of(context)!.billsReports) {
+      Navigator.push(
+          context, MaterialPageRoute(builder: (context) => BillsReports()));
+    } else if (name == Translations.of(context)!.pendingBills) {
+      Navigator.push(
+          context, MaterialPageRoute(builder: (context) => PendingBills()));
+    }
+  }
+}

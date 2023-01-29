@@ -1,0 +1,96 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'package:skycash/Model/Body/ReportsBody/BillsReportsBody.dart';
+import 'package:skycash/Model/Body/ReportsBody/CreditMovementsReportBody.dart';
+import 'package:skycash/Model/Body/ReportsBody/PrintBody.dart';
+import 'package:skycash/Utils/AppUrl.dart';
+import 'package:skycash/Utils/Common.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+Future<http.Response> getBillsReportsApi(
+    String version, BillsReportsBody billsReportsBody) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version=   prefs.getString(Common.Version)??"V1";
+    var url = "api/V$version/Reports/GetBills";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(billsReportsBody),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> getCreditMovementsReportApi(
+    String version, CreditMovementsReportBody body) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version=   prefs.getString(Common.Version)??"V1";
+    var url = "api/V$version/Reports/GetCreditMovementsReport";
+
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> printApi(
+    String version, PrintBody body) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version=   prefs.getString(Common.Version)??"V1";
+    var url = "api/V$version/Transactions/Print";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> getPendingBillsApi() async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version=   prefs.getString(Common.Version)??"V1";
+    var url = "api/V$version/Transactions/GetPending";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      print("statusCode" + response.statusCode.toString());
+      print("res" + response.body.toString());
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
