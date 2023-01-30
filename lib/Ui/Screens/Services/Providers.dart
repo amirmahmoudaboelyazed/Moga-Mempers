@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skycash/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:skycash/Datebase/Entity/Provider.dart';
 import 'package:skycash/Ui/Screens/Home/Home.dart';
+import 'package:skycash/Ui/Screens/Services/Categories.dart';
+import 'package:skycash/Ui/Screens/Services/Services.dart';
 import 'package:skycash/Ui/Utils/AppBarCustom.dart';
 import 'package:skycash/Ui/Utils/NetworkErrorFullPage.dart';
 import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
@@ -38,7 +40,7 @@ class _Providers extends State<Providers> {
             child: AppBarCustom(categoryName,
                   () {
                 Navigator.push(
-                    context, MaterialPageRoute(builder: (context) => Home()));
+                    context, MaterialPageRoute(builder: (context) => Categories()));
               },),
           ),
           Expanded(
@@ -69,9 +71,9 @@ class _Providers extends State<Providers> {
   }
 
   setProviders(List<Provider> data) {
-    double aspectRatio = 0.8;
+    double aspectRatio = 0.75;
     if (MediaQuery.of(context).size.height < 500) {
-      aspectRatio = 0.5;
+      aspectRatio = 0.45;
     }
     return MediaQuery.removePadding(
       context: context,

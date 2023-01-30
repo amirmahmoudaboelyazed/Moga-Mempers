@@ -24,9 +24,10 @@ class _BillsReportsTile extends State<BillsReportsTile> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
-    return Card(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10.0),
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(width: 2, color: GeneralColor.appColor),
+        borderRadius: BorderRadius.circular(15.0),
       ),
       margin: const EdgeInsets.fromLTRB(0, 10, 0, 5),
       child: Container(

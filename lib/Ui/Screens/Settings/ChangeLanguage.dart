@@ -1,3 +1,4 @@
+import 'package:skycash/Ui/Screens/SellersServices/SellersServicesCategory.dart';
 import 'package:skycash/Ui/Utils/AppBarCustom.dart';
 import 'package:skycash/Ui/Screens/Settings/SettingsCategory.dart';
 import 'package:skycash/Utils/Colors/GeneralColor.dart';
@@ -52,7 +53,7 @@ class _ChangeLanguage extends State<ChangeLanguage> {
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(Translations.of(context)!.changeLang, () {
               Navigator.push(context,
-                  MaterialPageRoute(builder: (context) => SettingsCategory()));
+                  MaterialPageRoute(builder: (context) => SellersServicesCategory()));
             }),
           ),
           Expanded(
@@ -61,9 +62,9 @@ class _ChangeLanguage extends State<ChangeLanguage> {
                   builder: (context, child, model) {
                 return Container(
                   margin: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-                  child: Card(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.0),
+                    decoration: BoxDecoration(
+                      border: Border.all(width: 2, color: GeneralColor.appColor),
+                      borderRadius: BorderRadius.circular(15.0),
                     ),
                     child: Container(
                       padding: const EdgeInsets.all(15),
@@ -135,7 +136,7 @@ class _ChangeLanguage extends State<ChangeLanguage> {
                         ],
                       ),
                     ),
-                  ),
+
                 );
               }),
             ),

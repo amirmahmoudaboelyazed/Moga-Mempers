@@ -108,8 +108,9 @@ class _ContactsSection extends State<ContactsSection> {
           child: MediaQuery.removePadding(
             context: context,
             removeTop: true,
-            child: Card(
-              shape: RoundedRectangleBorder(
+            child: Container(
+              decoration: BoxDecoration(
+                border: Border.all(width: 2, color: GeneralColor.appColor),
                 borderRadius: BorderRadius.circular(15.0),
               ),
               margin: const EdgeInsets.fromLTRB(5, 10, 5, 5),

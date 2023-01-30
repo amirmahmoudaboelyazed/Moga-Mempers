@@ -22,7 +22,7 @@ class _PendingBills extends State<PendingBills> {
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     return Scaffold(
-      backgroundColor: GeneralColor.wGrey,
+      backgroundColor: GeneralColor.white,
       body: Column(
         children: [
           Container(

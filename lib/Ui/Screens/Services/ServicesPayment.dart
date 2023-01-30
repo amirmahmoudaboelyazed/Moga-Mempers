@@ -54,7 +54,7 @@ class _ServicesPayment extends State<ServicesPayment> {
     double marginTop = mediaQuery.padding.top;
     double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
-      backgroundColor: GeneralColor.wGrey,
+      backgroundColor: GeneralColor.white,
       body: Column(
         children: [
           Container(
@@ -70,8 +70,9 @@ class _ServicesPayment extends State<ServicesPayment> {
           Expanded(
             child: SingleChildScrollView(
               physics: const ClampingScrollPhysics(),
-              child: Card(
-                shape: RoundedRectangleBorder(
+              child: Container(
+                decoration: BoxDecoration(
+                  border: Border.all(width: 2, color: GeneralColor.appColor),
                   borderRadius: BorderRadius.circular(15.0),
                 ),
                 margin: const EdgeInsets.fromLTRB(15, 15, 15, 15),

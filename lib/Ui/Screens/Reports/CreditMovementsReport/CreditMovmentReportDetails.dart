@@ -52,7 +52,7 @@ class _CreditMovementsReportDetails
     return Screenshot(
         controller: screenshotShareController,
         child: Scaffold(
-      backgroundColor: GeneralColor.wGrey,
+      backgroundColor: GeneralColor.white,
       body: Column(
         children: [
           Container(
@@ -70,8 +70,9 @@ class _CreditMovementsReportDetails
               physics: const ClampingScrollPhysics(),
               child: Column(
                 children: [
-                  Card(
-                    shape: RoundedRectangleBorder(
+                  Container(
+                    decoration: BoxDecoration(
+                      border: Border.all(width: 2, color: GeneralColor.appColor),
                       borderRadius: BorderRadius.circular(15.0),
                     ),
                     margin: const EdgeInsets.fromLTRB(15, 15, 15, 15),

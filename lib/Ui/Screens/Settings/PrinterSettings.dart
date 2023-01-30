@@ -10,6 +10,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../SellersServices/SellersServicesCategory.dart';
+
 class PrinterSettings extends StatefulWidget {
   String printer;
 
@@ -48,13 +50,14 @@ class _PrinterSettings extends State<PrinterSettings> {
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(Translations.of(context)!.printerSettings, () {
               Navigator.push(
-                  context, MaterialPageRoute(builder: (context) => SettingsCategory()));
+                  context, MaterialPageRoute(builder: (context) => SellersServicesCategory()));
             }),
           ),
           Container(
             margin: const EdgeInsets.all(10),
-            child: Card(
-              shape: RoundedRectangleBorder(
+            child: Container(
+              decoration: BoxDecoration(
+                border: Border.all(width: 2, color: GeneralColor.appColor),
                 borderRadius: BorderRadius.circular(15.0),
               ),
               child: Container(

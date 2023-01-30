@@ -29,57 +29,57 @@ class _ProviderTile extends State<ProviderTile> {
   Widget build(BuildContext context) {
     return Container(
       child: InkWell(
-      child:  Container(
-            decoration: BoxDecoration(
-              border: Border.all(width: 2, color: GeneralColor.appColor),
-              borderRadius: BorderRadius.circular(15.0),
-            ),
-            margin: const EdgeInsets.fromLTRB(5, 10, 5, 5),
-            child: Container(
-              padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
+        child: Container(
+          decoration: BoxDecoration(
+            border: Border.all(width: 2, color: GeneralColor.appColor),
+            borderRadius: BorderRadius.circular(15.0),
+          ),
+          margin: const EdgeInsets.fromLTRB(5, 10, 5, 5),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(0, 10, 0, 5),
+            child: Stack(
+              children: [
+                Align(
+                  alignment: Alignment.topCenter,
+                  child:
                   Image.network(
                     "https://${AppUrl.AppDomain}${provider.icon}",
-                    height: 35,
-                    width: 35,
+                    height: 60,
+                    width: 60,
                     errorBuilder: (context, error, stackTrace) {
                       // print(error); //do something
                       return const SizedBox(
-                        height: 35,
-                        width: 35,
+                        height: 60,
+                        width: 60,
                       );
                     },
 
                     // width: screenWidth.width,
-                  ),
-                  Container(
-                    margin: const EdgeInsets.fromLTRB(5, 10, 5, 5),
-                    child: Text(
-                      provider.nameAr,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: GeneralColor.appColor,
-                          fontSize: FontSizeFile.xxs_size,
-                          fontWeight: FontWeight.w700),
-                    ),
-                  ),
-                ],
-              ),
-            )),
+                  )
 
+                ),
+                Container(
+                  alignment: Alignment.center,
+                  margin: const EdgeInsets.fromLTRB(5, 60, 5, 0),
+                  child: Text(
+                    provider.nameAr,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        color: GeneralColor.appColor,
+                        fontSize: FontSizeFile.xxs_size,
+                        fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
         onTap: () {
-
-          print("https://${AppUrl.AppDomain}${provider.icon}");
           Navigator.push(
               context,
               MaterialPageRoute(
-                  builder: (context) =>
-                      Services(
-                          provider.id.toString(), provider.nameAr, categoryID,
-                          categoryName)));
+                  builder: (context) => Services(provider.id.toString(),
+                      provider.nameAr, categoryID, categoryName)));
         },
       ),
     );

@@ -73,9 +73,9 @@ class _Services extends State<Services> {
   }
 
   setServices(List<Service> data) {
-    double aspectRatio = 0.8;
+    double aspectRatio = 0.75;
     if (MediaQuery.of(context).size.height < 500) {
-      aspectRatio = 0.5;
+      aspectRatio = 0.45;
     }
     return MediaQuery.removePadding(
       context: context,

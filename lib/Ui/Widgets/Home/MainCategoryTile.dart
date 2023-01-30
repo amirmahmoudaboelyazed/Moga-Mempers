@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:skycash/Cubit/HomeCubit/HomeCubit.dart';
 import 'package:skycash/Model/General/MainCategory.dart';
 import 'package:skycash/Ui/Screens/Authoriation/Login.dart';
 import 'package:skycash/Ui/Screens/Reports/BillsReports/BillsReports.dart';
 import 'package:skycash/Ui/Screens/Reports/CreditMovementsReport/CreditMovementsReport.dart';
+import 'package:skycash/Ui/Screens/Reports/DailyCredit/DailyCredits.dart';
 import 'package:skycash/Ui/Screens/Reports/PendingBills.dart';
 import 'package:skycash/Ui/Screens/Reports/ReportsCategory.dart';
 import 'package:skycash/Ui/Screens/SellersServices/SellersServicesCategory.dart';
+import 'package:skycash/Ui/Screens/Settings/ChangeLanguage.dart';
+import 'package:skycash/Ui/Screens/Settings/ChangePassword.dart';
+import 'package:skycash/Ui/Screens/Settings/PrinterSettings.dart';
+import 'package:skycash/Ui/Utils/Progress.dart';
 import 'package:skycash/Utils/Common.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
 
@@ -93,6 +101,33 @@ class _MainCategoryTile extends State<MainCategoryTile> {
     } else if (name == Translations.of(context)!.pendingBills) {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => PendingBills()));
+    } else if (name == Translations.of(context)!.changeLang) {
+      moveToLanguageSettings();
+    } else if (name == Translations.of(context)!.printerSettings) {
+      moveToPrinterSettings();
+    } else if (name == Translations.of(context)!.changePass) {
+      Navigator.push(
+          context, MaterialPageRoute(builder: (context) => ChangePassword()));
+    } else if (name == Translations.of(context)!.updateApp) {
+      Progress.show(context);
+      BlocProvider.of<HomeCubit>(context).getServices(context);
+    }else if (name == Translations.of(context)!.dailyCredit) {
+      Navigator.push(
+          context, MaterialPageRoute(builder: (context) => DailyCredit()));
     }
+  }
+
+  moveToPrinterSettings() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String printer = prefs.getString(Common.PrinterType) ?? "bluetooth";
+    Navigator.push(context,
+        MaterialPageRoute(builder: (context) => PrinterSettings(printer)));
+  }
+
+  moveToLanguageSettings() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String printer = prefs.getString(Common.LANGUAGE) ?? "ar";
+    Navigator.push(context,
+        MaterialPageRoute(builder: (context) => ChangeLanguage(printer)));
   }
 }

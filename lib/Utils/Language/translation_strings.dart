@@ -1386,31 +1386,47 @@ class Translations {
       'userCode',
       name: 'userCode',
     );
-  } String get serviceCredit {
+  }
+
+  String get serviceCredit {
     return Intl.message(
       'serviceCredit',
       name: 'serviceCredit',
     );
-  }String get cashCredit {
+  }
+
+  String get cashCredit {
     return Intl.message(
       'cashCredit',
       name: 'cashCredit',
     );
   }
+
   String get share {
     return Intl.message(
       'share',
       name: 'share',
     );
-  }String get discounted {
+  }
+
+  String get discounted {
     return Intl.message(
       'discounted',
       name: 'discounted',
     );
-  }String get payNewService {
+  }
+
+  String get payNewService {
     return Intl.message(
       'payNewService',
       name: 'payNewService',
+    );
+  }
+
+  String get updateApp {
+    return Intl.message(
+      'updateApp',
+      name: 'updateApp',
     );
   }
 }

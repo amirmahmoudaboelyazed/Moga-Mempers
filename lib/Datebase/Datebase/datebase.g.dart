@@ -90,7 +90,7 @@ class _$AppDatabase extends AppDatabase {
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `Provider` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `descriptionAr` TEXT NOT NULL, `icon` TEXT NOT NULL, `sort` INTEGER NOT NULL, `categoryId` INTEGER NOT NULL, PRIMARY KEY (`id`))');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `Service` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `icon` TEXT NOT NULL, `sort` INTEGER NOT NULL, `providerId` INTEGER NOT NULL, `currentServiceProviderId` INTEGER NOT NULL, `descriptionAr` TEXT NOT NULL, `poweredByAr` TEXT NOT NULL, `priceValue` REAL NOT NULL, `priceMinValue` REAL NOT NULL, `priceMaxValue` REAL NOT NULL, `paymentType` INTEGER NOT NULL, PRIMARY KEY (`id`))');
+            'CREATE TABLE IF NOT EXISTS `Service` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `icon` TEXT NOT NULL, `sort` INTEGER NOT NULL, `providerId` INTEGER NOT NULL, `currentServiceProviderId` INTEGER NOT NULL, `descriptionAr` TEXT NOT NULL, `poweredByAr` TEXT NOT NULL, `priceValue` REAL NOT NULL, `priceMinValue` REAL NOT NULL, `priceMaxValue` REAL NOT NULL, `paymentType` INTEGER NOT NULL, `isFavourite` INTEGER NOT NULL, PRIMARY KEY (`id`))');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `Parameter` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `minLength` INTEGER NOT NULL, `maxLength` INTEGER NOT NULL, `controleType` INTEGER NOT NULL, `serviceId` INTEGER NOT NULL, PRIMARY KEY (`id`))');
 
@@ -255,7 +255,8 @@ class _$ServiceDao extends ServiceDao {
                   'priceValue': item.priceValue,
                   'priceMinValue': item.priceMinValue,
                   'priceMaxValue': item.priceMaxValue,
-                  'paymentType': item.paymentType
+                  'paymentType': item.paymentType,
+                  'isFavourite': item.isFavourite ? 1 : 0
                 });
 
   final sqflite.DatabaseExecutor database;
@@ -282,7 +283,8 @@ class _$ServiceDao extends ServiceDao {
             row['priceValue'] as double,
             row['priceMinValue'] as double,
             row['priceMaxValue'] as double,
-            row['paymentType'] as int),
+            row['paymentType'] as int,
+            (row['isFavourite'] as int) != 0),
         arguments: [providerID]);
   }
 
@@ -301,12 +303,60 @@ class _$ServiceDao extends ServiceDao {
             row['priceValue'] as double,
             row['priceMinValue'] as double,
             row['priceMaxValue'] as double,
-            row['paymentType'] as int));
+            row['paymentType'] as int,
+            (row['isFavourite'] as int) != 0));
   }
 
   @override
   Future<void> deleteAllServices() async {
     await _queryAdapter.queryNoReturn('DELETE FROM Service');
+  }
+
+  @override
+  Future<List<Service>> getFavServices() async {
+    return _queryAdapter.queryList(
+        'SELECT * FROM Service WHERE isFavourite = true',
+        mapper: (Map<String, Object?> row) => Service(
+            row['id'] as int,
+            row['nameAr'] as String,
+            row['icon'] as String,
+            row['sort'] as int,
+            row['providerId'] as int,
+            row['currentServiceProviderId'] as int,
+            row['descriptionAr'] as String,
+            row['poweredByAr'] as String,
+            row['priceValue'] as double,
+            row['priceMinValue'] as double,
+            row['priceMaxValue'] as double,
+            row['paymentType'] as int,
+            (row['isFavourite'] as int) != 0));
+  }
+
+  @override
+  Future<Service?> isFavService(String serviceID) async {
+    return _queryAdapter.query('SELECT * FROM Service WHERE id = ?1',
+        mapper: (Map<String, Object?> row) => Service(
+            row['id'] as int,
+            row['nameAr'] as String,
+            row['icon'] as String,
+            row['sort'] as int,
+            row['providerId'] as int,
+            row['currentServiceProviderId'] as int,
+            row['descriptionAr'] as String,
+            row['poweredByAr'] as String,
+            row['priceValue'] as double,
+            row['priceMinValue'] as double,
+            row['priceMaxValue'] as double,
+            row['paymentType'] as int,
+            (row['isFavourite'] as int) != 0),
+        arguments: [serviceID]);
+  }
+
+  @override
+  Future<void> updateServices(bool newValue, String serviceID) async {
+    await _queryAdapter.queryNoReturn(
+        'UPDATE Service SET isFavourite=?1 WHERE id = ?2',
+        arguments: [newValue ? 1 : 0, serviceID]);
   }
 
   @override

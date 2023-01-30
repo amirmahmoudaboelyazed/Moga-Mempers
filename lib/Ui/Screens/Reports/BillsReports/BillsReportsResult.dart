@@ -26,7 +26,7 @@ class _BillsReportsResult extends State<BillsReportsResult> {
     double marginTop = mediaQuery.padding.top;
     double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
-      backgroundColor: GeneralColor.wGrey,
+      backgroundColor: GeneralColor.white,
       body: Column(
         children: [
           Container(

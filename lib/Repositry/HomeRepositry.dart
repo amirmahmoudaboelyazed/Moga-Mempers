@@ -7,8 +7,7 @@ import 'package:skycash/Model/Response/HomeResponse/AppInfoResponse.dart';
 
 Future<http.Response> getAccountInfoApi() async {
   try {
-
-    var url ="api/Account/GetAccountInfo";
+    var url = "api/Account/GetAccountInfo";
     var header = await Common.requestHeaderWithToken();
     return http
         .post(
@@ -27,10 +26,10 @@ Future<http.Response> getAccountInfoApi() async {
     throw Exception("Error while fetching data");
   }
 }
+
 Future<http.Response> getBalanceApi() async {
   try {
-
-    var url ="api/Account/GetBalance";
+    var url = "api/Account/GetBalance";
     var header = await Common.requestHeaderWithToken();
     return http
         .post(
@@ -41,8 +40,6 @@ Future<http.Response> getBalanceApi() async {
       headers: header,
     )
         .then((http.Response response) async {
-      print("statusCode" + response.statusCode.toString());
-      print("res" + response.body.toString());
       return response;
     });
   } catch (e) {
@@ -72,3 +69,26 @@ Future<AppInfoResponse> getAppInfoApi() async {
     throw Exception("Error while fetching data");
   }
 }
+
+Future<http.Response> updateFavApi(String serviceID, bool isFav) async {
+  try {
+    var url = "api/Services/FavoriteServices/Update/ServiceId/$serviceID/IsFav/$isFav";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(
+          scheme: "https",
+          host: AppUrl.AppDomain,
+          path: url),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      print("statusCode" + response.statusCode.toString());
+      print("res" + response.body.toString());
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+

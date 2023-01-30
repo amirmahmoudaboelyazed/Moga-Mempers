@@ -3,8 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skycash/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:skycash/Datebase/Entity/Parameter.dart';
 import 'package:skycash/Model/Body/ServicesBody/EnquiryBody.dart';
+import 'package:skycash/Ui/Screens/Home/Home.dart';
 import 'package:skycash/Ui/Screens/Services/Services.dart';
 import 'package:skycash/Ui/Utils/AppBarCustom.dart';
+import 'package:skycash/Ui/Utils/AppBarServices.dart';
 import 'package:skycash/Ui/Utils/NetworkErrorFullPage.dart';
 import 'package:skycash/Ui/Utils/Progress.dart';
 import 'package:skycash/Ui/Utils/RoundedButton.dart';
@@ -25,14 +27,30 @@ class ServicesEnquiry extends StatefulWidget {
   String phone;
   int indexValue;
 
-
-  ServicesEnquiry(this.serviceID, this.serviceName, this.currentProviderID,this.providerID,
-      this.providerName,this.categoryID,this.categoryName,this.paymentType,this.phone,this.indexValue);
+  ServicesEnquiry(
+      this.serviceID,
+      this.serviceName,
+      this.currentProviderID,
+      this.providerID,
+      this.providerName,
+      this.categoryID,
+      this.categoryName,
+      this.paymentType,
+      this.phone,
+      this.indexValue);
 
   @override
-  _ServicesEnquiry createState() =>
-      _ServicesEnquiry(serviceID, serviceName, currentProviderID,providerID, providerName,
-          categoryID,categoryName,paymentType,phone,indexValue);
+  _ServicesEnquiry createState() => _ServicesEnquiry(
+      serviceID,
+      serviceName,
+      currentProviderID,
+      providerID,
+      providerName,
+      categoryID,
+      categoryName,
+      paymentType,
+      phone,
+      indexValue);
 }
 
 class _ServicesEnquiry extends State<ServicesEnquiry> {
@@ -48,25 +66,42 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
   String phone;
   int indexValue;
 
-  _ServicesEnquiry(this.serviceID, this.serviceName, this.currentProviderID,this.providerID,
-      this.providerName,this.categoryID,this.categoryName,this.paymentType,this.phone,this.indexValue);
+  _ServicesEnquiry(
+      this.serviceID,
+      this.serviceName,
+      this.currentProviderID,
+      this.providerID,
+      this.providerName,
+      this.categoryID,
+      this.categoryName,
+      this.paymentType,
+      this.phone,
+      this.indexValue);
 
   @override
   Widget build(BuildContext context) {
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     return Scaffold(
-      backgroundColor: GeneralColor.wGrey,
+      backgroundColor: GeneralColor.white,
       body: Column(
         children: [
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
-            child: AppBarCustom(
+            child: AppBarServices(
+              serviceID,
               serviceName,
-                    () {
+              () {
+                if (categoryID != "") {
                   Navigator.push(
-                      context, MaterialPageRoute(builder: (context) => Services(providerID, providerName,categoryID,categoryName)));
-
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => Services(providerID,
+                              providerName, categoryID, categoryName)));
+                } else {
+                  Navigator.push(
+                      context, MaterialPageRoute(builder: (context) => Home()));
+                }
               },
             ),
           ),
@@ -98,8 +133,9 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
   }
 
   setParameters(List<Parameter> list) {
-    return Card(
-      shape: RoundedRectangleBorder(
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(width: 2, color: GeneralColor.appColor),
         borderRadius: BorderRadius.circular(15.0),
       ),
       margin: const EdgeInsets.fromLTRB(20, 10, 20, 10),
@@ -129,7 +165,9 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
                       providerName,
                       categoryID,
                       categoryName,
-                      index,paymentType);                },
+                      index,
+                      paymentType);
+                },
               ),
             ),
             Container(
@@ -166,7 +204,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
         currentServiceProviderId: int.parse(currentProviderID),
         serviceId: serviceID);
     Progress.show(context);
-    BlocProvider.of<ServicesCubit>(context)
-        .enquiryServices(context, "V1", enquiryBody, serviceID, serviceName,paymentType);
+    BlocProvider.of<ServicesCubit>(context).enquiryServices(
+        context, "V1", enquiryBody, serviceID, serviceName, paymentType);
   }
 }

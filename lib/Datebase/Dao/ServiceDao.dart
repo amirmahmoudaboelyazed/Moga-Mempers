@@ -17,4 +17,15 @@ abstract class ServiceDao {
 
   @Query('DELETE FROM Service')
   Future<void> deleteAllServices();
+
+  @Query('SELECT * FROM Service WHERE isFavourite = true')
+  Future<List<Service>> getFavServices();
+
+  @Query('SELECT * FROM Service WHERE id = :serviceID')
+  Future<Service?> isFavService(String serviceID);
+
+  @Query("UPDATE Service SET isFavourite=:newValue WHERE id = :serviceID")
+  Future<void> updateServices(bool newValue , String serviceID);
+
+
 }

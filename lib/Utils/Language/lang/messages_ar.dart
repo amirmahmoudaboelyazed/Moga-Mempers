@@ -280,5 +280,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "update": MessageLookupByLibrary.simpleMessage("تعديل"),
         "share": MessageLookupByLibrary.simpleMessage("مشاركة"),
         "payNewService": MessageLookupByLibrary.simpleMessage("سداد الخدمة من جديد"),
+        "updateApp": MessageLookupByLibrary.simpleMessage("تحديث التطبيق"),
+
   };
 }

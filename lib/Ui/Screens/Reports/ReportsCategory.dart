@@ -32,7 +32,7 @@ class _ReportsCategory extends State<ReportsCategory> {
     }
     List<MainCategory> data = getReports();
     return Scaffold(
-      backgroundColor: GeneralColor.wGrey,
+      backgroundColor: GeneralColor.white,
       body: Column(
         children: [
           Container(
@@ -50,7 +50,7 @@ class _ReportsCategory extends State<ReportsCategory> {
               child: Column(
                 children: [
                   Container(
-                    margin:const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                    margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
                     child: MediaQuery.removePadding(
                       context: context,
                       removeTop: true,
@@ -58,248 +58,13 @@ class _ReportsCategory extends State<ReportsCategory> {
                         physics: const NeverScrollableScrollPhysics(),
                         shrinkWrap: true,
                         itemCount: data.length,
-                        itemBuilder: (context, index) => MainCategoryTile(data[index]),
+                        itemBuilder: (context, index) =>
+                            MainCategoryTile(data[index]),
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            childAspectRatio: aspectRatio),
+                            crossAxisCount: 2, childAspectRatio: aspectRatio),
                       ),
                     ),
                   ),
-
-                  // InkWell(
-                  //   child: Card(
-                  //     shape: RoundedRectangleBorder(
-                  //       borderRadius: BorderRadius.circular(15.0),
-                  //     ),
-                  //     margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                  //     child: Container(
-                  //       padding: const EdgeInsets.all(15),
-                  //       child: Center(
-                  //         child: Text(
-                  //           Translations.of(context)!.transactionsReports,
-                  //           style: TextStyle(
-                  //               color: GeneralColor.black,
-                  //               fontWeight: FontWeight.w700,
-                  //               fontSize: FontSizeFile.s_size),
-                  //         ),
-                  //       ),
-                  //     ),
-                  //   ),
-                  //   onTap: () {
-                  //     Navigator.push(
-                  //         context,
-                  //         MaterialPageRoute(
-                  //             builder: (context) => CreditMovementsReport()));
-                  //   },
-                  // ),
-                  // InkWell(
-                  //   child: Card(
-                  //     shape: RoundedRectangleBorder(
-                  //       borderRadius: BorderRadius.circular(15.0),
-                  //     ),
-                  //     margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                  //     child: Container(
-                  //       padding: const EdgeInsets.all(15),
-                  //       child: Center(
-                  //         child: Text(
-                  //           Translations.of(context)!.billsReports,
-                  //           style: TextStyle(
-                  //               color: GeneralColor.black,
-                  //               fontWeight: FontWeight.w700,
-                  //               fontSize: FontSizeFile.s_size),
-                  //         ),
-                  //       ),
-                  //     ),
-                  //   ),
-                  //   onTap: () {
-                  //     Navigator.push(
-                  //         context,
-                  //         MaterialPageRoute(
-                  //             builder: (context) => BillsReports()));
-                  //   },
-                  // ),
-                  // InkWell(
-                  //   child: Card(
-                  //     shape: RoundedRectangleBorder(
-                  //       borderRadius: BorderRadius.circular(15.0),
-                  //     ),
-                  //     margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                  //     child: Container(
-                  //       padding: const EdgeInsets.all(15),
-                  //       child: Center(
-                  //         child: Text(
-                  //           Translations.of(context)!.pendingBills,
-                  //           style: TextStyle(
-                  //               color: GeneralColor.black,
-                  //               fontWeight: FontWeight.w700,
-                  //               fontSize: FontSizeFile.s_size),
-                  //         ),
-                  //       ),
-                  //     ),
-                  //   ),
-                  //   onTap: () {
-                  //     Navigator.push(
-                  //         context,
-                  //         MaterialPageRoute(
-                  //             builder: (context) => PendingBills()));
-                  //   },
-                  // ),
-                  // InkWell(
-                  //   child: Card(
-                  //     shape: RoundedRectangleBorder(
-                  //       borderRadius: BorderRadius.circular(15.0),
-                  //     ),
-                  //     margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                  //     child: Container(
-                  //       padding: const EdgeInsets.all(15),
-                  //       child: Center(
-                  //         child: Text(
-                  //           Translations.of(context)!.collectedCommission,
-                  //           style: TextStyle(
-                  //               color: GeneralColor.black,
-                  //               fontWeight: FontWeight.w700,
-                  //               fontSize: FontSizeFile.s_size),
-                  //         ),
-                  //       ),
-                  //     ),
-                  //   ),
-                  //   onTap: () {
-                  //     Navigator.push(
-                  //         context,
-                  //         MaterialPageRoute(
-                  //             builder: (context) => CollectedCommission()));
-                  //   },
-                  // ),
-                  // InkWell(
-                  //   child: Card(
-                  //     shape: RoundedRectangleBorder(
-                  //       borderRadius: BorderRadius.circular(15.0),
-                  //     ),
-                  //     margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                  //     child: Container(
-                  //       padding: const EdgeInsets.all(15),
-                  //       child: Center(
-                  //         child: Text(
-                  //           Translations.of(context)!.showReceipts,
-                  //           style: TextStyle(
-                  //               color: GeneralColor.black,
-                  //               fontWeight: FontWeight.w700,
-                  //               fontSize: FontSizeFile.s_size),
-                  //         ),
-                  //       ),
-                  //     ),
-                  //   ),
-                  //   onTap: () {
-                  //     Navigator.push(
-                  //         context,
-                  //         MaterialPageRoute(
-                  //             builder: (context) => ViewReceipts()));
-                  //   },
-                  // ),
-                  // InkWell(
-                  //   child: Card(
-                  //     shape: RoundedRectangleBorder(
-                  //       borderRadius: BorderRadius.circular(15.0),
-                  //     ),
-                  //     margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                  //     child: Container(
-                  //       padding: const EdgeInsets.all(15),
-                  //       child: Center(
-                  //         child: Text(
-                  //           Translations.of(context)!.search,
-                  //           style: TextStyle(
-                  //               color: GeneralColor.black,
-                  //               fontWeight: FontWeight.w700,
-                  //               fontSize: FontSizeFile.s_size),
-                  //         ),
-                  //       ),
-                  //     ),
-                  //   ),
-                  //   onTap: () {
-                  //     Navigator.push(
-                  //         context,
-                  //         MaterialPageRoute(
-                  //             builder: (context) => Search()));
-                  //   },
-                  // ),
-                  // InkWell(
-                  //   child: Card(
-                  //     shape: RoundedRectangleBorder(
-                  //       borderRadius: BorderRadius.circular(15.0),
-                  //     ),
-                  //     margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                  //     child: Container(
-                  //       padding: const EdgeInsets.all(15),
-                  //       child: Center(
-                  //         child: Text(
-                  //           Translations.of(context)!.showTickets,
-                  //           style: TextStyle(
-                  //               color: GeneralColor.black,
-                  //               fontWeight: FontWeight.w700,
-                  //               fontSize: FontSizeFile.s_size),
-                  //         ),
-                  //       ),
-                  //     ),
-                  //   ),
-                  //   onTap: () {
-                  //     Navigator.push(
-                  //         context,
-                  //         MaterialPageRoute(
-                  //             builder: (context) => Tickets()));
-                  //   },
-                  // ),
-                  // InkWell(
-                  //   child: Card(
-                  //     shape: RoundedRectangleBorder(
-                  //       borderRadius: BorderRadius.circular(15.0),
-                  //     ),
-                  //     margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                  //     child: Container(
-                  //       padding: const EdgeInsets.all(15),
-                  //       child: Center(
-                  //         child: Text(
-                  //           Translations.of(context)!.returnedReports,
-                  //           style: TextStyle(
-                  //               color: GeneralColor.black,
-                  //               fontWeight: FontWeight.w700,
-                  //               fontSize: FontSizeFile.s_size),
-                  //         ),
-                  //       ),
-                  //     ),
-                  //   ),
-                  //   onTap: () {
-                  //     Navigator.push(
-                  //         context,
-                  //         MaterialPageRoute(
-                  //             builder: (context) => ReturnedReports()));
-                  //   },
-                  // ),
-                  // InkWell(
-                  //   child: Card(
-                  //     shape: RoundedRectangleBorder(
-                  //       borderRadius: BorderRadius.circular(15.0),
-                  //     ),
-                  //     margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                  //     child: Container(
-                  //       padding: const EdgeInsets.all(15),
-                  //       child: Center(
-                  //         child: Text(
-                  //           Translations.of(context)!.dailyCredit,
-                  //           style: TextStyle(
-                  //               color: GeneralColor.black,
-                  //               fontWeight: FontWeight.w700,
-                  //               fontSize: FontSizeFile.s_size),
-                  //         ),
-                  //       ),
-                  //     ),
-                  //   ),
-                  //   onTap: () {
-                  //     Navigator.push(
-                  //         context,
-                  //         MaterialPageRoute(
-                  //             builder: (context) => DailyCredit()));
-                  //   },
-                  // ),
                 ],
               ),
             ),
@@ -308,6 +73,7 @@ class _ReportsCategory extends State<ReportsCategory> {
       ),
     );
   }
+
   List<MainCategory> getReports() {
     List<MainCategory> list = [];
     list.add(MainCategory(
@@ -319,8 +85,10 @@ class _ReportsCategory extends State<ReportsCategory> {
     list.add(MainCategory(
         name: Translations.of(context)!.pendingBills,
         img: "assets/images/deadline.png"));
+    list.add(MainCategory(
+        name: Translations.of(context)!.dailyCredit,
+        img: "assets/images/calendar2.png"));
 
     return list;
   }
-
 }

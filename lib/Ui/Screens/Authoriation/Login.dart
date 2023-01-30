@@ -45,7 +45,7 @@ class _Login extends State<Login> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Container(
-        color: GeneralColor.wGrey,
+        color: GeneralColor.white,
         width: screenWidth,
         height: screenHeight,
         child: Center(
@@ -54,11 +54,11 @@ class _Login extends State<Login> {
               children: [
                 Container(
                   margin: const EdgeInsets.fromLTRB(20, 20, 20, 20),
-                  child: Card(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15.0),
-                    ),
-                    child: Container(
+              decoration: BoxDecoration(
+                border: Border.all(width: 2, color: GeneralColor.appColor),
+                borderRadius: BorderRadius.circular(15.0),
+              ),
+                  child : Container(
                       padding: const EdgeInsets.fromLTRB(5, 0, 5, 25),
                       child: Column(
                         children: [
@@ -127,7 +127,7 @@ class _Login extends State<Login> {
                         ],
                       ),
                     ),
-                  ),
+
                 ),
                 BlocProvider(
                   create: (_) =>

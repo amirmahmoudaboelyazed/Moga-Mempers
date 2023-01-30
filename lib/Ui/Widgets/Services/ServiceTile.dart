@@ -16,10 +16,12 @@ class ServiceTile extends StatefulWidget {
   String categoryID;
   String categoryName;
 
-  ServiceTile(this.service, this.providerID, this.providerName,this.categoryID,this.categoryName);
+  ServiceTile(this.service, this.providerID, this.providerName, this.categoryID,
+      this.categoryName);
 
   @override
-  _ServiceTile createState() => _ServiceTile(service, providerID,providerName,categoryID,categoryName);
+  _ServiceTile createState() =>
+      _ServiceTile(service, providerID, providerName, categoryID, categoryName);
 }
 
 class _ServiceTile extends State<ServiceTile> {
@@ -29,40 +31,42 @@ class _ServiceTile extends State<ServiceTile> {
   String categoryID;
   String categoryName;
 
-  _ServiceTile(this.service, this.providerID, this.providerName,this.categoryID,this.categoryName);
+  _ServiceTile(this.service, this.providerID, this.providerName,
+      this.categoryID, this.categoryName);
 
   @override
   Widget build(BuildContext context) {
     return Container(
       child: InkWell(
-        child:  Container(
+        child: Container(
             decoration: BoxDecoration(
               border: Border.all(width: 2, color: GeneralColor.appColor),
               borderRadius: BorderRadius.circular(15.0),
             ),
             margin: const EdgeInsets.fromLTRB(5, 10, 5, 5),
             child: Container(
-              padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
+              padding: const EdgeInsets.fromLTRB(0, 10, 0, 5),
+              child: Stack(
                 children: [
-                  Image.network(
-                    "https://${AppUrl.AppDomain}${service.icon}",
-                    height: 35,
-                    width: 35,
-                    errorBuilder: (context, error, stackTrace) {
-                      // print(error); //do something
-                      return const SizedBox(
-                        height: 35,
-                        width: 35,
-                      );
-                    },
+                  Align(
+                      alignment: Alignment.topCenter,
+                      child: Image.network(
+                        "https://${AppUrl.AppDomain}${service.icon}",
+                        height: 60,
+                        width: 60,
+                        errorBuilder: (context, error, stackTrace) {
+                          // print(error); //do something
+                          return const SizedBox(
+                            height: 60,
+                            width: 60,
+                          );
+                        },
 
-                    // width: screenWidth.width,
-                  ),
+                        // width: screenWidth.width,
+                      )),
                   Container(
-                    margin: const EdgeInsets.fromLTRB(5, 10, 5, 5),
+                    alignment: Alignment.center,
+                    margin: const EdgeInsets.fromLTRB(5, 60, 5, 0),
                     child: Text(
                       service.nameAr,
                       textAlign: TextAlign.center,
@@ -74,18 +78,18 @@ class _ServiceTile extends State<ServiceTile> {
                   ),
                 ],
               ),
-            )),        onTap: () {
+            )),
+        onTap: () {
           BlocProvider.of<ServicesCubit>(context).checkDirectPay(
               service.id.toString(),
               service.nameAr,
               service.currentServiceProviderId.toString(),
-              providerID,providerName,categoryID,categoryName,service.paymentType,
+              providerID,
+              providerName,
+              categoryID,
+              categoryName,
+              service.paymentType,
               context);
-          // Navigator.push(
-          //     context,
-          //     MaterialPageRoute(
-          //         builder: (context) => ServicesEnquiry(
-          //             service.id.toString(), service.nameAr, service.currentServiceProviderId.toString())));
         },
       ),
     );

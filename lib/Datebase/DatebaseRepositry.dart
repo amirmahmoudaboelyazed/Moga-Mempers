@@ -33,7 +33,6 @@ class DataBaseRepositry {
           item.id!, item.nameAr!, item.descriptionAr!, item.icon!, item.sort!);
       list.add(category);
       await categoriesDao.insertCategory(category);
-
     }
   }
 
@@ -70,7 +69,8 @@ class DataBaseRepositry {
           item.serviceConfig!.priceValue!,
           item.serviceConfig!.priceMinValue!,
           item.serviceConfig!.priceMaxValue!,
-          item.serviceConfig!.paymentType!);
+          item.serviceConfig!.paymentType!,
+          item.isFav!);
       list.add(service);
       await servicesDao.insertService(service);
     }
@@ -181,5 +181,30 @@ class DataBaseRepositry {
     } else {
       return false;
     }
+  }
+
+  //////////////////////// favourite //////////////////////
+
+  static Future<Service?> isFav(String serviceID) async {
+    final database =
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final servicesDao = database.serviceDao;
+    Service? service = await servicesDao.isFavService(serviceID);
+    return service;
+  }
+
+  static Future<void> updateFavService(bool isFav, String serviceID) async {
+    final database =
+    await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final servicesDao = database.serviceDao;
+    await servicesDao.updateServices(isFav, serviceID);
+  }
+
+  static Future<List<Service>> getFavServices() async {
+    final database =
+    await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final servicesDao = database.serviceDao;
+    List<Service> list = await servicesDao.getFavServices();
+    return list;
   }
 }

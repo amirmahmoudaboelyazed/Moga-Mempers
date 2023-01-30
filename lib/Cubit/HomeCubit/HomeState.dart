@@ -67,3 +67,18 @@ class AppInfoErrorState extends HomeState {
   const AppInfoErrorState(this.message);
 }
 
+////////// Favourites  ////////////
+class FavouritesLoadState extends HomeState {}
+
+class FavouritesSuccessState extends HomeState {
+  final List<Service> services;
+
+  const FavouritesSuccessState(this.services);
+}
+
+class FavouritesErrorState extends HomeState {
+  final String message;
+
+  const FavouritesErrorState(this.message);
+}
+

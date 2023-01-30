@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skycash/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:skycash/Datebase/DatebaseRepositry.dart';
 import 'package:skycash/Datebase/Entity/Category.dart';
 import 'package:skycash/Model/Response/HomeResponse/AccountInfoResponse.dart'
@@ -19,6 +20,8 @@ import 'package:skycash/Utils/Common.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
 import 'package:skycash/Datebase/DatebaseRepositry.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../Datebase/Entity/Service.dart';
 
 part 'HomeState.dart';
 
@@ -157,21 +160,19 @@ class HomeCubit extends Cubit<HomeState> {
       int statusCode = response.statusCode;
       if (statusCode == 200) {
         c3.BalanceResponse balanceResponse =
-        c3.BalanceResponse.fromJson(json.decode(response.body));
+            c3.BalanceResponse.fromJson(json.decode(response.body));
         emit(BalanceSuccessState(balanceResponse));
       } else if (statusCode == 401) {
         Common.logout();
         Navigator.push(
             context, MaterialPageRoute(builder: (context) => Login()));
       } else {
-        emit(BalanceErrorState(
-            Translations.of(context)!.errorPleaseTryAgain));
+        emit(BalanceErrorState(Translations.of(context)!.errorPleaseTryAgain));
       }
     } catch (ex) {
       emit(BalanceErrorState(ex.toString()));
     }
   }
-
 
   //////////////////// app info //////////////
 
@@ -181,6 +182,49 @@ class HomeCubit extends Cubit<HomeState> {
       emit(AppInfoSuccessState(response));
     } catch (ex) {
       emit(AppInfoErrorState(ex.toString()));
+    }
+  }
+
+  /////////////// favourite //////////////
+
+  getFavServices(BuildContext context) async {
+    try {
+      emit(FavouritesLoadState());
+      var response = await DataBaseRepositry.getFavServices();
+      emit(FavouritesSuccessState(response));
+    } catch (ex) {
+      emit(FavouritesErrorState(ex.toString()));
+    }
+  }
+
+  //////////////// Update Fav ////////////////////
+
+  updateFavStatus(BuildContext context, String serviceID, bool isFav) async {
+    try {
+      http.Response response = await updateFavApi(serviceID, isFav);
+      int statusCode = response.statusCode;
+      Progress.dismiss();
+      if (statusCode == 200) {
+        c2.AccountInfoResponse res =
+            c2.AccountInfoResponse.fromJson(json.decode(response.body));
+        if (res.code == 200) {
+          BlocProvider.of<ServicesCubit>(context)
+              .updateFavServices(context, isFav, serviceID);
+          UtilsFunctions.createToast(res.message!);
+        } else {
+          UtilsFunctions.createToast(res.message!);
+        }
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.push(
+            context, MaterialPageRoute(builder: (context) => Login()));
+      } else {
+        UtilsFunctions.createToast(
+            Translations.of(context)!.errorPleaseTryAgain);
+      }
+    } catch (ex) {
+      Progress.dismiss();
+      UtilsFunctions.createToast(ex.toString());
     }
   }
 }

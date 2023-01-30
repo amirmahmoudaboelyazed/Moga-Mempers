@@ -38,6 +38,9 @@ class Service {
   @ColumnInfo(name: "paymentType")
   final int paymentType;
 
+  @ColumnInfo(name: "isFavourite")
+  final bool isFavourite;
+
   Service(
       this.id,
       this.nameAr,
@@ -50,5 +53,6 @@ class Service {
       this.priceValue,
       this.priceMinValue,
       this.priceMaxValue,
-      this.paymentType);
+      this.paymentType,
+      this.isFavourite);
 }

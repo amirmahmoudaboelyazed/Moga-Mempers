@@ -34,10 +34,15 @@ class ParameterSuccessState extends ServicesState {
   const ParameterSuccessState(this.dataList);
 }
 
-
 class ContactsSuccessState extends ServicesState {
   final List<Contact> contacts;
 
   const ContactsSuccessState(this.contacts);
+}
+
+class FavSuccessState extends ServicesState {
+  final Service? service;
+
+  const FavSuccessState(this.service);
 }
 

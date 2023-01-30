@@ -61,7 +61,7 @@ class ServicesCubit extends Cubit<ServicesState> {
   }
 
   enquiryServices(BuildContext context, String version, EnquiryBody enquiryBody,
-      String serviceID, String serviceName,int paymentType) async {
+      String serviceID, String serviceName, int paymentType) async {
     try {
       http.Response response = await enquiryServicesApi(version, enquiryBody);
       int statusCode = response.statusCode;
@@ -78,7 +78,8 @@ class ServicesCubit extends Cubit<ServicesState> {
                       serviceName,
                       enquiryResponse.data!,
                       enquiryBody.fields!,
-                      enquiryBody.currentServiceProviderId,paymentType)));
+                      enquiryBody.currentServiceProviderId,
+                      paymentType)));
         } else {
           UtilsFunctions.createToast(enquiryResponse.message!);
         }
@@ -146,9 +147,16 @@ class ServicesCubit extends Cubit<ServicesState> {
             context,
             MaterialPageRoute(
                 builder: (context) => ServicesEnquiry(
-                    serviceID, serviceName, currentProviderID,providerID,providerName,categoryID,
-                    categoryName,paymentType,"",-1
-                )));
+                    serviceID,
+                    serviceName,
+                    currentProviderID,
+                    providerID,
+                    providerName,
+                    categoryID,
+                    categoryName,
+                    paymentType,
+                    "",
+                    -1)));
       } else {
         EnquiryBody enquiryBody = EnquiryBody(
             fields: [],
@@ -156,13 +164,14 @@ class ServicesCubit extends Cubit<ServicesState> {
             serviceId: serviceID);
         Progress.show(context);
         BlocProvider.of<ServicesCubit>(context).enquiryServices(
-            context, "V1", enquiryBody, serviceID, serviceName,paymentType);
+            context, "V1", enquiryBody, serviceID, serviceName, paymentType);
       }
     } catch (ex) {
       Progress.dismiss();
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
+
   getContacts() async {
     try {
       emit(LoadState());
@@ -171,11 +180,31 @@ class ServicesCubit extends Cubit<ServicesState> {
             withProperties: true, withPhoto: true);
         print(contacts);
         emit(ContactsSuccessState(contacts));
-      }else{
+      } else {
         emit(ErrorState("Take permission"));
       }
     } catch (ex) {
       emit(ErrorState(ex.toString()));
+    }
+  }
+
+  isFavouriteService(String serviceID, BuildContext context) async {
+    try {
+      print("Service id"+serviceID);
+      Service? response = await DataBaseRepositry.isFav(serviceID);
+      emit(FavSuccessState(response));
+    } catch (ex) {
+      emit(ErrorState(ex.toString()));
+    }
+  }
+
+  updateFavServices(BuildContext context, bool isFav, String serviceID) async {
+    try {
+      await DataBaseRepositry.updateFavService(isFav, serviceID);
+      if (isFav) {
+      } else {}
+    } catch (e) {
+      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
 }

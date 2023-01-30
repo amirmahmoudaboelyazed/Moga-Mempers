@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:skycash/Ui/Screens/SellersServices/SellersServicesCategory.dart';
 import 'package:skycash/Ui/Screens/Settings/SettingsCategory.dart';
 import 'package:skycash/Ui/Utils/AppBarCustom.dart';
 import 'package:skycash/Ui/Utils/GeneralInputField.dart';
@@ -23,7 +24,7 @@ class _ChangePassword extends State<ChangePassword> {
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     return Scaffold(
-      backgroundColor: GeneralColor.wGrey,
+      backgroundColor: GeneralColor.white,
       body: Column(
         children: [
           Container(
@@ -34,15 +35,16 @@ class _ChangePassword extends State<ChangePassword> {
                 Navigator.push(
                     context,
                     MaterialPageRoute(
-                        builder: (context) => SettingsCategory()));
+                        builder: (context) => SellersServicesCategory()));
               },
             ),
           ),
           Expanded(
             child: SingleChildScrollView(
-              child: Card(
+              child: Container(
                 margin: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-                shape: RoundedRectangleBorder(
+                decoration: BoxDecoration(
+                  border: Border.all(width: 2, color: GeneralColor.appColor),
                   borderRadius: BorderRadius.circular(15.0),
                 ),
                 child: Container(

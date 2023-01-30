@@ -276,6 +276,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "update": MessageLookupByLibrary.simpleMessage("Update"),
     "share": MessageLookupByLibrary.simpleMessage("Share"),
     "payNewService": MessageLookupByLibrary.simpleMessage("Pay new service"),
+    "updateApp": MessageLookupByLibrary.simpleMessage("Update application"),
 
   };
 }

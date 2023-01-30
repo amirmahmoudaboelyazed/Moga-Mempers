@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:skycash/Datebase/Entity/Category.dart';
 import 'package:skycash/Datebase/Entity/Provider.dart';
+import 'package:skycash/Ui/Screens/Home/Favourite.dart';
 import 'package:skycash/Ui/Screens/Services/Providers.dart';
 import 'package:skycash/Utils/AppUrl.dart';
 import 'package:skycash/Utils/Colors/GeneralColor.dart';
@@ -31,32 +32,36 @@ class _CategoryTile extends State<CategoryTile> {
             ),
             margin: const EdgeInsets.fromLTRB(5, 10, 5, 5),
             child: Container(
-              padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
+              padding: const EdgeInsets.fromLTRB(0, 10, 0, 5),
+              child: Stack(
                 children: [
-                  category.nameAr != Translations.of(context)!.favourite ?     Image.network(
-                    "https://${AppUrl.AppDomain}${category.icon}",
-                    height: 35,
-                    width: 35,
-                    errorBuilder: (context, error, stackTrace) {
-                      // print(error); //do something
-                      return const SizedBox(
-                        height: 35,
-                        width: 35,
-                      );
-                    },
+                  Align(
+                    alignment: Alignment.topCenter,
+                    child:
+                        category.nameAr != Translations.of(context)!.favourite
+                            ? Image.network(
+                                "https://${AppUrl.AppDomain}${category.icon}",
+                                height: 60,
+                                width: 60,
+                                errorBuilder: (context, error, stackTrace) {
+                                  // print(error); //do something
+                                  return const SizedBox(
+                                    height: 60,
+                                    width: 60,
+                                  );
+                                },
 
-                    // width: screenWidth.width,
-                  ):
-              Image.asset(
-                "assets/images/star.png",
-                height: 35,
-                width: 35,
-              ),
+                                // width: screenWidth.width,
+                              )
+                            : Image.asset(
+                                "assets/images/star.png",
+                                height: 60,
+                                width: 60,
+                              ),
+                  ),
                   Container(
-                    margin: const EdgeInsets.fromLTRB(5, 10, 5, 5),
+                    alignment: Alignment.center,
+                    margin: const EdgeInsets.fromLTRB(5, 60, 5, 0),
                     child: Text(
                       category.nameAr,
                       textAlign: TextAlign.center,
@@ -70,12 +75,16 @@ class _CategoryTile extends State<CategoryTile> {
               ),
             )),
         onTap: () {
-          if(category.nameAr != Translations.of(context)!.favourite){
+          if (category.nameAr != Translations.of(context)!.favourite) {
             Navigator.push(
                 context,
                 MaterialPageRoute(
                     builder: (context) =>
-                        Providers(category.id.toString(), category.nameAr)));}
+                        Providers(category.id.toString(), category.nameAr)));
+          } else {
+            Navigator.push(
+                context, MaterialPageRoute(builder: (context) => Favourite()));
+          }
         });
   }
 }

@@ -40,7 +40,7 @@ class _DailyCredit extends State<DailyCredit> {
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     return  Scaffold(
-        backgroundColor: GeneralColor.wGrey,
+        backgroundColor: GeneralColor.white,
         body: Column(children: [
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 0),
@@ -56,9 +56,9 @@ class _DailyCredit extends State<DailyCredit> {
             child: SingleChildScrollView(
               child: Container(
                 margin: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-                child: Card(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10.0),
+                  decoration: BoxDecoration(
+                    border: Border.all(width: 2, color: GeneralColor.appColor),
+                    borderRadius: BorderRadius.circular(15.0),
                   ),
                   child: Container(
                     padding: const EdgeInsets.all(15),
@@ -173,7 +173,7 @@ class _DailyCredit extends State<DailyCredit> {
                 ),
               ),
             ),
-          ),
+
         ]),
       );
   }

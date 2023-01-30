@@ -292,15 +292,18 @@ class Services {
       String? nameAr, 
       String? icon, 
       int? sort, 
-      int? providerId, 
-      int? currentServiceProviderId, 
-      ServiceConfig? serviceConfig,}){
+      int? providerId,
+      int? currentServiceProviderId,
+    bool? isFav,
+    ServiceConfig? serviceConfig,}){
     _id = id;
     _nameAr = nameAr;
     _icon = icon;
     _sort = sort;
     _providerId = providerId;
     _currentServiceProviderId = currentServiceProviderId;
+    _isFav =isFav;
+
     _serviceConfig = serviceConfig;
 }
 
@@ -311,6 +314,7 @@ class Services {
     _sort = json['Sort'];
     _providerId = json['ProviderId'];
     _currentServiceProviderId = json['CurrentServiceProviderId'];
+    _isFav =json['isFav'];
     _serviceConfig = json['ServiceConfig'] != null ? ServiceConfig.fromJson(json['ServiceConfig']) : null;
   }
   int? _id;
@@ -319,6 +323,7 @@ class Services {
   int? _sort;
   int? _providerId;
   int? _currentServiceProviderId;
+  bool? _isFav;
   ServiceConfig? _serviceConfig;
 Services copyWith({  int? id,
   String? nameAr,
@@ -326,6 +331,7 @@ Services copyWith({  int? id,
   int? sort,
   int? providerId,
   int? currentServiceProviderId,
+  bool? isFav,
   ServiceConfig? serviceConfig,
 }) => Services(  id: id ?? _id,
   nameAr: nameAr ?? _nameAr,
@@ -333,6 +339,7 @@ Services copyWith({  int? id,
   sort: sort ?? _sort,
   providerId: providerId ?? _providerId,
   currentServiceProviderId: currentServiceProviderId ?? _currentServiceProviderId,
+  isFav :isFav??_isFav,
   serviceConfig: serviceConfig ?? _serviceConfig,
 );
   int? get id => _id;
@@ -341,6 +348,7 @@ Services copyWith({  int? id,
   int? get sort => _sort;
   int? get providerId => _providerId;
   int? get currentServiceProviderId => _currentServiceProviderId;
+  bool? get isFav => _isFav;
   ServiceConfig? get serviceConfig => _serviceConfig;
 
   Map<String, dynamic> toJson() {
@@ -351,6 +359,7 @@ Services copyWith({  int? id,
     map['Sort'] = _sort;
     map['ProviderId'] = _providerId;
     map['CurrentServiceProviderId'] = _currentServiceProviderId;
+    map['isFav'] = _isFav;
     if (_serviceConfig != null) {
       map['ServiceConfig'] = _serviceConfig?.toJson();
     }
