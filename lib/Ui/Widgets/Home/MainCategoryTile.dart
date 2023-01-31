@@ -21,6 +21,8 @@ import 'package:skycash/Utils/Colors/GeneralColor.dart';
 import 'package:skycash/Utils/FontSizeFile.dart';
 import 'package:skycash/Ui/Screens/Services/Categories.dart';
 
+import '../../Screens/Reports/DetailedReport/DetailedReport.dart';
+
 class MainCategoryTile extends StatefulWidget {
   MainCategory mainCategory;
 
@@ -114,6 +116,9 @@ class _MainCategoryTile extends State<MainCategoryTile> {
     }else if (name == Translations.of(context)!.dailyCredit) {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => DailyCredit()));
+    }else if (name == Translations.of(context)!.detailedReport) {
+      Navigator.push(
+          context, MaterialPageRoute(builder: (context) => DetailedReport()));
     }
   }
 

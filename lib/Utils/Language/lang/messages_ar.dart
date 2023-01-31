@@ -281,6 +281,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "share": MessageLookupByLibrary.simpleMessage("مشاركة"),
         "payNewService": MessageLookupByLibrary.simpleMessage("سداد الخدمة من جديد"),
         "updateApp": MessageLookupByLibrary.simpleMessage("تحديث التطبيق"),
+        "pending": MessageLookupByLibrary.simpleMessage("قيد التنفيذ"),
+        "discountedCredit": MessageLookupByLibrary.simpleMessage("رصيد مخفض"),
+        "processesNumber": MessageLookupByLibrary.simpleMessage("عدد العمليات"),
+        "detailedReport": MessageLookupByLibrary.simpleMessage("كشف حساب تفصيلي"),
 
   };
 }

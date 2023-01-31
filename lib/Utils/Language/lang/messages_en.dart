@@ -277,6 +277,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "share": MessageLookupByLibrary.simpleMessage("Share"),
     "payNewService": MessageLookupByLibrary.simpleMessage("Pay new service"),
     "updateApp": MessageLookupByLibrary.simpleMessage("Update application"),
+    "pending": MessageLookupByLibrary.simpleMessage("Pending"),
+    "discountedCredit": MessageLookupByLibrary.simpleMessage("Discounted credit"),
+    "processesNumber": MessageLookupByLibrary.simpleMessage("Processes number"),
+    "detailedReport": MessageLookupByLibrary.simpleMessage("Detailed report"),
 
   };
 }

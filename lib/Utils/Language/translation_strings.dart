@@ -1429,4 +1429,32 @@ class Translations {
       name: 'updateApp',
     );
   }
+
+  String get pending {
+    return Intl.message(
+      'pending',
+      name: 'pending',
+    );
+  }
+
+  String get discountedCredit {
+    return Intl.message(
+      'discountedCredit',
+      name: 'discountedCredit',
+    );
+  }
+
+  String get processesNumber {
+    return Intl.message(
+      'processesNumber',
+      name: 'processesNumber',
+    );
+  }
+
+  String get detailedReport {
+    return Intl.message(
+      'detailedReport',
+      name: 'detailedReport',
+    );
+  }
 }

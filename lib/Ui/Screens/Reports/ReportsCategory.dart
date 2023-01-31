@@ -88,6 +88,9 @@ class _ReportsCategory extends State<ReportsCategory> {
     list.add(MainCategory(
         name: Translations.of(context)!.dailyCredit,
         img: "assets/images/calendar2.png"));
+    list.add(MainCategory(
+        name: Translations.of(context)!.detailedReport,
+        img: "assets/images/detailed.png"));
 
     return list;
   }

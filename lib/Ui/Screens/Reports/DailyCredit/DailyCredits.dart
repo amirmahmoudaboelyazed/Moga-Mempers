@@ -7,6 +7,9 @@ import 'package:skycash/Ui/Utils/RoundedButton.dart';
 import 'package:skycash/Utils/Colors/GeneralColor.dart';
 import 'package:skycash/Utils/FontSizeFile.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:skycash/Model/Body/ReportsBody/DailyCreditBody.dart';
+
+import 'DailyCreditResult.dart';
 
 class DailyCredit extends StatefulWidget {
   @override
@@ -29,9 +32,9 @@ class _DailyCredit extends State<DailyCredit> {
     if (day.length == 1) {
       day = "0$day";
     }
-    fromDate = "$month/$day/${now.year}";
-    toDate = "$month/$day/${now.year}";
 
+    fromDate = "${now.year}-$month-$day";
+    toDate = "${now.year}-$month-$day";
   }
   @override
   Widget build(BuildContext context) {
@@ -161,6 +164,7 @@ class _DailyCredit extends State<DailyCredit> {
                           child: RoundedButton(
                             Translations.of(context)!.show,
                                 () {
+                              moveToResult();
                               // _getDailyCredit();
                             },
                             GeneralColor.appColor,
@@ -203,13 +207,13 @@ class _DailyCredit extends State<DailyCredit> {
         setState(() {
           String month = pickedDate.month.toString();
           if (month.length == 1) {
-            month = "0$month";
+            month = "0" + month;
           }
           String day = pickedDate.day.toString();
           if (day.length == 1) {
-            day = "0$day";
+            day = "0" + day;
           }
-          fromDate = "$month/$day/${pickedDate.year}";
+          fromDate =pickedDate.year.toString()+ "-"+month + "-" + day ;
         });
       }
       //do whatever you want
@@ -247,12 +251,20 @@ class _DailyCredit extends State<DailyCredit> {
           if (day.length == 1) {
             day = "0" + day;
           }
-          toDate = month + "/" + day + "/" + pickedDate.year.toString();
+          toDate =pickedDate.year.toString()+ "-"+month + "-" + day ;
         });
       }
       //do whatever you want
     });
   }
 
-
+  moveToResult(){
+    DailyCreditBody dailyCreditBody=DailyCreditBody(dateFrom: fromDate,dateTo: toDate);
+    print(dailyCreditBody.toJson().toString());
+    Navigator.push(
+        context,
+        MaterialPageRoute(
+            builder: (context) =>
+                DailyCreditResult(dailyCreditBody)));
+  }
 }

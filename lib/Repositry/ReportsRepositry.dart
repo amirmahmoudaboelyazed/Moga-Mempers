@@ -2,6 +2,9 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:skycash/Model/Body/ReportsBody/BillsReportsBody.dart';
 import 'package:skycash/Model/Body/ReportsBody/CreditMovementsReportBody.dart';
+import 'package:skycash/Model/Body/ReportsBody/DailyCreditBody.dart';
+import 'package:skycash/Model/Body/ReportsBody/DetailedReportBody.dart';
+
 import 'package:skycash/Model/Body/ReportsBody/PrintBody.dart';
 import 'package:skycash/Utils/AppUrl.dart';
 import 'package:skycash/Utils/Common.dart';
@@ -94,3 +97,50 @@ Future<http.Response> getPendingBillsApi() async {
     throw Exception("Error while fetching data");
   }
 }
+
+Future<http.Response> getDailyCreditApi(
+    DailyCreditBody body) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version=   prefs.getString(Common.Version)??"V1";
+    var url = "api/V$version/Reports/GetDailyTransactions";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> getDetailedReportApi(
+    DetailedReportBody body) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version=   prefs.getString(Common.Version)??"V1";
+    var url = "api/V$version/Reports/GetTotalsByCategory";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+

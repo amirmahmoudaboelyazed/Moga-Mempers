@@ -10,6 +10,8 @@ import 'package:skycash/Utils/Colors/GeneralColor.dart';
 import 'package:skycash/Utils/FontSizeFile.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
 
+import '../ReportsCategory.dart';
+
 class BillsReports extends StatefulWidget {
   @override
   _BillsReports createState() => _BillsReports();
@@ -51,7 +53,7 @@ class _BillsReports extends State<BillsReports> {
                 Translations.of(context)!.billsReports,
                 () {
                   Navigator.push(
-                      context, MaterialPageRoute(builder: (context) => Home()));
+                      context, MaterialPageRoute(builder: (context) => ReportsCategory()));
                 },
               ),
             ),
