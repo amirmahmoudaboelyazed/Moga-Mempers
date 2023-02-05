@@ -15,6 +15,9 @@ import 'package:scoped_model/scoped_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'Cubit/SellersCubit/sellers_cubit.dart';
+import 'Cubit/SettingsCubit/setting_cubit.dart';
+import 'Provider/ProviderPhotos.dart';
 import 'Utils/Colors/GeneralColor.dart';
 import 'Utils/Common.dart';
 import 'Utils/Language/translation.dart';
@@ -53,20 +56,35 @@ class MyApp extends StatelessWidget {
         providers: [
           BlocProvider(
             create: (context) => AuthCubit(),
-          ), BlocProvider(
+          ),
+          BlocProvider(
             create: (context) => HomeCubit(),
-          ),  BlocProvider(
+          ),
+          BlocProvider(
             create: (context) => ServicesCubit(),
-          ), BlocProvider(
+          ),
+          BlocProvider(
             create: (context) => ReportsCubit(),
+          ),
+          BlocProvider(
+            create: (context) => SettingCubit(),
+          ), BlocProvider(
+            create: (context) => SellersCubit(),
           ),
         ],
         child: OverlaySupport(
-          child: MaterialApp(
-            debugShowCheckedModeBanner: false,
-            home: RestartWidget(
-              const Scaffold(),
-              isLogin,
+          child: MultiProvider(
+            providers: [
+              ChangeNotifierProvider.value(
+                value: ProviderPhotos(),
+              ),
+            ],
+            child: MaterialApp(
+              debugShowCheckedModeBanner: false,
+              home: RestartWidget(
+                const Scaffold(),
+                isLogin,
+              ),
             ),
           ),
         ),

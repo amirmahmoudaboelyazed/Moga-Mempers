@@ -24,6 +24,7 @@ class GeneralInputField extends StatelessWidget {
       children: [
         Container(
           width: size.width,
+          margin: const EdgeInsets.fromLTRB(2, 0, 2, 5),
           child: Text(
             text,
             style: TextStyle(
@@ -32,7 +33,6 @@ class GeneralInputField extends StatelessWidget {
               fontWeight: FontWeight.w700,
             ),
           ),
-          margin: const EdgeInsets.fromLTRB(2, 0, 2, 5),
         ),
         Container(
           height: 50,

@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skycash/Model/Body/AuthorizationBody/LoginBody.dart';
+import 'package:skycash/Model/Response/AuthorizationResponse/AddressResponse.dart';
 import 'package:skycash/Model/Response/AuthorizationResponse/LoginResponse.dart'
     as c1;
 import 'package:skycash/Model/Response/ServicesResponse/ServicesListResponse.dart'
     as c2;
+import 'package:skycash/Model/Response/AuthorizationResponse/AddressResponse.dart'
+    as c3;
 import 'package:skycash/Repositry/AuthorizationRepositry.dart';
 import 'package:skycash/Repositry/ServicesRepositry.dart';
 import 'package:skycash/Ui/Screens/Authoriation/Login.dart';
 import 'package:skycash/Datebase/DatebaseRepositry.dart';
+
+import 'dart:convert';
+import 'package:http/http.dart' as http;
 
 import 'package:skycash/Ui/Screens/Home/Home.dart';
 import 'package:skycash/Ui/Utils/Progress.dart';
@@ -16,6 +22,9 @@ import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
 import 'package:skycash/Utils/Common.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../Model/Body/AuthorizationBody/CreateNewAccountBody.dart';
+import '../../Model/Response/AuthorizationResponse/CreateNewAccountResponse.dart';
 
 part 'AuthState.dart';
 
@@ -128,7 +137,7 @@ class AuthCubit extends Cubit<AuthState> {
       await DataBaseRepositry.storeData(servicesData, context);
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString(Common.Version, servicesData.version!.api!);
-      saveUserData(context,loginData);
+      saveUserData(context, loginData);
     } catch (e) {
       print("EE : " + e.toString());
       errorMessage(context);
@@ -148,5 +157,53 @@ class AuthCubit extends Cubit<AuthState> {
 
     Progress.dismiss();
     Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+  }
+
+  createNewAccount(BuildContext context, CreateNewAccountBody body) async {
+    try {
+      http.Response response = await createNewAccountApi(body);
+      int statusCode = response.statusCode;
+      Progress.dismiss();
+      if (statusCode == 200) {
+        CreateNewAccountResponse res =
+            CreateNewAccountResponse.fromJson(json.decode(response.body));
+        if (res.code == 200) {
+          UtilsFunctions.createToast(res.message!);
+          Navigator.push(
+              context, MaterialPageRoute(builder: (context) => Login()));
+        } else {
+          UtilsFunctions.createToast(res.message!);
+        }
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.push(
+            context, MaterialPageRoute(builder: (context) => Login()));
+      } else {
+        UtilsFunctions.createToast(
+            Translations.of(context)!.errorPleaseTryAgain);
+      }
+    } catch (ex) {
+      Progress.dismiss();
+      UtilsFunctions.createToast(ex.toString());
+    }
+  }
+
+  getAddress(BuildContext context) async {
+    try {
+      emit(AddressLoadState());
+      AddressResponse response = await getAddressApi();
+      int statusCode = response.code!;
+      if (statusCode == 200) {
+        emit(AddressSuccessState(response.data!));
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.push(
+            context, MaterialPageRoute(builder: (context) => Login()));
+      } else {
+        emit(AddressErrorState(Translations.of(context)!.errorPleaseTryAgain));
+      }
+    } catch (ex) {
+      emit(AddressErrorState(ex.toString()));
+    }
   }
 }

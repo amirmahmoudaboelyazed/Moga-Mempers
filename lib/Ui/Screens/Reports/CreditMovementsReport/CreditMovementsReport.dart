@@ -59,10 +59,10 @@ class _CreditMovementsReport extends State<CreditMovementsReport> {
               child: SingleChildScrollView(
                 child: Container(
                   margin: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-                  child: Card(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.0),
-                    ),
+                  decoration: BoxDecoration(
+                    border: Border.all(width: 2, color: GeneralColor.appColor),
+                    borderRadius: BorderRadius.circular(15.0),
+                  ),
                     child: Container(
                       padding: const EdgeInsets.all(15),
                       child: Column(
@@ -174,7 +174,7 @@ class _CreditMovementsReport extends State<CreditMovementsReport> {
                       ),
                     ),
                   ),
-                ),
+
               ),
             ),
           ],

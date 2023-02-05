@@ -25,7 +25,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
         "saveData": MessageLookupByLibrary.simpleMessage("حفظ البيانات"),
         "help": MessageLookupByLibrary.simpleMessage("للمساعدة وطلب الرصيد"),
-        "createAcc": MessageLookupByLibrary.simpleMessage("انشاء حساب"),
+        "createAcc": MessageLookupByLibrary.simpleMessage("انشاء حساب جديد"),
         "forgetPass":
             MessageLookupByLibrary.simpleMessage("هل نسيت كلمة المرور ؟"),
         "showAndroidID":
@@ -285,6 +285,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "discountedCredit": MessageLookupByLibrary.simpleMessage("رصيد مخفض"),
         "processesNumber": MessageLookupByLibrary.simpleMessage("عدد العمليات"),
         "detailedReport": MessageLookupByLibrary.simpleMessage("كشف حساب تفصيلي"),
-
+        "nationalID": MessageLookupByLibrary.simpleMessage("الرقم القومي"),
+        "shopName": MessageLookupByLibrary.simpleMessage("اسم المحل"),
+        "firstName": MessageLookupByLibrary.simpleMessage("الاسم الاول"),
+        "lastName": MessageLookupByLibrary.simpleMessage("الاسم الاخير"),
+        "selectFiles": MessageLookupByLibrary.simpleMessage("اختار المرفقات"),
+        "editPhotos": MessageLookupByLibrary.simpleMessage("اضافة"),
+        "gov": MessageLookupByLibrary.simpleMessage("المحافظة"),
+        "city": MessageLookupByLibrary.simpleMessage("المدينة"),
+        "village": MessageLookupByLibrary.simpleMessage("القرية"),
   };
 }

@@ -29,7 +29,7 @@ class DetailedReportResponse {
 
 class Data {
   double? consumer;
-  double? transactionCount;
+  int? transactionCount;
   double? profitReturn;
   String? categoryName;
 

@@ -9,6 +9,7 @@ import 'package:skycash/Ui/Screens/Reports/CreditMovementsReport/CreditMovements
 import 'package:skycash/Ui/Screens/Reports/DailyCredit/DailyCredits.dart';
 import 'package:skycash/Ui/Screens/Reports/PendingBills.dart';
 import 'package:skycash/Ui/Screens/Reports/ReportsCategory.dart';
+import 'package:skycash/Ui/Screens/SellersServices/CreateNewAgentUnderAgent.dart';
 import 'package:skycash/Ui/Screens/SellersServices/SellersServicesCategory.dart';
 import 'package:skycash/Ui/Screens/Settings/ChangeLanguage.dart';
 import 'package:skycash/Ui/Screens/Settings/ChangePassword.dart';
@@ -119,6 +120,9 @@ class _MainCategoryTile extends State<MainCategoryTile> {
     }else if (name == Translations.of(context)!.detailedReport) {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => DetailedReport()));
+    }else if (name == Translations.of(context)!.createNewAcc) {
+      Navigator.push(
+          context, MaterialPageRoute(builder: (context) => CreateNewAgentUnderAgent()));
     }
   }
 

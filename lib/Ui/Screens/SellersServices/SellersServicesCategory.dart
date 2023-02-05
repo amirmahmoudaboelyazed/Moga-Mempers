@@ -7,7 +7,7 @@ import 'package:skycash/Ui/Screens/Reports/PendingBills.dart';
 import 'package:skycash/Ui/Screens/SellersServices/AddTicket.dart';
 import 'package:skycash/Ui/Screens/SellersServices/AgentsCredits.dart';
 import 'package:skycash/Ui/Screens/SellersServices/CreditTransfer.dart';
-import 'package:skycash/Ui/Screens/SellersServices/CreateNewAccount.dart';
+import 'package:skycash/Ui/Screens/SellersServices/CreateNewAgentUnderAgent.dart';
 import 'package:skycash/Ui/Screens/SellersServices/UploadReceipt.dart';
 import 'package:skycash/Ui/Utils/AppBarCustom.dart';
 import 'package:skycash/Ui/Widgets/Home/MainCategoryTile.dart';
@@ -38,7 +38,7 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(
               Translations.of(context)!.sellersServices,
-                  () {
+              () {
                 Navigator.push(
                     context, MaterialPageRoute(builder: (context) => Home()));
               },
@@ -49,7 +49,7 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
               child: Column(
                 children: [
                   Container(
-                    margin:const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                    margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
                     child: MediaQuery.removePadding(
                       context: context,
                       removeTop: true,
@@ -57,14 +57,13 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                         physics: const NeverScrollableScrollPhysics(),
                         shrinkWrap: true,
                         itemCount: data.length,
-                        itemBuilder: (context, index) => MainCategoryTile(data[index]),
+                        itemBuilder: (context, index) =>
+                            MainCategoryTile(data[index]),
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            childAspectRatio: aspectRatio),
+                            crossAxisCount: 2, childAspectRatio: aspectRatio),
                       ),
                     ),
                   ),
-
                 ],
               ),
             ),
@@ -73,8 +72,12 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
       ),
     );
   }
+
   List<MainCategory> getServices() {
     List<MainCategory> list = [];
+    list.add(MainCategory(
+        name: Translations.of(context)!.createNewAcc,
+        img: "assets/images/adduser.png"));
     list.add(MainCategory(
         name: Translations.of(context)!.changeLang,
         img: "assets/images/change.png"));
@@ -83,11 +86,12 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
         img: "assets/images/printer2.png"));
     list.add(MainCategory(
         name: Translations.of(context)!.changePass,
-        img: "assets/images/key.png"));  list.add(MainCategory(
+        img: "assets/images/key.png"));
+    list.add(MainCategory(
         name: Translations.of(context)!.updateApp,
         img: "assets/images/update.png"));
 
+
     return list;
   }
-
 }

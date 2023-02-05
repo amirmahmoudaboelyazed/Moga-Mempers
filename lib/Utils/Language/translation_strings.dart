@@ -1457,4 +1457,67 @@ class Translations {
       name: 'detailedReport',
     );
   }
+
+  String get nationalID {
+    return Intl.message(
+      'nationalID',
+      name: 'nationalID',
+    );
+  }
+
+  String get shopName {
+    return Intl.message(
+      'shopName',
+      name: 'shopName',
+    );
+  }
+
+  String get firstName {
+    return Intl.message(
+      'firstName',
+      name: 'firstName',
+    );
+  }
+
+  String get lastName {
+    return Intl.message(
+      'lastName',
+      name: 'lastName',
+    );
+  }
+
+  String get selectFiles {
+    return Intl.message(
+      'selectFiles',
+      name: 'selectFiles',
+    );
+  }
+
+  String get editPhotos {
+    return Intl.message(
+      'editPhotos',
+      name: 'editPhotos',
+    );
+  }
+
+  String get gov {
+    return Intl.message(
+      'gov',
+      name: 'gov',
+    );
+  }
+
+  String get city {
+    return Intl.message(
+      'city',
+      name: 'city',
+    );
+  }
+
+  String get village {
+    return Intl.message(
+      'village',
+      name: 'village',
+    );
+  }
 }

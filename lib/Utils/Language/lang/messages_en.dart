@@ -249,38 +249,55 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Error in update services"),
         "updateSuccess":
             MessageLookupByLibrary.simpleMessage("Update finish successfully"),
-    "successProcess": MessageLookupByLibrary.simpleMessage("Successful process"),
-
-    "operTime": MessageLookupByLibrary.simpleMessage("Operation time"),
-    "operDate": MessageLookupByLibrary.simpleMessage("Operation date"),
-    "serviceCode": MessageLookupByLibrary.simpleMessage("Service code"),
-    "accNumber": MessageLookupByLibrary.simpleMessage("Account number"),
-    "operNumber": MessageLookupByLibrary.simpleMessage("Operation number"),
-    "refNumber": MessageLookupByLibrary.simpleMessage("Ref number"),
-    "acceptedNumber": MessageLookupByLibrary.simpleMessage("Accepted number"),
-    "transactionsReports": MessageLookupByLibrary.simpleMessage("Transactions reports"),
-    "billsReports": MessageLookupByLibrary.simpleMessage("Bills reports"),
-    "choosePrinter": MessageLookupByLibrary.simpleMessage("Choose printer"),
-    "bluetoothPrinter":
-    MessageLookupByLibrary.simpleMessage("Bluetooth printer"),
-    "mobiwirePrinter":
-    MessageLookupByLibrary.simpleMessage("Mobiwire printer"),
-    "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
-    "printerSettings": MessageLookupByLibrary.simpleMessage("Printer settings"),
-    "sellersServices": MessageLookupByLibrary.simpleMessage("Sellers services"),
-    "pendingBills": MessageLookupByLibrary.simpleMessage("Pending bills"),
-    "email": MessageLookupByLibrary.simpleMessage("Email"),
-    "userCode": MessageLookupByLibrary.simpleMessage("User code"),
-    "serviceCredit": MessageLookupByLibrary.simpleMessage("Services credit"),
-    "cashCredit": MessageLookupByLibrary.simpleMessage("Cash credit"),
-    "update": MessageLookupByLibrary.simpleMessage("Update"),
-    "share": MessageLookupByLibrary.simpleMessage("Share"),
-    "payNewService": MessageLookupByLibrary.simpleMessage("Pay new service"),
-    "updateApp": MessageLookupByLibrary.simpleMessage("Update application"),
-    "pending": MessageLookupByLibrary.simpleMessage("Pending"),
-    "discountedCredit": MessageLookupByLibrary.simpleMessage("Discounted credit"),
-    "processesNumber": MessageLookupByLibrary.simpleMessage("Processes number"),
-    "detailedReport": MessageLookupByLibrary.simpleMessage("Detailed report"),
-
-  };
+        "successProcess":
+            MessageLookupByLibrary.simpleMessage("Successful process"),
+        "operTime": MessageLookupByLibrary.simpleMessage("Operation time"),
+        "operDate": MessageLookupByLibrary.simpleMessage("Operation date"),
+        "serviceCode": MessageLookupByLibrary.simpleMessage("Service code"),
+        "accNumber": MessageLookupByLibrary.simpleMessage("Account number"),
+        "operNumber": MessageLookupByLibrary.simpleMessage("Operation number"),
+        "refNumber": MessageLookupByLibrary.simpleMessage("Ref number"),
+        "acceptedNumber":
+            MessageLookupByLibrary.simpleMessage("Accepted number"),
+        "transactionsReports":
+            MessageLookupByLibrary.simpleMessage("Transactions reports"),
+        "billsReports": MessageLookupByLibrary.simpleMessage("Bills reports"),
+        "choosePrinter": MessageLookupByLibrary.simpleMessage("Choose printer"),
+        "bluetoothPrinter":
+            MessageLookupByLibrary.simpleMessage("Bluetooth printer"),
+        "mobiwirePrinter":
+            MessageLookupByLibrary.simpleMessage("Mobiwire printer"),
+        "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
+        "printerSettings":
+            MessageLookupByLibrary.simpleMessage("Printer settings"),
+        "sellersServices":
+            MessageLookupByLibrary.simpleMessage("Sellers services"),
+        "pendingBills": MessageLookupByLibrary.simpleMessage("Pending bills"),
+        "email": MessageLookupByLibrary.simpleMessage("Email"),
+        "userCode": MessageLookupByLibrary.simpleMessage("User code"),
+        "serviceCredit":
+            MessageLookupByLibrary.simpleMessage("Services credit"),
+        "cashCredit": MessageLookupByLibrary.simpleMessage("Cash credit"),
+        "update": MessageLookupByLibrary.simpleMessage("Update"),
+        "share": MessageLookupByLibrary.simpleMessage("Share"),
+        "payNewService":
+            MessageLookupByLibrary.simpleMessage("Pay new service"),
+        "updateApp": MessageLookupByLibrary.simpleMessage("Update application"),
+        "pending": MessageLookupByLibrary.simpleMessage("Pending"),
+        "discountedCredit":
+            MessageLookupByLibrary.simpleMessage("Discounted credit"),
+        "processesNumber":
+            MessageLookupByLibrary.simpleMessage("Processes number"),
+        "detailedReport":
+            MessageLookupByLibrary.simpleMessage("Detailed report"),
+        "nationalID": MessageLookupByLibrary.simpleMessage("National id"),
+        "shopName": MessageLookupByLibrary.simpleMessage("Shop name"),
+        "firstName": MessageLookupByLibrary.simpleMessage("First name"),
+        "lastName": MessageLookupByLibrary.simpleMessage("Last name"),
+        "editPhotos": MessageLookupByLibrary.simpleMessage("Add"),
+        "selectFiles": MessageLookupByLibrary.simpleMessage("Select photos"),
+        "gov": MessageLookupByLibrary.simpleMessage("Governorate"),
+        "city": MessageLookupByLibrary.simpleMessage("City"),
+        "village": MessageLookupByLibrary.simpleMessage("Village"),
+      };
 }

@@ -29,7 +29,8 @@ class _DetailsReportTile extends State<DetailsReportTile> {
         border: Border.all(width: 2, color: GeneralColor.appColor),
         borderRadius: BorderRadius.circular(15.0),
       ),
-      margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+      margin: const EdgeInsets.fromLTRB(0, 5, 0, 10),
+      padding: const EdgeInsets.all(5),
       child: Column(
         children: [
           Container(

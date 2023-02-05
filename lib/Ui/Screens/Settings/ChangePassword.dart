@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skycash/Model/Body/SettingBody/ChangePasswordBody.dart';
 import 'package:skycash/Ui/Screens/SellersServices/SellersServicesCategory.dart';
 import 'package:skycash/Ui/Screens/Settings/SettingsCategory.dart';
 import 'package:skycash/Ui/Utils/AppBarCustom.dart';
 import 'package:skycash/Ui/Utils/GeneralInputField.dart';
 import 'package:skycash/Ui/Utils/RoundedButton.dart';
+import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
 import 'package:skycash/Utils/Colors/GeneralColor.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
+
+import '../../../Cubit/SettingsCubit/setting_cubit.dart';
+import '../../Utils/Progress.dart';
 
 class ChangePassword extends StatefulWidget {
   @override
@@ -76,7 +82,9 @@ class _ChangePassword extends State<ChangePassword> {
                         margin: const EdgeInsets.fromLTRB(0, 20, 0, 10),
                         child: RoundedButton(
                           Translations.of(context)!.change,
-                          () {},
+                          () {
+                            validate();
+                          },
                           GeneralColor.appColor,
                           GeneralColor.white,
                         ),
@@ -90,5 +98,17 @@ class _ChangePassword extends State<ChangePassword> {
         ],
       ),
     );
+  }
+  validate(){
+    String oldPass=oldPassController.text;
+    String newPass=newPassController.text;
+    String retryPass=retryNewPassController.text;
+    if(oldPass.isEmpty||newPass.isEmpty||retryPass.isEmpty){
+      UtilsFunctions.createToast(Translations.of(context)!.fillAllData);
+    }else{
+      ChangePasswordBody changePasswordBody=ChangePasswordBody(currentPassword: oldPass,password: newPass,confirmPassword: retryPass);
+      Progress.show(context);
+      BlocProvider.of<SettingCubit>(context).changePass(
+          context,changePasswordBody);}
   }
 }

@@ -137,6 +137,8 @@ Future<http.Response> getDetailedReportApi(
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
 
+      print("statusCode" + response.statusCode.toString());
+      print("res" + response.body.toString());
       return response;
     });
   } catch (e) {
