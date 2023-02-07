@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skycash/Model/Body/AuthorizationBody/LoginBody.dart';
 import 'package:skycash/Model/Response/AuthorizationResponse/AddressResponse.dart';
+import 'package:skycash/Model/Response/AuthorizationResponse/GeneralResponse.dart';
 import 'package:skycash/Model/Response/AuthorizationResponse/LoginResponse.dart'
     as c1;
 import 'package:skycash/Model/Response/ServicesResponse/ServicesListResponse.dart'
@@ -24,6 +25,7 @@ import 'package:skycash/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Model/Body/AuthorizationBody/CreateNewAccountBody.dart';
+import '../../Model/Response/AuthorizationResponse/AttachmentsResponse.dart';
 import '../../Model/Response/AuthorizationResponse/CreateNewAccountResponse.dart';
 
 part 'AuthState.dart';
@@ -204,6 +206,29 @@ class AuthCubit extends Cubit<AuthState> {
       }
     } catch (ex) {
       emit(AddressErrorState(ex.toString()));
+    }
+  }
+
+  addAttachments(List<String> listImages,
+      CreateNewAccountBody createNewAccountBody, BuildContext context) async {
+    try {
+      var response = await addAttachmentsApi(listImages);
+      String body = await response.stream.bytesToString();
+      print("res" + body.toString());
+
+      AttachmentsResponse attachmentsResponse =
+          AttachmentsResponse.fromJson(json.decode(body));
+      if (attachmentsResponse.code == 200) {
+        createNewAccountBody.attachmentsIds = attachmentsResponse.data!;
+        createNewAccount(context, createNewAccountBody);
+        print("success");
+      } else {
+        Progress.dismiss();
+        UtilsFunctions.createToast(attachmentsResponse.message!);
+      }
+    } catch (e) {
+      Progress.dismiss();
+      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
 }

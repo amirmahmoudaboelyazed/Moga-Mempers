@@ -6,7 +6,9 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:skycash/Ui/Screens/Home/Home.dart';
 import '../../Model/Body/SellersBody/CreateNewAgentUnderAgentBody.dart';
+import '../../Model/Response/AuthorizationResponse/AttachmentsResponse.dart';
 import '../../Model/Response/SellersResponse/CreateNewAgentUnderAgentResponse.dart';
+import '../../Repositry/AuthorizationRepositry.dart';
 import '../../Repositry/SellersRepositry.dart';
 import '../../Ui/Screens/Authoriation/Login.dart';
 import '../../Ui/Utils/Progress.dart';
@@ -25,6 +27,7 @@ class SellersCubit extends Cubit<SellersState> {
       http.Response response = await createNewAgentApi(body);
       int statusCode = response.statusCode;
       Progress.dismiss();
+      print("Statsu $statusCode");
       if (statusCode == 200) {
         CreateNewAgentUnderAgentResponse res =
             CreateNewAgentUnderAgentResponse.fromJson(
@@ -48,6 +51,30 @@ class SellersCubit extends Cubit<SellersState> {
     } catch (ex) {
       Progress.dismiss();
       UtilsFunctions.createToast(ex.toString());
+    }
+  }
+
+  addAttachments(
+      List<String> listImages,
+      CreateNewAgentUnderAgentBody createNewAgentUnderAgentBody,
+      BuildContext context) async {
+    try {
+      var response = await addAttachmentsApi(listImages);
+      String body = await response.stream.bytesToString();
+      // print("res" + body.toString());
+
+      AttachmentsResponse attachmentsResponse =
+          AttachmentsResponse.fromJson(json.decode(body));
+      if (attachmentsResponse.code == 200) {
+        createNewAgentUnderAgentBody.attachmentsIds = attachmentsResponse.data!;
+        createNewAgent(context, createNewAgentUnderAgentBody);
+      } else {
+        Progress.dismiss();
+        UtilsFunctions.createToast(attachmentsResponse.message!);
+      }
+    } catch (e) {
+      Progress.dismiss();
+      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
 }

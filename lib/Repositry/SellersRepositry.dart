@@ -6,7 +6,8 @@ import '../Model/Body/SellersBody/CreateNewAgentUnderAgentBody.dart';
 import '../Utils/AppUrl.dart';
 import '../Utils/Common.dart';
 
-Future<http.Response> createNewAgentApi(CreateNewAgentUnderAgentBody body) async {
+Future<http.Response> createNewAgentApi(
+    CreateNewAgentUnderAgentBody body) async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version = prefs.getString(Common.Version) ?? "V1";
@@ -20,14 +21,17 @@ Future<http.Response> createNewAgentApi(CreateNewAgentUnderAgentBody body) async
     )
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
-      // print("body" + enquiryBody.toJson().toString());
-      //
-      // print("statusCode" + statusCode.toString());
-      // print("res" + response.body.toString());
+      print("body" + body.toJson().toString());
+      print("body" + header.toString());
+
+      print("statusCode" + statusCode.toString());
+      print("res" + response.body.toString());
 
       return response;
     });
   } catch (e) {
+    print("e" + e.toString());
+
     throw Exception("Error while fetching data");
   }
 }

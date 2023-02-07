@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-import 'package:skycash/Provider/ProviderPhotos.dart';
+import 'package:skycash/Provider/ProviderAccount.dart';
 
 import '../../../Utils/AppUrl.dart';
 import '../../../Utils/Colors/GeneralColor.dart';
@@ -99,7 +99,7 @@ class _PhotosSection extends State<PhotosSection> {
             List<String> listPhotos = [];
             for (int i = 0; i < _imageFileList!.length; i++) {
               listPhotos.add(_imageFileList!.elementAt(i).path);
-              Provider.of<ProviderPhotos>(context, listen: false)
+              Provider.of<ProviderAccount>(context, listen: false)
                   .setPhotos(listPhotos);
             }
           });

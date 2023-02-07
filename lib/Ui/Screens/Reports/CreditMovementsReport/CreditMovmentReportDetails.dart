@@ -167,7 +167,7 @@ class _CreditMovementsReportDetails
               SizedBox(
                 height: 25,
                 child: Text(
-                  "بايونيرز للدفع الالكتروني",
+                  "سكاي كاش للدفع الالكتروني",
                   style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
@@ -524,12 +524,10 @@ class _CreditMovementsReportDetails
   }
 
   _showMainPage() {
-    double screenWidth = MediaQuery.of(context).size.width;
-
     return Container(
       alignment: Alignment.center,
       color: GeneralColor.wGrey,
-      child: Text(
+      child: const Text(
         "",
         textAlign: TextAlign.center,
         style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),

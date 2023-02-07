@@ -20,7 +20,7 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
 
   static _notInlinedMessages(_) => <String, Function>{
-        "appName": MessageLookupByLibrary.simpleMessage("بايونيرز للدفع الالكتروني"),
+        "appName": MessageLookupByLibrary.simpleMessage("سكاي كاش للدفع الالكتروني"),
         "userName": MessageLookupByLibrary.simpleMessage("اسم المستخدم"),
         "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
         "saveData": MessageLookupByLibrary.simpleMessage("حفظ البيانات"),

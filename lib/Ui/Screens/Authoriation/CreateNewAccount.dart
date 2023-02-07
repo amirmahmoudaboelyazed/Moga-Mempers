@@ -9,11 +9,16 @@ import 'package:skycash/Ui/Utils/GeneralInputField.dart';
 import 'package:skycash/Ui/Utils/RoundedButton.dart';
 import 'package:skycash/Utils/Colors/GeneralColor.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:provider/provider.dart';
+import '../../../Provider/ProviderAccount.dart';
 
 import '../../../Cubit/AuthorizationCubit/AuthCubit.dart';
 import '../../../Utils/FontSizeFile.dart';
+import '../../Utils/NetworkErrorWidget.dart';
 import '../../Utils/Progress.dart';
 import '../../Utils/UtilsFunctions.dart';
+import '../../Widgets/SellersServices/AddressSection.dart';
+
 import '../../Widgets/SellersServices/PhotosSection.dart';
 import 'Login.dart';
 
@@ -131,6 +136,39 @@ class _CreateNewAccount extends State<CreateNewAccount> {
                         ),
                       ),
                     ),
+                    BlocProvider(
+                      create: (context) => AuthCubit()..getAddress(context),
+                      child: BlocConsumer<AuthCubit, AuthState>(
+                          listener: (context, state) {},
+                          builder: (context, state) {
+                            if (state is AddressLoadState) {
+                              return Container(
+                                height: 30.0,
+                                width: 30.0,
+                                padding: const EdgeInsets.all(5.0),
+                                child: const CircularProgressIndicator(),
+                              );
+                            } else if (state is AddressSuccessState) {
+                              return AddressSection(state.data);
+                            } else if (state is AddressErrorState) {
+                              return NetworkErrorWidget();
+                            } else {
+                              return Container();
+                            }
+                          }),
+                    ),
+                    Container(
+                      width: size.width,
+                      margin: const EdgeInsets.fromLTRB(2, 10, 2, 5),
+                      child: Text(
+                        Translations.of(context)!.selectFiles,
+                        style: TextStyle(
+                          color: Colors.black,
+                          fontSize: FontSizeFile.s_size,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
                     PhotosSection(),
                     Container(
                       margin: const EdgeInsets.fromLTRB(0, 20, 0, 10),
@@ -172,7 +210,13 @@ class _CreateNewAccount extends State<CreateNewAccount> {
         password.isEmpty) {
       UtilsFunctions.createToast(Translations.of(context)!.fillAllData);
     } else {
-      CreateNewAccountBody createNewAccountBody = CreateNewAccountBody(
+      List<String>? list =
+          Provider.of<ProviderAccount>(context, listen: false).getPhotos;
+      int? villageID =
+          Provider.of<ProviderAccount>(context, listen: false).getVillageID;
+      print("ID" + villageID.toString());
+      CreateNewAccountBody createNewAccountBody =
+      CreateNewAccountBody(
           email: email,
           phoneNumber: phone,
           nationlID: nationalID,
@@ -180,10 +224,11 @@ class _CreateNewAccount extends State<CreateNewAccount> {
           firstName: firstName,
           lastName: lastName,
           shopName: shopName,
-          userName: userName);
+          userName: userName,
+          villageId: villageID);
       Progress.show(context);
       BlocProvider.of<AuthCubit>(context)
-          .createNewAccount(context, createNewAccountBody);
+          .addAttachments( list! ,createNewAccountBody,context);
     }
   }
 }

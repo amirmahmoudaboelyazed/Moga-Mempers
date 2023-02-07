@@ -34,7 +34,7 @@ class Data {
   String? nationlID;
   String? shopName;
   int? agentRequestStatus;
-  int? parentId;
+  String? parentId;
   int? villageId;
   List<int>? attachmentsIds;
 

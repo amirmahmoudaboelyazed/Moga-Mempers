@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:provider/provider.dart';
 import 'package:skycash/Cubit/SellersCubit/sellers_cubit.dart';
+import 'package:skycash/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:skycash/Model/Body/SellersBody/CreateNewAgentUnderAgentBody.dart';
 import 'package:skycash/Ui/Screens/SellersServices/SellersServicesCategory.dart';
 import 'package:skycash/Ui/Utils/AppBarCustom.dart';
@@ -9,11 +11,15 @@ import 'package:skycash/Ui/Utils/RoundedButton.dart';
 import 'package:skycash/Utils/Colors/GeneralColor.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
 
+import '../../../Cubit/AuthorizationCubit/AuthCubit.dart';
+import '../../../Provider/ProviderAccount.dart';
 import '../../../Utils/FontSizeFile.dart';
+import '../../Utils/NetworkErrorWidget.dart';
 import '../../Utils/Progress.dart';
 import '../../Utils/UtilsFunctions.dart';
 import '../../Widgets/SellersServices/AddressSection.dart';
 import '../../Widgets/SellersServices/PhotosSection.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CreateNewAgentUnderAgent extends StatefulWidget {
   CreateNewAgentUnderAgent();
@@ -120,7 +126,27 @@ class _CreateNewAgentUnderAgent extends State<CreateNewAgentUnderAgent> {
                           controller: passwordController,
                           textInputType: TextInputType.text),
                     ),
-                    AddressSection(),
+                    BlocProvider(
+                      create: (context) => AuthCubit()..getAddress(context),
+                      child: BlocConsumer<AuthCubit, AuthState>(
+                          listener: (context, state) {},
+                          builder: (context, state) {
+                            if (state is AddressLoadState) {
+                              return Container(
+                                height: 30.0,
+                                width: 30.0,
+                                padding: const EdgeInsets.all(5.0),
+                                child: const CircularProgressIndicator(),
+                              );
+                            } else if (state is AddressSuccessState) {
+                              return AddressSection(state.data!);
+                            } else if (state is AddressErrorState) {
+                              return NetworkErrorWidget();
+                            } else {
+                              return Container();
+                            }
+                          }),
+                    ),
                     Container(
                       width: size.width,
                       margin: const EdgeInsets.fromLTRB(2, 10, 2, 5),
@@ -174,6 +200,11 @@ class _CreateNewAgentUnderAgent extends State<CreateNewAgentUnderAgent> {
         password.isEmpty) {
       UtilsFunctions.createToast(Translations.of(context)!.fillAllData);
     } else {
+      List<String>? list =
+          Provider.of<ProviderAccount>(context, listen: false).getPhotos;
+      int? villageID =
+          Provider.of<ProviderAccount>(context, listen: false).getVillageID;
+      print("ID" + villageID.toString());
       CreateNewAgentUnderAgentBody createNewAgentUnderAgentBody =
           CreateNewAgentUnderAgentBody(
               email: email,
@@ -183,10 +214,49 @@ class _CreateNewAgentUnderAgent extends State<CreateNewAgentUnderAgent> {
               firstName: firstName,
               lastName: lastName,
               shopName: shopName,
-              userName: userName);
+              userName: userName,
+              villageId: villageID);
       Progress.show(context);
-      BlocProvider.of<SellersCubit>(context)
-          .createNewAgent(context, createNewAgentUnderAgentBody);
+      BlocProvider.of<SellersCubit>(context).addAttachments(list!,createNewAgentUnderAgentBody, context);
     }
+    //
+    // String firstName = firstNameController.text;
+    // String lastName = lastNameController.text;
+    // String userName = clientNameController.text;
+    // String email = emailController.text;
+    // String phone = phoneNumberController.text;
+    // String shopName = shopNameController.text;
+    // String nationalID = nationalIDController.text;
+    // String password = passwordController.text;
+    // if (firstName.isEmpty ||
+    //     lastName.isEmpty ||
+    //     userName.isEmpty ||
+    //     email.isEmpty ||
+    //     phone.isEmpty ||
+    //     shopName.isEmpty ||
+    //     nationalID.isEmpty ||
+    //     password.isEmpty) {
+    //   UtilsFunctions.createToast(Translations.of(context)!.fillAllData);
+    // } else {
+    //   int? villageID =
+    //       Provider
+    //           .of<ProviderAccount>(context, listen: false)
+    //           .getVillageID;
+    //   print("ID" + villageID.toString());
+    //   CreateNewAgentUnderAgentBody createNewAgentUnderAgentBody =
+    //   CreateNewAgentUnderAgentBody(
+    //       email: email,
+    //       phoneNumber: phone,
+    //       nationlID: nationalID,
+    //       password: password,
+    //       firstName: firstName,
+    //       lastName: lastName,
+    //       shopName: shopName,
+    //       userName: userName,
+    //       villageId: villageID);
+    //   Progress.show(context);
+    //   BlocProvider.of<SellersCubit>(context)
+    //       .createNewAgent(context, createNewAgentUnderAgentBody);
+    // }
   }
 }

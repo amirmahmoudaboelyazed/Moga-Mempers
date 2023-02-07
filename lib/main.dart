@@ -17,7 +17,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'Cubit/SellersCubit/sellers_cubit.dart';
 import 'Cubit/SettingsCubit/setting_cubit.dart';
-import 'Provider/ProviderPhotos.dart';
+import 'Provider/ProviderAccount.dart';
 import 'Utils/Colors/GeneralColor.dart';
 import 'Utils/Common.dart';
 import 'Utils/Language/translation.dart';
@@ -76,7 +76,7 @@ class MyApp extends StatelessWidget {
           child: MultiProvider(
             providers: [
               ChangeNotifierProvider.value(
-                value: ProviderPhotos(),
+                value: ProviderAccount(),
               ),
             ],
             child: MaterialApp(

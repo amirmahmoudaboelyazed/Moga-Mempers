@@ -186,7 +186,7 @@ class _PaymentDetails extends State<PaymentDetails> {
               SizedBox(
                 height: 25,
                 child: Text(
-                  "بايونيرز للدفع الالكتروني",
+                  "سكاي كاش للدفع الالكتروني",
                   style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
