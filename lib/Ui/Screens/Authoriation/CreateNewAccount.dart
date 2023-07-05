@@ -50,10 +50,7 @@ class _CreateNewAccount extends State<CreateNewAccount> {
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 0),
             child: AppBarCustom(Translations.of(context)!.createAcc, () {
-              Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => Login()));
+              Navigator.pop(context);
             }),
           ),
           Expanded(
@@ -200,6 +197,8 @@ class _CreateNewAccount extends State<CreateNewAccount> {
     String shopName = shopNameController.text;
     String nationalID = nationalIDController.text;
     String password = passwordController.text;
+    List<String> list =
+        Provider.of<ProviderAccount>(context, listen: false).getPhotos??[];
     if (firstName.isEmpty ||
         lastName.isEmpty ||
         userName.isEmpty ||
@@ -209,9 +208,9 @@ class _CreateNewAccount extends State<CreateNewAccount> {
         nationalID.isEmpty ||
         password.isEmpty) {
       UtilsFunctions.createToast(Translations.of(context)!.fillAllData);
+    }else if(list.isEmpty){
+      UtilsFunctions.createToast(Translations.of(context)!.uploadIDPhoto);
     } else {
-      List<String>? list =
-          Provider.of<ProviderAccount>(context, listen: false).getPhotos;
       int? villageID =
           Provider.of<ProviderAccount>(context, listen: false).getVillageID;
       print("ID" + villageID.toString());
@@ -228,7 +227,7 @@ class _CreateNewAccount extends State<CreateNewAccount> {
           villageId: villageID);
       Progress.show(context);
       BlocProvider.of<AuthCubit>(context)
-          .addAttachments( list! ,createNewAccountBody,context);
+          .addAttachments( list ,createNewAccountBody,context);
     }
   }
 }

@@ -1,88 +1,81 @@
+// To parse this JSON data, do
+//
+//     final enquiryBody = enquiryBodyFromJson(jsonString);
+
 import 'dart:convert';
-/// Fields : [{"Id":10,"Value":"29009150106695"},{"Id":11,"Value":"2368"},{"Id":12,"Value":"1"},{"Id":13,"Value":"01092257716"}]
-/// CurrentServiceProviderId : 1
-/// ServiceId : "2"
 
-EnquiryBody EnquiryBodyFromJson(String str) => EnquiryBody.fromJson(json.decode(str));
-String  EnquiryBodyToJson(EnquiryBody data) => json.encode(data.toJson());
+EnquiryBody enquiryBodyFromJson(String str) => EnquiryBody.fromJson(json.decode(str));
+
+String enquiryBodyToJson(EnquiryBody data) => json.encode(data.toJson());
+
 class EnquiryBody {
+  List<Fields> fields;
+  int currentServiceProviderId;
+  String inqueryAmount;
+  dynamic serviceId;
+  KhalesElectricityCard khalesElectricityCard;
+
   EnquiryBody({
-      List<Fields>? fields, 
-      int? currentServiceProviderId, 
-      String? serviceId,}){
-    _fields = fields;
-    _currentServiceProviderId = currentServiceProviderId;
-    _serviceId = serviceId;
+    required this.fields,
+    required this.currentServiceProviderId,
+    required this.inqueryAmount,
+    required this.serviceId,
+    required this.khalesElectricityCard,
+  });
+
+  factory EnquiryBody.fromJson(Map<String, dynamic> json) => EnquiryBody(
+    fields: List<Fields>.from(json["Fields"].map((x) => Fields.fromJson(x))),
+    currentServiceProviderId: json["CurrentServiceProviderId"],
+    inqueryAmount: json["InqueryAmount"],
+    serviceId: json["ServiceId"],
+    khalesElectricityCard: KhalesElectricityCard.fromJson(json["KhalesElectricityCard"]),
+  );
+
+  Map<String, dynamic> toJson() => {
+    "Fields": List<dynamic>.from(fields.map((x) => x.toJson())),
+    "CurrentServiceProviderId": currentServiceProviderId,
+    "InqueryAmount": inqueryAmount,
+    "ServiceId": serviceId,
+    "KhalesElectricityCard": khalesElectricityCard.toJson(),
+  };
 }
 
-  EnquiryBody.fromJson(dynamic json) {
-    if (json['Fields'] != null) {
-      _fields = [];
-      json['Fields'].forEach((v) {
-        _fields?.add(Fields.fromJson(v));
-      });
-    }
-    _currentServiceProviderId = json['CurrentServiceProviderId'];
-    _serviceId = json['ServiceId'];
-  }
-  List<Fields>? _fields;
-  int? _currentServiceProviderId;
-  String? _serviceId;
-EnquiryBody copyWith({  List<Fields>? fields,
-  int? currentServiceProviderId,
-  String? serviceId,
-}) => EnquiryBody(  fields: fields ?? _fields,
-  currentServiceProviderId: currentServiceProviderId ?? _currentServiceProviderId,
-  serviceId: serviceId ?? _serviceId,
-);
-  List<Fields>? get fields => _fields;
-  int? get currentServiceProviderId => _currentServiceProviderId;
-  String? get serviceId => _serviceId;
-
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    if (_fields != null) {
-      map['Fields'] = _fields?.map((v) => v.toJson()).toList();
-    }
-    map['CurrentServiceProviderId'] = _currentServiceProviderId;
-    map['ServiceId'] = _serviceId;
-    return map;
-  }
-
-}
-
-/// Id : 10
-/// Value : "29009150106695"
-
-Fields fieldsFromJson(String str) => Fields.fromJson(json.decode(str));
-String fieldsToJson(Fields data) => json.encode(data.toJson());
 class Fields {
+  int id;
+  String value;
+
   Fields({
-      int? id, 
-      String? value,}){
-    _id = id;
-    _value = value;
+    required this.id,
+    required this.value,
+  });
+
+  factory Fields.fromJson(Map<String, dynamic> json) => Fields(
+    id: json["Id"],
+    value: json["Value"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "Id": id,
+    "Value": value,
+  };
 }
 
-  Fields.fromJson(dynamic json) {
-    _id = json['Id'];
-    _value = json['Value'];
-  }
-  int? _id;
-  String? _value;
-Fields copyWith({  int? id,
-  String? value,
-}) => Fields(  id: id ?? _id,
-  value: value ?? _value,
-);
-  int? get id => _id;
-  String? get value => _value;
+class KhalesElectricityCard {
+  String billingAcct;
+  String cardData;
 
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['Id'] = _id;
-    map['Value'] = _value;
-    return map;
-  }
+  KhalesElectricityCard({
+    required this.billingAcct,
+    required this.cardData,
+  });
 
+  factory KhalesElectricityCard.fromJson(Map<String, dynamic> json) => KhalesElectricityCard(
+    billingAcct: json["BillingAcct"],
+    cardData: json["CARD_DATA"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "BillingAcct": billingAcct,
+    "CARD_DATA": cardData,
+  };
 }

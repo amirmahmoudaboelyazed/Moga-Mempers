@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:skycash/Cubit/ServicesCubit/ServicesCubit.dart';
-import 'package:skycash/Ui/Widgets/Home/FavouriteSection.dart';
+import 'package:skycash/Ui/Widgets/Services/FavouriteSection.dart';
 import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
+
+import '../../Cubit/ServicesCubit/ServicesCubit.dart';
+import '../../Utils/FontSizeFile.dart';
+
 
 class AppBarServices extends StatefulWidget {
   String serviceID;

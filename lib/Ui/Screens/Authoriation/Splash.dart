@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:skycash/Ui/Screens/Authoriation/Login.dart';
 import 'package:skycash/Ui/Screens/Home/Home.dart';
-import 'package:skycash/Ui/Screens/Home/Home.dart';
 import 'package:skycash/Utils/Colors/GeneralColor.dart';
+
+import '../Home/MainHome.dart';
 
 class Splash extends StatefulWidget {
   bool isLogin;
@@ -22,28 +23,34 @@ class _Splash extends State<Splash> {
   void initState() {
     super.initState();
     Future.delayed(
-        const Duration(seconds: 7),
-        () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) {
-                if (isLogin) {
-                  return Home();
-                } else {
-                  return Login();
-                }
-              }),
-            ));
+        const Duration(seconds: 4),
+        () => Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context){
+              if (isLogin) {
+                return MainHome();
+              } else {
+                return Login();
+              }
+            }
+          ),
+              (route) => false,
+        ));
+
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: GeneralColor.white,
-      body: Center(child: Image.asset(
-        "assets/images/progress.gif",
-        height: 250.0,
-        width: 250.0,
-      ),),
+      body: Center(
+        child: Image.asset(
+          "assets/images/progress.gif",
+          // height: 125.0,
+          // width: 125.0,
+        ),
+      ),
     );
   }
 }

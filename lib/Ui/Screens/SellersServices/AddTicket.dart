@@ -29,9 +29,7 @@ class _AddTicket extends State<AddTicket> {
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 0),
             child: AppBarCustom(Translations.of(context)!.addTicket, () {
-              Navigator.push(
-                  context, MaterialPageRoute(builder: (context) => SellersServicesCategory()));
-            }),
+              Navigator.pop(context); }),
           ),
           Expanded(
             child: SingleChildScrollView(

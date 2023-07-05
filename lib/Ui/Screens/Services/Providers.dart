@@ -3,8 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skycash/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:skycash/Datebase/Entity/Provider.dart';
 import 'package:skycash/Ui/Screens/Home/Home.dart';
-import 'package:skycash/Ui/Screens/Services/Categories.dart';
-import 'package:skycash/Ui/Screens/Services/Services.dart';
 import 'package:skycash/Ui/Utils/AppBarCustom.dart';
 import 'package:skycash/Ui/Utils/NetworkErrorFullPage.dart';
 import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
@@ -32,15 +30,14 @@ class _Providers extends State<Providers> {
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     return Scaffold(
-      backgroundColor: GeneralColor.white,
+      backgroundColor: GeneralColor.wGrey,
       body: Column(
         children: [
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(categoryName,
                   () {
-                Navigator.push(
-                    context, MaterialPageRoute(builder: (context) => Categories()));
+                    Navigator.pop(context);
               },),
           ),
           Expanded(
@@ -71,20 +68,28 @@ class _Providers extends State<Providers> {
   }
 
   setProviders(List<Provider> data) {
-    double aspectRatio = 0.75;
+    double aspectRatio = 1.2;
     if (MediaQuery.of(context).size.height < 500) {
-      aspectRatio = 0.45;
+      aspectRatio = 1.0;
     }
     return MediaQuery.removePadding(
       context: context,
       removeTop: true,
-      child: GridView.builder(
-        physics: const NeverScrollableScrollPhysics(),
-        shrinkWrap: true,
-        itemCount: data.length,
-        itemBuilder: (context, index) => ProviderTile(data[index],categoryID,categoryName),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3, childAspectRatio: aspectRatio),
+      child: Padding(
+        padding:
+        const EdgeInsets.only(left: 10, right: 10, top: 10, bottom: 50),
+        child: MediaQuery.removePadding(
+          context: context,
+          removeTop: true,
+          child: GridView.builder(
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            itemCount: data.length,
+            itemBuilder: (context, index) => ProviderTile(data[index],categoryID,categoryName),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2, childAspectRatio: aspectRatio),
+          ),
+        ),
       ),
     );
   }

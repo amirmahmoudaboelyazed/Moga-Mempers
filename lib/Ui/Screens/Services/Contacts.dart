@@ -82,7 +82,9 @@ class _Contacts extends State<Contacts> {
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(
               "",
-              () {},
+              () {
+                Navigator.pop(context);
+              },
             ),
           ),
           Expanded(

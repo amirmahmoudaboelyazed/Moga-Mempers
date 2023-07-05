@@ -29,8 +29,7 @@ class _PersonalProfile extends State<PersonalProfile> {
             child: AppBarCustom(
               Translations.of(context)!.personalProfile,
               () {
-                Navigator.push(
-                    context, MaterialPageRoute(builder: (context) => Home()));
+                Navigator.pop(context);
               },
             ),
           ),

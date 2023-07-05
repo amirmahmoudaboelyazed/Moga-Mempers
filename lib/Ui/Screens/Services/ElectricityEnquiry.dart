@@ -1,0 +1,164 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skycash/Cubit/ServicesCubit/ServicesCubit.dart';
+import 'package:skycash/Datebase/Entity/Parameter.dart';
+import 'package:skycash/Model/Body/ServicesBody/EnquiryBody.dart';
+import 'package:skycash/Ui/Screens/Home/Home.dart';
+import 'package:skycash/Ui/Screens/Services/Services.dart';
+import 'package:skycash/Ui/Utils/AppBarCustom.dart';
+import 'package:skycash/Ui/Utils/AppBarServices.dart';
+import 'package:skycash/Ui/Utils/NetworkErrorFullPage.dart';
+import 'package:skycash/Ui/Utils/Progress.dart';
+import 'package:skycash/Ui/Utils/RoundedButton.dart';
+import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
+import 'package:skycash/Ui/Widgets/Services/ParameterTile.dart';
+import 'package:skycash/Utils/Colors/GeneralColor.dart';
+import 'package:skycash/Utils/Language/translation_strings.dart';
+
+import '../../../Utils/Common.dart';
+import '../../../Utils/FontSizeFile.dart';
+
+class ElectricityEnquiry extends StatefulWidget {
+  String serviceID;
+  String serviceName;
+  String currentProviderID;
+  String providerID;
+  String providerName;
+  String categoryID;
+  String categoryName;
+  int paymentType;
+  String phone;
+  int indexValue;
+
+  ElectricityEnquiry(
+      this.serviceID,
+      this.serviceName,
+      this.currentProviderID,
+      this.providerID,
+      this.providerName,
+      this.categoryID,
+      this.categoryName,
+      this.paymentType,
+      this.phone,
+      this.indexValue);
+
+  @override
+  _ElectricityEnquiry createState() => _ElectricityEnquiry(
+      serviceID,
+      serviceName,
+      currentProviderID,
+      providerID,
+      providerName,
+      categoryID,
+      categoryName,
+      paymentType,
+      phone,
+      indexValue);
+}
+
+class _ElectricityEnquiry extends State<ElectricityEnquiry> {
+  String serviceID;
+  String serviceName;
+  String currentProviderID;
+  String providerID;
+  String providerName;
+  String categoryID;
+  String categoryName;
+  List<TextEditingController>? _controllers = [];
+  int paymentType;
+  String phone;
+  int indexValue;
+  TextEditingController amountController = TextEditingController();
+
+  _ElectricityEnquiry(
+      this.serviceID,
+      this.serviceName,
+      this.currentProviderID,
+      this.providerID,
+      this.providerName,
+      this.categoryID,
+      this.categoryName,
+      this.paymentType,
+      this.phone,
+      this.indexValue);
+
+  @override
+  Widget build(BuildContext context) {
+    MediaQueryData mediaQuery = MediaQuery.of(context);
+    double marginTop = mediaQuery.padding.top;
+    return Scaffold(
+      backgroundColor: GeneralColor.wGrey,
+      body: Column(
+        children: [
+          Container(
+            margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
+            child: AppBarServices(
+              serviceID,
+              serviceName,
+              () {
+                Navigator.pop(context);
+                // Navigator.push(
+                //     context,
+                //     MaterialPageRoute(
+                //         builder: (context) => Services(providerID, providerName,
+                //             categoryID, categoryName)));
+              },
+            ),
+          ),
+          Expanded(
+            child: SingleChildScrollView(
+                physics: const ClampingScrollPhysics(),
+                child: Column(
+                  children: [
+                    Container(
+                      margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
+                      width: mediaQuery.size.width / 2,
+                      child: RoundedButton(
+                        Translations.of(context)!.enquiry,
+                        () {
+                          validate();
+                        },
+                        GeneralColor.appColor,
+                        GeneralColor.white,
+                      ),
+                    ),
+                  ],
+                )),
+          ),
+        ],
+      ),
+    );
+  }
+
+  validate() async {
+    await Common.platform.invokeMethod('readElectricity').then((value) {
+      print(value["statusCode"]);
+      print(value["cardId"]);
+      print(value["cardData"]);
+      print("message : " + value["message"]);
+      switch (value["statusCode"]) {
+        case 200:
+          EnquiryBody enquiryBody = EnquiryBody(
+              fields: [],
+              currentServiceProviderId: int.parse(currentProviderID),
+              serviceId: serviceID,
+              inqueryAmount: "0",
+              khalesElectricityCard: KhalesElectricityCard(
+                  billingAcct: value["cardId"],
+                  cardData:
+                  value["cardData"]));
+          Progress.show(context);
+          BlocProvider.of<ServicesCubit>(context).enquiryServices(
+              context, "V1", enquiryBody, serviceID, serviceName, paymentType);
+          break;
+
+        default:
+          UtilsFunctions.createToast(value["message"]);
+
+          break;
+      }
+    }).catchError((onError) {
+      print(onError);
+    });
+  }
+}

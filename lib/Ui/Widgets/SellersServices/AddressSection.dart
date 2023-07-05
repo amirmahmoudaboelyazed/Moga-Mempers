@@ -77,7 +77,7 @@ class _AddressSection extends State<AddressSection> {
                     Text(
                       item.name.toString(),
                       style: TextStyle(
-                        color: GeneralColor.greyText,
+                        color: GeneralColor.black,
                         fontSize: FontSizeFile.xs_size,
                       ),
                     ),
@@ -126,7 +126,7 @@ class _AddressSection extends State<AddressSection> {
                     Text(
                       item.name.toString(),
                       style: TextStyle(
-                        color: GeneralColor.greyText,
+                        color: GeneralColor.black,
                         fontSize: FontSizeFile.xs_size,
                       ),
                     ),
@@ -175,7 +175,7 @@ class _AddressSection extends State<AddressSection> {
                     Text(
                       item.name.toString(),
                       style: TextStyle(
-                        color: GeneralColor.greyText,
+                        color: GeneralColor.black,
                         fontSize: FontSizeFile.xs_size,
                       ),
                     ),

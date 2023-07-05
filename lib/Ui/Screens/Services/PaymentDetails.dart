@@ -2,26 +2,27 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:bluetooth_thermal_printer/bluetooth_thermal_printer.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
-import 'package:skycash/Model/General/DetailsPayModel.dart';
-import 'package:skycash/Model/Response/ServicesResponse/PaymentResponse.dart';
-import 'package:skycash/Ui/Screens/Home/Home.dart';
-import 'package:skycash/Ui/Utils/AppBarCustom.dart';
-import 'package:skycash/Ui/Widgets/Services/PrintSection.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
+import 'package:flutter/rendering.dart';
 import 'package:permission_handler/permission_handler.dart';
-
-import 'package:skycash/Ui/Utils/RoundedButton.dart';
-import 'package:skycash/Ui/Widgets/Services/DetailsPrintTile.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
 import 'package:skycash/Utils/Common.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'dart:ui' as ui;
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:esc_pos_utils/esc_pos_utils.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:image/image.dart' as im;
+import '../../../Model/General/DetailsPayModel.dart';
+import '../../../Model/Response/ServicesResponse/PaymentResponse.dart';
+import '../../../Utils/Colors/GeneralColor.dart';
+import '../../../Utils/FontSizeFile.dart';
+import '../../../Utils/Language/translation_strings.dart';
+import '../../Utils/AppBarCustom.dart';
+import '../../Utils/UtilsFunctions.dart';
+import '../../Widgets/Services/DetailsPrintTile.dart';
+import '../Home/Home.dart';
+import '../Home/MainHome.dart';
 
 class PaymentDetails extends StatefulWidget {
   String serviceID;
@@ -48,6 +49,8 @@ class _PaymentDetails extends State<PaymentDetails> {
 
   _PaymentDetails(this.serviceID, this.serviceName, this.data);
 
+  final GlobalKey _key = GlobalKey();
+
   @override
   void initState() {
     // TODO: implement initState
@@ -59,6 +62,85 @@ class _PaymentDetails extends State<PaymentDetails> {
     }
   }
 
+  Future<void> _printToPos() async {
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    String type = androidInfo.brand!;
+    UtilsFunctions.createToast(type);
+    List<DetailsPayModel> list = getListDetailsPay(true);
+    List<String> printList = [];
+    // printList.add("/header/" + "ادفعلي للدفع الالكتروني");
+    // String s1 = "";
+    // String s2 = "";
+    //
+    // if (serviceName.toString().length <= 24) {
+    //   printList.add("/header/" + serviceName.toString());
+    // } else {
+    //   for (int i = 0; i <= serviceName.length; i++) {
+    //     if (i >= 24 && serviceName.substring(0, i).endsWith(" ")) {
+    //       s1 = serviceName.substring(0, i);
+    //       s2 = serviceName.substring(i);
+    //       printList.add("/header/" + s1);
+    //       printList.add("/header/" + s2);
+    //       break;
+    //     }
+    //   }
+    // }
+    //
+    // if (s1.isEmpty && serviceName.length > 24) {
+    //   String s1 = serviceName.substring(0, 24);
+    //   String s2 = serviceName.substring(24);
+    //   printList.add("/header/" + s1);
+    //   printList.add("/header/" + s2);
+    // }
+    printList.add("/header/" + serviceName);
+    isCard ? printList.add("${Translations.of(context)!.chargeCode} ") : null;
+
+    isCard
+        ? printList.add("/chargeCard/" +
+            " ${data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").endsWith("-") ? data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").substring(0, data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").length - 1) : data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-")}")
+        : null;
+
+    isCard
+        ? printList.add(
+            "${Translations.of(context)!.serial} : ${data.cardVM!.serial!}")
+        : null;
+
+    // printList.add("/line/");
+    // printList.add("/header/" + "(اعاده طباعه)");
+
+    for (var element in list) {
+      element.isSeperator == true
+          ? printList.add("/line/")
+          : printList.add("${element.key!} : ${element.value!}");
+    }
+    printList.add(
+      "${Translations.of(context)!.date} : ${data.printBill!.date!}",
+    );
+    printList.add(
+      "${Translations.of(context)!.time} : ${data.printBill!.time!}",
+    );
+    printList.add("/line/");
+    if (data.printBill!.descriptionAr!.length <= 25) {
+      printList.add("/center/" + data.printBill!.descriptionAr!);
+    } else {
+      for (int x = 0; x < data.printBill!.descriptionAr!.length; x++) {
+        if (x >= 25 &&
+            data.printBill!.descriptionAr!.substring(0, x).endsWith(" ")) {
+          String s1 = data.printBill!.descriptionAr!.substring(0, x);
+          String s2 = data.printBill!.descriptionAr!.substring(x);
+          printList.add("/center/" + s1);
+          printList.add("/center/" + s2);
+          break;
+        }
+      }
+    }
+    printList.add("/line/");
+    printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
+
+    await Common.platform.invokeMethod('print' + type, printList);
+  }
+
   @override
   Widget build(BuildContext context) {
     List<DetailsPayModel> listPrint = getListDetailsPay(true);
@@ -67,527 +149,589 @@ class _PaymentDetails extends State<PaymentDetails> {
     double screenWidth = MediaQuery.of(context).size.width;
     return Screenshot(
       controller: screenshotShareController,
-      child:  Scaffold(
-      backgroundColor: GeneralColor.white,
-      body: Column(
-        children: [
-          Container(
-            margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
-            child: AppBarCustom(
-              serviceName,
-              () {
-                Navigator.push(
-                    context, MaterialPageRoute(builder: (context) => Home()));
-              },
+      child: Scaffold(
+        backgroundColor: GeneralColor.white,
+        body: Column(
+          children: [
+            Container(
+              margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
+              child: AppBarCustom(
+                serviceName,
+                () {
+                  // Navigator.push(
+                  //     context, MaterialPageRoute(builder: (context) => Home()));
+                  Navigator.pop(context);
+                  // Navigator.pop(context);
+                },
+              ),
             ),
-          ),
-          Expanded(
-            child: SingleChildScrollView(
-              physics: const ClampingScrollPhysics(),
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(20, 5, 20, 15),
-                child: Column(
-                  mainAxisSize: MainAxisSize.max,
-                  children: [
-                    showDetails(),
-                    Container(
-                      margin: const EdgeInsets.fromLTRB(15, 10, 15, 0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          InkWell(
-                            child: Container(
-                              height: 45,
-                              width: (screenWidth / 2) - 60,
-                              decoration: BoxDecoration(
-                                color: GeneralColor.appColor,
-                                borderRadius: BorderRadius.circular(10.0),
-                              ),
-                              child: Material(
-                                color: Colors.transparent,
-                                child: InkWell(
-                                  onTap: () {
-                                    getBluetooth();
-                                  },
-                                  child: Center(
-                                    child: Text(Translations.of(context)!.print,
-                                        style: TextStyle(
-                                          color: GeneralColor.white,
-                                          fontSize: FontSizeFile.xs_size,
-                                          fontWeight: FontWeight.w700,
-                                        )),
+            Expanded(
+              child: SingleChildScrollView(
+                physics: const ClampingScrollPhysics(),
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(20, 5, 20, 15),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.max,
+                    children: [
+                      showDetails(),
+                      Container(
+                        margin: const EdgeInsets.fromLTRB(5, 10, 5, 0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            InkWell(
+                              child: Container(
+                                height: 45,
+                                width: (screenWidth / 3) - 25,
+                                decoration: BoxDecoration(
+                                  color: GeneralColor.appColor,
+                                  borderRadius: BorderRadius.circular(10.0),
+                                ),
+                                child: Material(
+                                  color: Colors.transparent,
+                                  child: InkWell(
+                                    onTap: () {
+                                      getPrinterType().then((value) {
+                                        value == "bluetooth"
+                                            ? getBluetooth()
+                                            : _printToPos();
+                                      });
+                                    },
+                                    child: Center(
+                                      child:
+                                          Text(Translations.of(context)!.print,
+                                              style: TextStyle(
+                                                color: GeneralColor.white,
+                                                fontSize: FontSizeFile.xs_size,
+                                                fontWeight: FontWeight.w700,
+                                              )),
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
-                          ),
-                          InkWell(
-                            child: Container(
-                              height: 45,
-                              width: (screenWidth / 2) - 60,
-                              decoration: BoxDecoration(
-                                color: GeneralColor.wGrey,
-                                borderRadius: BorderRadius.circular(10.0),
-                              ),
-                              child: Material(
-                                color: Colors.transparent,
-                                child: InkWell(
-                                  onTap: () {
-                                    Navigator.pushAndRemoveUntil<dynamic>(
-                                      context,
-                                      MaterialPageRoute<dynamic>(
-                                        builder: (BuildContext context) =>
-                                            Home(),
-                                      ),
-                                      (route) =>
-                                          false,
-                                    );
-                                  },
-                                  child: Center(
-                                    child:
-                                        Text(Translations.of(context)!.share,
-                                            style: TextStyle(
-                                              color: GeneralColor.appColor,
-                                              fontSize: FontSizeFile.xs_size,
-                                              fontWeight: FontWeight.w700,
-                                            )),
+                            InkWell(
+                              child: Container(
+                                height: 45,
+                                width: (screenWidth / 3) - 25,
+                                decoration: BoxDecoration(
+                                  color: GeneralColor.wGrey,
+                                  borderRadius: BorderRadius.circular(10.0),
+                                ),
+                                child: Material(
+                                  color: Colors.transparent,
+                                  child: InkWell(
+                                    onTap: () {
+                                      // Navigator.pushAndRemoveUntil<dynamic>(
+                                      //   context,
+                                      //   MaterialPageRoute<dynamic>(
+                                      //     builder: (BuildContext context) =>
+                                      //         Home(),
+                                      //   ),
+                                      //   (route) =>
+                                      //       false,
+                                      // );
+                                      saveAndShare();
+                                    },
+                                    child: Center(
+                                      child:
+                                          Text(Translations.of(context)!.share,
+                                              style: TextStyle(
+                                                color: GeneralColor.appColor,
+                                                fontSize: FontSizeFile.xs_size,
+                                                fontWeight: FontWeight.w700,
+                                              )),
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
-                          ),
-                        ],
+                            InkWell(
+                              child: Container(
+                                height: 45,
+                                width: (screenWidth / 3) - 25,
+                                decoration: BoxDecoration(
+                                  color: Colors.red,
+                                  borderRadius: BorderRadius.circular(10.0),
+                                ),
+                                child: Material(
+                                  color: Colors.transparent,
+                                  child: InkWell(
+                                    onTap: () {
+                                      Navigator.pop(context);
+                                      // Navigator.pop(context);
+                                    },
+                                    child: Center(
+                                      child: Text("خروج",
+                                          style: TextStyle(
+                                            color: GeneralColor.white,
+                                            fontSize: FontSizeFile.xs_size,
+                                            fontWeight: FontWeight.w700,
+                                          )),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    printLayout(listPrint),
-                  ],
+                      printLayout(listPrint),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-    ),);
+    );
   }
 
   Widget printLayout(List<DetailsPayModel> list) {
     return Stack(children: [
-      Screenshot(
-        controller: screenshotController,
-        child: Padding(
-          padding: const EdgeInsets.all(5.0),
-          child: Column(
-            children: [
-              Image.asset(
-                'assets/images/app_logo.png',
-                width: 120,
-                height: 40,
-              ),
-              SizedBox(
-                height: 25,
-                child: Text(
-                  "سكاي كاش للدفع الالكتروني",
-                  style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: GeneralColor.black),
-                ),
-              ),
-              SizedBox(
-                height: 25,
-                child: Text(
-                  serviceName,
-                  style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.bold,
-                      color: GeneralColor.black),
-                ),
-              ),
-              isCard
-                  ? SizedBox(
-                      width: 150,
-                      child: Column(
-                        children: [
-                          SizedBox(
-                            width: 150,
-                            child: Text(
-                              Translations.of(context)!.chargeCode,
-                              style: TextStyle(
-                                  color: GeneralColor.black,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 10),
-                            ),
-                          ),
-                          Container(
-                            child: Text(
-                              data.cardVM!.code! ?? "",
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                  color: GeneralColor.black,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14),
-                            ),
-                          ),
-                        ],
-                      ))
-                  : const SizedBox(
-                      width: 150,
-                    ),
-              SizedBox(
-                width: 150,
-                child: MediaQuery.removePadding(
-                  context: context,
-                  removeTop: true,
-                  child: ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: list.length,
-                    itemBuilder: (context, index) {
-                      return SizedBox(
-                        width: 150,
-                        child: list.elementAt(index).isSeperator!
-                            ? Container(
-                                margin: const EdgeInsets.fromLTRB(0, 3, 0, 3),
-                                child: Divider(
-                                  height: 10,
-                                  color: GeneralColor.black,
-                                ),
-                              )
-                            : Text(
-                                "${list.elementAt(index).key!} : ${list.elementAt(index).value!}",
-                                style: TextStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.bold,
-                                    color: GeneralColor.black),
-                              ),
-                      );
-                    },
+      RepaintBoundary(
+        key: _key,
+        child: Screenshot(
+          controller: screenshotController,
+          child: Padding(
+            padding: const EdgeInsets.all(5.0),
+            child: Container(
+              color: Colors.white,
+              child: Column(
+                children: [
+                  Image.asset(
+                    'assets/images/app_logo.png',
+                    width: 120,
+                    height: 40,
                   ),
-                ),
-              ),
-              SizedBox(
-                  width: 150,
-                  child: Text(
-                    "${Translations.of(context)!.operTime} : ${data.printBill!.time}  ${data.printBill!.date}",
-                    style: TextStyle(
-                        fontSize: 9,
-                        fontWeight: FontWeight.bold,
-                        color: GeneralColor.black),
-                  )),
-              SizedBox(
-                width: 150,
-                child: Divider(
-                  height: 10,
-                  color: GeneralColor.black,
-                ),
-              ),
-              SizedBox(
-                width: 150,
-                child: Column(
-                  children: [
-                    data.printBill!.descriptionAr!.isEmpty
-                        ? Container()
-                        : Column(
+                  // SizedBox(
+                  //   height: 25,
+                  //   child: Text(
+                  //     "سكاي كاش للدفع الالكتروني",
+                  //     style: TextStyle(
+                  //         fontSize: 12,
+                  //         fontWeight: FontWeight.bold,
+                  //         color: GeneralColor.black),
+                  //   ),
+                  // ),
+                  SizedBox(
+                    height: 25,
+                    child: Text(
+                      serviceName,
+                      style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          color: GeneralColor.black),
+                    ),
+                  ),
+                  isCard
+                      ? SizedBox(
+                          width: 150,
+                          child: Column(
                             children: [
-                              Container(
-                                alignment: Alignment.center,
-                                margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                              SizedBox(
+                                width: 150,
                                 child: Text(
-                                  data.printBill!.descriptionAr!,
-                                  textAlign: TextAlign.center,
+                                  Translations.of(context)!.chargeCode,
                                   style: TextStyle(
                                       color: GeneralColor.black,
                                       fontWeight: FontWeight.bold,
                                       fontSize: 10),
                                 ),
                               ),
-                              Divider(
-                                height: 10,
-                                color: GeneralColor.black,
+                              Container(
+                                child: Text(
+                                  data.cardVM!.code ?? "",
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                      color: GeneralColor.black,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14),
+                                ),
                               ),
                             ],
-                          ),
-                    Text(
-                      "Powered by " + data.printBill!.poweredByAr!,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: GeneralColor.black,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 10),
+                          ))
+                      : const SizedBox(
+                          width: 150,
+                        ),
+                  SizedBox(
+                    width: 150,
+                    child: MediaQuery.removePadding(
+                      context: context,
+                      removeTop: true,
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: list.length,
+                        itemBuilder: (context, index) {
+                          return SizedBox(
+                            width: 150,
+                            child: list.elementAt(index).isSeperator!
+                                ? Container(
+                                    margin:
+                                        const EdgeInsets.fromLTRB(0, 3, 0, 3),
+                                    child: Divider(
+                                      height: 10,
+                                      color: GeneralColor.black,
+                                    ),
+                                  )
+                                : Text(
+                                    "${list.elementAt(index).key!} : ${list.elementAt(index).value!}",
+                                    style: TextStyle(
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.bold,
+                                        color: GeneralColor.black),
+                                  ),
+                          );
+                        },
+                      ),
                     ),
-                  ],
-                ),
+                  ),
+                  SizedBox(
+                      width: 150,
+                      child: Text(
+                        "${Translations.of(context)!.date} : ${data.printBill!.date}",
+                        style: TextStyle(
+                            fontSize: 9,
+                            fontWeight: FontWeight.bold,
+                            color: GeneralColor.black),
+                      )),
+                  SizedBox(
+                      width: 150,
+                      child: Text(
+                        "${Translations.of(context)!.time} : ${data.printBill!.time} ",
+                        style: TextStyle(
+                            fontSize: 9,
+                            fontWeight: FontWeight.bold,
+                            color: GeneralColor.black),
+                      )),
+                  SizedBox(
+                    width: 150,
+                    child: Divider(
+                      height: 10,
+                      color: GeneralColor.black,
+                    ),
+                  ),
+                  SizedBox(
+                    width: 150,
+                    child: Column(
+                      children: [
+                        data.printBill!.descriptionAr!.isEmpty
+                            ? Container()
+                            : Column(
+                                children: [
+                                  Container(
+                                    alignment: Alignment.center,
+                                    margin:
+                                        const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                                    child: Text(
+                                      data.printBill!.descriptionAr!,
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                          color: GeneralColor.black,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 10),
+                                    ),
+                                  ),
+                                  Divider(
+                                    height: 10,
+                                    color: GeneralColor.black,
+                                  ),
+                                ],
+                              ),
+                        Text(
+                          "Powered by " + data.printBill!.poweredByAr!,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 10),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
-      Positioned.fill(child: _showMainPage()),
+      Positioned.fill(child: Container(color: Colors.white)),
     ]);
   }
 
-  Widget showDetails(){
+  Widget showDetails() {
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double screenWidth = MediaQuery.of(context).size.width;
     List<DetailsPayModel> list = getListDetailsPay(false);
-    return Column(children: [
-      Column(
-        children: [
-          Center(
-            child: Image.asset(
-              "assets/images/app_logo.png",
-              height: 100,
-              width: 200,
-            ),
-          ),
-          Container(
-            margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-            child: Text(
-              Translations.of(context)!.appName,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.black,
-                fontSize: FontSizeFile.m_size,
-                fontWeight: FontWeight.w700,
+    return Column(
+      children: [
+        Column(
+          children: [
+            Center(
+              child: Image.asset(
+                "assets/images/app_logo.png",
+                height: 100,
+                width: 200,
               ),
             ),
-          ),
-          Container(
-            margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-            child: Text(
-              serviceName,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.black,
-                fontSize: FontSizeFile.m_size,
-                fontWeight: FontWeight.w700,
+            // Container(
+            //   margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+            //   child: Text(
+            //     Translations.of(context)!.appName,
+            //     textAlign: TextAlign.center,
+            //     style: TextStyle(
+            //       color: Colors.black,
+            //       fontSize: FontSizeFile.m_size,
+            //       fontWeight: FontWeight.w700,
+            //     ),
+            //   ),
+            // ),
+            Container(
+              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+              child: Text(
+                serviceName,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.black,
+                  fontSize: FontSizeFile.m_size,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
-          ),
-          Container(
-            margin: const EdgeInsets.fromLTRB(0, 5, 0, 0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  Translations.of(context)!.operDate,
-                  style: TextStyle(
-                      color: GeneralColor.black,
-                      fontWeight: FontWeight.w700,
-                      fontSize: FontSizeFile.xs_size),
-                ),
-                Text(
-                  data.date!,
-                  style: TextStyle(
-                      color: GeneralColor.black,
-                      fontWeight: FontWeight.w700,
-                      fontSize: FontSizeFile.xs_size),
-                ),
-              ],
+            Container(
+              margin: const EdgeInsets.fromLTRB(0, 5, 0, 0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    Translations.of(context)!.operDate,
+                    style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.w700,
+                        fontSize: FontSizeFile.xs_size),
+                  ),
+                  Text(
+                    data.date!,
+                    style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.w700,
+                        fontSize: FontSizeFile.xs_size),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Container(
-            margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  Translations.of(context)!.operTime,
-                  style: TextStyle(
-                      color: GeneralColor.black,
-                      fontWeight: FontWeight.w700,
-                      fontSize: FontSizeFile.xs_size),
-                ),
-                Text(
-                  data.time!,
-                  style: TextStyle(
-                      color: GeneralColor.black,
-                      fontWeight: FontWeight.w700,
-                      fontSize: FontSizeFile.xs_size),
-                ),
-              ],
+            Container(
+              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    Translations.of(context)!.operTime,
+                    style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.w700,
+                        fontSize: FontSizeFile.xs_size),
+                  ),
+                  Text(
+                    data.time!,
+                    style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.w700,
+                        fontSize: FontSizeFile.xs_size),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Container(
-            margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  Translations.of(context)!.serviceCode,
-                  style: TextStyle(
-                      color: GeneralColor.black,
-                      fontWeight: FontWeight.w700,
-                      fontSize: FontSizeFile.xs_size),
-                ),
-                Text(
-                  serviceID,
-                  style: TextStyle(
-                      color: GeneralColor.black,
-                      fontWeight: FontWeight.w700,
-                      fontSize: FontSizeFile.xs_size),
-                ),
-              ],
+            Container(
+              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    Translations.of(context)!.serviceCode,
+                    style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.w700,
+                        fontSize: FontSizeFile.xs_size),
+                  ),
+                  Text(
+                    serviceID,
+                    style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.w700,
+                        fontSize: FontSizeFile.xs_size),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Container(
-            margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  Translations.of(context)!.accNumber,
-                  style: TextStyle(
-                      color: GeneralColor.black,
-                      fontWeight: FontWeight.w700,
-                      fontSize: FontSizeFile.xs_size),
-                ),
-                Text(
-                  data.printBill!.userCode!.toString(),
-                  style: TextStyle(
-                      color: GeneralColor.black,
-                      fontWeight: FontWeight.w700,
-                      fontSize: FontSizeFile.xs_size),
-                ),
-              ],
+            Container(
+              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    Translations.of(context)!.accNumber,
+                    style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.w700,
+                        fontSize: FontSizeFile.xs_size),
+                  ),
+                  Text(
+                    data.printBill!.userCode!.toString(),
+                    style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.w700,
+                        fontSize: FontSizeFile.xs_size),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Container(
-            margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  Translations.of(context)!.operNumber,
-                  style: TextStyle(
-                      color: GeneralColor.black,
-                      fontWeight: FontWeight.w700,
-                      fontSize: FontSizeFile.xs_size),
-                ),
-                Text(
-                  data.printBill!.transactionId.toString(),
-                  style: TextStyle(
-                      color: GeneralColor.black,
-                      fontWeight: FontWeight.w700,
-                      fontSize: FontSizeFile.xs_size),
-                ),
-              ],
+            Container(
+              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    Translations.of(context)!.operNumber,
+                    style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.w700,
+                        fontSize: FontSizeFile.xs_size),
+                  ),
+                  Text(
+                    data.printBill!.transactionId.toString(),
+                    style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.w700,
+                        fontSize: FontSizeFile.xs_size),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Container(
-            margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-            child: Divider(
-              height: 8,
-              color: GeneralColor.black,
+            Container(
+              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    Translations.of(context)!.successProcess,
+                    style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.w700,
+                        fontSize: FontSizeFile.s_size),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
-      isCard
-          ? Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            width: screenWidth,
-            child: Text(
-              Translations.of(context)!.chargeCode,
-              style: TextStyle(
-                  color: GeneralColor.black,
-                  fontWeight: FontWeight.w700,
-                  fontSize: FontSizeFile.xs_size),
-            ),
-          ),
-          Container(
-            child: Text(
-              data.cardVM!.code! ?? "",
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  color: GeneralColor.black,
-                  fontWeight: FontWeight.w700,
-                  fontSize: FontSizeFile.l_size),
-            ),
-          ),
-          // Container(
-          //   margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
-          //   child: Text(
-          //     Translations.of(context)!.serial,
-          //     style: TextStyle(
-          //         color: GeneralColor.black,
-          //         fontWeight: FontWeight.w700,
-          //         fontSize: FontSizeFile.xs_size),
-          //   ),
-          // ),
-          // Container(
-          //   margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
-          //   child: Text(
-          //     data.cardVM!.serial! ?? "",
-          //     textAlign: TextAlign.center,
-          //     style: TextStyle(
-          //         color: GeneralColor.black,
-          //         fontWeight: FontWeight.w700,
-          //         fontSize: FontSizeFile.m_size),
-          //   ),
-          // ),
-        ],
-      )
-          : Container(),
-      MediaQuery.removePadding(
-        context: context,
-        removeTop: true,
-        child: ListView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: list.length,
-          itemBuilder: (context, index) =>
-              DetailsPrintTile(list[index]),
+          ],
         ),
-      ),
-      Column(
-        children: [
-          data.printBill!.descriptionAr!.isEmpty
-              ? Container()
-              : Column(
-            children: [
-              Container(
-                alignment: Alignment.center,
-                width: screenWidth,
-                margin:
-                const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                child: Text(
-                  data.printBill!.descriptionAr!,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      color: GeneralColor.black,
-                      fontWeight: FontWeight.w700,
-                      fontSize: FontSizeFile.s_size),
-                ),
-              ),
-              Divider(
-                height: 8,
-                color: GeneralColor.black,
-              ),
-            ],
+        isCard
+            ? Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: screenWidth,
+                    child: Text(
+                      Translations.of(context)!.chargeCode,
+                      style: TextStyle(
+                          color: GeneralColor.black,
+                          fontWeight: FontWeight.w700,
+                          fontSize: FontSizeFile.xs_size),
+                    ),
+                  ),
+                  Container(
+                    child: Text(
+                      data.cardVM!.code ?? "",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          color: GeneralColor.black,
+                          fontWeight: FontWeight.w700,
+                          fontSize: FontSizeFile.l_size),
+                    ),
+                  ),
+                  // Container(
+                  //   margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
+                  //   child: Text(
+                  //     Translations.of(context)!.serial,
+                  //     style: TextStyle(
+                  //         color: GeneralColor.black,
+                  //         fontWeight: FontWeight.w700,
+                  //         fontSize: FontSizeFile.xs_size),
+                  //   ),
+                  // ),
+                  // Container(
+                  //   margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
+                  //   child: Text(
+                  //     data.cardVM!.serial! ?? "",
+                  //     textAlign: TextAlign.center,
+                  //     style: TextStyle(
+                  //         color: GeneralColor.black,
+                  //         fontWeight: FontWeight.w700,
+                  //         fontSize: FontSizeFile.m_size),
+                  //   ),
+                  // ),
+                ],
+              )
+            : Container(),
+        MediaQuery.removePadding(
+          context: context,
+          removeTop: true,
+          child: ListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: list.length,
+            itemBuilder: (context, index) => DetailsPrintTile(list[index]),
           ),
-          Text(
-            "Powered by " + data.printBill!.poweredByAr!,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-                color: GeneralColor.black,
-                fontWeight: FontWeight.w700,
-                fontSize: FontSizeFile.s_size),
-          ),
-          // Divider(
-          //   height: 8,
-          //   color: GeneralColor.black,
-          // )
-        ],
-      ),
-    ],);
+        ),
+        Column(
+          children: [
+            data.printBill!.descriptionAr!.isEmpty
+                ? Container()
+                : Column(
+                    children: [
+                      Container(
+                        alignment: Alignment.center,
+                        width: screenWidth,
+                        margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                        child: Text(
+                          data.printBill!.descriptionAr!,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.w700,
+                              fontSize: FontSizeFile.s_size),
+                        ),
+                      ),
+                      Divider(
+                        height: 8,
+                        color: GeneralColor.black,
+                      ),
+                    ],
+                  ),
+            Text(
+              "Powered by " + data.printBill!.poweredByAr!,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  color: GeneralColor.black,
+                  fontWeight: FontWeight.w700,
+                  fontSize: FontSizeFile.s_size),
+            ),
+            // Divider(
+            //   height: 8,
+            //   color: GeneralColor.black,
+            // )
+          ],
+        ),
+      ],
+    );
   }
 
   List<DetailsPayModel> getListDetailsPay(bool isPrint) {
     List<DetailsPayModel> list = [];
 
     double total = data.amount! + data.serviceCost!;
+    print(data.billDetailes);
     if (!isCard) {
       if (data.printBill!.printServiceDetailes!.isNotEmpty) {
         for (int i = 0; i < data.billDetailes!.length; i++) {
@@ -601,8 +745,11 @@ class _PaymentDetails extends State<PaymentDetails> {
         }
       }
     }
+    DetailsPayModel detailsPayModel =
+        DetailsPayModel(key: "", value: "", isSeperator: true);
+    list.add(detailsPayModel);
 
-    DetailsPayModel detailsPayModel = DetailsPayModel(
+    detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.amount,
         value: data.printBill!.amount.toString(),
         isSeperator: false);
@@ -617,20 +764,33 @@ class _PaymentDetails extends State<PaymentDetails> {
         key: Translations.of(context)!.totalAmount,
         value: total.toString(),
         isSeperator: false);
-
     list.add(detailsPayModel);
-    detailsPayModel = DetailsPayModel(
-        key: Translations.of(context)!.refNumber,
-        value: data.printBill!.refNumber! ?? "",
-        isSeperator: false);
 
-    list.add(detailsPayModel);
+    // detailsPayModel = DetailsPayModel(key: "", value: "", isSeperator: true);
+    // list.add(detailsPayModel);
+    (data.printBill!.refNumber == null || data.printBill!.refNumber == "")
+        ? null
+        : detailsPayModel = DetailsPayModel(
+            key: Translations.of(context)!.refNumber,
+            value: data.printBill!.refNumber ?? "",
+            isSeperator: false);
+
+    (data.printBill!.refNumber == null || data.printBill!.refNumber == "")
+        ? null
+        : list.add(detailsPayModel);
 
     if (!isPrint) {
       detailsPayModel = DetailsPayModel(
           key: Translations.of(context)!.acceptedNumber,
-          value: data.approvalNumber! ?? "",
+          value: data.approvalNumber ?? "",
           isSeperator: false);
+      list.add(detailsPayModel);
+
+      detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.serviceCode,
+          value: serviceID,
+          isSeperator: false);
+
       list.add(detailsPayModel);
     }
     detailsPayModel = DetailsPayModel(key: "", value: "", isSeperator: true);
@@ -638,14 +798,13 @@ class _PaymentDetails extends State<PaymentDetails> {
 
     if (isPrint) {
       detailsPayModel = DetailsPayModel(
-          key: Translations.of(context)!.serviceCode,
-          value: serviceID,
+          key: Translations.of(context)!.centerNumber,
+          value: "${data.printBill!.userCode}",
           isSeperator: false);
-
       list.add(detailsPayModel);
       detailsPayModel = DetailsPayModel(
-          key: Translations.of(context)!.accNumber,
-          value: "${data.printBill!.userCode} ${data.printBill!.fullName}",
+          key: Translations.of(context)!.centerName,
+          value: "${data.printBill!.fullName}",
           isSeperator: false);
 
       list.add(detailsPayModel);
@@ -659,9 +818,9 @@ class _PaymentDetails extends State<PaymentDetails> {
     return list;
   }
 
-  getPrinterType() async {
+  Future<String> getPrinterType() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    return prefs.getString(Common.PrinterType) ?? "bluetooth";
+    return prefs.getString(Common.PrinterType) ?? "mobiwire";
   }
 
   Future<void> getBluetooth() async {
@@ -751,7 +910,7 @@ class _PaymentDetails extends State<PaymentDetails> {
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => Home(),
+          builder: (BuildContext context) => MainHome(),
         ),
         (route) => false,
       );
@@ -790,16 +949,25 @@ class _PaymentDetails extends State<PaymentDetails> {
       ),
     );
   }
+
   saveAndShare() async {
     await Permission.storage.request();
     await Permission.accessMediaLocation.request();
-    final bytes =
-    await screenshotShareController.captureFromWidget(showDetails());
-    if (bytes == null) return;
+    // await Permission.manageExternalStorage.request();
+    RenderRepaintBoundary bound =
+        _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
+
+    ui.Image image = await bound.toImage();
+    ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+    Uint8List pngBytes = byteData!.buffer.asUint8List();
+    // final bytes =
+    //     await screenshotController.captureFromWidget(showDetails());
+    // if (bytes == null) return;
 
     var directory = '/storage/emulated/0/Download';
-    final imagePath =  File('$directory/transaction.png');
-    imagePath.writeAsBytesSync(bytes);
+    File imagePath = File('$directory/transaction.png');
+    print(imagePath);
+    imagePath.writeAsBytesSync(pngBytes);
 
     await Share.shareFiles([imagePath.path]);
   }

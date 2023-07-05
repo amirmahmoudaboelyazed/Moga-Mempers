@@ -9,10 +9,13 @@ import 'package:skycash/Utils/Colors/GeneralColor.dart';
 import 'package:skycash/Utils/FontSizeFile.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
 
+import '../../Screens/Reports/CreditMovementsReport/CreditMovementsReportsTransferDetails.dart';
+
 class CreditMovementsReportsTile extends StatefulWidget {
   Data data;
+  String userCode;
 
-  CreditMovementsReportsTile(this.data);
+  CreditMovementsReportsTile(this.data, this.userCode);
 
   @override
   _CreditMovementsReportsTile createState() =>
@@ -27,10 +30,9 @@ class _CreditMovementsReportsTile extends State<CreditMovementsReportsTile> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
-    return Container(
-      decoration: BoxDecoration(
-        border: Border.all(width: 2, color: GeneralColor.appColor),
-        borderRadius: BorderRadius.circular(15.0),
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10.0),
       ),
       margin: const EdgeInsets.fromLTRB(0, 10, 0, 5),
       child: Container(
@@ -226,8 +228,20 @@ class _CreditMovementsReportsTile extends State<CreditMovementsReportsTile> {
               width: screenWidth,
               child: RoundedButton(
                 Translations.of(context)!.details,
-                () {_getDetails();
-                  // _showDetails(report.resellerCreditId.toString());
+                () {
+                  print(data.printServiceDetailes![0].value);
+                  data.printServiceDetailes![0].value == "عملية تحويل رصيد" ||
+                          data.printServiceDetailes![0].value!.contains(
+                              "عملية تحويل رصيد من رصيد اجل لمندوب") ||
+                          data.printServiceDetailes![0].value ==
+                              "عملية ايداع رصيد" ||
+                          (widget.userCode.isNotEmpty && widget.userCode != "0")
+                      ? Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) =>
+                                  CreditMovementsReportTransferDetails(data)))
+                      : _getDetails();
                 },
                 GeneralColor.appColor,
                 GeneralColor.white,
@@ -238,11 +252,14 @@ class _CreditMovementsReportsTile extends State<CreditMovementsReportsTile> {
       ),
     );
   }
+
   _getDetails() {
-    PrintBody body =
-    PrintBody(transactionNumber: data.transactionId!);
+    PrintBody body = PrintBody(transactionNumber: data.transactionId!);
     Progress.show(context);
-    BlocProvider.of<ReportsCubit>(context)
-        .printReport(context, "V1", body);
+    BlocProvider.of<ReportsCubit>(context).printReport(
+      context,
+      "V1",
+      body,
+    );
   }
 }

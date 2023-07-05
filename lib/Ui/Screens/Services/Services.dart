@@ -34,15 +34,14 @@ class _Services extends State<Services> {
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     return Scaffold(
-      backgroundColor: GeneralColor.white,
+      backgroundColor: GeneralColor.wGrey,
       body: Column(
         children: [
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(providerName,
                   () {
-                Navigator.push(
-                    context, MaterialPageRoute(builder: (context) => Providers(categoryID,categoryName)));
+                    Navigator.pop(context);
               },),
           ),
           Expanded(
@@ -73,20 +72,23 @@ class _Services extends State<Services> {
   }
 
   setServices(List<Service> data) {
-    double aspectRatio = 0.75;
+    double aspectRatio = 1.2;
     if (MediaQuery.of(context).size.height < 500) {
-      aspectRatio = 0.45;
+      aspectRatio = 1.0;
     }
-    return MediaQuery.removePadding(
-      context: context,
-      removeTop: true,
-      child: GridView.builder(
-        physics: const NeverScrollableScrollPhysics(),
-        shrinkWrap: true,
-        itemCount: data.length,
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3, childAspectRatio: aspectRatio),
-        itemBuilder: (context, index) => ServiceTile(data[index],providerID,providerName,categoryID,categoryName),
+    return  Container(
+      margin: const EdgeInsets.fromLTRB(5, 0, 5, 0),
+      child: MediaQuery.removePadding(
+        context: context,
+        removeTop: true,
+        child: GridView.builder(
+          physics: const NeverScrollableScrollPhysics(),
+          shrinkWrap: true,
+          itemCount: data.length,
+          itemBuilder: (context, index) =>ServiceTile(data[index],providerID,providerName,categoryID,categoryName),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2, childAspectRatio: aspectRatio),
+        ),
       ),
     );
   }

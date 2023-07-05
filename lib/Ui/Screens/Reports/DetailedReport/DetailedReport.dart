@@ -51,8 +51,7 @@ class _DetailedReport extends State<DetailedReport> {
             child: AppBarCustom(
               Translations.of(context)!.detailedReport,
               () {
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => ReportsCategory()));
+                Navigator.pop(context);
               },
             ),
           ),

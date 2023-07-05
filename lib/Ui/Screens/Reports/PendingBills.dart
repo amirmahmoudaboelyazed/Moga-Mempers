@@ -22,7 +22,7 @@ class _PendingBills extends State<PendingBills> {
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     return Scaffold(
-      backgroundColor: GeneralColor.white,
+      backgroundColor: GeneralColor.wGrey,
       body: Column(
         children: [
           Container(
@@ -30,8 +30,7 @@ class _PendingBills extends State<PendingBills> {
             child: AppBarCustom(
               Translations.of(context)!.pendingBills,
               () {
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => ReportsCategory()));
+                Navigator.pop(context);
               },
             ),
           ),

@@ -44,9 +44,8 @@ class _ReturnedReports extends State<ReturnedReports> {
       body: Column(children: [
         Container(
           margin: EdgeInsets.fromLTRB(0, marginTop, 0, 0),
-          child: AppBarCustom(Translations.of(context)!.dailyCredit, () {
-            Navigator.push(context,
-                MaterialPageRoute(builder: (context) => ReportsCategory()));
+          child: AppBarCustom(Translations.of(context)!.returnedReports, () {
+            Navigator.pop(context);
           }),
         ),
         Expanded(

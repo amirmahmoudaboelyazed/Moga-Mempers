@@ -43,11 +43,50 @@ class Translations {
       name: 'password',
     );
   }
+  String get creditType {
+    return Intl.message(
+      'creditType',
+      name: 'creditType',
+    );
+  }
+  String get followDeposits {
+    return Intl.message(
+      'followDeposits',
+      name: 'followDeposits',
+    );
+  }
+  String get showImage {
+    return Intl.message(
+      'showImage',
+      name: 'showImage',
+    );
+  }
+  String get viewDeposits {
+    return Intl.message(
+      'viewDeposits',
+      name: 'viewDeposits',
+    );
+  }
 
+
+  String get orderNumber2
+  {
+    return Intl.message(
+      'orderNumber2',
+      name: 'orderNumber2',
+    );
+  }
   String get saveData {
     return Intl.message(
       'saveData',
       name: 'saveData',
+    );
+  }
+
+  String get contactInformation {
+    return Intl.message(
+      'contactInformation',
+      name: 'contactInformation',
     );
   }
 
@@ -62,6 +101,11 @@ class Translations {
     return Intl.message(
       'createAcc',
       name: 'createAcc',
+    );
+  } String get updateServices {
+    return Intl.message(
+      'updateServices',
+      name: 'updateServices',
     );
   }
 
@@ -197,6 +241,142 @@ class Translations {
       name: 'processes',
     );
   }
+  String get uploadIDPhoto {
+    return Intl.message(
+      'uploadIDPhoto',
+      name: 'uploadIDPhoto',
+    );
+  }
+
+
+
+
+
+  String get currentBalance
+  {
+    return Intl.message(
+      'currentBalance',
+      name: 'currentBalance',
+    );
+  }String get merchantName
+  {
+    return Intl.message(
+      'merchantName',
+      name: 'merchantName',
+    );
+  } String get followMerchantBalances {
+    return Intl.message(
+      'followMerchantBalances',
+      name: 'followMerchantBalances',
+    );
+  }  String get merchantBalances {
+    return Intl.message(
+      'merchantBalances',
+      name: 'merchantBalances',
+    );
+  }String get listOfMerchants {
+    return Intl.message(
+      'listOfMerchants',
+      name: 'listOfMerchants',
+    );
+  }
+  String get merchantCode {
+    return Intl.message(
+      'merchantCode',
+      name: 'merchantCode',
+    );
+  }
+  String get creditCash {
+    return Intl.message(
+      'creditCash',
+      name: 'creditCash',
+    );
+  }
+
+  String get merchantInfo {
+    return Intl.message(
+      'merchantInfo',
+      name: 'merchantInfo',
+    );
+  }
+  String get stopped {
+    return Intl.message(
+      'stopped',
+      name: 'stopped',
+    );
+  }
+  String get merchantType {
+    return Intl.message(
+      'merchantType',
+      name: 'merchantType',
+    );
+  }
+  String get effective {
+    return Intl.message(
+      'effective',
+      name: 'effective',
+    );
+  }
+  String get merchantStatus {
+    return Intl.message(
+      'merchantStatus',
+      name: 'merchantStatus',
+    );
+  }
+  String get slideType {
+    return Intl.message(
+      'slideType',
+      name: 'slideType',
+    );
+  }
+  String get slideNumber {
+    return Intl.message(
+      'slideNumber',
+      name: 'slideNumber',
+    );
+  }
+  String get machineSerial {
+    return Intl.message(
+      'machineSerial',
+      name: 'machineSerial',
+    );
+  }
+  String get machineType {
+    return Intl.message(
+      'machineType',
+      name: 'machineType',
+    );
+  }
+  String get accountDateOpen {
+    return Intl.message(
+      'accountDateOpen',
+      name: 'accountDateOpen',
+    );
+  }
+
+  String get ticketType {
+    return Intl.message(
+      'ticketType',
+      name: 'ticketType',
+    );
+  } String get comments {
+    return Intl.message(
+      'comments',
+      name: 'comments',
+    );
+  }
+
+
+
+
+
+
+
+
+
+
+
+
 
   String get search {
     return Intl.message(
@@ -293,6 +473,11 @@ class Translations {
     return Intl.message(
       'chargeCards',
       name: 'chargeCards',
+    );
+  }  String get time {
+    return Intl.message(
+      'time',
+      name: 'time',
     );
   }
 
@@ -1402,34 +1587,6 @@ class Translations {
     );
   }
 
-  String get share {
-    return Intl.message(
-      'share',
-      name: 'share',
-    );
-  }
-
-  String get discounted {
-    return Intl.message(
-      'discounted',
-      name: 'discounted',
-    );
-  }
-
-  String get payNewService {
-    return Intl.message(
-      'payNewService',
-      name: 'payNewService',
-    );
-  }
-
-  String get updateApp {
-    return Intl.message(
-      'updateApp',
-      name: 'updateApp',
-    );
-  }
-
   String get pending {
     return Intl.message(
       'pending',
@@ -1518,6 +1675,41 @@ class Translations {
     return Intl.message(
       'village',
       name: 'village',
+    );
+  }
+  String get share {
+    return Intl.message(
+      'share',
+      name: 'share',
+    );
+  }
+  String get followMachines {
+    return Intl.message(
+      'followMachines',
+      name: 'followMachines',
+    );
+  }
+  String get RequestedCredit {
+    return Intl.message(
+      'RequestedCredit',
+      name: 'RequestedCredit',
+    );
+  }
+  String get requestedCredit {
+    return Intl.message(
+      'requestedCredit',
+      name: 'requestedCredit',
+    );
+  }
+  String get transferCreditToReseller {
+    return Intl.message(
+      'transferCreditToReseller',
+      name: 'transferCreditToReseller',
+    );
+  }  String get collectCreditFromReseller {
+    return Intl.message(
+      'collectCreditFromReseller',
+      name: 'collectCreditFromReseller',
     );
   }
 }

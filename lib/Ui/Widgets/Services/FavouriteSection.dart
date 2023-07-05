@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skycash/Cubit/HomeCubit/HomeCubit.dart';
-import 'package:skycash/Cubit/ServicesCubit/ServicesCubit.dart';
-import 'package:skycash/Datebase/Entity/Service.dart';
 import 'package:skycash/Ui/Utils/Progress.dart';
-import 'package:skycash/Utils/AppUrl.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+
+import '../../../Datebase/Entity/Service.dart';
+
 
 class FavouriteSection extends StatefulWidget {
   Service service;
@@ -51,6 +48,7 @@ class _FavouriteSection extends State<FavouriteSection> {
       icon: Icon(
         Icons.star,
         color: color,
+        size: 33,
       ),
     );
   }

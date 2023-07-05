@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:skycash/Cubit/HomeCubit/HomeCubit.dart';
-import 'package:skycash/Ui/Utils/AppBarCustom.dart';
-import 'package:skycash/Ui/Utils/NetworkErrorFullPage.dart';
-import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
-import 'package:skycash/Ui/Widgets/Home/FavouriteTile.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/Common.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
 
+import '../../../Cubit/HomeCubit/HomeCubit.dart';
 import '../../../Datebase/Entity/Service.dart';
+import '../../../Utils/Colors/GeneralColor.dart';
+import '../../../Utils/Language/translation_strings.dart';
+import '../../Utils/AppBarCustom.dart';
+import '../../Utils/NetworkErrorFullPage.dart';
 import '../../Utils/ProgressWidget.dart';
-import '../Services/Categories.dart';
+import '../../Utils/UtilsFunctions.dart';
+import '../../Widgets/Services/FavouriteTile.dart';
 
 class Favourite extends StatefulWidget {
   @override
@@ -32,8 +29,7 @@ class _Favourite extends State<Favourite> {
             child: AppBarCustom(
               Translations.of(context)!.favourite,
               () {
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => Categories()));
+                Navigator.pop(context);
               },
             ),
           ),
@@ -66,8 +62,12 @@ class _Favourite extends State<Favourite> {
   }
 
   setFav(List<Service> list) {
+    double aspectRatio = 0.75;
+    if (MediaQuery.of(context).size.height < 500) {
+      aspectRatio = 0.45;
+    }
     return Container(
-      margin: const EdgeInsets.fromLTRB(10, 5, 10, 10),
+      margin: const EdgeInsets.fromLTRB(5, 0, 5, 0),
       child: MediaQuery.removePadding(
         context: context,
         removeTop: true,
@@ -79,5 +79,19 @@ class _Favourite extends State<Favourite> {
         ),
       ),
     );
+
+    //   Container(
+    //   margin: const EdgeInsets.fromLTRB(10, 5, 10, 10),
+    //   child: MediaQuery.removePadding(
+    //     context: context,
+    //     removeTop: true,
+    //     child: ListView.builder(
+    //       physics: const NeverScrollableScrollPhysics(),
+    //       shrinkWrap: true,
+    //       itemCount: list.length,
+    //       itemBuilder: (context, index) => FavouriteTile(list[index]),
+    //     ),
+    //   ),
+    // );
   }
 }

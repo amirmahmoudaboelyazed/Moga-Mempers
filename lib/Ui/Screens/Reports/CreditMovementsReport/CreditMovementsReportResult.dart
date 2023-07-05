@@ -8,8 +8,9 @@ import 'package:skycash/Utils/Language/translation_strings.dart';
 
 class CreditMovementsReportResult extends StatefulWidget {
   List<Data> data;
+  String userCode;
 
-  CreditMovementsReportResult(this.data);
+  CreditMovementsReportResult(this.data,this.userCode);
 
   @override
   _CreditMovementsReportResult createState() =>
@@ -20,6 +21,7 @@ class _CreditMovementsReportResult extends State<CreditMovementsReportResult> {
   List<Data> data;
 
   _CreditMovementsReportResult(this.data);
+
 
   @override
   Widget build(BuildContext context) {
@@ -34,11 +36,8 @@ class _CreditMovementsReportResult extends State<CreditMovementsReportResult> {
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(
               Translations.of(context)!.transactionsReports,
-              () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => CreditMovementsReport()));
+                  () {
+                Navigator.pop(context);
               },
             ),
           ),
@@ -46,16 +45,17 @@ class _CreditMovementsReportResult extends State<CreditMovementsReportResult> {
             child: SingleChildScrollView(
               physics: const ClampingScrollPhysics(),
               child: Container(
-                margin: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+                margin: const EdgeInsets.fromLTRB(15, 0, 15, 0),
                 child: MediaQuery.removePadding(
                   context: context,
                   removeTop: true,
                   child: ListView.builder(
+                    reverse: true,
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
                     itemCount: data.length,
                     itemBuilder: (context, index) =>
-                        CreditMovementsReportsTile(data[index]),
+                        CreditMovementsReportsTile(data[index],widget.userCode),
                   ),
                 ),
               ),

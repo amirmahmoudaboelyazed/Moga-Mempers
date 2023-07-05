@@ -1,36 +1,37 @@
+// To parse this JSON data, do
+//
+//     final creditMovementsReportBody = creditMovementsReportBodyFromJson(jsonString);
+
 import 'dart:convert';
-/// DateFrom : "2022-12-15"
-/// DateTo : "2022-12-15"
 
 CreditMovementsReportBody creditMovementsReportBodyFromJson(String str) => CreditMovementsReportBody.fromJson(json.decode(str));
+
 String creditMovementsReportBodyToJson(CreditMovementsReportBody data) => json.encode(data.toJson());
+
 class CreditMovementsReportBody {
   CreditMovementsReportBody({
-      String? dateFrom, 
-      String? dateTo,}){
-    _dateFrom = dateFrom;
-    _dateTo = dateTo;
-}
+    required this.dateFrom,
+    required this.dateTo,
+    required this.userCode,
+    required this.creditType,
+  });
 
-  CreditMovementsReportBody.fromJson(dynamic json) {
-    _dateFrom = json['DateFrom'];
-    _dateTo = json['DateTo'];
-  }
-  String? _dateFrom;
-  String? _dateTo;
-CreditMovementsReportBody copyWith({  String? dateFrom,
-  String? dateTo,
-}) => CreditMovementsReportBody(  dateFrom: dateFrom ?? _dateFrom,
-  dateTo: dateTo ?? _dateTo,
-);
-  String? get dateFrom => _dateFrom;
-  String? get dateTo => _dateTo;
+  String dateFrom;
+  String dateTo;
+  String userCode;
+  String creditType;
 
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['DateFrom'] = _dateFrom;
-    map['DateTo'] = _dateTo;
-    return map;
-  }
+  factory CreditMovementsReportBody.fromJson(Map<String, dynamic> json) => CreditMovementsReportBody(
+    dateFrom: json["DateFrom"],
+    dateTo: json["DateTo"],
+    userCode: json["UserCode"],
+    creditType: json["CreditType"],
+  );
 
+  Map<String, dynamic> toJson() => {
+    "DateFrom": dateFrom,
+    "DateTo": dateTo,
+    "UserCode": userCode,
+    "CreditType": creditType,
+  };
 }

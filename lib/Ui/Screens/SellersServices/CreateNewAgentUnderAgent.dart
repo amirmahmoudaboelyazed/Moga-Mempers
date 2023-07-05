@@ -52,10 +52,7 @@ class _CreateNewAgentUnderAgent extends State<CreateNewAgentUnderAgent> {
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 0),
             child: AppBarCustom(Translations.of(context)!.createNewAcc, () {
-              Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => SellersServicesCategory()));
+              Navigator.pop(context);
             }),
           ),
           Expanded(
@@ -139,7 +136,7 @@ class _CreateNewAgentUnderAgent extends State<CreateNewAgentUnderAgent> {
                                 child: const CircularProgressIndicator(),
                               );
                             } else if (state is AddressSuccessState) {
-                              return AddressSection(state.data!);
+                              return AddressSection(state.data);
                             } else if (state is AddressErrorState) {
                               return NetworkErrorWidget();
                             } else {
@@ -190,6 +187,8 @@ class _CreateNewAgentUnderAgent extends State<CreateNewAgentUnderAgent> {
     String shopName = shopNameController.text;
     String nationalID = nationalIDController.text;
     String password = passwordController.text;
+    List<String> list =
+        Provider.of<ProviderAccount>(context, listen: false).getPhotos ?? [];
     if (firstName.isEmpty ||
         lastName.isEmpty ||
         userName.isEmpty ||
@@ -199,9 +198,9 @@ class _CreateNewAgentUnderAgent extends State<CreateNewAgentUnderAgent> {
         nationalID.isEmpty ||
         password.isEmpty) {
       UtilsFunctions.createToast(Translations.of(context)!.fillAllData);
+    } else if (list.isEmpty) {
+      UtilsFunctions.createToast(Translations.of(context)!.uploadIDPhoto);
     } else {
-      List<String>? list =
-          Provider.of<ProviderAccount>(context, listen: false).getPhotos;
       int? villageID =
           Provider.of<ProviderAccount>(context, listen: false).getVillageID;
       print("ID" + villageID.toString());
@@ -217,7 +216,8 @@ class _CreateNewAgentUnderAgent extends State<CreateNewAgentUnderAgent> {
               userName: userName,
               villageId: villageID);
       Progress.show(context);
-      BlocProvider.of<SellersCubit>(context).addAttachments(list!,createNewAgentUnderAgentBody, context);
+      BlocProvider.of<SellersCubit>(context)
+          .addAttachments(list, createNewAgentUnderAgentBody, context);
     }
     //
     // String firstName = firstNameController.text;

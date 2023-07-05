@@ -1,28 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skycash/Ui/Screens/Home/Home.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:skycash/Cubit/HomeCubit/HomeCubit.dart';
-import 'package:skycash/Model/General/MainCategory.dart';
-import 'package:skycash/Ui/Screens/Authoriation/Login.dart';
-import 'package:skycash/Ui/Screens/Reports/BillsReports/BillsReports.dart';
-import 'package:skycash/Ui/Screens/Reports/CreditMovementsReport/CreditMovementsReport.dart';
-import 'package:skycash/Ui/Screens/Reports/DailyCredit/DailyCredits.dart';
-import 'package:skycash/Ui/Screens/Reports/PendingBills.dart';
-import 'package:skycash/Ui/Screens/Reports/ReportsCategory.dart';
-import 'package:skycash/Ui/Screens/SellersServices/CreateNewAgentUnderAgent.dart';
-import 'package:skycash/Ui/Screens/SellersServices/SellersServicesCategory.dart';
-import 'package:skycash/Ui/Screens/Settings/ChangeLanguage.dart';
-import 'package:skycash/Ui/Screens/Settings/ChangePassword.dart';
-import 'package:skycash/Ui/Screens/Settings/PrinterSettings.dart';
-import 'package:skycash/Ui/Utils/Progress.dart';
-import 'package:skycash/Utils/Common.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
 
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
-import 'package:skycash/Ui/Screens/Services/Categories.dart';
-
+import '../../../Model/General/MainCategory.dart';
+import '../../../Utils/Colors/GeneralColor.dart';
+import '../../../Utils/Common.dart';
+import '../../../Utils/FontSizeFile.dart';
+import '../../../Utils/Language/translation_strings.dart';
+import '../../Screens/Authoriation/Login.dart';
+import '../../Screens/Reports/BillsReports/BillsReports.dart';
+import '../../Screens/Reports/CreditMovementsReport/CreditMovementsReport.dart';
+import '../../Screens/Reports/DailyCredit/DailyCredits.dart';
 import '../../Screens/Reports/DetailedReport/DetailedReport.dart';
+import '../../Screens/Reports/PendingBills.dart';
+import '../../Screens/Reports/ReportsCategory.dart';
+import '../../Screens/SellersServices/CreateNewAgentUnderAgent.dart';
+import '../../Screens/SellersServices/CreditTransfer.dart';
+import '../../Screens/SellersServices/Merchant/followMerchantBalances.dart';
+import '../../Screens/SellersServices/Merchant/marchantList.dart';
+import '../../Screens/SellersServices/SellersServicesCategory.dart';
+import '../../Screens/Settings/ChangeLanguage.dart';
+import '../../Screens/Settings/ChangePassword.dart';
+import '../../Screens/Settings/PrinterSettings.dart';
+import '../../Utils/Progress.dart';
 
 class MainCategoryTile extends StatefulWidget {
   MainCategory mainCategory;
@@ -46,7 +47,7 @@ class _MainCategoryTile extends State<MainCategoryTile> {
               border: Border.all(width: 2, color: GeneralColor.appColor),
               borderRadius: BorderRadius.circular(15.0),
             ),
-            margin: const EdgeInsets.fromLTRB(5, 10, 5, 5),
+            margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
             child: Container(
               padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
               child: Column(
@@ -57,8 +58,9 @@ class _MainCategoryTile extends State<MainCategoryTile> {
                     child: Center(
                       child: Image.asset(
                         mainCategory.img!,
-                        height: 50.0,
-                        width: 50.0,
+                        height: 75.0,
+                        width: 75.0,
+                        fit: BoxFit.fill,
                       ),
                     ),
                   ),
@@ -69,7 +71,7 @@ class _MainCategoryTile extends State<MainCategoryTile> {
                       textAlign: TextAlign.center,
                       overflow: TextOverflow.visible,
                       style: TextStyle(
-                          color: GeneralColor.appColor,
+                          color: Colors.black,
                           fontSize: FontSizeFile.xs_size,
                           fontWeight: FontWeight.w700),
                     ),
@@ -85,7 +87,7 @@ class _MainCategoryTile extends State<MainCategoryTile> {
   onTap(String name) {
     if (name == Translations.of(context)!.services) {
       Navigator.push(
-          context, MaterialPageRoute(builder: (context) => Categories()));
+          context, MaterialPageRoute(builder: (context) => Home()));
     } else if (name == Translations.of(context)!.reports) {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => ReportsCategory()));
@@ -94,10 +96,20 @@ class _MainCategoryTile extends State<MainCategoryTile> {
           MaterialPageRoute(builder: (context) => SellersServicesCategory()));
     } else if (name == Translations.of(context)!.logout) {
       Common.logout();
-      Navigator.push(context, MaterialPageRoute(builder: (context) => Login()));
+      Navigator.pushAndRemoveUntil<dynamic>(
+        context,
+        MaterialPageRoute<dynamic>(
+          builder: (BuildContext context) => Login(),
+        ),
+            (route) => false, //if you want to disable back feature set to false
+      );
     } else if (name == Translations.of(context)!.transactionsReports) {
-      Navigator.push(context,
-          MaterialPageRoute(builder: (context) => CreditMovementsReport()));
+      Navigator.push(
+          context,
+          MaterialPageRoute(
+              builder: (context) => CreditMovementsReport(
+                    userCode: '',
+                  )));
     } else if (name == Translations.of(context)!.billsReports) {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => BillsReports()));
@@ -111,24 +123,30 @@ class _MainCategoryTile extends State<MainCategoryTile> {
     } else if (name == Translations.of(context)!.changePass) {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => ChangePassword()));
-    } else if (name == Translations.of(context)!.updateApp) {
-      Progress.show(context);
-      BlocProvider.of<HomeCubit>(context).getServices(context);
-    }else if (name == Translations.of(context)!.dailyCredit) {
+    }  else if (name == Translations.of(context)!.dailyCredit) {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => DailyCredit()));
-    }else if (name == Translations.of(context)!.detailedReport) {
+    } else if (name == Translations.of(context)!.detailedReport) {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => DetailedReport()));
-    }else if (name == Translations.of(context)!.createNewAcc) {
+    } else if (name == Translations.of(context)!.createNewAcc) {
+      Navigator.push(context,
+          MaterialPageRoute(builder: (context) => CreateNewAgentUnderAgent()));
+    } else if (name == Translations.of(context)!.listOfMerchants) {
       Navigator.push(
-          context, MaterialPageRoute(builder: (context) => CreateNewAgentUnderAgent()));
+          context, MaterialPageRoute(builder: (context) => MarchantList()));
+    } else if (name == Translations.of(context)!.followMerchantBalances) {
+      Navigator.push(context,
+          MaterialPageRoute(builder: (context) => FollowMerchantBalances()));
+    }else if (name == Translations.of(context)!.transferBalance) {
+      Navigator.push(context,
+          MaterialPageRoute(builder: (context) => TransferCredit(userCode: '', userName: '',)));
     }
   }
 
   moveToPrinterSettings() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String printer = prefs.getString(Common.PrinterType) ?? "bluetooth";
+    String printer = prefs.getString(Common.PrinterType) ?? "mobiwire";
     Navigator.push(context,
         MaterialPageRoute(builder: (context) => PrinterSettings(printer)));
   }

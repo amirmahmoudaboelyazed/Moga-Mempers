@@ -20,12 +20,12 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
 
   static _notInlinedMessages(_) => <String, Function>{
-        "appName": MessageLookupByLibrary.simpleMessage("سكاي كاش للدفع الالكتروني"),
+        "appName": MessageLookupByLibrary.simpleMessage("بايونيرز للدفع الالكتروني"),
         "userName": MessageLookupByLibrary.simpleMessage("اسم المستخدم"),
         "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
         "saveData": MessageLookupByLibrary.simpleMessage("حفظ البيانات"),
         "help": MessageLookupByLibrary.simpleMessage("للمساعدة وطلب الرصيد"),
-        "createAcc": MessageLookupByLibrary.simpleMessage("انشاء حساب جديد"),
+        "createAcc": MessageLookupByLibrary.simpleMessage("انشاء حساب"),
         "forgetPass":
             MessageLookupByLibrary.simpleMessage("هل نسيت كلمة المرور ؟"),
         "showAndroidID":
@@ -38,11 +38,18 @@ class MessageLookup extends MessageLookupByLibrary {
             "خطأ فى اسم المستخدم او كلمة المرور"),
         "userBlocked":
             MessageLookupByLibrary.simpleMessage("الحساب موقوف من الادارة"),
-        "centerNumber": MessageLookupByLibrary.simpleMessage("رقم المركز"),
+        "centerNumber": MessageLookupByLibrary.simpleMessage("رقم الحساب"),
         "fillData":
             MessageLookupByLibrary.simpleMessage("ادخل البيانات التالية"),
         "centerName": MessageLookupByLibrary.simpleMessage("اسم المركز"),
+        "followDeposits":
+        MessageLookupByLibrary.simpleMessage("متابعة الايداعات"),
+        "viewDeposits": MessageLookupByLibrary.simpleMessage("عرض الايداعات"),
+        "showImage": MessageLookupByLibrary.simpleMessage("عرض الايصال"),
+        "creditType": MessageLookupByLibrary.simpleMessage("نوع الرصيد"),
+        "orderNumber2": MessageLookupByLibrary.simpleMessage("رقم الامر"),
         "phoneNum": MessageLookupByLibrary.simpleMessage("رقم التليفون"),
+        "updateServices": MessageLookupByLibrary.simpleMessage("تحديث الخدمات"),
         "enterCode":
             MessageLookupByLibrary.simpleMessage("قم بأدخال الكود المرسل"),
         "resendCode":
@@ -50,13 +57,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmCode": MessageLookupByLibrary.simpleMessage("تم ارسال الكود"),
         "login": MessageLookupByLibrary.simpleMessage("تسجيل دخول"),
         "doneSend": MessageLookupByLibrary.simpleMessage("تم ارسال الكود"),
-        "services": MessageLookupByLibrary.simpleMessage("الخدمات"),
+        "services": MessageLookupByLibrary.simpleMessage("خدمات"),
         "requestBalance": MessageLookupByLibrary.simpleMessage("للرصيد"),
         "reports": MessageLookupByLibrary.simpleMessage("التقارير"),
         "search": MessageLookupByLibrary.simpleMessage("بحث"),
+        "time": MessageLookupByLibrary.simpleMessage("التوقيت"),
         "processes": MessageLookupByLibrary.simpleMessage("العمليات"),
         "showReceipts": MessageLookupByLibrary.simpleMessage("عرض الايصالات"),
-        "showTickets": MessageLookupByLibrary.simpleMessage("عرض التذاكر"),
+        "contactInformation": MessageLookupByLibrary.simpleMessage(" بيانات التواصل"),
+        "showTickets": MessageLookupByLibrary.simpleMessage("متابعة الشكوى"),
         "collectedCommission":
             MessageLookupByLibrary.simpleMessage("العمولة المجمعة"),
         "returnedReports":
@@ -66,7 +75,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "createNewAcc": MessageLookupByLibrary.simpleMessage("اضافة عميل جديد"),
         "agentsCredits": MessageLookupByLibrary.simpleMessage("ارصدة الوكلاء"),
         "uploadReceipt": MessageLookupByLibrary.simpleMessage("رفع ايصال"),
-        "addTicket": MessageLookupByLibrary.simpleMessage("اضافة تذكرة"),
+        "addTicket": MessageLookupByLibrary.simpleMessage("ارسال شكوي"),
         "sendMyPlace": MessageLookupByLibrary.simpleMessage("ارسال مكاني"),
         "leastWaitingTime":
             MessageLookupByLibrary.simpleMessage("أقل مدة انتظار"),
@@ -114,7 +123,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "airChargeEtisalat":
             MessageLookupByLibrary.simpleMessage("شحن هوا اتصالات"),
         "airChargeWe": MessageLookupByLibrary.simpleMessage("شحن هوا وي"),
-        "enquiry": MessageLookupByLibrary.simpleMessage("استمرار"),
+        "enquiry": MessageLookupByLibrary.simpleMessage("تنفيذ"),
         "amount": MessageLookupByLibrary.simpleMessage("القيمة"),
         "processDone":
             MessageLookupByLibrary.simpleMessage("تم تنفيذ العملية بنجاح"),
@@ -229,7 +238,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "otherProblem": MessageLookupByLibrary.simpleMessage("مشكلة اخري"),
         "happyReceiveOpinionsSuggestions": MessageLookupByLibrary.simpleMessage(
             "نحن سعداء لاستقبال الاراء و المقتراحات"),
-        "writeComment": MessageLookupByLibrary.simpleMessage("أضف تعليقك ...."),
+        "writeComment": MessageLookupByLibrary.simpleMessage("أضف تعليقك "),
         "updateReservation":
             MessageLookupByLibrary.simpleMessage("تغيير الحجز"),
         "currentReservation":
@@ -269,7 +278,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "bluetoothPrinter":
         MessageLookupByLibrary.simpleMessage("طابعة بلوتوث"),
         "mobiwirePrinter":
-        MessageLookupByLibrary.simpleMessage("طابعه موبي وير"),
+        MessageLookupByLibrary.simpleMessage("طابعه مكينة"),
         "printerSettings": MessageLookupByLibrary.simpleMessage("اعدادات الطابعة"),
         "sellersServices": MessageLookupByLibrary.simpleMessage("خدمات التجار"),
         "pendingBills": MessageLookupByLibrary.simpleMessage("الفواتير المعلقة"),
@@ -278,9 +287,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "serviceCredit": MessageLookupByLibrary.simpleMessage("رصيد الخدمات"),
         "cashCredit": MessageLookupByLibrary.simpleMessage("رصيد الكاش"),
         "update": MessageLookupByLibrary.simpleMessage("تعديل"),
-        "share": MessageLookupByLibrary.simpleMessage("مشاركة"),
-        "payNewService": MessageLookupByLibrary.simpleMessage("سداد الخدمة من جديد"),
-        "updateApp": MessageLookupByLibrary.simpleMessage("تحديث التطبيق"),
+
         "pending": MessageLookupByLibrary.simpleMessage("قيد التنفيذ"),
         "discountedCredit": MessageLookupByLibrary.simpleMessage("رصيد مخفض"),
         "processesNumber": MessageLookupByLibrary.simpleMessage("عدد العمليات"),
@@ -294,5 +301,31 @@ class MessageLookup extends MessageLookupByLibrary {
         "gov": MessageLookupByLibrary.simpleMessage("المحافظة"),
         "city": MessageLookupByLibrary.simpleMessage("المدينة"),
         "village": MessageLookupByLibrary.simpleMessage("القرية"),
+        "share": MessageLookupByLibrary.simpleMessage("مشاركة"),
+        "comments": MessageLookupByLibrary.simpleMessage("التعليقات"),
+        "uploadIDPhoto": MessageLookupByLibrary.simpleMessage("برجاء ارفاق صورة البطاقة"),
+        "ticketType": MessageLookupByLibrary.simpleMessage("نوع الشكوي"),
+        "currentBalance": MessageLookupByLibrary.simpleMessage("الرصيد الحالي"),
+        "merchantCode": MessageLookupByLibrary.simpleMessage("كود التاجر"),
+        "merchantBalances": MessageLookupByLibrary.simpleMessage("ارصدة التجار"),
+        "listOfMerchants": MessageLookupByLibrary.simpleMessage("بيانات التجار"),
+        "followMerchantBalances": MessageLookupByLibrary.simpleMessage("متابعة ارصدة التجار"),
+        "merchantName": MessageLookupByLibrary.simpleMessage("اسم التاجر"),
+        "creditCash": MessageLookupByLibrary.simpleMessage("الكاش"),
+        "machineSerial": MessageLookupByLibrary.simpleMessage("سيريال المكينة"),
+        "slideType": MessageLookupByLibrary.simpleMessage("نوع الشريحة"),
+        "merchantStatus": MessageLookupByLibrary.simpleMessage("حالة التاجر"),
+        "slideNumber": MessageLookupByLibrary.simpleMessage("رقم الشريحة"),
+        "machineType": MessageLookupByLibrary.simpleMessage("نوع المكينة"),
+        "merchantType": MessageLookupByLibrary.simpleMessage("نوع التاجر"),
+        "effective": MessageLookupByLibrary.simpleMessage("فعال"),
+        "stopped": MessageLookupByLibrary.simpleMessage("موقوف"),
+        "merchantInfo": MessageLookupByLibrary.simpleMessage("بيانات التاجر"),
+        "accountDateOpen": MessageLookupByLibrary.simpleMessage("تاريخ فتح الحساب"),
+        "followMachines": MessageLookupByLibrary.simpleMessage("متابعة المكينات"),
+        "RequestedCredit": MessageLookupByLibrary.simpleMessage("تقارير الرصيد الاجل"),
+        "requestedCredit": MessageLookupByLibrary.simpleMessage("رصيد اجل"),
+        "transferCreditToReseller": MessageLookupByLibrary.simpleMessage("رصيد محول للتجار"),
+        "collectCreditFromReseller": MessageLookupByLibrary.simpleMessage("رصيد محصل من التجار"),
   };
 }

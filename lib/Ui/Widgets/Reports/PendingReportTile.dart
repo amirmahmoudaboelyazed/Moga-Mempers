@@ -23,10 +23,9 @@ class _PendingBillTile extends State<PendingBillTile> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
-    return Container(
-      decoration: BoxDecoration(
-        border: Border.all(width: 2, color: GeneralColor.appColor),
-        borderRadius: BorderRadius.circular(15.0),
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10.0),
       ),
       margin: const EdgeInsets.fromLTRB(15, 10, 15, 5),
       child: Container(

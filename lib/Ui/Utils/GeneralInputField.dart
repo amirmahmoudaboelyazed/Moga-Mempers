@@ -8,11 +8,13 @@ class GeneralInputField extends StatelessWidget {
   final String text;
   final TextEditingController controller;
   final TextInputType textInputType;
+ final bool? readOnly;
 
   const GeneralInputField({
     required this.text,
     required this.controller,
     required this.textInputType,
+    this.readOnly,
   });
 
   @override
@@ -24,7 +26,6 @@ class GeneralInputField extends StatelessWidget {
       children: [
         Container(
           width: size.width,
-          margin: const EdgeInsets.fromLTRB(2, 0, 2, 5),
           child: Text(
             text,
             style: TextStyle(
@@ -33,6 +34,7 @@ class GeneralInputField extends StatelessWidget {
               fontWeight: FontWeight.w700,
             ),
           ),
+          margin: const EdgeInsets.fromLTRB(2, 0, 2, 5),
         ),
         Container(
           height: 50,
@@ -44,6 +46,7 @@ class GeneralInputField extends StatelessWidget {
           ),
           child: Center(
             child: TextField(
+              readOnly: readOnly == null ? false : readOnly!,
               style: TextStyle(color: GeneralColor.black,fontWeight: FontWeight.bold,fontSize: FontSizeFile.l_size),
               textAlign: TextAlign.center,
               controller: controller,

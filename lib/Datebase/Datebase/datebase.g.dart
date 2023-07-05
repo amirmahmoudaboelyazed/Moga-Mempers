@@ -127,13 +127,13 @@ class _$CategoryDao extends CategoryDao {
         _categoryInsertionAdapter = InsertionAdapter(
             database,
             'Category',
-            (Category item) => <String, Object?>{
-                  'id': item.id,
-                  'nameAr': item.nameAr,
-                  'descriptionAr': item.descriptionAr,
-                  'icon': item.icon,
-                  'sort': item.sort
-                });
+                (Category item) => <String, Object?>{
+              'id': item.id,
+              'nameAr': item.nameAr,
+              'descriptionAr': item.descriptionAr,
+              'icon': item.icon,
+              'sort': item.sort
+            });
 
   final sqflite.DatabaseExecutor database;
 
@@ -177,14 +177,14 @@ class _$ProviderDao extends ProviderDao {
         _providerInsertionAdapter = InsertionAdapter(
             database,
             'Provider',
-            (Provider item) => <String, Object?>{
-                  'id': item.id,
-                  'nameAr': item.nameAr,
-                  'descriptionAr': item.descriptionAr,
-                  'icon': item.icon,
-                  'sort': item.sort,
-                  'categoryId': item.categoryId
-                });
+                (Provider item) => <String, Object?>{
+              'id': item.id,
+              'nameAr': item.nameAr,
+              'descriptionAr': item.descriptionAr,
+              'icon': item.icon,
+              'sort': item.sort,
+              'categoryId': item.categoryId
+            });
 
   final sqflite.DatabaseExecutor database;
 
@@ -243,21 +243,21 @@ class _$ServiceDao extends ServiceDao {
         _serviceInsertionAdapter = InsertionAdapter(
             database,
             'Service',
-            (Service item) => <String, Object?>{
-                  'id': item.id,
-                  'nameAr': item.nameAr,
-                  'icon': item.icon,
-                  'sort': item.sort,
-                  'providerId': item.providerId,
-                  'currentServiceProviderId': item.currentServiceProviderId,
-                  'descriptionAr': item.descriptionAr,
-                  'poweredByAr': item.poweredByAr,
-                  'priceValue': item.priceValue,
-                  'priceMinValue': item.priceMinValue,
-                  'priceMaxValue': item.priceMaxValue,
-                  'paymentType': item.paymentType,
-                  'isFavourite': item.isFavourite ? 1 : 0
-                });
+                (Service item) => <String, Object?>{
+              'id': item.id,
+              'nameAr': item.nameAr,
+              'icon': item.icon,
+              'sort': item.sort,
+              'providerId': item.providerId,
+              'currentServiceProviderId': item.currentServiceProviderId,
+              'descriptionAr': item.descriptionAr,
+              'poweredByAr': item.poweredByAr,
+              'priceValue': item.priceValue,
+              'priceMinValue': item.priceMinValue,
+              'priceMaxValue': item.priceMaxValue,
+              'paymentType': item.paymentType,
+              'isFavourite': item.isFavourite ? 1 : 0
+            });
 
   final sqflite.DatabaseExecutor database;
 
@@ -377,14 +377,14 @@ class _$ParameterDao extends ParameterDao {
         _parameterInsertionAdapter = InsertionAdapter(
             database,
             'Parameter',
-            (Parameter item) => <String, Object?>{
-                  'id': item.id,
-                  'nameAr': item.nameAr,
-                  'minLength': item.minLength,
-                  'maxLength': item.maxLength,
-                  'controleType': item.controleType,
-                  'serviceId': item.serviceId
-                });
+                (Parameter item) => <String, Object?>{
+              'id': item.id,
+              'nameAr': item.nameAr,
+              'minLength': item.minLength,
+              'maxLength': item.maxLength,
+              'controleType': item.controleType,
+              'serviceId': item.serviceId
+            });
 
   final sqflite.DatabaseExecutor database;
 

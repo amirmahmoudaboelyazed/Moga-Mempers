@@ -10,8 +10,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../SellersServices/SellersServicesCategory.dart';
-
 class PrinterSettings extends StatefulWidget {
   String printer;
 
@@ -49,15 +47,13 @@ class _PrinterSettings extends State<PrinterSettings> {
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(Translations.of(context)!.printerSettings, () {
-              Navigator.push(
-                  context, MaterialPageRoute(builder: (context) => SellersServicesCategory()));
+              Navigator.pop(context);
             }),
           ),
           Container(
             margin: const EdgeInsets.all(10),
-            child: Container(
-              decoration: BoxDecoration(
-                border: Border.all(width: 2, color: GeneralColor.appColor),
+            child: Card(
+              shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(15.0),
               ),
               child: Container(
@@ -120,7 +116,7 @@ class _PrinterSettings extends State<PrinterSettings> {
                     const Padding(padding: EdgeInsets.fromLTRB(0, 25, 0, 0)),
                     RoundedButton(Translations.of(context)!.confirm, () {
                       changePrinter();
-                    }, GeneralColor.appColor, GeneralColor.white),
+                    },  GeneralColor.appColor, GeneralColor.white),
                   ],
                 ),
               ),
@@ -139,6 +135,6 @@ class _PrinterSettings extends State<PrinterSettings> {
       prefs.setString(Common.PrinterType, "mobiwire");
     }
 
-    Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+    Navigator.pop(context);
   }
 }

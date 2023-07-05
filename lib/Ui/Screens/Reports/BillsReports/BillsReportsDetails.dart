@@ -28,7 +28,7 @@ class _BillsReportsDetails extends State<BillsReportsDetails> {
     double marginTop = mediaQuery.padding.top;
     double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
-      backgroundColor: GeneralColor.white,
+      backgroundColor: GeneralColor.wGrey,
       body: Column(
         children: [
           Container(
@@ -36,17 +36,15 @@ class _BillsReportsDetails extends State<BillsReportsDetails> {
             child: AppBarCustom(
               Translations.of(context)!.billsReports,
               () {
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => BillsReports()));
+                Navigator.pop(context);
               },
             ),
           ),
           Expanded(
             child: SingleChildScrollView(
               physics: const ClampingScrollPhysics(),
-              child: Container(
-                decoration: BoxDecoration(
-                  border: Border.all(width: 2, color: GeneralColor.appColor),
+              child: Card(
+                shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(15.0),
                 ),
                 margin: const EdgeInsets.fromLTRB(15, 15, 15, 15),

@@ -7,8 +7,8 @@ BillsReportsResponse billsReportsResponseFromJson(String str) => BillsReportsRes
 String billsReportsResponseToJson(BillsReportsResponse data) => json.encode(data.toJson());
 class BillsReportsResponse {
   BillsReportsResponse({
-      List<Data>? data, 
-      int? code, 
+      List<Data>? data,
+      int? code,
       String? message,}){
     _data = data;
     _code = code;
@@ -70,19 +70,19 @@ Data dataFromJson(String str) => Data.fromJson(json.decode(str));
 String dataToJson(Data data) => json.encode(data.toJson());
 class Data {
   Data({
-      int? id, 
-      int? transactionId, 
+      int? id,
+      int? transactionId,
       double? amount,
     double? serviceCost,
     double? commission,
-      String? refNumber, 
-      List<PrintServiceDetailes>? printServiceDetailes, 
-      String? transactionStatus, 
-      int? userCode, 
-      String? fullName, 
-      dynamic phoneNumber, 
-      String? serviceName, 
-      String? date, 
+      String? refNumber,
+      List<PrintServiceDetailes>? printServiceDetailes,
+      String? transactionStatus,
+      int? userCode,
+      String? fullName,
+      dynamic phoneNumber,
+      String? serviceName,
+      String? date,
       String? time,}){
     _id = id;
     _transactionId = transactionId;
@@ -210,8 +210,8 @@ PrintServiceDetailes printServiceDetailesFromJson(String str) => PrintServiceDet
 String printServiceDetailesToJson(PrintServiceDetailes data) => json.encode(data.toJson());
 class PrintServiceDetailes {
   PrintServiceDetailes({
-      String? key, 
-      String? value, 
+      String? key,
+      String? value,
       bool? isSeperator,}){
     _key = key;
     _value = value;

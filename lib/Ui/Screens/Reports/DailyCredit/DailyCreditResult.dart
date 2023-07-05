@@ -43,8 +43,7 @@ class _DailyCreditResult extends State<DailyCreditResult> {
             child: AppBarCustom(
               Translations.of(context)!.dailyCredit,
               () {
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => ReportsCategory()));
+                Navigator.pop(context);
               },
             ),
           ),

@@ -28,15 +28,25 @@ class SettingCubit extends Cubit<SettingState> {
         if (res.code == 200) {
           UtilsFunctions.createToast(res.message!);
           Common.logout();
-          Navigator.push(
-              context, MaterialPageRoute(builder: (context) => Login()));
+          Navigator.pushAndRemoveUntil<dynamic>(
+            context,
+            MaterialPageRoute<dynamic>(
+              builder: (BuildContext context) => Login(),
+            ),
+                (route) => false,
+          );
         } else {
           UtilsFunctions.createToast(res.message!);
         }
       } else if (statusCode == 401) {
         Common.logout();
-        Navigator.push(
-            context, MaterialPageRoute(builder: (context) => Login()));
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+              (route) => false,
+        );
       } else {
         UtilsFunctions.createToast(
             Translations.of(context)!.errorPleaseTryAgain);

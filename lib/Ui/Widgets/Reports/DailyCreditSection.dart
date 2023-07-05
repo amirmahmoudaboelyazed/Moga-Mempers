@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:bluetooth_thermal_printer/bluetooth_thermal_printer.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:esc_pos_utils/esc_pos_utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -9,12 +10,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:skycash/Model/Response/ReportsResponse/DailyCredit/DailyCreditResponse.dart';
 import 'package:skycash/Utils/FontSizeFile.dart';
 
+import '../../../Model/Body/ReportsBody/DailyCreditBody.dart';
 import '../../../Model/General/GeneralDataModel.dart';
 import '../../../Utils/Colors/GeneralColor.dart';
 import '../../../Utils/Common.dart';
 import '../../../Utils/Language/translation_strings.dart';
 import '../../Screens/Home/Home.dart';
 import 'package:image/image.dart' as im;
+
+import '../../Screens/Home/MainHome.dart';
+import '../../Utils/UtilsFunctions.dart';
 
 class DailyCreditSection extends StatefulWidget {
   Data data;
@@ -33,6 +38,23 @@ class _DailyCreditSection extends State<DailyCreditSection> {
   bool connected = false;
 
   _DailyCreditSection(this.data);
+
+  Future<void> _printToPos(List<GeneralDataModel> list) async {
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    String type = androidInfo.brand!;
+    UtilsFunctions.createToast(type);
+    List<String> printList = [];
+    // printList.add("/header/" + "ادفعلي للدفع الالكتروني");
+    printList.add("/header/" + "يومية حساب");
+
+    for (var element in list) {
+      printList.add("${element.key!} : ${element.value!}");
+    }
+    printList.add("/line/");
+
+    await Common.platform.invokeMethod('print' + type, printList);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -64,14 +86,16 @@ class _DailyCreditSection extends State<DailyCreditSection> {
             height: 45,
             width: screenWidth - 60,
             decoration: BoxDecoration(
-              color: GeneralColor.appColor,
+              color:GeneralColor.appColor,
               borderRadius: BorderRadius.circular(10.0),
             ),
             child: Material(
               color: Colors.transparent,
               child: InkWell(
                 onTap: () {
-                  getBluetooth();
+                  getPrinterType().then((value) {
+                    value == "bluetooth" ? getBluetooth() : _printToPos(list);
+                  });
                 },
                 child: Center(
                   child: Text(Translations.of(context)!.print,
@@ -103,16 +127,16 @@ class _DailyCreditSection extends State<DailyCreditSection> {
                 width: 120,
                 height: 40,
               ),
-              SizedBox(
-                height: 25,
-                child: Text(
-                  "سكاي كاش للدفع الالكتروني",
-                  style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: GeneralColor.black),
-                ),
-              ),
+              // SizedBox(
+              //   height: 25,
+              //   child: Text(
+              //     "سكاي كاش للدفع الالكتروني",
+              //     style: TextStyle(
+              //         fontSize: 12,
+              //         fontWeight: FontWeight.bold,
+              //         color: GeneralColor.black),
+              //   ),
+              // ),
               SizedBox(
                 height: 25,
                 child: Text(
@@ -230,7 +254,7 @@ class _DailyCreditSection extends State<DailyCreditSection> {
 
   getPrinterType() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    return prefs.getString(Common.PrinterType) ?? "bluetooth";
+    return prefs.getString(Common.PrinterType) ?? "mobiwire";
   }
 
   Future<void> getBluetooth() async {
@@ -319,9 +343,9 @@ class _DailyCreditSection extends State<DailyCreditSection> {
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => Home(),
+          builder: (BuildContext context) => MainHome(),
         ),
-        (route) => false,
+            (route) => false,
       );
       print("Print $result");
     } else {
@@ -336,7 +360,9 @@ class _DailyCreditSection extends State<DailyCreditSection> {
     //Print Image//
     final im.Image? image = im.decodeImage(_imageFile!);
     //////////////////////
-    bytes += generator.image(image!);
+    final im.Image image1 = im.copyResize(image!, width: 380);
+    //////////////////////
+    bytes += generator.image(image1);
     bytes += generator.feed(5);
     return bytes;
   }

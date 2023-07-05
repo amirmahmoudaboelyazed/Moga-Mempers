@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:skycash/Datebase/Entity/Parameter.dart';
 import 'package:skycash/Ui/Screens/Services/Contacts.dart';
 import 'package:skycash/Utils/Colors/GeneralColor.dart';
@@ -44,6 +45,7 @@ class ParameterTile extends StatefulWidget {
       index,
       paymentType);
 }
+
 class _ParameterTile extends State<ParameterTile> {
   Parameter parameter;
   TextEditingController controller;
@@ -57,6 +59,8 @@ class _ParameterTile extends State<ParameterTile> {
   String categoryName;
   int index;
   int paymentType;
+
+  int max = 0;
 
   _ParameterTile(
       this.parameter,
@@ -73,14 +77,14 @@ class _ParameterTile extends State<ParameterTile> {
 
   @override
   void initState() {
-
-    if (parameter.controleType == 0||parameter.controleType == 3) {
+    if (parameter.controleType == 0 || parameter.controleType == 3) {
       textInputType = TextInputType.number;
     } else {
       textInputType = TextInputType.text;
     }
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
@@ -106,27 +110,27 @@ class _ParameterTile extends State<ParameterTile> {
                 ),
                 parameter.controleType == 3
                     ? InkWell(
-                  child: Image.asset(
-                    'assets/images/contact.png',
-                    width: 30,
-                    height: 30,
-                  ),
-                  onTap: () {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => Contacts(
-                                serviceID,
-                                serviceName,
-                                currentProviderID,
-                                providerID,
-                                providerName,
-                                categoryID,
-                                categoryName,
-                                index,
-                                paymentType)));
-                  },
-                )
+                        child: Image.asset(
+                          'assets/images/contact.png',
+                          width: 30,
+                          height: 30,
+                        ),
+                        onTap: () {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => Contacts(
+                                      serviceID,
+                                      serviceName,
+                                      currentProviderID,
+                                      providerID,
+                                      providerName,
+                                      categoryID,
+                                      categoryName,
+                                      index,
+                                      paymentType)));
+                        },
+                      )
                     : Container(),
               ],
             ),
@@ -137,10 +141,24 @@ class _ParameterTile extends State<ParameterTile> {
               color: GeneralColor.white,
               borderRadius: BorderRadius.circular(10.0),
               shape: BoxShape.rectangle,
-              border: Border.all(width: 2, color: GeneralColor.appColor),
+              border: Border.all(
+                  width: 2,
+                  color: (max == parameter.maxLength) ||
+                          (max == parameter.minLength)
+                      ? Colors.green
+                      : GeneralColor.appColor),
             ),
             child: Center(
               child: TextField(
+                onChanged: (v) {
+                  setState(() {
+                    max = v.length;
+                  });
+                },
+                maxLength: parameter.maxLength,
+                // inputFormatters: <TextInputFormatter>[
+                //   FilteringTextInputFormatter.allow(RegExp("[0-9]")),
+                // ],
                 style: TextStyle(
                     color: GeneralColor.black,
                     fontWeight: FontWeight.bold,
@@ -149,12 +167,12 @@ class _ParameterTile extends State<ParameterTile> {
                 controller: controller,
                 keyboardType: textInputType,
                 decoration: const InputDecoration(
+                  counterText: "",
                   border: InputBorder.none,
                 ),
               ),
             ),
           )
-
         ],
       ),
     );

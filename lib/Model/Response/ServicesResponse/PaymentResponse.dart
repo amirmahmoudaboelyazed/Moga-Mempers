@@ -69,7 +69,8 @@ class Data {
       String? transactionNumber, 
       String? refTransactionNumber, 
       String? approvalNumber, 
-      CardVm? cardVM, 
+      String? CardMetadata,
+      CardVm? cardVM,
       PrintBill? printBill, 
       double? amount, 
       double? serviceCost, 
@@ -82,6 +83,7 @@ class Data {
     _transactionNumber = transactionNumber;
     _refTransactionNumber = refTransactionNumber;
     _approvalNumber = approvalNumber;
+    _CardMetadata = CardMetadata;
     _cardVM = cardVM;
     _printBill = printBill;
     _amount = amount;
@@ -98,6 +100,7 @@ class Data {
     _transactionNumber = json['TransactionNumber'];
     _refTransactionNumber = json['RefTransactionNumber'];
     _approvalNumber = json['ApprovalNumber'];
+    _CardMetadata = json['CardMetadata'];
     _cardVM = json['CardVM'] != null ? CardVm.fromJson(json['CardVM']) : null;
     _printBill = json['PrintBill'] != null ? PrintBill.fromJson(json['PrintBill']) : null;
     _amount = json['Amount'];
@@ -117,6 +120,7 @@ class Data {
   String? _transactionNumber;
   String? _refTransactionNumber;
   String? _approvalNumber;
+  String? _CardMetadata;
   CardVm? _cardVM;
   PrintBill? _printBill;
   double? _amount;
@@ -130,6 +134,7 @@ Data copyWith({  String? date,
   String? transactionNumber,
   String? refTransactionNumber,
   String? approvalNumber,
+  String? CardMetadata,
   CardVm? cardVM,
   PrintBill? printBill,
   double? amount,
@@ -143,6 +148,7 @@ Data copyWith({  String? date,
   transactionNumber: transactionNumber ?? _transactionNumber,
   refTransactionNumber: refTransactionNumber ?? _refTransactionNumber,
   approvalNumber: approvalNumber ?? _approvalNumber,
+  CardMetadata: CardMetadata ?? _CardMetadata,
   cardVM: cardVM ?? _cardVM,
   printBill: printBill ?? _printBill,
   amount: amount ?? _amount,
@@ -157,6 +163,7 @@ Data copyWith({  String? date,
   String? get transactionNumber => _transactionNumber;
   String? get refTransactionNumber => _refTransactionNumber;
   String? get approvalNumber => _approvalNumber;
+  String? get CardMetadata => _CardMetadata;
   CardVm? get cardVM => _cardVM;
   PrintBill? get printBill => _printBill;
   double? get amount => _amount;
@@ -173,6 +180,7 @@ Data copyWith({  String? date,
     map['TransactionNumber'] = _transactionNumber;
     map['RefTransactionNumber'] = _refTransactionNumber;
     map['ApprovalNumber'] = _approvalNumber;
+    map['CardMetadata'] = _CardMetadata;
     if (_cardVM != null) {
       map['CardVM'] = _cardVM?.toJson();
     }

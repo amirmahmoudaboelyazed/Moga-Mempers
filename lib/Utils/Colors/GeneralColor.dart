@@ -3,8 +3,8 @@ import 'dart:ui';
 import 'HexColor.dart';
 
 class GeneralColor {
-  static Color appColor = HexColor("#0984c9");
-  static Color secondColor = HexColor("#0984c9");
+  static Color appColor = HexColor("#f36600");
+  static Color secondColor = HexColor("#000000");
   static Color textColor = HexColor("#0000008A");
   static Color wGrey = HexColor("#ededed");
   static Color greyText = HexColor("#A4A4A4");

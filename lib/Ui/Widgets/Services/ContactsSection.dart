@@ -94,11 +94,9 @@ class _ContactsSection extends State<ContactsSection> {
               hintText: Translations.of(context)!.name,
               prefixIcon: Icon(Icons.search),
               border: OutlineInputBorder(
-
                 borderRadius: BorderRadius.all(
                   Radius.circular(15.0),
                 ),
-
               ),
             ),
           ),
@@ -172,9 +170,9 @@ class _ContactsSection extends State<ContactsSection> {
                                         providerName,
                                         categoryID,
                                         categoryName,
-
-                                        paymentType,  phone,
-                                      indexValue)));
+                                        paymentType,
+                                        phone,
+                                        indexValue)));
                           },
                         ),
                         Container(

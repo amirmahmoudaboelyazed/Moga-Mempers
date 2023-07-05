@@ -1,5 +1,6 @@
 import 'package:floor/floor.dart';
-import 'package:skycash/Datebase/Entity/Service.dart';
+
+import '../Entity/Service.dart';
 
 @dao
 abstract class ServiceDao {

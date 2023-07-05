@@ -22,6 +22,7 @@ import 'package:skycash/Datebase/DatebaseRepositry.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Datebase/Entity/Service.dart';
+import '../../Ui/Screens/Home/MainHome.dart';
 
 part 'HomeState.dart';
 
@@ -41,6 +42,62 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
+
+  getFavServices(BuildContext context) async {
+
+    try {
+      emit(FavouritesLoadState());
+
+      var response = await DataBaseRepositry.getFavServices();
+      emit(FavouritesSuccessState(response));
+    } catch (ex) {
+
+      emit(FavouritesErrorState(ex.toString()));
+    }
+  }
+
+  //////////////// Update Fav ////////////////////
+
+  updateFavStatus(BuildContext context, String serviceID, bool isFav) async {
+    try {
+      http.Response response = await updateFavApi(serviceID, isFav);
+      int statusCode = response.statusCode;
+      Progress.dismiss();
+      if (statusCode == 200) {
+        c2.AccountInfoResponse res =
+        c2.AccountInfoResponse.fromJson(json.decode(response.body));
+        if (res.code == 200) {
+          BlocProvider.of<ServicesCubit>(context)
+              .updateFavServices(context, isFav, serviceID);
+          UtilsFunctions.createToast(res.message!);
+        } else {
+          UtilsFunctions.createToast(res.message!);
+        }
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+              (route) => false,
+        );
+      } else {
+        UtilsFunctions.createToast(
+            Translations.of(context)!.errorPleaseTryAgain);
+      }
+    } catch (ex) {
+      Progress.dismiss();
+      UtilsFunctions.createToast(ex.toString());
+    }
+  }
+
+
+
+
+
+
+
   //////////////// update services ////////////////////
 
   getServices(BuildContext context) async {
@@ -55,8 +112,13 @@ class HomeCubit extends Cubit<HomeState> {
         Progress.dismiss();
         Common.logout();
 
-        Navigator.push(
-            context, MaterialPageRoute(builder: (context) => Login()));
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+              (route) => false,
+        );
       }
     } catch (e) {
       Progress.dismiss();
@@ -117,8 +179,13 @@ class HomeCubit extends Cubit<HomeState> {
       prefs.setString(Common.Version, servicesData.version!.api!);
       Progress.dismiss();
       UtilsFunctions.createToast(Translations.of(context)!.updateSuccess);
-      Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
-    } catch (e) {
+      Navigator.pushAndRemoveUntil<dynamic>(
+        context,
+        MaterialPageRoute<dynamic>(
+          builder: (BuildContext context) => MainHome(),
+        ),
+            (route) => false,
+      );    } catch (e) {
       errorMessage(context);
     }
   }
@@ -141,8 +208,13 @@ class HomeCubit extends Cubit<HomeState> {
         emit(AccountInfoSuccessState(accountInfoResponse));
       } else if (statusCode == 401) {
         Common.logout();
-        Navigator.push(
-            context, MaterialPageRoute(builder: (context) => Login()));
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+              (route) => false,
+        );
       } else {
         emit(AccountInfoErrorState(
             Translations.of(context)!.errorPleaseTryAgain));
@@ -156,23 +228,31 @@ class HomeCubit extends Cubit<HomeState> {
 
   getBalance(BuildContext context) async {
     try {
+      emit(BalanceLoadingState());
       http.Response response = await getBalanceApi();
       int statusCode = response.statusCode;
       if (statusCode == 200) {
         c3.BalanceResponse balanceResponse =
-            c3.BalanceResponse.fromJson(json.decode(response.body));
+        c3.BalanceResponse.fromJson(json.decode(response.body));
         emit(BalanceSuccessState(balanceResponse));
       } else if (statusCode == 401) {
         Common.logout();
-        Navigator.push(
-            context, MaterialPageRoute(builder: (context) => Login()));
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+              (route) => false,
+        );
       } else {
-        emit(BalanceErrorState(Translations.of(context)!.errorPleaseTryAgain));
+        emit(BalanceErrorState(
+            Translations.of(context)!.errorPleaseTryAgain));
       }
     } catch (ex) {
       emit(BalanceErrorState(ex.toString()));
     }
   }
+
 
   //////////////////// app info //////////////
 
@@ -182,49 +262,6 @@ class HomeCubit extends Cubit<HomeState> {
       emit(AppInfoSuccessState(response));
     } catch (ex) {
       emit(AppInfoErrorState(ex.toString()));
-    }
-  }
-
-  /////////////// favourite //////////////
-
-  getFavServices(BuildContext context) async {
-    try {
-      emit(FavouritesLoadState());
-      var response = await DataBaseRepositry.getFavServices();
-      emit(FavouritesSuccessState(response));
-    } catch (ex) {
-      emit(FavouritesErrorState(ex.toString()));
-    }
-  }
-
-  //////////////// Update Fav ////////////////////
-
-  updateFavStatus(BuildContext context, String serviceID, bool isFav) async {
-    try {
-      http.Response response = await updateFavApi(serviceID, isFav);
-      int statusCode = response.statusCode;
-      Progress.dismiss();
-      if (statusCode == 200) {
-        c2.AccountInfoResponse res =
-            c2.AccountInfoResponse.fromJson(json.decode(response.body));
-        if (res.code == 200) {
-          BlocProvider.of<ServicesCubit>(context)
-              .updateFavServices(context, isFav, serviceID);
-          UtilsFunctions.createToast(res.message!);
-        } else {
-          UtilsFunctions.createToast(res.message!);
-        }
-      } else if (statusCode == 401) {
-        Common.logout();
-        Navigator.push(
-            context, MaterialPageRoute(builder: (context) => Login()));
-      } else {
-        UtilsFunctions.createToast(
-            Translations.of(context)!.errorPleaseTryAgain);
-      }
-    } catch (ex) {
-      Progress.dismiss();
-      UtilsFunctions.createToast(ex.toString());
     }
   }
 }

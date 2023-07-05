@@ -25,7 +25,7 @@ class _PhotosSection extends State<PhotosSection> {
   final ImagePicker _picker = ImagePicker();
   IconData icon = Icons.add_circle_outline_outlined;
   bool selectPhotosFirst = true;
-  List<String> images=[];
+  List<String> images = [];
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +41,7 @@ class _PhotosSection extends State<PhotosSection> {
                   if (index == images.length) {
                     return selectItem();
                   }
+                  return SizedBox();
                   // else {
                   //   return Container(
                   //     child: imagesTile(images[index]),

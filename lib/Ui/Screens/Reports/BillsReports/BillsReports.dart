@@ -10,8 +10,6 @@ import 'package:skycash/Utils/Colors/GeneralColor.dart';
 import 'package:skycash/Utils/FontSizeFile.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
 
-import '../ReportsCategory.dart';
-
 class BillsReports extends StatefulWidget {
   @override
   _BillsReports createState() => _BillsReports();
@@ -44,7 +42,7 @@ class _BillsReports extends State<BillsReports> {
     double marginTop = mediaQuery.padding.top;
     double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
-        backgroundColor: GeneralColor.white,
+        backgroundColor: GeneralColor.wGrey,
         body: Column(
           children: [
             Container(
@@ -52,8 +50,7 @@ class _BillsReports extends State<BillsReports> {
               child: AppBarCustom(
                 Translations.of(context)!.billsReports,
                 () {
-                  Navigator.push(
-                      context, MaterialPageRoute(builder: (context) => ReportsCategory()));
+                  Navigator.pop(context);
                 },
               ),
             ),
@@ -61,10 +58,10 @@ class _BillsReports extends State<BillsReports> {
               child: SingleChildScrollView(
                 child: Container(
                   margin: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-                  decoration: BoxDecoration(
-                    border: Border.all(width: 2, color: GeneralColor.appColor),
-                    borderRadius: BorderRadius.circular(15.0),
-                  ),
+                  child: Card(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                    ),
                     child: Container(
                       padding: const EdgeInsets.all(15),
                       child: Column(
@@ -175,7 +172,7 @@ class _BillsReports extends State<BillsReports> {
                         ],
                       ),
                     ),
-
+                  ),
                 ),
               ),
             ),

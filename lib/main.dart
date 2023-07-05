@@ -14,10 +14,11 @@ import 'package:provider/provider.dart';
 import 'package:scoped_model/scoped_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+import 'package:sqflite/sqflite.dart';
 import 'Cubit/SellersCubit/sellers_cubit.dart';
 import 'Cubit/SettingsCubit/setting_cubit.dart';
 import 'Provider/ProviderAccount.dart';
+
 import 'Utils/Colors/GeneralColor.dart';
 import 'Utils/Common.dart';
 import 'Utils/Language/translation.dart';
@@ -30,6 +31,12 @@ Future<void> main() async {
   SharedPreferences _prefs = await SharedPreferences.getInstance();
   String language = _prefs.getString(Common.LANGUAGE) ?? 'ar';
   bool login = _prefs.getBool(Common.isLogin) ?? false;
+  Database database = await openDatabase("db.db", version: 1,
+      onCreate: (Database db, int version) async {
+    // When creating the db, create the table
+    await db.execute(
+        'CREATE TABLE transactions (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,transactionsId TEXT, status TEXT)');
+  });
 
   return runApp(MyApp(
     defaultLanguage: language,
@@ -68,7 +75,8 @@ class MyApp extends StatelessWidget {
           ),
           BlocProvider(
             create: (context) => SettingCubit(),
-          ), BlocProvider(
+          ),
+          BlocProvider(
             create: (context) => SellersCubit(),
           ),
         ],
@@ -175,7 +183,7 @@ class _RestartWidgetState extends State<RestartWidget> {
                 Locale('en', ''), // English
               ],
               debugShowCheckedModeBanner: false,
-              title: "skycash",
+              title: "Amwal Pay",
               home: Splash(isLogin),
               routes: routes)),
     );

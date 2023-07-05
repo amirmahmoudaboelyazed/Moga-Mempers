@@ -29,8 +29,7 @@ class _AgentsCredits extends State<AgentsCredits> {
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 0),
             child: AppBarCustom(Translations.of(context)!.agentsCredits, () {
-              Navigator.push(
-                  context, MaterialPageRoute(builder: (context) => SellersServicesCategory()));
+              Navigator.pop(context);
             }),
           ),
           Expanded(

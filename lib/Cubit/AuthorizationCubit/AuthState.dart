@@ -1,3 +1,4 @@
+
 part of 'AuthCubit.dart';
 
 @immutable
@@ -5,8 +6,8 @@ abstract class AuthState {
   const AuthState();
 }
 
-class InitialAuthState extends AuthState {}
-
+class InitialAuthState extends AuthState {
+}
 class AddressLoadState extends AuthState {}
 
 class AddressSuccessState extends AuthState {

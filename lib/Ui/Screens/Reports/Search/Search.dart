@@ -27,8 +27,7 @@ class _Search extends State<Search> {
         Container(
           margin: EdgeInsets.fromLTRB(0, marginTop, 0, 0),
           child: AppBarCustom(Translations.of(context)!.search, () {
-            Navigator.push(context,
-                MaterialPageRoute(builder: (context) => ReportsCategory()));
+            Navigator.pop(context);
           }),
         ),
         Expanded(

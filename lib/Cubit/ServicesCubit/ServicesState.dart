@@ -7,12 +7,13 @@ abstract class ServicesState {
 }
 
 class InitialServicesState extends ServicesState {}
-class LoadState extends ServicesState {
-}
+
 class ErrorState extends ServicesState {
   final String message;
 
   const ErrorState(this.message);
+}
+class LoadState extends ServicesState {
 }
 
 
@@ -40,9 +41,9 @@ class ContactsSuccessState extends ServicesState {
   const ContactsSuccessState(this.contacts);
 }
 
+
 class FavSuccessState extends ServicesState {
   final Service? service;
 
   const FavSuccessState(this.service);
 }
-

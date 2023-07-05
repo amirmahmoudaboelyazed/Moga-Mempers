@@ -49,10 +49,7 @@ class _DailyCredit extends State<DailyCredit> {
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 0),
             child:
             AppBarCustom(Translations.of(context)!.dailyCredit, () {
-              Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => ReportsCategory()));
+              Navigator.pop(context);
             }),
           ),
           Expanded(

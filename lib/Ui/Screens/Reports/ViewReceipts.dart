@@ -29,8 +29,7 @@ class _ViewReceipts extends State<ViewReceipts> {
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 0),
             child: AppBarCustom(Translations.of(context)!.showReceipts, () {
-              Navigator.push(
-                  context, MaterialPageRoute(builder: (context) => ReportsCategory()));
+              Navigator.pop(context);
             }),
           ),
           Expanded(

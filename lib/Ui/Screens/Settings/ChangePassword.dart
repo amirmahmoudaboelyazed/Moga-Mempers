@@ -38,10 +38,7 @@ class _ChangePassword extends State<ChangePassword> {
             child: AppBarCustom(
               Translations.of(context)!.changePass,
               () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => SellersServicesCategory()));
+                Navigator.pop(context);
               },
             ),
           ),

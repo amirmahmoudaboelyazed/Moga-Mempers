@@ -26,7 +26,7 @@ class _BillsReportsResult extends State<BillsReportsResult> {
     double marginTop = mediaQuery.padding.top;
     double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
-      backgroundColor: GeneralColor.white,
+      backgroundColor: GeneralColor.wGrey,
       body: Column(
         children: [
           Container(
@@ -34,8 +34,7 @@ class _BillsReportsResult extends State<BillsReportsResult> {
             child: AppBarCustom(
               Translations.of(context)!.billsReports,
               () {
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => BillsReports()));
+                Navigator.pop(context);
               },
             ),
           ),

@@ -11,7 +11,16 @@ import 'package:skycash/Utils/Colors/GeneralColor.dart';
 import 'package:skycash/Utils/FontSizeFile.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
 
+import '../../../../Model/Response/HomeResponse/credit_response.dart';
+import '../../../../Repositry/SellersRepositry.dart';
+import '../../../Utils/UtilsFunctions.dart';
+
 class CreditMovementsReport extends StatefulWidget {
+  final String userCode;
+
+  const CreditMovementsReport({Key? key, required this.userCode})
+      : super(key: key);
+
   @override
   _CreditMovementsReport createState() => _CreditMovementsReport();
 }
@@ -19,10 +28,28 @@ class CreditMovementsReport extends StatefulWidget {
 class _CreditMovementsReport extends State<CreditMovementsReport> {
   String fromDate = "";
   String toDate = "";
+  CreditResponse? creditResponse;
+  String dropDownTypeId = '';
+  String dropDownPayType = '';
+
+  getCredit() {
+    getCreditApi().then((value) {
+      setState(() {
+        creditResponse = value;
+        dropDownPayType=creditResponse!.data[0].key;
+        dropDownTypeId=creditResponse!.data[0].value;
+        print(creditResponse);
+      });
+    }).catchError((onError) {
+      getCredit();
+      print(onError);
+    });
+  }
 
   @override
   void initState() {
     super.initState();
+    getCredit();
     DateTime now = DateTime.now();
     String month = now.month.toString();
     if (month.length == 1) {
@@ -38,6 +65,7 @@ class _CreditMovementsReport extends State<CreditMovementsReport> {
 
   @override
   Widget build(BuildContext context) {
+    Size size = MediaQuery.of(context).size;
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     double screenWidth = MediaQuery.of(context).size.width;
@@ -49,9 +77,8 @@ class _CreditMovementsReport extends State<CreditMovementsReport> {
               margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
               child: AppBarCustom(
                 Translations.of(context)!.transactionsReports,
-                () {
-                  Navigator.push(
-                      context, MaterialPageRoute(builder: (context) => Home()));
+                    () {
+                  Navigator.pop(context);
                 },
               ),
             ),
@@ -63,118 +90,187 @@ class _CreditMovementsReport extends State<CreditMovementsReport> {
                     border: Border.all(width: 2, color: GeneralColor.appColor),
                     borderRadius: BorderRadius.circular(15.0),
                   ),
-                    child: Container(
-                      padding: const EdgeInsets.all(15),
-                      child: Column(
-                        children: [
-                          Container(
-                            margin: const EdgeInsets.fromLTRB(5, 10, 5, 0),
-                            width: screenWidth,
-                            child: Text(
-                              Translations.of(context)!.from,
-                              style: TextStyle(
-                                color: GeneralColor.black,
-                                fontSize: FontSizeFile.s_size,
-                                fontWeight: FontWeight.bold,
+                  child: Container(
+                    padding: const EdgeInsets.all(15),
+                    child: Column(
+                      children: [
+                        Container(
+                          margin: const EdgeInsets.fromLTRB(5, 10, 5, 0),
+                          width: screenWidth,
+                          child: Text(
+                            Translations.of(context)!.from,
+                            style: TextStyle(
+                              color: GeneralColor.black,
+                              fontSize: FontSizeFile.s_size,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.fromLTRB(0, 2, 0, 20),
+                          width: screenWidth,
+                          decoration: BoxDecoration(
+                            color: GeneralColor.white,
+                            borderRadius: BorderRadius.circular(10.0),
+                            shape: BoxShape.rectangle,
+                            border: Border.all(
+                                width: 2, color: GeneralColor.secondColor),
+                          ),
+                          padding: const EdgeInsets.all(10),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                fromDate,
+                                style: TextStyle(
+                                  color: GeneralColor.black,
+                                  fontSize: FontSizeFile.s_size,
+                                ),
+                              ),
+                              InkWell(
+                                child: Image.asset(
+                                  'assets/images/calendar.png',
+                                  width: 20,
+                                  height: 20,
+                                ),
+                                onTap: () {
+                                  _selectedDateFrom(context);
+                                },
+                              )
+                            ],
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.fromLTRB(5, 0, 5, 0),
+                          width: screenWidth,
+                          child: Text(
+                            Translations.of(context)!.to,
+                            style: TextStyle(
+                              color: GeneralColor.black,
+                              fontSize: FontSizeFile.s_size,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.fromLTRB(0, 2, 0, 20),
+                          width: screenWidth,
+                          decoration: BoxDecoration(
+                            color: GeneralColor.white,
+                            borderRadius: BorderRadius.circular(10.0),
+                            shape: BoxShape.rectangle,
+                            border: Border.all(
+                                width: 2, color: GeneralColor.secondColor),
+                          ),
+                          padding: const EdgeInsets.all(10),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                toDate,
+                                style: TextStyle(
+                                  color: GeneralColor.black,
+                                  fontSize: FontSizeFile.s_size,
+                                ),
+                              ),
+                              InkWell(
+                                child: Image.asset(
+                                  'assets/images/calendar.png',
+                                  width: 20,
+                                  height: 20,
+                                ),
+                                onTap: () {
+                                  _selectedDateTo(context);
+                                },
+                              )
+                            ],
+                          ),
+                        ),
+                        Column(
+                          children: [
+                            Container(
+                              width: size.width,
+                              child: Text(
+                                Translations.of(context)!.creditType,
+                                style: TextStyle(
+                                  color: Colors.black,
+                                  fontSize: FontSizeFile.s_size,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              margin: const EdgeInsets.fromLTRB(2, 0, 2, 5),
+                            ),
+                            Container(
+                              height: 50,
+                              decoration: BoxDecoration(
+                                color: GeneralColor.white,
+                                borderRadius: BorderRadius.circular(10.0),
+                                shape: BoxShape.rectangle,
+                                border: Border.all(
+                                    width: 2, color: GeneralColor.secondColor),
+                              ),
+                              child: Center(
+                                child: creditResponse == null
+                                    ? const CircularProgressIndicator()
+                                    : Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: 10, right: 10),
+                                  child: DropdownButton(
+                                      underline: const SizedBox(),
+                                      hint: Center(
+                                        child: Text(
+                                          dropDownPayType,
+                                          style: TextStyle(
+                                              color: GeneralColor.black,
+                                              fontSize:
+                                              FontSizeFile.xs_size,
+                                              fontWeight:
+                                              FontWeight.bold),
+                                        ),
+                                      ),
+                                      isExpanded: true,
+                                      items: creditResponse!.data
+                                          .map((data) {
+                                        return DropdownMenuItem(
+                                          onTap: () {
+                                            setState(() {
+                                              dropDownPayType = data.key;
+                                            });
+                                          },
+                                          child: Center(
+                                              child: Text(
+                                                data.key,
+                                              )),
+                                          value: data.value,
+                                        );
+                                      }).toList(),
+                                      onChanged: (value) {
+                                        setState(() {
+                                          dropDownTypeId =
+                                              value.toString();
+                                        });
+                                      }),
+                                ),
                               ),
                             ),
+                          ],
+                        ),
+
+                        Container(
+                          margin: const EdgeInsets.fromLTRB(0, 20, 0, 10),
+                          child: RoundedButton(
+                            Translations.of(context)!.showReports,
+                                () {
+                              _getReports();
+                            },
+                            GeneralColor.appColor,
+                            GeneralColor.white,
                           ),
-                          Container(
-                            margin: const EdgeInsets.fromLTRB(0, 2, 0, 20),
-                            width: screenWidth,
-                            decoration: BoxDecoration(
-                              color: GeneralColor.white,
-                              borderRadius: BorderRadius.circular(10.0),
-                              shape: BoxShape.rectangle,
-                              border: Border.all(
-                                  width: 2, color: GeneralColor.secondColor),
-                            ),
-                            padding: const EdgeInsets.all(10),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  fromDate,
-                                  style: TextStyle(
-                                    color: GeneralColor.black,
-                                    fontSize: FontSizeFile.s_size,
-                                  ),
-                                ),
-                                InkWell(
-                                  child: Image.asset(
-                                    'assets/images/calendar.png',
-                                    width: 20,
-                                    height: 20,
-                                  ),
-                                  onTap: () {
-                                    _selectedDateFrom(context);
-                                  },
-                                )
-                              ],
-                            ),
-                          ),
-                          Container(
-                            margin: const EdgeInsets.fromLTRB(5, 0, 5, 0),
-                            width: screenWidth,
-                            child: Text(
-                              Translations.of(context)!.to,
-                              style: TextStyle(
-                                color: GeneralColor.black,
-                                fontSize: FontSizeFile.s_size,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                          Container(
-                            margin: const EdgeInsets.fromLTRB(0, 2, 0, 20),
-                            width: screenWidth,
-                            decoration: BoxDecoration(
-                              color: GeneralColor.white,
-                              borderRadius: BorderRadius.circular(10.0),
-                              shape: BoxShape.rectangle,
-                              border: Border.all(
-                                  width: 2, color: GeneralColor.secondColor),
-                            ),
-                            padding: const EdgeInsets.all(10),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  toDate,
-                                  style: TextStyle(
-                                    color: GeneralColor.black,
-                                    fontSize: FontSizeFile.s_size,
-                                  ),
-                                ),
-                                InkWell(
-                                  child: Image.asset(
-                                    'assets/images/calendar.png',
-                                    width: 20,
-                                    height: 20,
-                                  ),
-                                  onTap: () {
-                                    _selectedDateTo(context);
-                                  },
-                                )
-                              ],
-                            ),
-                          ),
-                          Container(
-                            margin: const EdgeInsets.fromLTRB(0, 20, 0, 10),
-                            child: RoundedButton(
-                              Translations.of(context)!.showReports,
-                              () {
-                                _getReports();
-                              },
-                              GeneralColor.appColor,
-                              GeneralColor.white,
-                            ),
-                          )
-                        ],
-                      ),
+                        )
+                      ],
                     ),
                   ),
-
+                ),
               ),
             ),
           ],
@@ -212,7 +308,7 @@ class _CreditMovementsReport extends State<CreditMovementsReport> {
           if (day.length == 1) {
             day = "0" + day;
           }
-          fromDate =pickedDate.year.toString()+ "-"+month + "-" + day ;
+          fromDate = pickedDate.year.toString() + "-" + month + "-" + day;
         });
       }
       //do whatever you want
@@ -250,7 +346,7 @@ class _CreditMovementsReport extends State<CreditMovementsReport> {
           if (day.length == 1) {
             day = "0" + day;
           }
-          toDate =  pickedDate.year.toString()+"-"+month + "-" + day ;
+          toDate = pickedDate.year.toString() + "-" + month + "-" + day;
         });
       }
       //do whatever you want
@@ -258,10 +354,21 @@ class _CreditMovementsReport extends State<CreditMovementsReport> {
   }
 
   _getReports() {
-    CreditMovementsReportBody body =
-        CreditMovementsReportBody(dateFrom: fromDate, dateTo: toDate);
-    Progress.show(context);
-    BlocProvider.of<ReportsCubit>(context)
-        .getCreditMovementReports(context, "V1", body);
+    if (dropDownTypeId.isEmpty) {
+      UtilsFunctions.createToast("أختر نوع الرصيد");
+    } else {
+      CreditMovementsReportBody body = CreditMovementsReportBody(
+          dateFrom: fromDate,
+          dateTo: toDate,
+          userCode: widget.userCode.isEmpty ? "0" : widget.userCode,
+          creditType: dropDownTypeId);
+      Progress.show(context);
+      BlocProvider.of<ReportsCubit>(context).getCreditMovementReports(
+        context,
+        "V1",
+        body,
+
+      );
+    }
   }
 }

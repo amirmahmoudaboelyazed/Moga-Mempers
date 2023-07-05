@@ -24,18 +24,25 @@ class MessageLookup extends MessageLookupByLibrary {
         "userName": MessageLookupByLibrary.simpleMessage("User name"),
         "password": MessageLookupByLibrary.simpleMessage("Password"),
         "saveData": MessageLookupByLibrary.simpleMessage("Save data"),
+        "contactInformation": MessageLookupByLibrary.simpleMessage("Contact information"),
         "help": MessageLookupByLibrary.simpleMessage(
             "For help and balance request"),
         "createAcc": MessageLookupByLibrary.simpleMessage("Create new acount"),
         "forgetPass": MessageLookupByLibrary.simpleMessage("Forget password ?"),
-        "showAndroidID":
+    "creditType": MessageLookupByLibrary.simpleMessage("Credit type"),
+    "orderNumber2": MessageLookupByLibrary.simpleMessage("order Number"),
+    "followDeposits":
+    MessageLookupByLibrary.simpleMessage("Follow up on deposits"),
+    "viewDeposits": MessageLookupByLibrary.simpleMessage("View deposits"),
+    "showImage": MessageLookupByLibrary.simpleMessage("Show image"),
+    "showAndroidID":
             MessageLookupByLibrary.simpleMessage("Show android ID"),
         "fillAllData": MessageLookupByLibrary.simpleMessage("Fill all data"),
         "mustUpdateApp": MessageLookupByLibrary.simpleMessage(
             "You Must Update Application Now"),
         "userNotFound": MessageLookupByLibrary.simpleMessage("user not found"),
         "userBlocked": MessageLookupByLibrary.simpleMessage("User is blocked"),
-        "centerNumber": MessageLookupByLibrary.simpleMessage("Center number"),
+        "centerNumber": MessageLookupByLibrary.simpleMessage("Account Number"),
         "fillData": MessageLookupByLibrary.simpleMessage("Fill data"),
         "Center name": MessageLookupByLibrary.simpleMessage("Center name"),
         "enterCode": MessageLookupByLibrary.simpleMessage("Enter Code"),
@@ -48,10 +55,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "requestBalance":
             MessageLookupByLibrary.simpleMessage("Request balance"),
         "reports": MessageLookupByLibrary.simpleMessage("Reports"),
+        "time": MessageLookupByLibrary.simpleMessage("Time"),
         "search": MessageLookupByLibrary.simpleMessage("Search"),
         "processes": MessageLookupByLibrary.simpleMessage("Processes"),
         "showReceipts": MessageLookupByLibrary.simpleMessage("Show receipts"),
-        "showTickets": MessageLookupByLibrary.simpleMessage("Show tickets"),
+        "showTickets": MessageLookupByLibrary.simpleMessage("Follow complaint"),
         "dailyCredit": MessageLookupByLibrary.simpleMessage("Daily credit"),
         "returnedReports":
             MessageLookupByLibrary.simpleMessage("Returned reports"),
@@ -62,7 +70,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "createNewAcc": MessageLookupByLibrary.simpleMessage("Create new acc"),
         "agentsCredits": MessageLookupByLibrary.simpleMessage("Agents credits"),
         "uploadReceipt": MessageLookupByLibrary.simpleMessage("Upload receipt"),
-        "addTicket": MessageLookupByLibrary.simpleMessage("Add Ticket"),
+        "addTicket": MessageLookupByLibrary.simpleMessage("Send a complaint"),
         "sendMyPlace": MessageLookupByLibrary.simpleMessage("Send my place"),
         "airCharge": MessageLookupByLibrary.simpleMessage("Air charge"),
         "chargeCards": MessageLookupByLibrary.simpleMessage("Charge cards"),
@@ -109,13 +117,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "airChargeEtisalat":
             MessageLookupByLibrary.simpleMessage("airChargeEtisalat"),
         "airChargeWe": MessageLookupByLibrary.simpleMessage("airChargeWe"),
-        "enquiry": MessageLookupByLibrary.simpleMessage("Enquiry"),
+        "enquiry": MessageLookupByLibrary.simpleMessage("Show details"),
         "amount": MessageLookupByLibrary.simpleMessage("Amount"),
         "oldPass": MessageLookupByLibrary.simpleMessage("Old password"),
         "newPass": MessageLookupByLibrary.simpleMessage("New password"),
         "confirmNewPass":
             MessageLookupByLibrary.simpleMessage("Confirm new password"),
         "save": MessageLookupByLibrary.simpleMessage("Save"),
+        "updateServices": MessageLookupByLibrary.simpleMessage("Update Services"),
         "pay": MessageLookupByLibrary.simpleMessage("Pay"),
         "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
         "english": MessageLookupByLibrary.simpleMessage("English"),
@@ -132,7 +141,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "registerFirst": MessageLookupByLibrary.simpleMessage("Register first"),
         "from": MessageLookupByLibrary.simpleMessage("From period"),
         "to": MessageLookupByLibrary.simpleMessage("To period"),
-        "showReports": MessageLookupByLibrary.simpleMessage("عرض التقارير"),
+        "showReports": MessageLookupByLibrary.simpleMessage("Show Reports"),
         "enterReportNum":
             MessageLookupByLibrary.simpleMessage("Enter report number"),
         "commissionForPeriod":
@@ -223,7 +232,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "happyReceiveOpinionsSuggestions": MessageLookupByLibrary.simpleMessage(
             "We are happy to receive opinions and suggestions"),
         "writeComment":
-            MessageLookupByLibrary.simpleMessage("Write comment .."),
+            MessageLookupByLibrary.simpleMessage("Write comment "),
         "updateReservation":
             MessageLookupByLibrary.simpleMessage("Change reservation"),
         "currentReservation":
@@ -249,55 +258,76 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Error in update services"),
         "updateSuccess":
             MessageLookupByLibrary.simpleMessage("Update finish successfully"),
-        "successProcess":
-            MessageLookupByLibrary.simpleMessage("Successful process"),
-        "operTime": MessageLookupByLibrary.simpleMessage("Operation time"),
-        "operDate": MessageLookupByLibrary.simpleMessage("Operation date"),
-        "serviceCode": MessageLookupByLibrary.simpleMessage("Service code"),
-        "accNumber": MessageLookupByLibrary.simpleMessage("Account number"),
-        "operNumber": MessageLookupByLibrary.simpleMessage("Operation number"),
-        "refNumber": MessageLookupByLibrary.simpleMessage("Ref number"),
-        "acceptedNumber":
-            MessageLookupByLibrary.simpleMessage("Accepted number"),
-        "transactionsReports":
-            MessageLookupByLibrary.simpleMessage("Transactions reports"),
-        "billsReports": MessageLookupByLibrary.simpleMessage("Bills reports"),
-        "choosePrinter": MessageLookupByLibrary.simpleMessage("Choose printer"),
-        "bluetoothPrinter":
-            MessageLookupByLibrary.simpleMessage("Bluetooth printer"),
-        "mobiwirePrinter":
-            MessageLookupByLibrary.simpleMessage("Mobiwire printer"),
-        "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
-        "printerSettings":
-            MessageLookupByLibrary.simpleMessage("Printer settings"),
-        "sellersServices":
-            MessageLookupByLibrary.simpleMessage("Sellers services"),
-        "pendingBills": MessageLookupByLibrary.simpleMessage("Pending bills"),
-        "email": MessageLookupByLibrary.simpleMessage("Email"),
-        "userCode": MessageLookupByLibrary.simpleMessage("User code"),
-        "serviceCredit":
-            MessageLookupByLibrary.simpleMessage("Services credit"),
-        "cashCredit": MessageLookupByLibrary.simpleMessage("Cash credit"),
-        "update": MessageLookupByLibrary.simpleMessage("Update"),
-        "share": MessageLookupByLibrary.simpleMessage("Share"),
-        "payNewService":
-            MessageLookupByLibrary.simpleMessage("Pay new service"),
-        "updateApp": MessageLookupByLibrary.simpleMessage("Update application"),
-        "pending": MessageLookupByLibrary.simpleMessage("Pending"),
-        "discountedCredit":
-            MessageLookupByLibrary.simpleMessage("Discounted credit"),
-        "processesNumber":
-            MessageLookupByLibrary.simpleMessage("Processes number"),
-        "detailedReport":
-            MessageLookupByLibrary.simpleMessage("Detailed report"),
-        "nationalID": MessageLookupByLibrary.simpleMessage("National id"),
-        "shopName": MessageLookupByLibrary.simpleMessage("Shop name"),
-        "firstName": MessageLookupByLibrary.simpleMessage("First name"),
-        "lastName": MessageLookupByLibrary.simpleMessage("Last name"),
-        "editPhotos": MessageLookupByLibrary.simpleMessage("Add"),
-        "selectFiles": MessageLookupByLibrary.simpleMessage("Select photos"),
-        "gov": MessageLookupByLibrary.simpleMessage("Governorate"),
-        "city": MessageLookupByLibrary.simpleMessage("City"),
-        "village": MessageLookupByLibrary.simpleMessage("Village"),
-      };
+    "successProcess": MessageLookupByLibrary.simpleMessage("Successful process"),
+
+    "operTime": MessageLookupByLibrary.simpleMessage("Operation time"),
+    "operDate": MessageLookupByLibrary.simpleMessage("Operation date"),
+    "serviceCode": MessageLookupByLibrary.simpleMessage("Service code"),
+    "accNumber": MessageLookupByLibrary.simpleMessage("Account number"),
+    "operNumber": MessageLookupByLibrary.simpleMessage("Operation number"),
+    "refNumber": MessageLookupByLibrary.simpleMessage("Ref number"),
+    "acceptedNumber": MessageLookupByLibrary.simpleMessage("Accepted number"),
+    "transactionsReports": MessageLookupByLibrary.simpleMessage("Transactions reports"),
+    "billsReports": MessageLookupByLibrary.simpleMessage("Bills reports"),
+    "choosePrinter": MessageLookupByLibrary.simpleMessage("Choose printer"),
+    "bluetoothPrinter":
+    MessageLookupByLibrary.simpleMessage("Bluetooth printer"),
+    "mobiwirePrinter":
+    MessageLookupByLibrary.simpleMessage("Machine printer"),
+    "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
+    "printerSettings": MessageLookupByLibrary.simpleMessage("Printer settings"),
+    "sellersServices": MessageLookupByLibrary.simpleMessage("Sellers services"),
+    "pendingBills": MessageLookupByLibrary.simpleMessage("Pending bills"),
+    "email": MessageLookupByLibrary.simpleMessage("Email"),
+    "userCode": MessageLookupByLibrary.simpleMessage("User code"),
+    "serviceCredit": MessageLookupByLibrary.simpleMessage("Services credit"),
+    "cashCredit": MessageLookupByLibrary.simpleMessage("Cash credit"),
+    "update": MessageLookupByLibrary.simpleMessage("Update"),
+
+
+    "pending": MessageLookupByLibrary.simpleMessage("Pending"),
+    "discountedCredit":
+    MessageLookupByLibrary.simpleMessage("Discounted credit"),
+    "processesNumber":
+    MessageLookupByLibrary.simpleMessage("Processes number"),
+    "detailedReport":
+    MessageLookupByLibrary.simpleMessage("Detailed report"),
+    "nationalID": MessageLookupByLibrary.simpleMessage("National id"),
+    "shopName": MessageLookupByLibrary.simpleMessage("Shop name"),
+    "firstName": MessageLookupByLibrary.simpleMessage("First name"),
+    "lastName": MessageLookupByLibrary.simpleMessage("Last name"),
+    "editPhotos": MessageLookupByLibrary.simpleMessage("Add"),
+    "selectFiles": MessageLookupByLibrary.simpleMessage("Select photos"),
+    "gov": MessageLookupByLibrary.simpleMessage("Governorate"),
+    "city": MessageLookupByLibrary.simpleMessage("City"),
+    "comments": MessageLookupByLibrary.simpleMessage("Comments"),
+    "village": MessageLookupByLibrary.simpleMessage("Village"),
+    "share": MessageLookupByLibrary.simpleMessage("Share"),
+    "uploadIDPhoto": MessageLookupByLibrary.simpleMessage("Please attach a photo of the ID"),
+    "ticketType": MessageLookupByLibrary.simpleMessage("Ticket Type"),
+    "merchantCode": MessageLookupByLibrary.simpleMessage("Merchant Code"),
+    "listOfMerchants": MessageLookupByLibrary.simpleMessage("Merchants Info"),
+    "merchantBalances": MessageLookupByLibrary.simpleMessage("Merchants Balances"),
+    "followMerchantBalances": MessageLookupByLibrary.simpleMessage("Follow merchant balances"),
+    "currentBalance": MessageLookupByLibrary.simpleMessage("Current Balance"),
+    "merchantName": MessageLookupByLibrary.simpleMessage("Merchant name"),
+    "creditCash": MessageLookupByLibrary.simpleMessage("Cash"),
+    "machineSerial": MessageLookupByLibrary.simpleMessage("Machine Serial"),
+    "accountDateOpen":
+    MessageLookupByLibrary.simpleMessage("Account opening date"),
+    "slideType": MessageLookupByLibrary.simpleMessage("Slide Type"),
+    "effective": MessageLookupByLibrary.simpleMessage("Effective"),
+    "stopped": MessageLookupByLibrary.simpleMessage("Stopped"),
+    "merchantInfo": MessageLookupByLibrary.simpleMessage("Merchant Info"),
+    "slideNumber": MessageLookupByLibrary.simpleMessage("Slide Number"),
+    "merchantStatus":
+    MessageLookupByLibrary.simpleMessage("Merchant Status"),
+    "merchantType": MessageLookupByLibrary.simpleMessage("Merchant Type"),
+    "machineType": MessageLookupByLibrary.simpleMessage("Machine Type"),
+    "followMachines": MessageLookupByLibrary.simpleMessage("Follow Machines"),
+    "RequestedCredit": MessageLookupByLibrary.simpleMessage("Requested Credit"),
+    "requestedCredit": MessageLookupByLibrary.simpleMessage("Requested Credit"),
+    "transferCreditToReseller": MessageLookupByLibrary.simpleMessage("Transfer Credit To Reseller"),
+    "collectCreditFromReseller": MessageLookupByLibrary.simpleMessage("Collect Credit From Reseller"),
+  };
 }

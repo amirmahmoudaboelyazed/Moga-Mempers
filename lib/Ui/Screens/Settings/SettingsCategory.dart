@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:skycash/Ui/Screens/Authoriation/Login.dart';
 import 'package:skycash/Ui/Screens/Home/Home.dart';
 import 'package:skycash/Ui/Screens/Settings/ChangeLanguage.dart';
 import 'package:skycash/Ui/Screens/Settings/ChangePassword.dart';
@@ -30,15 +31,14 @@ class _SettingsCategory extends State<SettingsCategory> {
             child: AppBarCustom(
               Translations.of(context)!.settings,
               () {
-                Navigator.push(
-                    context, MaterialPageRoute(builder: (context) => Home()));
+                Navigator.pop(context);
+
               },
             ),
           ),
           Expanded(
             child: SingleChildScrollView(
-              child: Column(
-                  children: [
+              child: Column(children: [
                 InkWell(
                   child: Card(
                     shape: RoundedRectangleBorder(
@@ -58,9 +58,11 @@ class _SettingsCategory extends State<SettingsCategory> {
                       ),
                     ),
                   ),
-                  onTap: (){
-                    Navigator.push(context,
-                        MaterialPageRoute(builder: (context) => ChangePassword()));
+                  onTap: () {
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => ChangePassword()));
                   },
                 ),
                 InkWell(
@@ -109,6 +111,39 @@ class _SettingsCategory extends State<SettingsCategory> {
                     moveToPrinterSettings();
                   },
                 ),
+                // InkWell(
+                //   child: Card(
+                //     shape: RoundedRectangleBorder(
+                //       borderRadius: BorderRadius.circular(15.0),
+                //     ),
+                //     margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                //     child: Container(
+                //       padding: const EdgeInsets.all(15),
+                //       child: Center(
+                //         child: Text(
+                //           Translations.of(context)!.logout,
+                //           style: TextStyle(
+                //               color: GeneralColor.black,
+                //               fontWeight: FontWeight.w700,
+                //               fontSize: FontSizeFile.s_size),
+                //         ),
+                //       ),
+                //     ),
+                //   ),
+                //   onTap: () {
+                //     Common.logout();
+                //     Navigator.pushAndRemoveUntil<dynamic>(
+                //       context,
+                //       MaterialPageRoute<dynamic>(
+                //         builder: (BuildContext context) => Login(),
+                //       ),
+                //           (route) => false,
+                //     );
+                //   },
+                // ),
+                SizedBox(
+                  height: 100,
+                )
               ]),
             ),
           ),
@@ -119,7 +154,7 @@ class _SettingsCategory extends State<SettingsCategory> {
 
   moveToPrinterSettings() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String printer = prefs.getString(Common.PrinterType) ?? "bluetooth";
+    String printer = prefs.getString(Common.PrinterType) ?? "mobiwire";
     Navigator.push(context,
         MaterialPageRoute(builder: (context) => PrinterSettings(printer)));
   }

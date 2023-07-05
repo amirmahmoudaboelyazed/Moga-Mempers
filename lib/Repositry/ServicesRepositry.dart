@@ -41,16 +41,14 @@ Future<ServicesListResponse> getServicesListApi() async {
 Future<http.Response> enquiryServicesApi(
     String version, EnquiryBody enquiryBody) async {
   try {
+    print(enquiryBody.currentServiceProviderId);
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String version=   prefs.getString(Common.Version)??"V1";
-    var url ="api/V$version/Transactions/Inquiry";
+    String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/V1/Transactions/Inquiry";
     var header = await Common.requestHeaderWithToken();
     return http
         .post(
-      Uri(
-          scheme: "https",
-          host: AppUrl.AppDomain,
-          path: url),
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(enquiryBody),
       headers: header,
     )
@@ -61,7 +59,7 @@ Future<http.Response> enquiryServicesApi(
       // print("statusCode" + statusCode.toString());
       // print("res" + response.body.toString());
 
-
+      print(response.body);
       return response;
     });
   } catch (e) {
@@ -72,16 +70,14 @@ Future<http.Response> enquiryServicesApi(
 Future<http.Response> payServicesApi(
     String version, PaymentBody paymentBody) async {
   try {
+    print(paymentBody);
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String version=   prefs.getString(Common.Version)??"V1";
-    var url ="api/V$version/Transactions/Payment";
+    String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/V1/Transactions/Payment";
     var header = await Common.requestHeaderWithToken();
     return http
         .post(
-      Uri(
-          scheme: "https",
-          host: AppUrl.AppDomain,
-          path: url),
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(paymentBody),
       headers: header,
     )
@@ -92,7 +88,34 @@ Future<http.Response> payServicesApi(
       // print("statusCode" + statusCode.toString());
       // print("res" + response.body.toString());
 
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
 
+Future<http.Response> reversalCardEelectricityApi(
+    String PaymentBillInfo) async {
+  try {
+    print(PaymentBillInfo);
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    var url = "api/V1/Transactions/Reversal/CardEelectricity/8";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: jsonEncode(<String, String>{
+        'PaymentBillInfo': PaymentBillInfo,
+      }),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      // print("body" + paymentBody.toJson().toString());
+      //
+      // print("statusCode" + statusCode.toString());
+      // print("res" + response.body.toString());
 
       return response;
     });

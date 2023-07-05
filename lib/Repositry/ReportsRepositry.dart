@@ -2,20 +2,20 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:skycash/Model/Body/ReportsBody/BillsReportsBody.dart';
 import 'package:skycash/Model/Body/ReportsBody/CreditMovementsReportBody.dart';
-import 'package:skycash/Model/Body/ReportsBody/DailyCreditBody.dart';
-import 'package:skycash/Model/Body/ReportsBody/DetailedReportBody.dart';
-
 import 'package:skycash/Model/Body/ReportsBody/PrintBody.dart';
 import 'package:skycash/Utils/AppUrl.dart';
 import 'package:skycash/Utils/Common.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../Model/Body/ReportsBody/DailyCreditBody.dart';
+import '../Model/Body/ReportsBody/DetailedReportBody.dart';
 
 Future<http.Response> getBillsReportsApi(
     String version, BillsReportsBody billsReportsBody) async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version=   prefs.getString(Common.Version)??"V1";
-    var url = "api/V$version/Reports/GetBills";
+    var url = "api/V1/Reports/GetBills";
     var header = await Common.requestHeaderWithToken();
     return http
         .post(
@@ -38,7 +38,8 @@ Future<http.Response> getCreditMovementsReportApi(
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version=   prefs.getString(Common.Version)??"V1";
-    var url = "api/V$version/Reports/GetCreditMovementsReport";
+    print(version);
+    var url = "api/V1/Reports/GetCreditMovementsReport";
 
     var header = await Common.requestHeaderWithToken();
     return http
@@ -61,7 +62,7 @@ Future<http.Response> printApi(
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version=   prefs.getString(Common.Version)??"V1";
-    var url = "api/V$version/Transactions/Print";
+    var url = "api/V1/Transactions/Print";
     var header = await Common.requestHeaderWithToken();
     return http
         .post(
@@ -81,7 +82,7 @@ Future<http.Response> getPendingBillsApi() async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version=   prefs.getString(Common.Version)??"V1";
-    var url = "api/V$version/Transactions/GetPending";
+    var url = "api/V1/Transactions/GetPending";
     var header = await Common.requestHeaderWithToken();
     return http
         .post(
@@ -97,13 +98,12 @@ Future<http.Response> getPendingBillsApi() async {
     throw Exception("Error while fetching data");
   }
 }
-
 Future<http.Response> getDailyCreditApi(
     DailyCreditBody body) async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version=   prefs.getString(Common.Version)??"V1";
-    var url = "api/V$version/Reports/GetDailyTransactions";
+    var url = "api/V1/Reports/GetDailyTransactions";
     var header = await Common.requestHeaderWithToken();
     return http
         .post(
@@ -126,7 +126,7 @@ Future<http.Response> getDetailedReportApi(
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version=   prefs.getString(Common.Version)??"V1";
-    var url = "api/V$version/Reports/GetTotalsByCategory";
+    var url = "api/V1/Reports/GetTotalsByCategory";
     var header = await Common.requestHeaderWithToken();
     return http
         .post(
@@ -137,8 +137,6 @@ Future<http.Response> getDetailedReportApi(
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
 
-      print("statusCode" + response.statusCode.toString());
-      print("res" + response.body.toString());
       return response;
     });
   } catch (e) {
@@ -146,3 +144,68 @@ Future<http.Response> getDetailedReportApi(
   }
 }
 
+////////////// ResellerRequestedCreditReport ///////////
+
+Future<http.Response> getResellerRequestedCreditReportApi(CreditMovementsReportBody body) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version=   prefs.getString(Common.Version)??"V1";
+    var url = "api/V1/Reports/GetResellerRequestedCreditReport";
+
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+Future<http.Response> getResellerRequestedCreditDetailsApi(CreditMovementsReportBody body) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version=   prefs.getString(Common.Version)??"V1";
+    var url = "api/V1/Reports/GetDashbordRequestedCreditMovementsDetialesReport";
+
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+Future<http.Response> getMandoubRequestedCreditReportApi(CreditMovementsReportBody body) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version=   prefs.getString(Common.Version)??"V1";
+    var url = "api/V1/Reports/GetMandoubRequestedCreditReport";
+
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}

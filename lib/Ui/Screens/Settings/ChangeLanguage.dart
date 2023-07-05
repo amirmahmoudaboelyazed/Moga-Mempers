@@ -1,4 +1,3 @@
-import 'package:skycash/Ui/Screens/SellersServices/SellersServicesCategory.dart';
 import 'package:skycash/Ui/Utils/AppBarCustom.dart';
 import 'package:skycash/Ui/Screens/Settings/SettingsCategory.dart';
 import 'package:skycash/Utils/Colors/GeneralColor.dart';
@@ -11,6 +10,8 @@ import 'package:skycash/Ui/Screens/Home/Home.dart';
 import 'package:skycash/Ui/Utils/RoundedButton.dart';
 import 'package:scoped_model/scoped_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../Home/MainHome.dart';
 
 class ChangeLanguage extends StatefulWidget {
   String lang;
@@ -52,8 +53,7 @@ class _ChangeLanguage extends State<ChangeLanguage> {
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(Translations.of(context)!.changeLang, () {
-              Navigator.push(context,
-                  MaterialPageRoute(builder: (context) => SellersServicesCategory()));
+              Navigator.pop(context);
             }),
           ),
           Expanded(
@@ -62,9 +62,9 @@ class _ChangeLanguage extends State<ChangeLanguage> {
                   builder: (context, child, model) {
                 return Container(
                   margin: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-                    decoration: BoxDecoration(
-                      border: Border.all(width: 2, color: GeneralColor.appColor),
-                      borderRadius: BorderRadius.circular(15.0),
+                  child: Card(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10.0),
                     ),
                     child: Container(
                       padding: const EdgeInsets.all(15),
@@ -126,7 +126,14 @@ class _ChangeLanguage extends State<ChangeLanguage> {
                                 print("lang" + lang);
                                 changeLanguage(lang);
                                 model.changeDirection(lang);
-                                RestartWidget.restartApp(context);
+                               // RestartWidget.restartApp(context);
+                                Navigator.pushAndRemoveUntil<dynamic>(
+                                  context,
+                                  MaterialPageRoute<dynamic>(
+                                    builder: (BuildContext context) => MainHome(),
+                                  ),
+                                      (route) => false,
+                                );
                               },
                               GeneralColor.appColor,
                               GeneralColor.white,
@@ -136,7 +143,7 @@ class _ChangeLanguage extends State<ChangeLanguage> {
                         ],
                       ),
                     ),
-
+                  ),
                 );
               }),
             ),

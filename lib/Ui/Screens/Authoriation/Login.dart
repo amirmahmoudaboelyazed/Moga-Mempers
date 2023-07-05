@@ -1,10 +1,10 @@
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skycash/Cubit/AuthorizationCubit/AuthCubit.dart';
 import 'package:skycash/Model/Body/AuthorizationBody/LoginBody.dart';
 import 'package:skycash/Model/Response/HomeResponse/AppInfoResponse.dart';
-import 'package:skycash/Ui/Screens/Authoriation/CreateNewAccount.dart';
-
+import 'dart:io';
 import 'package:skycash/Ui/Utils/Progress.dart';
 import 'package:skycash/Ui/Utils/RoundedButton.dart';
 import 'package:skycash/Ui/Utils/RoundedInputField.dart';
@@ -13,10 +13,15 @@ import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
 import 'package:skycash/Utils/Colors/GeneralColor.dart';
 import 'package:skycash/Utils/FontSizeFile.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:platform_device_id/platform_device_id.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skycash/Cubit/HomeCubit/HomeCubit.dart';
+
+import '../../../Utils/Common.dart';
+import 'CreateNewAccount.dart';
 
 class Login extends StatefulWidget {
   @override
@@ -30,6 +35,14 @@ class _Login extends State<Login> {
   late bool saveDate = false;
   late String loginName;
   late String loginPass;
+  String deviceID = "";
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    getUserPassword();
+    _getId();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +52,7 @@ class _Login extends State<Login> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Container(
-        color: GeneralColor.white,
+        color: GeneralColor.wGrey,
         width: screenWidth,
         height: screenHeight,
         child: Center(
@@ -48,99 +61,107 @@ class _Login extends State<Login> {
               children: [
                 Container(
                   margin: const EdgeInsets.fromLTRB(20, 20, 20, 20),
-                  decoration: BoxDecoration(
-                    border: Border.all(width: 2, color: GeneralColor.appColor),
-                    borderRadius: BorderRadius.circular(15.0),
-                  ),
-                  child: Container(
-                    padding: const EdgeInsets.fromLTRB(5, 0, 5, 25),
-                    child: Column(
-                      children: [
-                        Container(
-                          margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
-                          child: Center(
+                  child: Card(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15.0),
+                    ),
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(5, 0, 5, 25),
+                      child: Column(
+                        children: [
+                          Center(
                             child: Image.asset(
                               "assets/images/app_logo.png",
                               height: 150,
                               width: 250,
                             ),
                           ),
-                        ),
-                        Container(
-                          margin: const EdgeInsets.fromLTRB(10, 20, 10, 15),
-                          child: RoundedInputField(
-                            icon: Icons.person,
-                            hintText: Translations.of(context)!.userName,
-                            onChanged: (value) {},
-                            controller: nameTextEditingController,
+                          Container(
+                            margin: const EdgeInsets.fromLTRB(10, 0, 10, 15),
+                            child: RoundedInputField(
+                              icon: Icons.person,
+                              hintText: Translations.of(context)!.userName,
+                              onChanged: (value) {},
+                              controller: nameTextEditingController,
+                            ),
                           ),
-                        ),
-                        Container(
-                          margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                          child: RoundedPasswordField(
-                            onChanged: (value) {},
-                            controller: passTextEditingController,
+                          Container(
+                            margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                            child: RoundedPasswordField(
+                              onChanged: (value) {},
+                              controller: passTextEditingController,
+                            ),
                           ),
-                        ),
-                        Container(
-                          margin: const EdgeInsets.fromLTRB(0, 0, 0, 20),
-                          child: Row(
-                            children: [
-                              MediaQuery.removePadding(
-                                context: context,
-                                removeRight: true,
-                                removeLeft: true,
-                                child: Checkbox(
-                                    checkColor: Colors.white,
-                                    activeColor: GeneralColor.appColor,
-                                    value: saveDate,
-                                    onChanged: (val) {
-                                      setState(() {
-                                        saveDate = val!;
-                                        // saveRememberPass(val);
-                                      });
-                                    }),
+                          Container(
+                            margin: const EdgeInsets.fromLTRB(0, 0, 0, 20),
+                            child: Row(
+                              children: [
+                                MediaQuery.removePadding(
+                                  context: context,
+                                  removeRight: true,
+                                  removeLeft: true,
+                                  child: Checkbox(
+                                      checkColor: Colors.white,
+                                      activeColor: GeneralColor.appColor,
+                                      value: saveDate,
+                                      onChanged: (val) {
+                                        setState(() {
+                                          saveDate = val!;
+                                          // saveRememberPass(val);
+                                        });
+                                      }),
+                                ),
+                                Text(
+                                  Translations.of(context)!.saveData,
+                                  style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontSize: FontSizeFile.s_size,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                            child: RoundedButton(
+                                Translations.of(context)!.login, () {
+                              validateFields();
+
+                            },  GeneralColor.appColor, GeneralColor.white),
+                          ),
+                          Center(
+                            child: Text(
+                              Common.version,
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: GeneralColor.greyText,
+                                fontSize: FontSizeFile.m_size,
                               ),
-                              Text(
-                                Translations.of(context)!.saveData,
-                                style: TextStyle(
-                                  color: GeneralColor.black,
-                                  fontSize: FontSizeFile.s_size,
+                            ),
+                          ),
+                          InkWell(
+                              child: Container(
+                                padding: const EdgeInsets.all(10),
+                                child: Text(
+                                  Translations.of(context)!.createAcc,
+                                  style: TextStyle(
+                                      color: GeneralColor.black,
+                                      fontSize: FontSizeFile.xs_size,
+                                      fontWeight: FontWeight.bold),
+                                  textAlign: TextAlign.center,
                                 ),
                               ),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                          child: RoundedButton(Translations.of(context)!.login,
-                              () {
-                            validateFields();
-                          }, GeneralColor.appColor, GeneralColor.white),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                InkWell(
-                  child: Container(
-                    width: screenWidth,
-                    margin: const EdgeInsets.fromLTRB(2, 0, 2, 25),
-                    child: Text(
-                      Translations.of(context)!.createAcc,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontSize: FontSizeFile.s_size,
-                        fontWeight: FontWeight.w700,
+                              onTap: () {
+                                Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) =>
+                                            CreateNewAccount()));
+                              }),
+                        ],
                       ),
                     ),
                   ),
-
-                  onTap: (){
-                    Navigator.push(
-                        context, MaterialPageRoute(builder: (context) => CreateNewAccount()));
-                  },
                 ),
                 BlocProvider(
                   create: (_) => HomeCubit()..getAppInfo(context),
@@ -155,6 +176,36 @@ class _Login extends State<Login> {
                     },
                   ),
                 ),
+                Container(
+                  margin: const EdgeInsets.fromLTRB(0, 0, 0, 10),
+                  child: InkWell(
+                    onTap: () {
+                      setState(() {
+                        _getId();
+                      });
+                    },
+                    child: Center(
+                      child: Text(
+                        Translations.of(context)!.showAndroidID,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: GeneralColor.black,
+                          fontSize: FontSizeFile.m_size,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Center(
+                  child: SelectableText(
+                    deviceID,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: GeneralColor.black,
+                      fontSize: FontSizeFile.m_size,
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -163,14 +214,22 @@ class _Login extends State<Login> {
     );
   }
 
-  validateFields() {
+  validateFields() async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+    String oldMessage = _prefs.getString(Common.OldMessage) ?? '';
     String userName = nameTextEditingController.text;
     String pass = passTextEditingController.text;
     if (userName.isEmpty || pass.isEmpty) {
       UtilsFunctions.createToast(Translations.of(context)!.fillAllData);
     } else {
-      LoginBody loginBody =
-          LoginBody(userName: userName, password: pass, rememberMe: saveDate);
+      LoginBody loginBody = LoginBody(
+          userName: userName,
+          password: pass,
+          rememberMe: saveDate,
+          AppId: deviceID,
+          IsConfirmationProcess: "0",
+          AppType: "1",
+          OldSmsCode: oldMessage);
       Progress.show(context);
       BlocProvider.of<AuthCubit>(context).login(loginBody, context);
     }
@@ -179,88 +238,103 @@ class _Login extends State<Login> {
   Widget technicalSupport(Data data) {
     return Container(
       alignment: Alignment.center,
-      margin: const EdgeInsets.fromLTRB(0, 0, 0, 10),
-      child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            data.whatsNumber != null
-                ? Row(
-                    children: [
-                      InkWell(
-                        child: Image.asset(
-                          'assets/images/whatsapp.png',
-                          width: 40,
-                          height: 40,
-                        ),
-                        onTap: () {
-                          openWhatsapp(data.whatsNumber!);
-                        },
+      margin: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+      child: Column(
+        children: [
+          Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                data.whatsNumber != null
+                    ? Row(
+                  children: [
+                    InkWell(
+                      child: Image.asset(
+                        'assets/images/whatsapp.png',
+                        width: 40,
+                        height: 40,
                       ),
-                      Container(
-                        margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                      onTap: () {
+                        openWhatsapp(data.whatsNumber!);
+                      },
+                    ),
+                    Container(
+                      margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                    ),
+                  ],
+                )
+                    : Container(),
+                data.callNumber != null
+                    ? Row(
+                  children: [
+                    InkWell(
+                      child: Image.asset(
+                        'assets/images/call.png',
+                        width: 40,
+                        height: 40,
                       ),
-                    ],
-                  )
-                : Container(),
-            data.callNumber != null
-                ? Row(
-                    children: [
-                      InkWell(
-                        child: Image.asset(
-                          'assets/images/call.png',
-                          width: 40,
-                          height: 40,
-                        ),
-                        onTap: () {
-                          launch("tel:${data.callNumber!}");
-                        },
+                      onTap: () {
+                        launch("tel:${data.callNumber!}");
+                      },
+                    ),
+                    Container(
+                      margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                    ),
+                  ],
+                )
+                    : Container(),
+                data.telegramPage != null
+                    ? Row(
+                  children: [
+                    InkWell(
+                      child: Image.asset(
+                        'assets/images/telegram.png',
+                        width: 40,
+                        height: 40,
                       ),
-                      Container(
-                        margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                      onTap: () {
+                        openUrl(data.telegramPage!);
+                      },
+                    ),
+                    Container(
+                      margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                    ),
+                  ],
+                )
+                    : Container(),
+                data.facebookPage != null
+                    ? Row(
+                  children: [
+                    InkWell(
+                      child: Image.asset(
+                        'assets/images/facebook.png',
+                        width: 40,
+                        height: 40,
                       ),
-                    ],
-                  )
-                : Container(),
-            data.telegramPage != null
-                ? Row(
-                    children: [
-                      InkWell(
-                        child: Image.asset(
-                          'assets/images/telegram.png',
-                          width: 40,
-                          height: 40,
-                        ),
-                        onTap: () {
-                          openUrl(data.telegramPage!);
-                        },
-                      ),
-                      Container(
-                        margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                      ),
-                    ],
-                  )
-                : Container(),
-            data.facebookPage != null
-                ? Row(
-                    children: [
-                      InkWell(
-                        child: Image.asset(
-                          'assets/images/facebook.png',
-                          width: 40,
-                          height: 40,
-                        ),
-                        onTap: () {
-                          openUrl(data.facebookPage!);
-                        },
-                      ),
-                      Container(
-                        margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                      ),
-                    ],
-                  )
-                : Container(),
-          ]),
+                      onTap: () {
+                        openUrl(data.facebookPage!);
+                      },
+                    ),
+                    Container(
+                      margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                    ),
+                  ],
+                )
+                    : Container(),
+              ]),
+          SizedBox(height: 10,),
+          Text(
+            Translations.of(context)!.contactInformation,
+            style: TextStyle(
+                color: GeneralColor.black,
+                fontSize: FontSizeFile.l_size,
+                fontWeight: FontWeight.bold,
+                fontFamily: "Cairo"
+            ),
+          ),
+
+        ],
+      ),
     );
   }
 
@@ -280,5 +354,36 @@ class _Login extends State<Login> {
     } else {
       throw 'Could not launch $url';
     }
+  }
+  void _getId() async {
+    var deviceInfo = DeviceInfoPlugin();
+    if (Platform.isIOS) {
+      // import 'dart:io'
+      var iosDeviceInfo = await deviceInfo.iosInfo;
+      setState(() {
+        deviceID = iosDeviceInfo.identifierForVendor.toString();
+      });
+    } else if (Platform.isAndroid) {
+      var androidDeviceInfo = await deviceInfo.androidInfo;
+      String? deviceId = await PlatformDeviceId.getDeviceId;
+      setState(() {
+        deviceID = deviceId!;
+        print(deviceId);
+      });
+    }
+  }
+
+  getUserPassword() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    saveDate = prefs.getBool(Common.isSave) ?? false;
+    if (saveDate == true) {
+      nameTextEditingController.text = prefs.getString(Common.LoginName) ?? "";
+      passTextEditingController.text = prefs.getString(Common.Password) ?? "";
+    } else {
+      nameTextEditingController.text = "";
+      //  passTextEditingController.text = "";
+    }
+    setState(() {
+    });
   }
 }

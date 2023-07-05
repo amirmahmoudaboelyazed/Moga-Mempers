@@ -3,6 +3,16 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../Model/Body/SellersBody/CreateNewAgentUnderAgentBody.dart';
+import '../Model/Body/SellersBody/add_deposit_body.dart';
+import '../Model/Body/SellersBody/get_deposits_body.dart';
+import '../Model/Body/SellersBody/transfer_body.dart';
+import '../Model/Body/Tickets/add_ticket.dart';
+import '../Model/Body/Tickets/get_all_tickets.dart';
+import '../Model/Response/HomeResponse/banks_response.dart';
+import '../Model/Response/HomeResponse/credit_response.dart';
+import '../Model/Response/SellersResponse/ResellerAssignMachine.dart';
+import '../Model/Response/SellersResponse/merchant_list_response.dart';
+import '../Model/Response/Tickets/ticket_types.dart';
 import '../Utils/AppUrl.dart';
 import '../Utils/Common.dart';
 
@@ -11,7 +21,122 @@ Future<http.Response> createNewAgentApi(
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version = prefs.getString(Common.Version) ?? "V1";
-    var url = "api/V$version/Agent/CreateNewAgentUnderAgent";
+    var url = "api/V1/Agent/CreateNewAgentUnderAgent";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+
+      return response;
+    });
+  } catch (e) {
+    print("e" + e.toString());
+
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<MerchantListResponse> getMyAgentsApi() async {
+  try {
+    var url = "api/V1/Agent/GetMyAgents";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .get(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+
+      MerchantListResponse merchantListResponse =
+          MerchantListResponse.fromJson(json.decode(response.body));
+      return merchantListResponse;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<BanksResponse> getBanksApi() async {
+  try {
+    var url = "api/V1/Bank/GetAll";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .get(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      print("statusCode" + response.statusCode.toString());
+      print("res" + response.body.toString());
+      // UtilsFunctions.createToast(response.body.toString());
+
+      BanksResponse banksResponse =
+          BanksResponse.fromJson(json.decode(response.body));
+      return banksResponse;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<CreditResponse> getCreditApi() async {
+  try {
+    var url = "api/V1/Credit/GetAll";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .get(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      print("statusCode" + response.statusCode.toString());
+      print("res" + response.body.toString());
+      // UtilsFunctions.createToast(response.body.toString());
+
+      CreditResponse creditResponse =
+          CreditResponse.fromJson(json.decode(response.body));
+      return creditResponse;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> addDepositApi(AddDepositBody body) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/V1/Bank/Deposit/AddNew";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+
+      return response;
+    });
+  } catch (e) {
+    print("e" + e.toString());
+
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> transferCreditApi(TransferBody body) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/V1/RequestedCredit/TransferCreditFromResellerToMandoub";
     var header = await Common.requestHeaderWithToken();
     return http
         .post(
@@ -22,7 +147,6 @@ Future<http.Response> createNewAgentApi(
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
       print("body" + body.toJson().toString());
-      print("body" + header.toString());
 
       print("statusCode" + statusCode.toString());
       print("res" + response.body.toString());
@@ -30,8 +154,202 @@ Future<http.Response> createNewAgentApi(
       return response;
     });
   } catch (e) {
-    print("e" + e.toString());
+    throw Exception("Error while fetching data");
+  }
+}
 
+Future<http.Response> getUserByCodeApi(String id) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/V1/Credit/GetUserFullName/UserCode/$id";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      print("statusCode" + statusCode.toString());
+      print("res" + response.body.toString());
+
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> getDepositsReportApi(GetDepositBody body) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/V1/Bank/Deposit/GetAllBankDepositReport";
+
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<CreditResponse> getAllDepositStatusApi() async {
+  try {
+    var url = "api/V1/Bank/Deposit/GetAllDepositStatus";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .get(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      print("statusCode" + response.statusCode.toString());
+      print("res" + response.body.toString());
+      // UtilsFunctions.createToast(response.body.toString());
+
+      CreditResponse creditResponse =
+          CreditResponse.fromJson(json.decode(response.body));
+      return creditResponse;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+///////////////////// Tickets //////////////////
+
+Future<TicketTypes> getTicketTypeApi() async {
+  try {
+    var url = "api/V1/TicketType/GetData";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .get(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      print("statusCode" + response.statusCode.toString());
+      print("res" + response.body.toString());
+      // UtilsFunctions.createToast(response.body.toString());
+
+      TicketTypes ticketTypes =
+          TicketTypes.fromJson(json.decode(response.body));
+      return ticketTypes;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> addTicketApi(AddTicketBody body) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/V1/Ticket/AddTicket";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      print("body" + body.toJson().toString());
+
+      print("statusCode" + statusCode.toString());
+      print("res" + response.body.toString());
+
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> getAllTicketsReportApi(AllTicketsReportBody body) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/V1/Ticket/GetAllTicketsReport";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      print("body" + body.toJson().toString());
+
+      print("statusCode" + statusCode.toString());
+      print("res" + response.body.toString());
+
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> addCommentApi(ticketId, comment) async {
+  try {
+    var body = {
+      "ticketId": ticketId.toString(),
+      "comment": comment,
+      "userId": "0"
+    };
+
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/V1/Ticket/AddComment";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      print("statusCode" + statusCode.toString());
+      print("res" + response.body.toString());
+
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<ResellerAssignMachineDetails> getMachineDetailsApi(id) async {
+  try {
+    var url = "api/V1/MachineStore/GetResellerAssignMachine/ResellerCode/$id";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .get(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+
+      ResellerAssignMachineDetails details =
+          ResellerAssignMachineDetails.fromJson(json.decode(response.body));
+      return details;
+    });
+  } catch (e) {
     throw Exception("Error while fetching data");
   }
 }

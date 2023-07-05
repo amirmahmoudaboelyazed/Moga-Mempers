@@ -46,10 +46,7 @@ class _CollectedCommission extends State<CollectedCommission> {
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 0),
             child:
                 AppBarCustom(Translations.of(context)!.collectedCommission, () {
-              Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => ReportsCategory()));
+                  Navigator.pop(context);
             }),
           ),
           Expanded(

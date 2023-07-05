@@ -13,9 +13,16 @@ import '../../../../Utils/Common.dart';
 import '../../../../Utils/FontSizeFile.dart';
 import '../../../../Utils/Language/translation_strings.dart';
 import '../../../Utils/AppBarCustom.dart';
+import '../../../Utils/UtilsFunctions.dart';
 import '../../Home/Home.dart';
+import '../../Home/MainHome.dart';
 import 'DetailedReport.dart';
 import 'package:image/image.dart' as im;
+
+
+import 'package:bluetooth_thermal_printer/bluetooth_thermal_printer.dart';
+import 'package:device_info_plus/device_info_plus.dart';
+
 
 class DetailedReportResult extends StatefulWidget {
   List<Data> data;
@@ -34,6 +41,27 @@ class _DetailedReportResult extends State<DetailedReportResult> {
   bool connected = false;
 
   _DetailedReportResult(this.data);
+
+  Future<void> _printToPos(List<Data> list) async {
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    String type = androidInfo.brand!;
+    UtilsFunctions.createToast(type);
+    List<String> printList = [];
+
+    printList.add("/header/" + "كشف حساب تفصيلي");
+    for (var element in list) {
+      printList.add("الاسم" + "  :  " + element.categoryName!);
+      printList
+          .add("عدد العمليات" + "  :  " + element.transactionCount.toString());
+      printList
+          .add("العائد بالربح" + "  :  " + element.profitReturn.toString());
+      printList.add("المستهلك" + "  :  " + element.consumer.toString());
+      printList.add("/line/");
+    }
+
+
+    await Common.platform.invokeMethod('print' + type, printList);  }
 
   @override
   Widget build(BuildContext context) {
@@ -98,7 +126,12 @@ class _DetailedReportResult extends State<DetailedReportResult> {
                       ),
                     ),
                     onTap: () {
-                      getBluetooth();
+                      getPrinterType().then((value) {
+                        value == "bluetooth"
+                            ? getBluetooth()
+                            : _printToPos(data);
+                      });
+
                     },
                   )
                 ],
@@ -147,16 +180,16 @@ class _DetailedReportResult extends State<DetailedReportResult> {
                 width: 120,
                 height: 40,
               ),
-              SizedBox(
-                height: 25,
-                child: Text(
-                  "سكاي كاش للدفع الالكتروني",
-                  style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: GeneralColor.black),
-                ),
-              ),
+              // SizedBox(
+              //   height: 25,
+              //   child: Text(
+              //     "سكاي كاش للدفع الالكتروني",
+              //     style: TextStyle(
+              //         fontSize: 12,
+              //         fontWeight: FontWeight.bold,
+              //         color: GeneralColor.black),
+              //   ),
+              // ),
               SizedBox(
                 height: 25,
                 child: Text(
@@ -234,7 +267,7 @@ class _DetailedReportResult extends State<DetailedReportResult> {
 
   getPrinterType() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    return prefs.getString(Common.PrinterType) ?? "bluetooth";
+    return prefs.getString(Common.PrinterType) ?? "mobiwire";
   }
 
   Future<void> getBluetooth() async {
@@ -323,9 +356,9 @@ class _DetailedReportResult extends State<DetailedReportResult> {
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => Home(),
+          builder: (BuildContext context) => MainHome(),
         ),
-        (route) => false,
+            (route) => false,
       );
       print("Print $result");
     } else {
@@ -340,7 +373,9 @@ class _DetailedReportResult extends State<DetailedReportResult> {
     //Print Image//
     final im.Image? image = im.decodeImage(_imageFile!);
     //////////////////////
-    bytes += generator.image(image!);
+    final im.Image image1 = im.copyResize(image!, width: 380);
+    //////////////////////
+    bytes += generator.image(image1);
     bytes += generator.feed(5);
     return bytes;
   }
@@ -361,3 +396,4 @@ class _DetailedReportResult extends State<DetailedReportResult> {
     );
   }
 }
+

@@ -1,20 +1,20 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skycash/Model/Body/AuthorizationBody/LoginBody.dart';
-import 'package:skycash/Model/Response/AuthorizationResponse/AddressResponse.dart';
-import 'package:skycash/Model/Response/AuthorizationResponse/GeneralResponse.dart';
 import 'package:skycash/Model/Response/AuthorizationResponse/LoginResponse.dart'
     as c1;
 import 'package:skycash/Model/Response/ServicesResponse/ServicesListResponse.dart'
     as c2;
 import 'package:skycash/Model/Response/AuthorizationResponse/AddressResponse.dart'
     as c3;
+import 'package:skycash/Model/Response/HomeResponse/AccountInfoResponse.dart'
+    as c4;
 import 'package:skycash/Repositry/AuthorizationRepositry.dart';
 import 'package:skycash/Repositry/ServicesRepositry.dart';
 import 'package:skycash/Ui/Screens/Authoriation/Login.dart';
 import 'package:skycash/Datebase/DatebaseRepositry.dart';
-
-import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import 'package:skycash/Ui/Screens/Home/Home.dart';
@@ -25,8 +25,12 @@ import 'package:skycash/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Model/Body/AuthorizationBody/CreateNewAccountBody.dart';
+import '../../Model/Response/AuthorizationResponse/AddressResponse.dart';
 import '../../Model/Response/AuthorizationResponse/AttachmentsResponse.dart';
 import '../../Model/Response/AuthorizationResponse/CreateNewAccountResponse.dart';
+import '../../Repositry/HomeRepositry.dart';
+import '../../Ui/Screens/Authoriation/ConfimCode.dart';
+import '../../Ui/Screens/Home/MainHome.dart';
 
 part 'AuthState.dart';
 
@@ -36,20 +40,108 @@ class AuthCubit extends Cubit<AuthState> {
   static AuthCubit get(context) => BlocProvider.of(context);
 
   login(LoginBody loginBody, BuildContext context) async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+
     try {
       var response = await loginApi(loginBody);
+      print(response.code);
+
       if (response.code == 200) {
+        _prefs.setString(Common.OldMessage, loginBody.OldSmsCode!);
+        saveUserPassword(
+            loginBody.rememberMe, loginBody.userName, loginBody.password);
         checkDatebase(context, response.data!);
+      } else if (response.code == 555) {
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => ConfirmCode(
+                      name: loginBody.userName!,
+                      password: loginBody.password!,
+                      deviceID: loginBody.AppId!,
+                    )));
       } else if (response.code == 401) {
         Progress.dismiss();
-        UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
+        UtilsFunctions.createToast(response.message!);
       } else {
         Progress.dismiss();
         UtilsFunctions.createToast(response.message!);
       }
     } catch (e) {
       Progress.dismiss();
+      // UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+    }
+  }
+
+  getAccountInfo(BuildContext context) async {
+    try {
+      http.Response response = await getAccountInfoApi();
+      int statusCode = response.statusCode;
+      c4.AccountInfoResponse accountInfoResponse =
+          c4.AccountInfoResponse.fromJson(json.decode(response.body));
+      if (statusCode == 200) {
+        SharedPreferences prefs = await SharedPreferences.getInstance();
+
+        prefs.setString(
+            Common.UserCode, accountInfoResponse.data!.userCode.toString());
+        print(accountInfoResponse.data!.userCode.toString());
+        Progress.dismiss();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => MainHome(),
+          ),
+          (route) => false,
+        );
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
+      } else {
+        Progress.dismiss();
+        UtilsFunctions.createToast(accountInfoResponse.message!);
+      }
+    } catch (ex) {
+      Progress.dismiss();
+      // UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
+      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+    }
+  }
+
+  resendCode(LoginBody loginBody, BuildContext context) async {
+    try {
+      var response = await resendCodeApi(loginBody);
+      print("hereee" + response.message!);
+      Progress.dismiss();
+      if (response.code == 200) {
+        UtilsFunctions.createToast(response.message!);
+      } else if (response.code == 401) {
+        UtilsFunctions.createToast(response.message!);
+      } else {
+        UtilsFunctions.createToast(response.message!);
+      }
+    } catch (e) {
+      Progress.dismiss();
+      // UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
+      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+    }
+  }
+
+  saveUserPassword(isSave, name, password) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setBool(Common.isSave, isSave!);
+    if (isSave == true) {
+      prefs.setString(Common.LoginName, name!);
+      prefs.setString(Common.Password, password!);
+    } else {
+      prefs.setString(Common.LoginName, "");
+      prefs.setString(Common.Password, "");
     }
   }
 
@@ -64,8 +156,13 @@ class AuthCubit extends Cubit<AuthState> {
       } else {
         Progress.dismiss();
         Common.logout();
-        Navigator.push(
-            context, MaterialPageRoute(builder: (context) => Login()));
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
       }
     } catch (e) {
       UtilsFunctions.createToast(e.toString());
@@ -156,9 +253,7 @@ class AuthCubit extends Cubit<AuthState> {
     prefs.setString(Common.AccessToken, data.accessToken!);
     prefs.setString(Common.RefreshToken, data.refreshToken!);
     prefs.setBool(Common.isLogin, true);
-
-    Progress.dismiss();
-    Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+    getAccountInfo(context);
   }
 
   createNewAccount(BuildContext context, CreateNewAccountBody body) async {
@@ -178,8 +273,13 @@ class AuthCubit extends Cubit<AuthState> {
         }
       } else if (statusCode == 401) {
         Common.logout();
-        Navigator.push(
-            context, MaterialPageRoute(builder: (context) => Login()));
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
       } else {
         UtilsFunctions.createToast(
             Translations.of(context)!.errorPleaseTryAgain);
@@ -199,8 +299,13 @@ class AuthCubit extends Cubit<AuthState> {
         emit(AddressSuccessState(response.data!));
       } else if (statusCode == 401) {
         Common.logout();
-        Navigator.push(
-            context, MaterialPageRoute(builder: (context) => Login()));
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
       } else {
         emit(AddressErrorState(Translations.of(context)!.errorPleaseTryAgain));
       }

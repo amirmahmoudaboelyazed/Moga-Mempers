@@ -26,41 +26,43 @@ class _DetailsPayTile extends State<DetailsPayTile> {
     // TODO: implement build
     return Container(
       margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
-      child: Row(
-        // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          Container(
-            width: (screenWidth / 2) - 70,
-            child: Text(
-              detailsPayModel.key!,
-              style: TextStyle(
-                  color: GeneralColor.black,
-                  fontWeight: FontWeight.w700,
-                  fontSize: FontSizeFile.s_size),
+      child: detailsPayModel.isSeperator == true
+          ? const SizedBox()
+          : Row(
+              // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Container(
+                  width: (screenWidth / 2) - 30,
+                  child: Text(
+                    detailsPayModel.key!,
+                    style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.w700,
+                        fontSize: FontSizeFile.s_size),
+                  ),
+                ),
+                Container(
+                  margin: const EdgeInsets.fromLTRB(5, 0, 5, 0),
+                  child: Text(
+                    ":",
+                    style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.w700,
+                        fontSize: FontSizeFile.s_size),
+                  ),
+                ),
+                Container(
+                  width: (screenWidth / 2) - 70,
+                  child: Text(
+                    detailsPayModel.value!,
+                    style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.w700,
+                        fontSize: FontSizeFile.s_size),
+                  ),
+                ),
+              ],
             ),
-          ),
-          Container(
-            margin: const EdgeInsets.fromLTRB(5, 0, 5, 0),
-            child: Text(
-              ":",
-              style: TextStyle(
-                  color: GeneralColor.black,
-                  fontWeight: FontWeight.w700,
-                  fontSize: FontSizeFile.s_size),
-            ),
-          ),
-          Container(
-            width: (screenWidth / 2) - 30,
-            child: Text(
-              detailsPayModel.value!,
-              style: TextStyle(
-                  color: GeneralColor.black,
-                  fontWeight: FontWeight.w700,
-                  fontSize: FontSizeFile.s_size),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

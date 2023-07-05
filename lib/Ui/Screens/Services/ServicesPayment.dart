@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skycash/Cubit/ServicesCubit/ServicesCubit.dart';
+import 'package:skycash/Model/Body/ServicesBody/EnquiryBody.dart' as en;
 import 'package:skycash/Model/Body/ServicesBody/PaymentBody.dart';
 import 'package:skycash/Model/General/DetailsPayModel.dart';
 import 'package:skycash/Model/Response/ServicesResponse/EnquiryResponse.dart';
@@ -25,9 +26,16 @@ class ServicesPayment extends StatefulWidget {
   List<c1.Fields> fields;
   int? currentServiceProviderId;
   int paymentType;
+  en.KhalesElectricityCard khalesElectricityCard;
 
-  ServicesPayment(this.serviceID, this.serviceName, this.data, this.fields,
-      this.currentServiceProviderId, this.paymentType);
+  ServicesPayment(
+      this.serviceID,
+      this.serviceName,
+      this.data,
+      this.fields,
+      this.currentServiceProviderId,
+      this.paymentType,
+      this.khalesElectricityCard);
 
   @override
   _ServicesPayment createState() => _ServicesPayment(serviceID, serviceName,
@@ -43,7 +51,6 @@ class _ServicesPayment extends State<ServicesPayment> {
   int? currentServiceProviderId;
   int paymentType;
 
-
   _ServicesPayment(this.serviceID, this.serviceName, this.data, this.fields,
       this.currentServiceProviderId, this.paymentType);
 
@@ -54,7 +61,7 @@ class _ServicesPayment extends State<ServicesPayment> {
     double marginTop = mediaQuery.padding.top;
     double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
-      backgroundColor: GeneralColor.white,
+      backgroundColor: GeneralColor.wGrey,
       body: Column(
         children: [
           Container(
@@ -62,17 +69,15 @@ class _ServicesPayment extends State<ServicesPayment> {
             child: AppBarCustom(
               serviceName,
               () {
-                Navigator.push(
-                    context, MaterialPageRoute(builder: (context) => Home()));
+                Navigator.pop(context);
               },
             ),
           ),
           Expanded(
             child: SingleChildScrollView(
               physics: const ClampingScrollPhysics(),
-              child: Container(
-                decoration: BoxDecoration(
-                  border: Border.all(width: 2, color: GeneralColor.appColor),
+              child: Card(
+                shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(15.0),
                 ),
                 margin: const EdgeInsets.fromLTRB(15, 15, 15, 15),
@@ -92,7 +97,7 @@ class _ServicesPayment extends State<ServicesPayment> {
                               DetailsPayTile(list[index]),
                         ),
                       ),
-                      paymentType == 1
+                      paymentType == 1 || paymentType == 5
                           ? Container(
                               margin: const EdgeInsets.fromLTRB(0, 20, 0, 5),
                               child: Row(
@@ -163,19 +168,13 @@ class _ServicesPayment extends State<ServicesPayment> {
                             )
                           : Container(
                               margin: const EdgeInsets.fromLTRB(0, 20, 0, 5),
-                              child: AbsorbPointer(
-                                absorbing: !enabled,
-                                child: RoundedButton(
-                                  Translations.of(context)!.pay,
-                                  () {
-                                    setState(() {
-                                      enabled = false;
-                                    });
-                                    validate(data.amount.toString());
-                                  },
-                                  GeneralColor.appColor,
-                                  GeneralColor.white,
-                                ),
+                              child: RoundedButton(
+                                Translations.of(context)!.pay,
+                                () {
+                                  validate(data.amount.toString());
+                                },
+                                GeneralColor.appColor,
+                                GeneralColor.white,
                               ),
                             ),
                     ],
@@ -231,7 +230,9 @@ class _ServicesPayment extends State<ServicesPayment> {
         serviceId: serviceID,
         currentServiceProviderId: currentServiceProviderId,
         fields: listNewFiled,
-        paymentBillInfo: data.paymentBillInfo);
+        paymentBillInfo: data.paymentBillInfo,
+        khalesElectricityCard: widget.khalesElectricityCard,
+        inqueryAmount: "0");
 
     // Navigator.push(
     //     context,
@@ -269,20 +270,14 @@ class _ServicesPayment extends State<ServicesPayment> {
                     ),
                     Container(
                       margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
-                      child: AbsorbPointer(
-                        absorbing: !enabled,
-                        child: RoundedButton(
-                          Translations.of(context2)!.pay,
-                          () {
-                            setState(() {
-                              enabled = false;
-                            });
-                            Navigator.pop(context);
-                            validate(newValueController.text);
-                          },
-                          GeneralColor.appColor,
-                          GeneralColor.white,
-                        ),
+                      child: RoundedButton(
+                        Translations.of(context2)!.pay,
+                        () {
+                          Navigator.pop(context);
+                          validate(newValueController.text);
+                        },
+                        GeneralColor.appColor,
+                        GeneralColor.white,
                       ),
                     )
                   ],

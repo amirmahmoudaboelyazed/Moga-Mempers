@@ -1,10 +1,11 @@
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:skycash/Model/General/DetailsPayModel.dart';
 import 'package:skycash/Model/Response/ReportsResponse/PrintResponse.dart';
 import 'package:skycash/Ui/Screens/Home/Home.dart';
 import 'package:skycash/Ui/Screens/Reports/BillsReports/BillsReports.dart';
-
 import 'package:skycash/Ui/Utils/AppBarCustom.dart';
+import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
 import 'package:skycash/Ui/Widgets/Services/DetailsPayTile.dart';
 import 'package:skycash/Utils/Colors/GeneralColor.dart';
 import 'package:skycash/Utils/Common.dart';
@@ -14,6 +15,8 @@ import 'package:esc_pos_utils/esc_pos_utils.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:image/image.dart' as im;
 import 'dart:typed_data';
+import 'dart:ui' as ui;
+
 import 'package:bluetooth_thermal_printer/bluetooth_thermal_printer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:io';
@@ -21,6 +24,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/foundation.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
+
+import '../../Home/MainHome.dart';
 
 class CreditMovementsReportDetails extends StatefulWidget {
   Data data;
@@ -43,15 +48,89 @@ class _CreditMovementsReportDetails
 
   _CreditMovementsReportDetails(this.data);
 
+  final GlobalKey _key = GlobalKey();
+
+  Future<void> _printToPos() async {
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+
+    String type = androidInfo.brand!;
+    print(type);
+    UtilsFunctions.createToast(type);
+    List<DetailsPayModel> list = getListDetailsPay(true);
+    List<String> printList = [];
+    // String s1 = "";
+    // String s2 = "";
+
+    // if (data.serviceName.toString().length <= 24) {
+    //   printList.add("/header/" + data.serviceName.toString());
+    // } else {
+    //   for (int i = 0; i <= data.serviceName!.length; i++) {
+    //     if (i >= 24 && data.serviceName!.substring(0, i).endsWith(" ")) {
+    //       s1 = data.serviceName!.substring(0, i);
+    //       s2 = data.serviceName!.substring(i);
+    //       printList.add("/header/" + s1);
+    //       printList.add("/header/" + s2);
+    //       break;
+    //     }
+    //   }
+    // }
+    //
+    // if(s1.isEmpty && data.serviceName!.length>24){
+    // String  s1 = data.serviceName!.substring(0, 24);
+    // String s2 = data.serviceName!.substring(24);
+    //   printList.add("/header/" + s1);
+    //   printList.add("/header/" + s2);
+    // }
+    printList.add("/header/" + data.serviceName!);
+
+    for (int i = 0; i < list.length; i++) {
+      if (list[i].key == "كود الشحن") {
+        printList.add(list[i].key!);
+        printList.add("/chargeCard/" +
+            " ${list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").endsWith("-") ? list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").substring(0, list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").length - 1) : list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-")}");
+      } else if (list[i].key == "العمولة") {
+      } else if (list[i].value!.contains("الاسم")) {
+        printList.add("${list[i].value}");
+      } else if (list[i].isSeperator == true) {
+        printList.add("/line/");
+      } else {
+        printList.add("${list[i].key} : ${list[i].value}");
+      }
+    }
+    printList.add(
+      "${Translations.of(context)!.date} : ${data.date!}",
+    );
+    printList.add(
+      "${Translations.of(context)!.time} : ${data.time!}",
+    );
+    printList.add("/line/");
+    if (data.descriptionAr!.length <= 25) {
+      printList.add("/center/" + data.descriptionAr!);
+    } else {
+      for (int x = 0; x < data.descriptionAr!.length; x++) {
+        if (x >= 25 && data.descriptionAr!.substring(0, x).endsWith(" ")) {
+          String s1 = data.descriptionAr!.substring(0, x);
+          String s2 = data.descriptionAr!.substring(x);
+          printList.add("/center/" + s1);
+          printList.add("/center/" + s2);
+          break;
+        }
+      }
+    }
+    printList.add("/line/");
+    printList.add("/center/" + "Powered by " + data.poweredByAr!);
+
+    await Common.platform.invokeMethod('print' + type, printList);
+  }
+
   @override
   Widget build(BuildContext context) {
     List<DetailsPayModel> listPrint = getListDetailsPay(true);
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     double screenWidth = MediaQuery.of(context).size.width;
-    return Screenshot(
-        controller: screenshotShareController,
-        child: Scaffold(
+    return Scaffold(
       backgroundColor: GeneralColor.white,
       body: Column(
         children: [
@@ -60,8 +139,9 @@ class _CreditMovementsReportDetails
             child: AppBarCustom(
               Translations.of(context)!.transactionsReports,
               () {
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => BillsReports()));
+                // Navigator.push(context,
+                //     MaterialPageRoute(builder: (context) => BillsReports()));
+                Navigator.pop(context);
               },
             ),
           ),
@@ -71,10 +151,7 @@ class _CreditMovementsReportDetails
               child: Column(
                 children: [
                   Container(
-                    decoration: BoxDecoration(
-                      border: Border.all(width: 2, color: GeneralColor.appColor),
-                      borderRadius: BorderRadius.circular(15.0),
-                    ),
+
                     margin: const EdgeInsets.fromLTRB(15, 15, 15, 15),
                     child: showDetails(),
                   ),
@@ -88,14 +165,18 @@ class _CreditMovementsReportDetails
                             height: 45,
                             width: (screenWidth / 2) - 60,
                             decoration: BoxDecoration(
-                              color: GeneralColor.appColor,
+                              color:GeneralColor.appColor,
                               borderRadius: BorderRadius.circular(10.0),
                             ),
                             child: Material(
                               color: Colors.transparent,
                               child: InkWell(
                                 onTap: () {
-                                  getBluetooth();
+                                  getPrinterType().then((value) {
+                                    value == "bluetooth"
+                                        ? getBluetooth()
+                                        : _printToPos();
+                                  });
                                 },
                                 child: Center(
                                   child: Text(Translations.of(context)!.print,
@@ -122,7 +203,6 @@ class _CreditMovementsReportDetails
                               child: InkWell(
                                 onTap: () {
                                   saveAndShare();
-
                                 },
                                 child: Center(
                                   child: Text(Translations.of(context)!.share,
@@ -146,191 +226,211 @@ class _CreditMovementsReportDetails
           ),
         ],
       ),
-    ),
-
     );
   }
 
   Widget printLayout(List<DetailsPayModel> list) {
     return Stack(children: [
-      Screenshot(
-        controller: screenshotController,
-        child: Padding(
-          padding: const EdgeInsets.all(5.0),
-          child: Column(
-            children: [
-              Image.asset(
-                'assets/images/app_logo.png',
-                width: 120,
-                height: 40,
-              ),
-              SizedBox(
-                height: 25,
-                child: Text(
-                  "سكاي كاش للدفع الالكتروني",
-                  style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: GeneralColor.black),
-                ),
-              ),
-              SizedBox(
-                height: 25,
-                child: Text(
-                  data.serviceName!,
-                  style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.bold,
-                      color: GeneralColor.black),
-                ),
-              ),
-              // isCard
-              //     ? SizedBox(
-              //     width: 150,
-              //     child: Column(
-              //       children: [
-              //         SizedBox(
-              //           width: 150,
-              //           child: Text(
-              //             Translations.of(context)!.chargeCode,
-              //             style: TextStyle(
-              //                 color: GeneralColor.black,
-              //                 fontWeight: FontWeight.bold,
-              //                 fontSize: 10),
-              //           ),
-              //         ),
-              //         Container(
-              //           child: Text(
-              //             data.cardVM!.code! ?? "",
-              //             textAlign: TextAlign.center,
-              //             style: TextStyle(
-              //                 color: GeneralColor.black,
-              //                 fontWeight: FontWeight.bold,
-              //                 fontSize: 14),
-              //           ),
-              //         ),
-              //         // Text(
-              //         //   "${Translations.of(context)!.serial} : ${data.cardVM!.serial! ?? ""}",
-              //         //   style: TextStyle(
-              //         //       fontSize: 10,
-              //         //       fontWeight: FontWeight.bold,
-              //         //       color: GeneralColor.black),
-              //         // )
-              //       ],
-              //     ))
-              //     : const SizedBox(
-              //   width: 150,
-              // ),
-              SizedBox(
-                width: 150,
-                child: MediaQuery.removePadding(
-                  context: context,
-                  removeTop: true,
-                  child: ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: list.length,
-                    itemBuilder: (context, index) {
-                      return SizedBox(
-                        width: 150,
-                        child: list.elementAt(index).isSeperator!
-                            ? Container(
-                                margin: const EdgeInsets.fromLTRB(0, 3, 0, 3),
-                                child: Divider(
-                                  height: 10,
-                                  color: GeneralColor.black,
-                                ),
-                              )
-                            : Text(
-                                "${list.elementAt(index).key!} : ${list.elementAt(index).value!}",
-                                style: TextStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.bold,
-                                    color: GeneralColor.black),
-                              ),
-                      );
-                    },
-                  ),
-                ),
-              ),
-              SizedBox(
-                  width: 150,
-                  child: Text(
-                    "${Translations.of(context)!.operTime} : ${data.time!}  ${data.date!}",
-                    style: TextStyle(
-                        fontSize: 9,
-                        fontWeight: FontWeight.bold,
-                        color: GeneralColor.black),
-                  )),
-              SizedBox(
-                width: 150,
-                child: Divider(
-                  height: 10,
-                  color: GeneralColor.black,
-                ),
-              ),
-              SizedBox(
-                width: 150,
+      RepaintBoundary(
+        key: _key,
+        child: Screenshot(
+          controller: screenshotController,
+          child: Container(
+            color: GeneralColor.white,
+            child: Padding(
+              padding: const EdgeInsets.all(5.0),
+              child: Container(
+                color: Colors.white,
                 child: Column(
                   children: [
-                    data.descriptionAr!.isEmpty
-                        ? Container()
-                        : Column(
-                            children: [
-                              Container(
-                                alignment: Alignment.center,
-                                margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                                child: Text(
-                                  data.descriptionAr!,
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
+                    Image.asset(
+                      'assets/images/app_logo.png',
+                      width: 120,
+                      height: 40,
+                    ),
+                    // SizedBox(
+                    //   height: 25,
+                    //   child: Text(
+                    //     "سكاي كاش للدفع الالكتروني",
+                    //     style: TextStyle(
+                    //         fontSize: 12,
+                    //         fontWeight: FontWeight.bold,
+                    //         color: GeneralColor.black),
+                    //   ),
+                    // ),
+                    SizedBox(
+                      height: 25,
+                      child: Text(
+                        data.serviceName!,
+                        style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            color: GeneralColor.black),
+                      ),
+                    ),
+                    // isCard
+                    //     ? SizedBox(
+                    //     width: 150,
+                    //     child: Column(
+                    //       children: [
+                    //         SizedBox(
+                    //           width: 150,
+                    //           child: Text(
+                    //             Translations.of(context)!.chargeCode,
+                    //             style: TextStyle(
+                    //                 color: GeneralColor.black,
+                    //                 fontWeight: FontWeight.bold,
+                    //                 fontSize: 10),
+                    //           ),
+                    //         ),
+                    //         Container(
+                    //           child: Text(
+                    //             data.cardVM!.code! ?? "",
+                    //             textAlign: TextAlign.center,
+                    //             style: TextStyle(
+                    //                 color: GeneralColor.black,
+                    //                 fontWeight: FontWeight.bold,
+                    //                 fontSize: 14),
+                    //           ),
+                    //         ),
+                    //         // Text(
+                    //         //   "${Translations.of(context)!.serial} : ${data.cardVM!.serial! ?? ""}",
+                    //         //   style: TextStyle(
+                    //         //       fontSize: 10,
+                    //         //       fontWeight: FontWeight.bold,
+                    //         //       color: GeneralColor.black),
+                    //         // )
+                    //       ],
+                    //     ))
+                    //     : const SizedBox(
+                    //   width: 150,
+                    // ),
+                    SizedBox(
+                      width: 150,
+                      child: MediaQuery.removePadding(
+                        context: context,
+                        removeTop: true,
+                        child: ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: list.length,
+                          itemBuilder: (context, index) {
+                            return SizedBox(
+                              width: 150,
+                              child: list.elementAt(index).isSeperator!
+                                  ? Container(
+                                      margin:
+                                          const EdgeInsets.fromLTRB(0, 3, 0, 3),
+                                      child: Divider(
+                                        height: 10,
+                                        color: GeneralColor.black,
+                                      ),
+                                    )
+                                  : Text(
+                                      "${list.elementAt(index).key!} : ${list.elementAt(index).value!}",
+                                      style: TextStyle(
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.bold,
+                                          color: GeneralColor.black),
+                                    ),
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                        width: 150,
+                        child: Text(
+                          "${Translations.of(context)!.date} : ${data.date!}",
+                          style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                              color: GeneralColor.black),
+                        )),
+                    SizedBox(
+                        width: 150,
+                        child: Text(
+                          "${Translations.of(context)!.time} : ${data.time!}",
+                          style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                              color: GeneralColor.black),
+                        )),
+                    SizedBox(
+                      width: 150,
+                      child: Divider(
+                        height: 10,
+                        color: GeneralColor.black,
+                      ),
+                    ),
+                    SizedBox(
+                      width: 150,
+                      child: Column(
+                        children: [
+                          data.descriptionAr!.isEmpty
+                              ? Container()
+                              : Column(
+                                  children: [
+                                    Container(
+                                      alignment: Alignment.center,
+                                      margin:
+                                          const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                                      child: Text(
+                                        data.descriptionAr!,
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                            color: GeneralColor.black,
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 10),
+                                      ),
+                                    ),
+                                    Divider(
+                                      height: 10,
                                       color: GeneralColor.black,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 10),
+                                    ),
+                                  ],
                                 ),
-                              ),
-                              Divider(
-                                height: 10,
+                          Text(
+                            "Powered by ${data.poweredByAr!}",
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
                                 color: GeneralColor.black,
-                              ),
-                            ],
+                                fontWeight: FontWeight.bold,
+                                fontSize: 10),
                           ),
-                    Text(
-                      "Powered by ${data.poweredByAr!}",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: GeneralColor.black,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 10),
+                        ],
+                      ),
                     ),
                   ],
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),
-      Positioned.fill(child: _showMainPage()),
+      Positioned.fill(child: Container(color: Colors.white)),
     ]);
   }
 
-  Widget showDetails(){
+  Widget showDetails() {
     List<DetailsPayModel> list = getListDetailsPay(false);
 
-    return Container(
-      padding: const EdgeInsets.fromLTRB(15, 15, 15, 15),
-      child: MediaQuery.removePadding(
-        context: context,
-        removeTop: true,
-        child: ListView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: list.length,
-          itemBuilder: (context, index) =>
-              DetailsPayTile(list[index]),
+    return Card(
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(15, 15, 15, 15),
+        child: MediaQuery.removePadding(
+          context: context,
+          removeTop: true,
+          child: ListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: list.length,
+            itemBuilder: (context, index) => DetailsPayTile(list[index]),
+          ),
         ),
       ),
     );
   }
+
   List<DetailsPayModel> getListDetailsPay(bool isPrint) {
     List<DetailsPayModel> list = [];
 
@@ -349,25 +449,33 @@ class _CreditMovementsReportDetails
 
     double total = data.amount! + data.serviceCost!;
 
-    DetailsPayModel detailsPayModel = DetailsPayModel(
-        key: Translations.of(context)!.amount, value: data.amount.toString(), isSeperator: false);
+    DetailsPayModel detailsPayModel =
+        DetailsPayModel(key: "", value: "", isSeperator: true);
+    list.add(detailsPayModel);
+
+    detailsPayModel = DetailsPayModel(
+        key: Translations.of(context)!.amount,
+        value: data.amount.toString(),
+        isSeperator: false);
     list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.serviceCost,
         value: data.serviceCost.toString(),
         isSeperator: false);
     list.add(detailsPayModel);
-    detailsPayModel = DetailsPayModel(
-        key: Translations.of(context)!.commission,
-        value: data.commission.toString(),
-        isSeperator: false);
-    list.add(detailsPayModel);
+    // detailsPayModel = DetailsPayModel(
+    //     key: Translations.of(context)!.commission,
+    //     value: data.commission.toString(),
+    //     isSeperator: false);
+    // list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.totalAmount,
         value: total.toString(),
         isSeperator: false);
     list.add(detailsPayModel);
-    if(!isPrint) {
+    detailsPayModel = DetailsPayModel(key: "", value: "", isSeperator: true);
+    list.add(detailsPayModel);
+    if (!isPrint) {
       detailsPayModel = DetailsPayModel(
           key: Translations.of(context)!.status,
           value: data.transactionStatus.toString(),
@@ -380,22 +488,32 @@ class _CreditMovementsReportDetails
           isSeperator: false);
       list.add(detailsPayModel);
     }
-    detailsPayModel = DetailsPayModel(
-        key: Translations.of(context)!.refNumber,
-        value: data.refNumber! ?? "",
-        isSeperator: false);
+    (data.refNumber == null || data.refNumber == "")
+        ? null
+        : detailsPayModel = DetailsPayModel(
+            key: Translations.of(context)!.refNumber,
+            value: data.refNumber ?? "",
+            isSeperator: false);
 
-    list.add(detailsPayModel);
+    (data.refNumber == null || data.refNumber == "")
+        ? null
+        : list.add(detailsPayModel);
     if (isPrint) {
-      detailsPayModel = DetailsPayModel(key: "", value: "", isSeperator: true);
-      list.add(detailsPayModel);
+      // detailsPayModel = DetailsPayModel(key: "", value: "", isSeperator: true);
+      // list.add(detailsPayModel);
 
       detailsPayModel = DetailsPayModel(
-          key: Translations.of(context)!.accNumber,
-          value: "${data.userCode} ${data.fullName}",
+          key: Translations.of(context)!.centerNumber,
+          value: "${data.userCode}",
+          isSeperator: false);
+      list.add(detailsPayModel);
+      detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.centerName,
+          value: "${data.fullName}",
           isSeperator: false);
 
       list.add(detailsPayModel);
+
       detailsPayModel = DetailsPayModel(
           key: Translations.of(context)!.operNumber,
           value: data.transactionId.toString(),
@@ -408,7 +526,7 @@ class _CreditMovementsReportDetails
 
   getPrinterType() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    return prefs.getString(Common.PrinterType) ?? "bluetooth";
+    return prefs.getString(Common.PrinterType) ?? "mobiwire";
   }
 
   Future<void> getBluetooth() async {
@@ -497,7 +615,7 @@ class _CreditMovementsReportDetails
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => Home(),
+          builder: (BuildContext context) => MainHome(),
         ),
         (route) => false,
       );
@@ -526,7 +644,7 @@ class _CreditMovementsReportDetails
   _showMainPage() {
     return Container(
       alignment: Alignment.center,
-      color: GeneralColor.wGrey,
+      color: GeneralColor.white,
       child: const Text(
         "",
         textAlign: TextAlign.center,
@@ -534,42 +652,48 @@ class _CreditMovementsReportDetails
       ),
     );
   }
+
   saveAndShare() async {
     await Permission.storage.request();
     await Permission.accessMediaLocation.request();
     // await Permission.manageExternalStorage.request();
+    RenderRepaintBoundary bound =
+        _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
 
-    final bytes =
-    await screenshotShareController.captureFromWidget(showDetails());
-    if (bytes == null) return;
+    ui.Image image = await bound.toImage();
+    ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+    Uint8List pngBytes = byteData!.buffer.asUint8List();
+    // final bytes =
+    //     await screenshotController.captureFromWidget(showDetails());
+    // if (bytes == null) return;
 
     var directory = '/storage/emulated/0/Download';
-    final imagePath =  File('$directory/transaction.png');
-    imagePath.writeAsBytesSync(bytes);
+    File imagePath = File('$directory/transaction.png');
+    print(imagePath);
+    imagePath.writeAsBytesSync(pngBytes);
 
     await Share.shareFiles([imagePath.path]);
   }
-  // Future<bool> _hasAcceptedPermissions() async {
-  //   if (Platform.isAndroid) {
-  //     if (await _requestPermission(Permission.storage) &&
-  //         // access media location needed for android 10/Q
-  //         await _requestPermission(Permission.accessMediaLocation) &&
-  //         // manage external storage needed for android 11/R
-  //         await _requestPermission(Permission.manageExternalStorage)) {
-  //       return true;
-  //     } else {
-  //       return false;
-  //     }
-  //   }
-  //   if (Platform.isIOS) {
-  //     if (await _requestPermission(Permission.photos)) {
-  //       return true;
-  //     } else {
-  //       return false;
-  //     }
-  //   } else {
-  //     // not android or ios
-  //     return false;
-  //   }}
-
+// Future<bool> _hasAcceptedPermissions() async {
+//   if (Platform.isAndroid) {
+//     if (await _requestPermission(Permission.storage) &&
+//         // access media location needed for android 10/Q
+//         await _requestPermission(Permission.accessMediaLocation) &&
+//         // manage external storage needed for android 11/R
+//         await _requestPermission(Permission.manageExternalStorage)) {
+//       return true;
+//     } else {
+//       return false;
+//     }
+//   }
+//   if (Platform.isIOS) {
+//     if (await _requestPermission(Permission.photos)) {
+//       return true;
+//     } else {
+//       return false;
+//     }
+//   } else {
+//     // not android or ios
+//     return false;
+//   }}
 }

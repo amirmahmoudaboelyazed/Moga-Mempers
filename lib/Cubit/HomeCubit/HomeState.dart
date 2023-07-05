@@ -46,25 +46,13 @@ class BalanceSuccessState extends HomeState {
   const BalanceSuccessState(this.balanceResponse);
 }
 
+class BalanceLoadingState extends HomeState {
+}
+
 class BalanceErrorState extends HomeState {
   final String message;
 
   const BalanceErrorState(this.message);
-}
-
-
-////////// App Info  ////////////
-
-class AppInfoSuccessState extends HomeState {
-  final c4.AppInfoResponse appInfoResponse;
-
-  const AppInfoSuccessState(this.appInfoResponse);
-}
-
-class AppInfoErrorState extends HomeState {
-  final String message;
-
-  const AppInfoErrorState(this.message);
 }
 
 ////////// Favourites  ////////////
@@ -80,5 +68,22 @@ class FavouritesErrorState extends HomeState {
   final String message;
 
   const FavouritesErrorState(this.message);
+}
+
+
+
+
+////////// App Info  ////////////
+
+class AppInfoSuccessState extends HomeState {
+  final c4.AppInfoResponse appInfoResponse;
+
+  const AppInfoSuccessState(this.appInfoResponse);
+}
+
+class AppInfoErrorState extends HomeState {
+  final String message;
+
+  const AppInfoErrorState(this.message);
 }
 

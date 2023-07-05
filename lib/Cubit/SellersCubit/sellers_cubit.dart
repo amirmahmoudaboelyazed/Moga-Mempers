@@ -4,13 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:meta/meta.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:skycash/Ui/Screens/Home/Home.dart';
 import '../../Model/Body/SellersBody/CreateNewAgentUnderAgentBody.dart';
 import '../../Model/Response/AuthorizationResponse/AttachmentsResponse.dart';
 import '../../Model/Response/SellersResponse/CreateNewAgentUnderAgentResponse.dart';
 import '../../Repositry/AuthorizationRepositry.dart';
 import '../../Repositry/SellersRepositry.dart';
 import '../../Ui/Screens/Authoriation/Login.dart';
+import '../../Ui/Screens/Home/Home.dart';
+import '../../Ui/Screens/Home/MainHome.dart';
 import '../../Ui/Utils/Progress.dart';
 import '../../Ui/Utils/UtilsFunctions.dart';
 import '../../Utils/Common.dart';
@@ -28,6 +29,7 @@ class SellersCubit extends Cubit<SellersState> {
       int statusCode = response.statusCode;
       Progress.dismiss();
       print("Statsu $statusCode");
+      print("res ${response.body}");
       if (statusCode == 200) {
         CreateNewAgentUnderAgentResponse res =
             CreateNewAgentUnderAgentResponse.fromJson(
@@ -35,15 +37,25 @@ class SellersCubit extends Cubit<SellersState> {
         if (res.code == 200) {
           UtilsFunctions.createToast(res.message!);
 
-          Navigator.push(
-              context, MaterialPageRoute(builder: (context) => Home()));
+          Navigator.pushAndRemoveUntil<dynamic>(
+            context,
+            MaterialPageRoute<dynamic>(
+              builder: (BuildContext context) => MainHome(),
+            ),
+                (route) => false,
+          );
         } else {
           UtilsFunctions.createToast(res.message!);
         }
       } else if (statusCode == 401) {
         Common.logout();
-        Navigator.push(
-            context, MaterialPageRoute(builder: (context) => Login()));
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+              (route) => false,
+        );
       } else {
         UtilsFunctions.createToast(
             Translations.of(context)!.errorPleaseTryAgain);
@@ -61,7 +73,7 @@ class SellersCubit extends Cubit<SellersState> {
     try {
       var response = await addAttachmentsApi(listImages);
       String body = await response.stream.bytesToString();
-      // print("res" + body.toString());
+      print("res" + body.toString());
 
       AttachmentsResponse attachmentsResponse =
           AttachmentsResponse.fromJson(json.decode(body));

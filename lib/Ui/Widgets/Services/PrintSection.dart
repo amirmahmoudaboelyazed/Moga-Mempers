@@ -141,13 +141,13 @@ class _PrintSection extends State<PrintSection> {
     list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.refNumber,
-        value: data.printBill!.refNumber! ?? "",
+        value: data.printBill!.refNumber ?? "",
         isSeperator: false);
 
     list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.acceptedNumber,
-        value: data.approvalNumber! ?? "",
+        value: data.approvalNumber ?? "",
         isSeperator: false);
     list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(key: "", value: "", isSeperator: true);

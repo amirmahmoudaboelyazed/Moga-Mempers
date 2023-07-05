@@ -7,13 +7,13 @@ ServicesListResponse servicesListResponseFromJson(String str) => ServicesListRes
 String servicesListResponseToJson(ServicesListResponse data) => json.encode(data.toJson());
 class ServicesListResponse {
   ServicesListResponse({
-      Data? data, 
-      int? code, 
-      String? message,}){
+    Data? data,
+    int? code,
+    String? message,}){
     _data = data;
     _code = code;
     _message = message;
-}
+  }
 
   ServicesListResponse.fromJson(dynamic json) {
     _data = json['Data'] != null ? Data.fromJson(json['Data']) : null;
@@ -23,13 +23,13 @@ class ServicesListResponse {
   Data? _data;
   int? _code;
   String? _message;
-ServicesListResponse copyWith({  Data? data,
-  int? code,
-  String? message,
-}) => ServicesListResponse(  data: data ?? _data,
-  code: code ?? _code,
-  message: message ?? _message,
-);
+  ServicesListResponse copyWith({  Data? data,
+    int? code,
+    String? message,
+  }) => ServicesListResponse(  data: data ?? _data,
+    code: code ?? _code,
+    message: message ?? _message,
+  );
   Data? get data => _data;
   int? get code => _code;
   String? get message => _message;
@@ -53,11 +53,11 @@ Data dataFromJson(String str) => Data.fromJson(json.decode(str));
 String dataToJson(Data data) => json.encode(data.toJson());
 class Data {
   Data({
-      Item? item, 
-      Version? version,}){
+    Item? item,
+    Version? version,}){
     _item = item;
     _version = version;
-}
+  }
 
   Data.fromJson(dynamic json) {
     _item = json['ServiceList'] != null ? Item.fromJson(json['ServiceList']) : null;
@@ -65,11 +65,11 @@ class Data {
   }
   Item? _item;
   Version? _version;
-Data copyWith({  Item? item,
-  Version? version,
-}) => Data(  item: item ?? _item,
-  version: version ?? _version,
-);
+  Data copyWith({  Item? item,
+    Version? version,
+  }) => Data(  item: item ?? _item,
+    version: version ?? _version,
+  );
   Item? get item => _item;
   Version? get version => _version;
 
@@ -92,17 +92,17 @@ Version versionFromJson(String str) => Version.fromJson(json.decode(str));
 String versionToJson(Version data) => json.encode(data.toJson());
 class Version {
   Version({
-      String? api,}){
+    String? api,}){
     _api = api;
-}
+  }
 
   Version.fromJson(dynamic json) {
     _api = json['Api'];
   }
   String? _api;
-Version copyWith({  String? api,
-}) => Version(  api: api ?? _api,
-);
+  Version copyWith({  String? api,
+  }) => Version(  api: api ?? _api,
+  );
   String? get api => _api;
 
   Map<String, dynamic> toJson() {
@@ -122,15 +122,15 @@ Item itemFromJson(String str) => Item.fromJson(json.decode(str));
 String itemToJson(Item data) => json.encode(data.toJson());
 class Item {
   Item({
-      List<Categories>? categories, 
-      List<Providers>? providers, 
-      List<Services>? services, 
-      List<Parameters>? parameters,}){
+    List<Categories>? categories,
+    List<Providers>? providers,
+    List<Services>? services,
+    List<Parameters>? parameters,}){
     _categories = categories;
     _providers = providers;
     _services = services;
     _parameters = parameters;
-}
+  }
 
   Item.fromJson(dynamic json) {
     if (json['Categories'] != null) {
@@ -162,15 +162,15 @@ class Item {
   List<Providers>? _providers;
   List<Services>? _services;
   List<Parameters>? _parameters;
-Item copyWith({  List<Categories>? categories,
-  List<Providers>? providers,
-  List<Services>? services,
-  List<Parameters>? parameters,
-}) => Item(  categories: categories ?? _categories,
-  providers: providers ?? _providers,
-  services: services ?? _services,
-  parameters: parameters ?? _parameters,
-);
+  Item copyWith({  List<Categories>? categories,
+    List<Providers>? providers,
+    List<Services>? services,
+    List<Parameters>? parameters,
+  }) => Item(  categories: categories ?? _categories,
+    providers: providers ?? _providers,
+    services: services ?? _services,
+    parameters: parameters ?? _parameters,
+  );
   List<Categories>? get categories => _categories;
   List<Providers>? get providers => _providers;
   List<Services>? get services => _services;
@@ -207,13 +207,13 @@ Parameters parametersFromJson(String str) => Parameters.fromJson(json.decode(str
 String parametersToJson(Parameters data) => json.encode(data.toJson());
 class Parameters {
   Parameters({
-      int? id, 
-      String? nameAr, 
-      int? minLength, 
-      int? maxLength, 
-      int? sort, 
-      int? controleType, 
-      int? serviceId,}){
+    int? id,
+    String? nameAr,
+    int? minLength,
+    int? maxLength,
+    int? sort,
+    int? controleType,
+    int? serviceId,}){
     _id = id;
     _nameAr = nameAr;
     _minLength = minLength;
@@ -221,7 +221,7 @@ class Parameters {
     _sort = sort;
     _controleType = controleType;
     _serviceId = serviceId;
-}
+  }
 
   Parameters.fromJson(dynamic json) {
     _id = json['Id'];
@@ -239,21 +239,21 @@ class Parameters {
   int? _sort;
   int? _controleType;
   int? _serviceId;
-Parameters copyWith({  int? id,
-  String? nameAr,
-  int? minLength,
-  int? maxLength,
-  int? sort,
-  int? controleType,
-  int? serviceId,
-}) => Parameters(  id: id ?? _id,
-  nameAr: nameAr ?? _nameAr,
-  minLength: minLength ?? _minLength,
-  maxLength: maxLength ?? _maxLength,
-  sort: sort ?? _sort,
-  controleType: controleType ?? _controleType,
-  serviceId: serviceId ?? _serviceId,
-);
+  Parameters copyWith({  int? id,
+    String? nameAr,
+    int? minLength,
+    int? maxLength,
+    int? sort,
+    int? controleType,
+    int? serviceId,
+  }) => Parameters(  id: id ?? _id,
+    nameAr: nameAr ?? _nameAr,
+    minLength: minLength ?? _minLength,
+    maxLength: maxLength ?? _maxLength,
+    sort: sort ?? _sort,
+    controleType: controleType ?? _controleType,
+    serviceId: serviceId ?? _serviceId,
+  );
   int? get id => _id;
   String? get nameAr => _nameAr;
   int? get minLength => _minLength;
@@ -288,12 +288,12 @@ Services servicesFromJson(String str) => Services.fromJson(json.decode(str));
 String servicesToJson(Services data) => json.encode(data.toJson());
 class Services {
   Services({
-      int? id, 
-      String? nameAr, 
-      String? icon, 
-      int? sort, 
-      int? providerId,
-      int? currentServiceProviderId,
+    int? id,
+    String? nameAr,
+    String? icon,
+    int? sort,
+    int? providerId,
+    int? currentServiceProviderId,
     bool? isFav,
     ServiceConfig? serviceConfig,}){
     _id = id;
@@ -305,7 +305,7 @@ class Services {
     _isFav =isFav;
 
     _serviceConfig = serviceConfig;
-}
+  }
 
   Services.fromJson(dynamic json) {
     _id = json['Id'];
@@ -325,23 +325,23 @@ class Services {
   int? _currentServiceProviderId;
   bool? _isFav;
   ServiceConfig? _serviceConfig;
-Services copyWith({  int? id,
-  String? nameAr,
-  String? icon,
-  int? sort,
-  int? providerId,
-  int? currentServiceProviderId,
-  bool? isFav,
-  ServiceConfig? serviceConfig,
-}) => Services(  id: id ?? _id,
-  nameAr: nameAr ?? _nameAr,
-  icon: icon ?? _icon,
-  sort: sort ?? _sort,
-  providerId: providerId ?? _providerId,
-  currentServiceProviderId: currentServiceProviderId ?? _currentServiceProviderId,
-  isFav :isFav??_isFav,
-  serviceConfig: serviceConfig ?? _serviceConfig,
-);
+  Services copyWith({  int? id,
+    String? nameAr,
+    String? icon,
+    int? sort,
+    int? providerId,
+    int? currentServiceProviderId,
+    bool? isFav,
+    ServiceConfig? serviceConfig,
+  }) => Services(  id: id ?? _id,
+    nameAr: nameAr ?? _nameAr,
+    icon: icon ?? _icon,
+    sort: sort ?? _sort,
+    providerId: providerId ?? _providerId,
+    currentServiceProviderId: currentServiceProviderId ?? _currentServiceProviderId,
+    isFav :isFav??_isFav,
+    serviceConfig: serviceConfig ?? _serviceConfig,
+  );
   int? get id => _id;
   String? get nameAr => _nameAr;
   String? get icon => _icon;
@@ -379,19 +379,19 @@ ServiceConfig serviceConfigFromJson(String str) => ServiceConfig.fromJson(json.d
 String serviceConfigToJson(ServiceConfig data) => json.encode(data.toJson());
 class ServiceConfig {
   ServiceConfig({
-      String? descriptionAr, 
-      String? poweredByAr, 
-      double? priceValue, 
-      double? priceMinValue, 
-      double? priceMaxValue, 
-      int? paymentType,}){
+    String? descriptionAr,
+    String? poweredByAr,
+    double? priceValue,
+    double? priceMinValue,
+    double? priceMaxValue,
+    int? paymentType,}){
     _descriptionAr = descriptionAr;
     _poweredByAr = poweredByAr;
     _priceValue = priceValue;
     _priceMinValue = priceMinValue;
     _priceMaxValue = priceMaxValue;
     _paymentType = paymentType;
-}
+  }
 
   ServiceConfig.fromJson(dynamic json) {
     _descriptionAr = json['DescriptionAr'];
@@ -407,19 +407,19 @@ class ServiceConfig {
   double? _priceMinValue;
   double? _priceMaxValue;
   int? _paymentType;
-ServiceConfig copyWith({  String? descriptionAr,
-  String? poweredByAr,
-  double? priceValue,
-  double? priceMinValue,
-  double? priceMaxValue,
-  int? paymentType,
-}) => ServiceConfig(  descriptionAr: descriptionAr ?? _descriptionAr,
-  poweredByAr: poweredByAr ?? _poweredByAr,
-  priceValue: priceValue ?? _priceValue,
-  priceMinValue: priceMinValue ?? _priceMinValue,
-  priceMaxValue: priceMaxValue ?? _priceMaxValue,
-  paymentType: paymentType ?? _paymentType,
-);
+  ServiceConfig copyWith({  String? descriptionAr,
+    String? poweredByAr,
+    double? priceValue,
+    double? priceMinValue,
+    double? priceMaxValue,
+    int? paymentType,
+  }) => ServiceConfig(  descriptionAr: descriptionAr ?? _descriptionAr,
+    poweredByAr: poweredByAr ?? _poweredByAr,
+    priceValue: priceValue ?? _priceValue,
+    priceMinValue: priceMinValue ?? _priceMinValue,
+    priceMaxValue: priceMaxValue ?? _priceMaxValue,
+    paymentType: paymentType ?? _paymentType,
+  );
   String? get descriptionAr => _descriptionAr;
   String? get poweredByAr => _poweredByAr;
   double? get priceValue => _priceValue;
@@ -451,19 +451,19 @@ Providers providersFromJson(String str) => Providers.fromJson(json.decode(str));
 String providersToJson(Providers data) => json.encode(data.toJson());
 class Providers {
   Providers({
-      int? id, 
-      String? nameAr, 
-      String? descriptionAr, 
-      String? icon, 
-      int? sort, 
-      int? categoryId,}){
+    int? id,
+    String? nameAr,
+    String? descriptionAr,
+    String? icon,
+    int? sort,
+    int? categoryId,}){
     _id = id;
     _nameAr = nameAr;
     _descriptionAr = descriptionAr;
     _icon = icon;
     _sort = sort;
     _categoryId = categoryId;
-}
+  }
 
   Providers.fromJson(dynamic json) {
     _id = json['Id'];
@@ -479,19 +479,19 @@ class Providers {
   String? _icon;
   int? _sort;
   int? _categoryId;
-Providers copyWith({  int? id,
-  String? nameAr,
-  String? descriptionAr,
-  String? icon,
-  int? sort,
-  int? categoryId,
-}) => Providers(  id: id ?? _id,
-  nameAr: nameAr ?? _nameAr,
-  descriptionAr: descriptionAr ?? _descriptionAr,
-  icon: icon ?? _icon,
-  sort: sort ?? _sort,
-  categoryId: categoryId ?? _categoryId,
-);
+  Providers copyWith({  int? id,
+    String? nameAr,
+    String? descriptionAr,
+    String? icon,
+    int? sort,
+    int? categoryId,
+  }) => Providers(  id: id ?? _id,
+    nameAr: nameAr ?? _nameAr,
+    descriptionAr: descriptionAr ?? _descriptionAr,
+    icon: icon ?? _icon,
+    sort: sort ?? _sort,
+    categoryId: categoryId ?? _categoryId,
+  );
   int? get id => _id;
   String? get nameAr => _nameAr;
   String? get descriptionAr => _descriptionAr;
@@ -522,17 +522,17 @@ Categories categoriesFromJson(String str) => Categories.fromJson(json.decode(str
 String categoriesToJson(Categories data) => json.encode(data.toJson());
 class Categories {
   Categories({
-      int? id, 
-      String? nameAr, 
-      String? descriptionAr, 
-      String? icon, 
-      int? sort,}){
+    int? id,
+    String? nameAr,
+    String? descriptionAr,
+    String? icon,
+    int? sort,}){
     _id = id;
     _nameAr = nameAr;
     _descriptionAr = descriptionAr;
     _icon = icon;
     _sort = sort;
-}
+  }
 
   Categories.fromJson(dynamic json) {
     _id = json['Id'];
@@ -546,17 +546,17 @@ class Categories {
   String? _descriptionAr;
   String? _icon;
   int? _sort;
-Categories copyWith({  int? id,
-  String? nameAr,
-  String? descriptionAr,
-  String? icon,
-  int? sort,
-}) => Categories(  id: id ?? _id,
-  nameAr: nameAr ?? _nameAr,
-  descriptionAr: descriptionAr ?? _descriptionAr,
-  icon: icon ?? _icon,
-  sort: sort ?? _sort,
-);
+  Categories copyWith({  int? id,
+    String? nameAr,
+    String? descriptionAr,
+    String? icon,
+    int? sort,
+  }) => Categories(  id: id ?? _id,
+    nameAr: nameAr ?? _nameAr,
+    descriptionAr: descriptionAr ?? _descriptionAr,
+    icon: icon ?? _icon,
+    sort: sort ?? _sort,
+  );
   int? get id => _id;
   String? get nameAr => _nameAr;
   String? get descriptionAr => _descriptionAr;

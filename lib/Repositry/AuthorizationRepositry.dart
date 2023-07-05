@@ -2,12 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:skycash/Model/Body/AuthorizationBody/LoginBody.dart';
 import 'package:skycash/Model/Response/AuthorizationResponse/LoginResponse.dart';
-import 'package:skycash/Ui/Screens/SellersServices/CreateNewAgentUnderAgent.dart';
 import 'package:skycash/Utils/AppUrl.dart';
 import 'package:skycash/Utils/Common.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../Model/Body/AuthorizationBody/CreateNewAccountBody.dart';
 import '../Model/Response/AuthorizationResponse/AddressResponse.dart';
@@ -26,9 +25,34 @@ Future<LoginResponse> loginApi(LoginBody loginBody) async {
     )
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
-
+      print(response.body);
       LoginResponse loginResponse =
           LoginResponse.fromJson(json.decode(response.body));
+
+      return loginResponse;
+    });
+  } catch (e) {
+    print(e);
+    throw Exception("Error while fetching data");
+  }
+}
+Future<LoginResponse> resendCodeApi(LoginBody loginBody) async {
+  try {
+    var header = await Common.requestHeader();
+    return http
+        .post(
+      Uri(
+          scheme: "https",
+          host: AppUrl.AppDomain,
+          path: "api/Account/ResendConfirmationCode"),
+      body: json.encode(loginBody),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      print(response.body.toString());
+      LoginResponse loginResponse =
+      LoginResponse.fromJson(json.decode(response.body));
 
       return loginResponse;
     });
@@ -41,7 +65,7 @@ Future<http.Response> createNewAccountApi(CreateNewAccountBody body) async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version = prefs.getString(Common.Version) ?? "V1";
-    var url = "api/V$version/Agent/CreateNewAgent";
+    var url = "api/V1/Agent/CreateNewAgent";
     var header = await Common.requestHeader();
     return http
         .post(

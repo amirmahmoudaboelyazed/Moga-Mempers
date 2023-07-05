@@ -27,16 +27,15 @@ class _ProviderTile extends State<ProviderTile> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      child: InkWell(
-        child: Container(
+    return InkWell(
+      child:Container(
           decoration: BoxDecoration(
             border: Border.all(width: 2, color: GeneralColor.appColor),
             borderRadius: BorderRadius.circular(15.0),
           ),
           margin: const EdgeInsets.fromLTRB(5, 10, 5, 5),
           child: Container(
-            padding: const EdgeInsets.fromLTRB(0, 10, 0, 5),
+            padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
             child: Stack(
               children: [
                 Align(
@@ -44,13 +43,14 @@ class _ProviderTile extends State<ProviderTile> {
                   child:
                   Image.network(
                     "https://${AppUrl.AppDomain}${provider.icon}",
-                    height: 60,
-                    width: 60,
+                    height: 70,
+                    width: 70,
+                    fit: BoxFit.fill,
                     errorBuilder: (context, error, stackTrace) {
                       // print(error); //do something
                       return const SizedBox(
-                        height: 60,
-                        width: 60,
+                        height: 70,
+                        width: 70,
                       );
                     },
 
@@ -60,28 +60,31 @@ class _ProviderTile extends State<ProviderTile> {
                 ),
                 Container(
                   alignment: Alignment.center,
-                  margin: const EdgeInsets.fromLTRB(5, 60, 5, 0),
+                  margin: const EdgeInsets.fromLTRB(5, 80, 5, 0),
                   child: Text(
                     provider.nameAr,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                        color: GeneralColor.appColor,
+                        color: Colors.black,
                         fontSize: FontSizeFile.xxs_size,
                         fontWeight: FontWeight.w700),
                   ),
                 ),
               ],
             ),
-          ),
-        ),
-        onTap: () {
-          Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => Services(provider.id.toString(),
-                      provider.nameAr, categoryID, categoryName)));
-        },
-      ),
+          )),
+
+      onTap: () {
+
+        print("https://${AppUrl.AppDomain}${provider.icon}");
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) =>
+                    Services(
+                        provider.id.toString(), provider.nameAr, categoryID,
+                        categoryName)));
+      },
     );
   }
 }
