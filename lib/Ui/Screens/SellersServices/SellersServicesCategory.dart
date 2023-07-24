@@ -24,6 +24,7 @@ import 'CreateNewAgentUnderAgent.dart';
 import 'FollowMachineResults.dart';
 import 'Merchant/followMerchantBalances.dart';
 import 'Merchant/marchantList.dart';
+import 'TechnicalSupport.dart';
 import 'TermBalance/ResellerRequestedCreditReport.dart';
 import 'followDeposit.dart';
 
@@ -336,6 +337,32 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                     onTap: () {
                       Progress.show(context);
                       BlocProvider.of<HomeCubit>(context).getServices(context);
+                    },
+                  ),
+                  InkWell(
+                    child: Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15.0),
+                      ),
+                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                      child: Container(
+                        padding: const EdgeInsets.all(15),
+                        child: Center(
+                          child: Text(
+                            Translations.of(context)!.TechnicalSupport,
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.s_size),
+                          ),
+                        ),
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => TechnicalSupport()));
                     },
                   ),
                   SizedBox(

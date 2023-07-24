@@ -29,7 +29,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "forgetPass":
             MessageLookupByLibrary.simpleMessage("هل نسيت كلمة المرور ؟"),
         "showAndroidID":
-            MessageLookupByLibrary.simpleMessage("عرض الرقم التعريفي"),
+            MessageLookupByLibrary.simpleMessage("الرقم التعريفي"),
         "fillAllData":
             MessageLookupByLibrary.simpleMessage("قم بادخال البيانات المطلوبة"),
         "mustUpdateApp":
@@ -327,5 +327,6 @@ class MessageLookup extends MessageLookupByLibrary {
         "requestedCredit": MessageLookupByLibrary.simpleMessage("رصيد اجل"),
         "transferCreditToReseller": MessageLookupByLibrary.simpleMessage("رصيد محول للتجار"),
         "collectCreditFromReseller": MessageLookupByLibrary.simpleMessage("رصيد محصل من التجار"),
+        "TechnicalSupport": MessageLookupByLibrary.simpleMessage("الدعم الفني"),
   };
 }

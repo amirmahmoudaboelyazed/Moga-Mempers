@@ -257,7 +257,9 @@ class HomeCubit extends Cubit<HomeState> {
   //////////////////// app info //////////////
 
   getAppInfo(BuildContext context) async {
+
     try {
+      emit(AppInfoLoadingState());
       var response = await getAppInfoApi();
       emit(AppInfoSuccessState(response));
     } catch (ex) {

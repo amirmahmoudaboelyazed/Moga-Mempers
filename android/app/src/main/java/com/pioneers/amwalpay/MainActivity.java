@@ -1,5 +1,8 @@
 package com.pioneers.amwalpay;
 
+import static com.pioneers.amwalpay.ElectricityKhalesLibVeri.READ_ELEC_CARD_CMD;
+import static com.pioneers.amwalpay.ElectricityKhalesLibVeri.WRITE_ELEC_CARD_CMD;
+
 import android.app.Activity;
 import android.content.ContextWrapper;
 import android.content.Intent;
@@ -23,44 +26,61 @@ import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.plugin.common.MethodChannel;
 
-public class MainActivity extends FlutterActivity implements ElectricityKhalesLib.Operations {
+public class MainActivity extends FlutterActivity implements Operations {
     HandleElecLib handleElecLib;
-    int returnedStatusCode=0;
+    int returnedStatusCode = 0;
+    MethodChannel.Result result;
     private static final String CHANNEL = "pioneers.flutter.dev/print";
-    ElectricityKhalesLib electricityKhalesLib ;
+    ElectricityKhalesLib electricityKhalesLib;
+    ElectricityKhalesLibVeri electricityKhalesLibVeri;
+
     @Override
     public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
         super.configureFlutterEngine(flutterEngine);
         electricityKhalesLib = new ElectricityKhalesLib(this);
+        electricityKhalesLibVeri = new ElectricityKhalesLibVeri(this);
 
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), CHANNEL)
                 .setMethodCallHandler(
                         (call, result) -> {
-
-                            if (call.method.equals("readElectricity")) {//call when press read
+                            this.result=result;
+                            if (call.method.contains("readElectricity")) {//call when press read
                                 handleElecLib = new HandleElecLib();
+                                if (call.method.contains("Verifone")) {
+                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_ELEC_CARD_CMD);
+
+                                } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
+                                    electricityKhalesLib.inquiryEfinanceMagneticCard();
+
+                                }
 //                                Toast.makeText(MainActivity.this, electricity(), Toast.LENGTH_SHORT).show();
+//                                Map<String, Object> map = new HashMap<>();
+//                                map.put("statusCode", handleElecLib.statusCode);
+//                                map.put("cardId", handleElecLib.cardId);
+//                                map.put("cardData", handleElecLib.cardData);
+//                                map.put("message", handleElecLib.message);
+//                                result.success(map);
 
-                                electricityKhalesLib.inquiryEfinanceMagneticCard();
-                                Map<String, Object> map = new HashMap<>();
-                                map.put("statusCode", handleElecLib.statusCode);
-                                map.put("cardId", handleElecLib.cardId);
-                                map.put("cardData", handleElecLib.cardData);
-                                map.put("message", handleElecLib.message);
-                                result.success(map);
-                            }else if (call.method.equals("writeElectricity")) {
-                                ArrayList<String> list=  (ArrayList<String>) call.arguments;
-                                String charge=list.get(0);
-                                 String cardId=list.get(1);
-                                String cardData=list.get(2);
+                            } else if (call.method.contains("writeElectricity")) {
+                                ArrayList<String> list = (ArrayList<String>) call.arguments;
+                                String charge = list.get(0);
+                                String cardId = list.get(1);
+                                String cardData = list.get(2);
                                 Log.d("writeElectricity", charge + cardId + cardData);
+                                if (call.method.contains("Verifone")) {
+                                    CurrentData.getInstance().setUnifiedCardcharge(charge);
+                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_ELEC_CARD_CMD);
 
-                                electricityKhalesLib.writeEfinanceMagneticCardCharge(cardId,charge);
 
-                                Map<String, Object> map = new HashMap<>();
-                                map.put("statusCode",  returnedStatusCode);
-                                result.success(map);
-                            }  else {
+                                } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
+                                    electricityKhalesLib.writeEfinanceMagneticCardCharge(cardId, charge);
+
+                                }
+
+//                                Map<String, Object> map = new HashMap<>();
+//                                map.put("statusCode", returnedStatusCode);
+//                                result.success(map);
+                            } else {
 
                                 // This method is invoked on the main thread.
                                 if (call.method.contains("print")) {
@@ -112,11 +132,6 @@ public class MainActivity extends FlutterActivity implements ElectricityKhalesLi
     }
 
 
-    String electricity() {
-
-        return "Amir";
-    }
-
 
     @Override
     public void afterReadSuccessEleCard(String cardID, String cardData) {
@@ -125,6 +140,12 @@ public class MainActivity extends FlutterActivity implements ElectricityKhalesLi
         handleElecLib.setStatusCode(200);
         handleElecLib.setCardId(cardID);
         handleElecLib.setCardData(cardData);
+        Map<String, Object> map = new HashMap<>();
+        map.put("statusCode", handleElecLib.statusCode);
+        map.put("cardId", handleElecLib.cardId);
+        map.put("cardData", handleElecLib.cardData);
+        map.put("message", handleElecLib.message);
+        result.success(map);
     }
 
     @Override
@@ -150,16 +171,27 @@ public class MainActivity extends FlutterActivity implements ElectricityKhalesLi
 //        System.out.println(message);
         handleElecLib.setStatusCode(300);
         handleElecLib.setMessage(message);
+        Map<String, Object> map = new HashMap<>();
+        map.put("statusCode", handleElecLib.statusCode);
+        map.put("message", handleElecLib.message);
+        result.success(map);
+
     }
 
     @Override
     public void afterWriteSuccessEleCard() {
-        returnedStatusCode=100;
+        returnedStatusCode = 100;
+        Map<String, Object> map = new HashMap<>();
+        map.put("statusCode", returnedStatusCode);
+        result.success(map);
     }
 
     @Override
     public void afterWriteFailEleCard() {
-        returnedStatusCode=-1;
+        returnedStatusCode = -1;
+        Map<String, Object> map = new HashMap<>();
+        map.put("statusCode", returnedStatusCode);
+        result.success(map);
     }
 
     @Override

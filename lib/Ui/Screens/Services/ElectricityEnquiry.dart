@@ -1,3 +1,4 @@
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skycash/Cubit/ServicesCubit/ServicesCubit.dart';
@@ -69,6 +70,9 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
   String phone;
   int indexValue;
   TextEditingController amountController = TextEditingController();
+  String cardId = "";
+  String cardData = "";
+  bool isRead = false;
 
   _ElectricityEnquiry(
       this.serviceID,
@@ -110,18 +114,53 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
                 physics: const ClampingScrollPhysics(),
                 child: Column(
                   children: [
-                    Container(
-                      margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
-                      width: mediaQuery.size.width / 2,
-                      child: RoundedButton(
-                        Translations.of(context)!.enquiry,
-                        () {
-                          validate();
-                        },
-                        GeneralColor.appColor,
-                        GeneralColor.white,
-                      ),
-                    ),
+                    cardId.isEmpty ? Text("") : Text("رقم الكارت"),
+                    cardId.isEmpty ? Text("") : Text(cardId),
+                    isRead ? CircularProgressIndicator() : SizedBox(),
+                    cardId.isEmpty
+                        ? Container(
+                            margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
+                            width: mediaQuery.size.width / 2,
+                            child: RoundedButton(
+                              "أقرأ",
+                              () {
+                                setState(() {
+                                  isRead = true;
+                                });
+
+                                Future.delayed(Duration(milliseconds: 500), () {
+                                  validate();
+                                });
+                              },
+                              GeneralColor.appColor,
+                              GeneralColor.white,
+                            ),
+                          )
+                        : Container(
+                            margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
+                            width: mediaQuery.size.width / 2,
+                            child: RoundedButton(
+                              Translations.of(context)!.enquiry,
+                              () {
+                                EnquiryBody enquiryBody = EnquiryBody(
+                                    fields: [],
+                                    currentServiceProviderId:
+                                        int.parse(currentProviderID),
+                                    serviceId: serviceID,
+                                    inqueryAmount: "0",
+                                    khalesElectricityCard:
+                                        KhalesElectricityCard(
+                                            billingAcct: cardId,
+                                            cardData: cardData));
+                                Progress.show(context);
+                                BlocProvider.of<ServicesCubit>(context)
+                                    .enquiryServices(context, "V1", enquiryBody,
+                                        serviceID, serviceName, paymentType);
+                              },
+                              GeneralColor.appColor,
+                              GeneralColor.white,
+                            ),
+                          ),
                   ],
                 )),
           ),
@@ -131,33 +170,37 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
   }
 
   validate() async {
-    await Common.platform.invokeMethod('readElectricity').then((value) {
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    String type = androidInfo.brand!;
+    await Common.platform.invokeMethod('readElectricity' + type).then((value) {
+      setState(() {
+        isRead = false;
+      });
       print(value["statusCode"]);
       print(value["cardId"]);
       print(value["cardData"]);
       print("message : " + value["message"]);
       switch (value["statusCode"]) {
         case 200:
-          EnquiryBody enquiryBody = EnquiryBody(
-              fields: [],
-              currentServiceProviderId: int.parse(currentProviderID),
-              serviceId: serviceID,
-              inqueryAmount: "0",
-              khalesElectricityCard: KhalesElectricityCard(
-                  billingAcct: value["cardId"],
-                  cardData:
-                  value["cardData"]));
-          Progress.show(context);
-          BlocProvider.of<ServicesCubit>(context).enquiryServices(
-              context, "V1", enquiryBody, serviceID, serviceName, paymentType);
+          setState(() {
+            cardId = value["cardId"];
+            cardData = value["cardData"];
+            isRead = false;
+          });
+
           break;
 
         default:
           UtilsFunctions.createToast(value["message"]);
 
+
           break;
       }
     }).catchError((onError) {
+      setState(() {
+        isRead = false;
+      });
       print(onError);
     });
   }

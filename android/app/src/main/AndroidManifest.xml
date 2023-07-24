@@ -19,7 +19,7 @@
 
     <application
         android:label="Amwal Pay"
-        android:name="${applicationName}"
+        android:name=".Test.BasicClass"
        android:requestLegacyExternalStorage="true"
         android:allowBackup="true"
        android:icon="@mipmap/launcher_icon">

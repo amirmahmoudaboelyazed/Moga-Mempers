@@ -46,8 +46,7 @@ class BalanceSuccessState extends HomeState {
   const BalanceSuccessState(this.balanceResponse);
 }
 
-class BalanceLoadingState extends HomeState {
-}
+class BalanceLoadingState extends HomeState {}
 
 class BalanceErrorState extends HomeState {
   final String message;
@@ -70,10 +69,9 @@ class FavouritesErrorState extends HomeState {
   const FavouritesErrorState(this.message);
 }
 
-
-
-
 ////////// App Info  ////////////
+
+class AppInfoLoadingState extends HomeState {}
 
 class AppInfoSuccessState extends HomeState {
   final c4.AppInfoResponse appInfoResponse;
@@ -86,4 +84,3 @@ class AppInfoErrorState extends HomeState {
 
   const AppInfoErrorState(this.message);
 }
-

@@ -329,5 +329,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "requestedCredit": MessageLookupByLibrary.simpleMessage("Requested Credit"),
     "transferCreditToReseller": MessageLookupByLibrary.simpleMessage("Transfer Credit To Reseller"),
     "collectCreditFromReseller": MessageLookupByLibrary.simpleMessage("Collect Credit From Reseller"),
+    "TechnicalSupport": MessageLookupByLibrary.simpleMessage("Technical Support"),
   };
 }

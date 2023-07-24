@@ -56,7 +56,7 @@ android {
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.cardview:cardview:1.0.0'
-//    implementation files('libs/CYKH_AMWAL_2000_Verifone_X990_V2.3.1.aar')  /// Verifone
+//    implementation files('libs/CYKH_X990_3sn_test.aar')   /// Verifone
     implementation files('libs/CYKH_AMWAL_PAX_2000_A920_V2.3.0.aar')  /// PAX
 }
 

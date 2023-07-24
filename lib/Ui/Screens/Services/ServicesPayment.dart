@@ -239,7 +239,7 @@ class _ServicesPayment extends State<ServicesPayment> {
     //     MaterialPageRoute(
     //         builder: (context) => PaymentDetails(
     //             serviceID, serviceName, c2.PaymentResponse(code: 200,message: "",data: c2.Data()))));
-    Progress.show(context);
+    // Progress.show(context);
     BlocProvider.of<ServicesCubit>(context)
         .payServices(context, "V1", paymentBody, serviceID, serviceName);
   }

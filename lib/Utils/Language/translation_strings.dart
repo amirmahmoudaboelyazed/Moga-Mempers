@@ -1711,5 +1711,10 @@ class Translations {
       'collectCreditFromReseller',
       name: 'collectCreditFromReseller',
     );
+  }String get TechnicalSupport {
+    return Intl.message(
+      'TechnicalSupport',
+      name: 'TechnicalSupport',
+    );
   }
 }

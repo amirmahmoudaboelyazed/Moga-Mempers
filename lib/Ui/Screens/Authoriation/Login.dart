@@ -21,6 +21,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skycash/Cubit/HomeCubit/HomeCubit.dart';
 
 import '../../../Utils/Common.dart';
+import '../SellersServices/TechnicalSupport.dart';
 import 'CreateNewAccount.dart';
 
 class Login extends StatefulWidget {
@@ -139,6 +140,8 @@ class _Login extends State<Login> {
                               ),
                             ),
                           ),
+
+
                           InkWell(
                               child: Container(
                                 padding: const EdgeInsets.all(10),
@@ -163,19 +166,7 @@ class _Login extends State<Login> {
                     ),
                   ),
                 ),
-                BlocProvider(
-                  create: (_) => HomeCubit()..getAppInfo(context),
-                  child: BlocConsumer<HomeCubit, HomeState>(
-                    listener: (context, state) {},
-                    builder: (context, state) {
-                      if (state is AppInfoSuccessState) {
-                        return technicalSupport(state.appInfoResponse.data!);
-                      } else {
-                        return Container();
-                      }
-                    },
-                  ),
-                ),
+
                 Container(
                   margin: const EdgeInsets.fromLTRB(0, 0, 0, 10),
                   child: InkWell(
@@ -203,6 +194,50 @@ class _Login extends State<Login> {
                       fontWeight: FontWeight.w700,
                       color: GeneralColor.black,
                       fontSize: FontSizeFile.m_size,
+                    ),
+                  ),
+                ),
+                Container(
+
+                  margin: const EdgeInsets.fromLTRB(0, 0, 0, 10),
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => TechnicalSupport()));
+                    },
+                    child: Center(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                width: 2,
+                                color: GeneralColor.appColor,  // red as border color
+                              ),),
+                            child: Padding(
+                              padding: const EdgeInsets.all(3.0),
+                              child: Row(
+                                children: [
+                                  Text(
+                                    Translations.of(context)!.TechnicalSupport,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                      color: GeneralColor.black,
+                                      fontSize: FontSizeFile.m_size,
+                                    ),
+                                  ),
+                                  SizedBox(width: 10,),
+                                  Icon(Icons.info_outline_rounded, color: GeneralColor.appColor,)
+                                ],
+                              ),
+                            ),
+                          ),
+
+                        ],
+                      ),
                     ),
                   ),
                 ),

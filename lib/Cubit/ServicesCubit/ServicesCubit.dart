@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_contacts/contact.dart';
@@ -110,34 +111,53 @@ class ServicesCubit extends Cubit<ServicesState> {
 
   payServices(BuildContext context, String version, PaymentBody paymentBody,
       String serviceID, String serviceName) async {
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    String type = androidInfo.brand!;
     if (paymentBody.khalesElectricityCard.billingAcct.isNotEmpty) {
-      try {
-        insertIntoTransactionsDB(paymentBody.paymentBillInfo, "Pending");
-        UtilsFunctions.createToast("Pending");
-        http.Response response = await payServicesApi(version, paymentBody);
-        print(paymentBody);
-        int statusCode = response.statusCode;
-        Progress.dismiss();
-        PaymentResponse paymentResponse =
-        PaymentResponse.fromJson(json.decode(response.body));
-        print(paymentResponse.message);
-        if (statusCode == 200) {
-          print("Enter");
+      insertIntoTransactionsDB(paymentBody.paymentBillInfo, "Pending");
+      UtilsFunctions.createToast("${paymentBody.paymentBillInfo} : Pending");
+      http.Response response = await payServicesApi(version, paymentBody);
+      print(response.body.toString());
+      int statusCode = response.statusCode;
+      // Progress.dismiss();
+      PaymentResponse paymentResponse =
+          PaymentResponse.fromJson(json.decode(response.body));
+      print(paymentResponse.message);
+      if (statusCode == 200) {
+        print("Enter Pay Response **** statusCode == 200");
 
-          if (paymentResponse.code == 200) {
-            insertIntoTransactionsDB(paymentBody.paymentBillInfo, "PaySuccess");
-            UtilsFunctions.createToast("PaySuccess");
-            await Common.platform.invokeMethod('writeElectricity', [
-              paymentResponse.data!.CardMetadata,
+        if (paymentResponse.code == 200) {
+          print("Enter Pay Response **** paymentResponse.code == 200");
+
+          insertIntoTransactionsDB(paymentBody.paymentBillInfo, "PaySuccess");
+          // UtilsFunctions.createToast("${paymentBody.paymentBillInfo } : PaySuccess");
+          print("Enter Pay Response **** ${paymentBody.paymentBillInfo} : PaySuccess");
+
+          if (paymentResponse.data!.khalesCardData == null ||
+              paymentResponse.data!.khalesCardData!.isEmpty) {
+            // UtilsFunctions.createToast("لا يوجد شحنة");
+            print("Enter Pay Response **** لا يوجد شحنة");
+
+            reversalCardEelectricity(context, paymentBody.paymentBillInfo);
+          } else {
+            await Common.platform.invokeMethod('writeElectricity' + type, [
+              paymentResponse.data!.khalesCardData![0],
               paymentBody.khalesElectricityCard.billingAcct,
               paymentBody.khalesElectricityCard.cardData
             ]).then((value) {
+              print("Enter writeElectricity Response **** statusCode" + "${value["statusCode"]}");
+
+
+
               switch (value["statusCode"]) {
                 case 100:
+
                   insertIntoTransactionsDB(
                       paymentBody.paymentBillInfo, "WriteSuccess");
-                  UtilsFunctions.createToast("WriteSuccess");
-                  UtilsFunctions.createToast("تمت العملية بنجاح");
+                  // UtilsFunctions.createToast("WriteSuccess");
+                  // UtilsFunctions.createToast("تمت العملية بنجاح");
+                  print("Enter writeElectricity Response **** ${paymentBody.paymentBillInfo} : WriteSuccess");
                   Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(
@@ -149,54 +169,63 @@ class ServicesCubit extends Cubit<ServicesState> {
                   //call cancel method
                   insertIntoTransactionsDB(
                       paymentBody.paymentBillInfo, "WriteFailed");
-                  UtilsFunctions.createToast("WriteFailed");
-                  UtilsFunctions.createToast(
-                      "حدث خطأ اثناء كتابة الشحنة ,  جاري الغاء الشحنة");
+                  // UtilsFunctions.createToast(
+                  //     "${paymentBody.paymentBillInfo} : WriteFailed");
+                  print("Enter writeElectricity Response **** ${paymentBody.paymentBillInfo} : WriteFailed");
+
+                  // UtilsFunctions.createToast(
+                  //     "حدث خطأ اثناء كتابة الشحنة ,  جاري الغاء الشحنة");
                   reversalCardEelectricity(
                       context, paymentBody.paymentBillInfo);
 
                   break;
               }
-            }).catchError((onError) {
+            }); /*.catchError((onError) {
+              Progress.dismiss();
               print(onError);
-            });
-          } else {
-            UtilsFunctions.createToast(paymentResponse.message!);
-            insertIntoTransactionsDB(paymentBody.paymentBillInfo, "PayFailed");
-            UtilsFunctions.createToast("PayFailed");
+            });*/
           }
-        } else if (statusCode == 401) {
-          Progress.dismiss();
-          insertIntoTransactionsDB(paymentBody.paymentBillInfo, "PayFailed");
-          UtilsFunctions.createToast("PayFailed");
-          Common.logout();
-          Navigator.pushAndRemoveUntil<dynamic>(
-            context,
-            MaterialPageRoute<dynamic>(
-              builder: (BuildContext context) => Login(),
-            ),
-            (route) => false,
-          );
         } else {
+          print("Enter Pay Response failed 1**** ${paymentBody.paymentBillInfo} : PayFailed");
+          print("Enter Pay Response failed 1**** paymentResponse.message!");
+          // Progress.dismiss();
+          // UtilsFunctions.createToast(paymentResponse.message!);
           insertIntoTransactionsDB(paymentBody.paymentBillInfo, "PayFailed");
-          UtilsFunctions.createToast("PayFailed");
-          UtilsFunctions.createToast(paymentResponse.message!);
-          Progress.dismiss();
+          // UtilsFunctions.createToast(
+          //     "${paymentBody.paymentBillInfo} : PayFailed");
         }
-      } catch (e) {
+      } else if (statusCode == 401) {
+        print("Enter Pay Response **** statusCode == 401");
+
+        // Progress.dismiss();
+        // Progress.dismiss();
         insertIntoTransactionsDB(paymentBody.paymentBillInfo, "PayFailed");
-        UtilsFunctions.createToast("PayFailed");
-        print("e" + e.toString());
-        Progress.dismiss();
-        UtilsFunctions.createToast(
-            Translations.of(context)!.errorPleaseTryAgain);
+        print("Enter Pay Response failed 2 **** ${paymentBody.paymentBillInfo} : PayFailed");
+        // UtilsFunctions.createToast(
+        //     "${paymentBody.paymentBillInfo} : PayFailed");
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
+      } else {
+        insertIntoTransactionsDB(paymentBody.paymentBillInfo, "PayFailed");
+        // UtilsFunctions.createToast(
+        //     "${paymentBody.paymentBillInfo} : PayFailed");
+        // UtilsFunctions.createToast(paymentResponse.message!);
+        print("Enter Pay Response failed 3 **** ${paymentBody.paymentBillInfo} : PayFailed");
+
+        // Progress.dismiss();
       }
     } else {
       try {
         http.Response response = await payServicesApi(version, paymentBody);
         print(paymentBody);
         int statusCode = response.statusCode;
-
+        Progress.dismiss();
         if (statusCode == 200) {
           print("Enter");
           PaymentResponse paymentResponse =
@@ -236,37 +265,23 @@ class ServicesCubit extends Cubit<ServicesState> {
       http.Response response =
           await reversalCardEelectricityApi(PaymentBillInfo);
       int statusCode = response.statusCode;
+      print(response.body);
       Progress.dismiss();
       if (statusCode == 200) {
-        PaymentResponse paymentResponse =
-            PaymentResponse.fromJson(json.decode(response.body));
-        if (paymentResponse.code == 200) {
-          insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess");
-          UtilsFunctions.createToast("CancelSuccess");
-          deleteFromTransactionsDB(PaymentBillInfo);
-          UtilsFunctions.createToast("تم الغاء الشحنة");
-          Navigator.pushAndRemoveUntil<dynamic>(
-            context,
-            MaterialPageRoute<dynamic>(
-              builder: (BuildContext context) => MainHome(),
-            ),
-            (route) => false,
-          );
-        } else {
-          insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed");
-          UtilsFunctions.createToast("CancelFailed");
-          UtilsFunctions.createToast(paymentResponse.message!);
-          Navigator.pushAndRemoveUntil<dynamic>(
-            context,
-            MaterialPageRoute<dynamic>(
-              builder: (BuildContext context) => MainHome(),
-            ),
-            (route) => false,
-          );
-        }
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess");
+        UtilsFunctions.createToast("${PaymentBillInfo } : CancelSuccess");
+        deleteFromTransactionsDB(PaymentBillInfo);
+        UtilsFunctions.createToast("تم الغاء الشحنة");
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => MainHome(),
+          ),
+          (route) => false,
+        );
       } else if (statusCode == 401) {
         insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed");
-        UtilsFunctions.createToast("CancelFailed");
+        UtilsFunctions.createToast("${PaymentBillInfo } : CancelFailed");
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(
           context,

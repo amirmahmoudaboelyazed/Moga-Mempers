@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:skycash/Datebase/TransactionsDio.dart';
 import 'package:skycash/Model/General/MainCategory.dart';
 import 'package:skycash/Ui/Utils/RoundedButton.dart';
@@ -25,10 +26,20 @@ class MainHome extends StatefulWidget {
 }
 
 class _MainHome extends State<MainHome> {
+  setPermissions() async {
+    final Permission bluetoothPermission = Permission.bluetoothAdvertise;
+    final Permission bluetooth = Permission.bluetoothConnect;
+    final Permission bluetoothScan = Permission.bluetoothScan;
+    await bluetoothPermission.request();
+    await bluetooth.request();
+    await bluetoothScan.request();
+  }
+
   @override
   void initState() {
     super.initState();
     getAllTransactions();
+    setPermissions();
   }
 
   @override
@@ -47,6 +58,9 @@ class _MainHome extends State<MainHome> {
           color: GeneralColor.white,
           child: Column(
             children: [
+
+
+
               MainHeader(),
               Container(
                 margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
@@ -66,53 +80,21 @@ class _MainHome extends State<MainHome> {
               ),
               // Container(
               //   width: 250,
-              //   child: RoundedButton("readElectricity", () async {
+              //   child: RoundedButton("writeElectricity", () async {
               //     var result = await Common.platform
-              //         .invokeMethod('readElectricity')
+              //         .invokeMethod('writeElectricityPAX')
               //         .then((value) {
               //       print(value["statusCode"]);
-              //       print(value["cardId"]);
-              //       print(value["cardData"]);
-              //       print("message : " + value["message"]);
-              //       switch (value["statusCode"]) {
-              //         case 200:
-              //           cardId = value["cardId"];
-              //           cardData = value["cardData"];
-              //           break;
-              //
-              //         default:
-              //           UtilsFunctions.createToast(
-              //               "message : " + value["message"]);
-              //
-              //           break;
-              //       }
-              //     }).catchError((onError) {
-              //       print(onError);
-              //     });
-              //
-              //     // await Common.platform.invokeMethod('writeElectricity', ["الشحنة","رقم الكارت","بيانات الكارت"]);
-              //   }, GeneralColor.appColor, GeneralColor.white),
-              // ),
-              // SizedBox(
-              //   height: 20,
-              // ),
-              // Container(
-              //   width: 250,
-              //   child: RoundedButton("writeElectricity", () async {
-              //     // var result =
-              //     await Common.platform.invokeMethod('writeElectricity',
-              //         ["الشحنة", cardId, cardData]).then((value) {
               //       switch (value["statusCode"]) {
               //         case 100:
+              //           insertIntoTransactionsDB("hgjjkhgjkj=", "kmlnk");
+              //           UtilsFunctions.createToast("WriteSuccess");
               //           UtilsFunctions.createToast("تمت العملية بنجاح");
-              //           //handle print card
-              //           break;
-              //
-              //         default:
-              //           //call cancel method
-              //           UtilsFunctions.createToast(
-              //               "حدث خطأ اثناء كتابة الشحنة");
-              //
+              //           // Navigator.pushReplacement(
+              //           // context,
+              //           // MaterialPageRoute(
+              //           // builder: (context) => PaymentDetails(
+              //           // serviceID, serviceName, paymentResponse.data!)));
               //           break;
               //       }
               //     }).catchError((onError) {
@@ -120,17 +102,6 @@ class _MainHome extends State<MainHome> {
               //     });
               //
               //     // await Common.platform.invokeMethod('writeElectricity', ["الشحنة","رقم الكارت","بيانات الكارت"]);
-              //   }, GeneralColor.appColor, GeneralColor.white),
-              // ),
-              // Container(
-              //   width: 250,
-              //   child: RoundedButton("DataBase", () async {
-              //     var database = await openDatabase('db.db');
-              //     var items =
-              //         await database.rawQuery('SELECT * FROM transactions');
-              //     print(items);
-              //    // insertIntoTransactionsDB("qw2e4re4", "dffdsf");
-              //      deleteFromTransactionsDB("2");
               //   }, GeneralColor.appColor, GeneralColor.white),
               // ),
             ],
@@ -204,7 +175,8 @@ class _MainHome extends State<MainHome> {
       Progress.show(context);
       var database = await openDatabase('db.db');
       var items = await database.rawQuery('SELECT * FROM transactions');
-      print(items);
+      print(items.toString());
+
       items.forEach((element) {
         if (element["status"] == "PaySuccess" ||
             element["status"] == "Pending" ||
@@ -214,6 +186,7 @@ class _MainHome extends State<MainHome> {
           deleteFromTransactionsDB(element["ID"]);
         }
       });
+      print(items.length);
 
       Progress.dismiss();
     });
@@ -226,15 +199,8 @@ class _MainHome extends State<MainHome> {
       int statusCode = response.statusCode;
 
       if (statusCode == 200) {
-        PaymentResponse paymentResponse =
-            PaymentResponse.fromJson(json.decode(response.body));
-        if (paymentResponse.code == 200) {
-          insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess");
-          deleteFromTransactionsDB(PaymentBillInfo);
-        } else {
-          insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed");
-          UtilsFunctions.createToast(paymentResponse.message!);
-        }
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess");
+        deleteFromTransactionsDB(PaymentBillInfo);
       } else if (statusCode == 401) {
         insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed");
         Common.logout();
