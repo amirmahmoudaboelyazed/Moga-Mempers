@@ -7,7 +7,6 @@ import android.os.Message;
 import android.os.Messenger;
 import android.os.RemoteException;
 import android.util.Log;
-import android.widget.Toast;
 
 import com.pioneers.amwalpay.Test.InitBindService;
 
@@ -45,7 +44,7 @@ public class ElectricityKhalesLibVeri {
                 new ActivityHandler(context));
     }
 
-    public void navigate2_ELEC_WATER_LIB(Context context, int SERV_TYPE) {
+    public void navigate2_ELEC_WATER_LIB(Context context, int SERV_TYPE, String charge) {
 
         if (InitBindService.getBoundServiceMessenger() == null) {
             CurrentData.getInstance().setELEC_WATER_LIB_Status(0);
@@ -58,9 +57,10 @@ public class ElectricityKhalesLibVeri {
             Message msg = Message.obtain(null, SERV_TYPE, 0, 0);
             msg.replyTo = mActivityMessenger;
             if ((SERV_TYPE == WRITE_ELEC_CARD_CMD) || (SERV_TYPE == WRITE_WATER_CARD_CMD)) {
-                String CARD_Charge = CurrentData.getInstance().getUnifiedCardcharge();
+                String CARD_Charge = charge;
                 Bundle b2 = new Bundle();
-                b2.putString(WRITE_ELEC_WATER_CARD_TAG, CARD_Charge);
+                Log.e("** charge inside Lib", charge);
+                b2.putString(WRITE_ELEC_WATER_CARD_TAG, charge);
                 msg.setData(b2);
             } else if ((SERV_TYPE == WRITE_GAS_CARD_CMD)) {
                 String CARD_Charge = CurrentData.getInstance().getUnifiedCardcharge();
@@ -77,7 +77,7 @@ public class ElectricityKhalesLibVeri {
             mBoundServiceMessenger.send(msg);
         } catch (RemoteException e) {
             e.printStackTrace();
-          //  Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+            //  Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
         }
 
 
@@ -108,7 +108,7 @@ public class ElectricityKhalesLibVeri {
                     } else {
                         operations.afterReadFailEleCard("حدث خطأ في قراءة الكارت" + "\n" + "RESPONSE_CODE : " +
                                 msg.getData().getString(LIBRARY_RESPONSE_CODE) + "\n" + "LIBRARY_STATUS : " +
-                                msg.getData().getString(LIBRARY_STATUS)+ "FAIL_MESSAGE : " +    
+                                msg.getData().getString(LIBRARY_STATUS) + "FAIL_MESSAGE : " +
                                 msg.getData().getString(FAIL_MESSAGE));
 //                        CurrentData.getInstance().setELEC_WATER_LIB_Status(0);
                         CurrentData.getInstance().setTransFailResultMsg(msg.getData().getString(FAIL_MESSAGE));
@@ -146,13 +146,14 @@ public class ElectricityKhalesLibVeri {
                 case WRITE_GAS_CARD_CMD: {
                     String LIB_Status = msg.getData().getString(LIBRARY_STATUS);
                     if (LIB_Status.compareTo("PASS") == 0) {
-                        Toast.makeText(context, "تم الدفع بنجاح", Toast.LENGTH_SHORT).show();
+//                        Toast.makeText(context, "تم الدفع بنجاح", Toast.LENGTH_SHORT).show();
                         CurrentData.getInstance().setELEC_WATER_LIB_Status(1);
+                        Log.e("** ID", "تم كتابة الشحنة بنجاح");
                         operations.afterWriteSuccessEleCard();
                     } else {
                         CurrentData.getInstance().setELEC_WATER_LIB_Status(0);
                         CurrentData.getInstance().setTransFailResultMsg(msg.getData().getString(FAIL_MESSAGE));
-                        Toast.makeText(context, "حدث خطأ في كتابة الشحنة", Toast.LENGTH_SHORT).show();
+//                        Toast.makeText(context, "حدث خطأ في كتابة الشحنة", Toast.LENGTH_SHORT).show();
                         operations.afterWriteFailEleCard();
                     }
                     break;

@@ -4,19 +4,11 @@ import static com.pioneers.amwalpay.ElectricityKhalesLibVeri.READ_ELEC_CARD_CMD;
 import static com.pioneers.amwalpay.ElectricityKhalesLibVeri.WRITE_ELEC_CARD_CMD;
 
 import android.app.Activity;
-import android.content.ContextWrapper;
 import android.content.Intent;
-import android.content.IntentFilter;
-import android.net.Uri;
-import android.os.BatteryManager;
-import android.os.Build;
-import android.os.Bundle;
-import android.provider.Settings;
 import android.util.Log;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -47,7 +39,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                             if (call.method.contains("readElectricity")) {//call when press read
                                 handleElecLib = new HandleElecLib();
                                 if (call.method.contains("Verifone")) {
-                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_ELEC_CARD_CMD);
+                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_ELEC_CARD_CMD, "");
 
                                 } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
                                     electricityKhalesLib.inquiryEfinanceMagneticCard();
@@ -66,10 +58,10 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 String charge = list.get(0);
                                 String cardId = list.get(1);
                                 String cardData = list.get(2);
-                                Log.d("writeElectricity", charge + cardId + cardData);
+                                Log.d("writeElectricity : ", charge + cardId + cardData);
                                 if (call.method.contains("Verifone")) {
                                     CurrentData.getInstance().setUnifiedCardcharge(charge);
-                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_ELEC_CARD_CMD);
+                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_ELEC_CARD_CMD,charge);
 
 
                                 } else if (call.method.contains("PAX") || call.method.contains("qcom")) {

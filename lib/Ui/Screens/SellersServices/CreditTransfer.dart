@@ -92,190 +92,190 @@ class _TransferCredit extends State<TransferCredit> {
                     children: [
                       widget.userCode.isEmpty
                           ? Column(
-                              children: [
-                                Container(
-                                  width: size.width,
-                                  child: Text(
-                                    Translations.of(context)!.userCode,
-                                    style: TextStyle(
-                                      color: Colors.black,
-                                      fontSize: FontSizeFile.s_size,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                  margin: const EdgeInsets.fromLTRB(2, 0, 2, 5),
-                                ),
-                                Container(
-                                  height: 50,
-                                  decoration: BoxDecoration(
-                                    color: GeneralColor.white,
-                                    borderRadius: BorderRadius.circular(10.0),
-                                    shape: BoxShape.rectangle,
-                                    border: Border.all(
-                                        width: 2, color: GeneralColor.appColor),
-                                  ),
-                                  child: Center(
-                                    child: TextField(
-                                      readOnly:
-                                          userNameController.text.isNotEmpty
-                                              ? true
-                                              : false,
-                                      style: TextStyle(
-                                          color: GeneralColor.black,
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: FontSizeFile.l_size),
-                                      textAlign: TextAlign.center,
-                                      controller: centerNumController,
-                                      keyboardType: TextInputType.number,
-                                      decoration: const InputDecoration(
-                                        border: InputBorder.none,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            )
-                          : Container(
-                              margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
-                              child: GeneralInputField(
-                                  text: Translations.of(context)!.userCode,
-                                  controller: centerNumController,
-                                  textInputType: TextInputType.number,
-                                  readOnly: true),
+                        children: [
+                          Container(
+                            width: size.width,
+                            child: Text(
+                              Translations.of(context)!.userCode,
+                              style: TextStyle(
+                                color: Colors.black,
+                                fontSize: FontSizeFile.s_size,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
+                            margin: const EdgeInsets.fromLTRB(2, 0, 2, 5),
+                          ),
+                          Container(
+                            height: 50,
+                            decoration: BoxDecoration(
+                              color: GeneralColor.white,
+                              borderRadius: BorderRadius.circular(10.0),
+                              shape: BoxShape.rectangle,
+                              border: Border.all(
+                                  width: 2, color: GeneralColor.appColor),
+                            ),
+                            child: Center(
+                              child: TextField(
+                                readOnly:
+                                userNameController.text.isNotEmpty
+                                    ? true
+                                    : false,
+                                style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: FontSizeFile.l_size),
+                                textAlign: TextAlign.center,
+                                controller: centerNumController,
+                                keyboardType: TextInputType.number,
+                                decoration: const InputDecoration(
+                                  border: InputBorder.none,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      )
+                          : Container(
+                        margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+                        child: GeneralInputField(
+                            text: Translations.of(context)!.userCode,
+                            controller: centerNumController,
+                            textInputType: TextInputType.number,
+                            readOnly: true),
+                      ),
                       userNameController.text.isEmpty
                           ? Container(
-                              margin: const EdgeInsets.fromLTRB(0, 20, 0, 10),
-                              child: RoundedButton(
-                                Translations.of(context)!.search,
-                                () {
-                                  _getUser();
-                                },
-                                GeneralColor.appColor,
-                                GeneralColor.white,
-                              ),
-                            )
+                        margin: const EdgeInsets.fromLTRB(0, 20, 0, 10),
+                        child: RoundedButton(
+                          Translations.of(context)!.search,
+                              () {
+                            _getUser();
+                          },
+                          GeneralColor.appColor,
+                          GeneralColor.white,
+                        ),
+                      )
                           : Column(
-                              children: [
-                                Container(
-                                  margin:
-                                      const EdgeInsets.fromLTRB(0, 10, 0, 10),
-                                  child: GeneralInputField(
-                                      text: Translations.of(context)!.userName,
-                                      controller: userNameController,
-                                      textInputType: TextInputType.text,
-                                      readOnly: true),
-                                ),
-                                Container(
-                                  margin:
-                                      const EdgeInsets.fromLTRB(0, 10, 0, 10),
-                                  child: GeneralInputField(
-                                    text: Translations.of(context)!.amount,
-                                    controller: valueController,
-                                    textInputType: TextInputType.number,
-                                    readOnly: false,
-                                  ),
-                                ),
-                                Column(
-                                  children: [
-                                    Container(
-                                      width: size.width,
-                                      child: Text(
-                                        Translations.of(context)!.creditType,
-                                        style: TextStyle(
-                                          color: Colors.black,
-                                          fontSize: FontSizeFile.s_size,
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                      ),
-                                      margin:
-                                          const EdgeInsets.fromLTRB(2, 0, 2, 5),
-                                    ),
-                                    Container(
-                                      height: 50,
-                                      decoration: BoxDecoration(
-                                        color: GeneralColor.white,
-                                        borderRadius:
-                                            BorderRadius.circular(10.0),
-                                        shape: BoxShape.rectangle,
-                                        border: Border.all(
-                                            width: 2,
-                                            color: GeneralColor.appColor),
-                                      ),
-                                      child: Center(
-                                        child: creditResponse == null
-                                            ? const CircularProgressIndicator()
-                                            : Padding(
-                                                padding: const EdgeInsets.only(
-                                                    left: 10, right: 10),
-                                                child: DropdownButton(
-                                                    underline: const SizedBox(),
-                                                    hint: Center(
-                                                      child: Text(
-                                                        dropDownType,
-                                                        style: TextStyle(
-                                                            color: GeneralColor
-                                                                .black,
-                                                            fontSize:
-                                                                FontSizeFile
-                                                                    .xs_size,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .bold),
-                                                      ),
-                                                    ),
-                                                    isExpanded: true,
-                                                    items: creditResponse!.data
-                                                        .map((data) {
-                                                      return DropdownMenuItem(
-                                                        onTap: () {
-                                                          setState(() {
-                                                            dropDownType =
-                                                                data.key;
-                                                          });
-                                                        },
-                                                        child: Center(
-                                                            child: Text(
-                                                          data.key,
-                                                        )),
-                                                        value: data.value,
-                                                      );
-                                                    }).toList(),
-                                                    onChanged: (value) {
-                                                      setState(() {
-                                                        dropDownTypeId =
-                                                            value.toString();
-                                                      });
-                                                    }),
-                                              ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Container(
-                                  margin:
-                                      const EdgeInsets.fromLTRB(0, 10, 0, 10),
-                                  child: GeneralInputField(
-                                    text: Translations.of(context)!.notes,
-                                    controller: notesController,
-                                    textInputType: TextInputType.text,
-                                    readOnly: false,
-                                  ),
-                                ),
-                                Container(
-                                  margin:
-                                      const EdgeInsets.fromLTRB(0, 20, 0, 10),
-                                  child: RoundedButton(
-                                    Translations.of(context)!.send,
-                                    () {
-                                      _validate();
-                                    },
-                                    GeneralColor.appColor,
-                                    GeneralColor.white,
-                                  ),
-                                )
-                              ],
+                        children: [
+                          Container(
+                            margin:
+                            const EdgeInsets.fromLTRB(0, 10, 0, 10),
+                            child: GeneralInputField(
+                                text: Translations.of(context)!.userName,
+                                controller: userNameController,
+                                textInputType: TextInputType.text,
+                                readOnly: true),
+                          ),
+                          Container(
+                            margin:
+                            const EdgeInsets.fromLTRB(0, 10, 0, 10),
+                            child: GeneralInputField(
+                              text: Translations.of(context)!.amount,
+                              controller: valueController,
+                              textInputType: TextInputType.number,
+                              readOnly: false,
                             ),
+                          ),
+                          Column(
+                            children: [
+                              Container(
+                                width: size.width,
+                                child: Text(
+                                  Translations.of(context)!.creditType,
+                                  style: TextStyle(
+                                    color: Colors.black,
+                                    fontSize: FontSizeFile.s_size,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                margin:
+                                const EdgeInsets.fromLTRB(2, 0, 2, 5),
+                              ),
+                              Container(
+                                height: 50,
+                                decoration: BoxDecoration(
+                                  color: GeneralColor.white,
+                                  borderRadius:
+                                  BorderRadius.circular(10.0),
+                                  shape: BoxShape.rectangle,
+                                  border: Border.all(
+                                      width: 2,
+                                      color: GeneralColor.appColor),
+                                ),
+                                child: Center(
+                                  child: creditResponse == null
+                                      ? const CircularProgressIndicator()
+                                      : Padding(
+                                    padding: const EdgeInsets.only(
+                                        left: 10, right: 10),
+                                    child: DropdownButton(
+                                        underline: const SizedBox(),
+                                        hint: Center(
+                                          child: Text(
+                                            dropDownType,
+                                            style: TextStyle(
+                                                color: GeneralColor
+                                                    .black,
+                                                fontSize:
+                                                FontSizeFile
+                                                    .xs_size,
+                                                fontWeight:
+                                                FontWeight
+                                                    .bold),
+                                          ),
+                                        ),
+                                        isExpanded: true,
+                                        items: creditResponse!.data
+                                            .map((data) {
+                                          return DropdownMenuItem(
+                                            onTap: () {
+                                              setState(() {
+                                                dropDownType =
+                                                    data.key;
+                                              });
+                                            },
+                                            child: Center(
+                                                child: Text(
+                                                  data.key,
+                                                )),
+                                            value: data.value,
+                                          );
+                                        }).toList(),
+                                        onChanged: (value) {
+                                          setState(() {
+                                            dropDownTypeId =
+                                                value.toString();
+                                          });
+                                        }),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          Container(
+                            margin:
+                            const EdgeInsets.fromLTRB(0, 10, 0, 10),
+                            child: GeneralInputField(
+                              text: Translations.of(context)!.notes,
+                              controller: notesController,
+                              textInputType: TextInputType.text,
+                              readOnly: false,
+                            ),
+                          ),
+                          Container(
+                            margin:
+                            const EdgeInsets.fromLTRB(0, 20, 0, 10),
+                            child: RoundedButton(
+                              Translations.of(context)!.send,
+                                  () {
+                                _validate();
+                              },
+                              GeneralColor.appColor,
+                              GeneralColor.white,
+                            ),
+                          )
+                        ],
+                      ),
                     ],
                   ),
                 ),
@@ -340,7 +340,7 @@ class _TransferCredit extends State<TransferCredit> {
       Progress.show(context);
       try {
         http.Response response =
-            await getUserByCodeApi(centerNumController.text);
+        await getUserByCodeApi(centerNumController.text);
         int statusCode = response.statusCode;
         Progress.dismiss();
         if (statusCode == 200) {
