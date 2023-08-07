@@ -12,6 +12,7 @@ class EnquiryBody {
   List<Fields> fields;
   int currentServiceProviderId;
   String inqueryAmount;
+  String MachineSerial;
   dynamic serviceId;
   KhalesElectricityCard khalesElectricityCard;
 
@@ -19,6 +20,7 @@ class EnquiryBody {
     required this.fields,
     required this.currentServiceProviderId,
     required this.inqueryAmount,
+    required this.MachineSerial,
     required this.serviceId,
     required this.khalesElectricityCard,
   });
@@ -27,6 +29,7 @@ class EnquiryBody {
     fields: List<Fields>.from(json["Fields"].map((x) => Fields.fromJson(x))),
     currentServiceProviderId: json["CurrentServiceProviderId"],
     inqueryAmount: json["InqueryAmount"],
+    MachineSerial: json["MachineSerial"],
     serviceId: json["ServiceId"],
     khalesElectricityCard: KhalesElectricityCard.fromJson(json["KhalesElectricityCard"]),
   );
@@ -35,6 +38,7 @@ class EnquiryBody {
     "Fields": List<dynamic>.from(fields.map((x) => x.toJson())),
     "CurrentServiceProviderId": currentServiceProviderId,
     "InqueryAmount": inqueryAmount,
+    "MachineSerial": MachineSerial,
     "ServiceId": serviceId,
     "KhalesElectricityCard": khalesElectricityCard.toJson(),
   };

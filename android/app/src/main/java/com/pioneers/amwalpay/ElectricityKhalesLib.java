@@ -68,6 +68,9 @@ public class ElectricityKhalesLib {
                     Log.d("EFinanceSteps", "region Reading Data : " + cardData);
 
                     if (responseCodeResult != 0) {
+                        System.out.println("responseCodeResult");
+                        System.out.println(responseCodeResult);
+                        Log.d("Response Code", "region Reading Data : " + responseCodeResult);
                         if (responseCodeResult == 200) {
                             //charge exist
                             err = "charge_exist";
@@ -78,6 +81,8 @@ public class ElectricityKhalesLib {
                             err = "Vendor : " + vendorCode
                                     + "\nResponse Code : " + responseCodeResult
                                     + "\nMSG : " + cardResponse.responseMessage;
+
+
                         }
                         handleMagenticCardError(err);
                         return;
@@ -91,8 +96,9 @@ public class ElectricityKhalesLib {
                     Log.d("EFinanceSteps", "region Reading Card Id : " + cardId);
 //                    Log.d("Efinance", "CardID Response Code : " + cardResponse.responseCode);
                     if (responseCodeResult != 0) {
-
-
+                        System.out.println("responseCodeResult");
+                        System.out.println(responseCodeResult);
+                        Log.d("Response Code", "region Reading Data : " + responseCodeResult);
                         if (responseCodeResult == 200) {
                             //charge exist
                             err = "charge_exist";

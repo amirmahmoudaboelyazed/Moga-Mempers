@@ -144,6 +144,7 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
                               () {
                                 EnquiryBody enquiryBody = EnquiryBody(
                                     fields: [],
+                                    MachineSerial: 'V1E0661889',
                                     currentServiceProviderId:
                                         int.parse(currentProviderID),
                                     serviceId: serviceID,

@@ -196,7 +196,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           print("Enter Pay Response failed 1**** paymentResponse.message!");
           // Progress.dismiss();
           // UtilsFunctions.createToast(paymentResponse.message!);
-          insertIntoTransactionsDB(paymentBody.paymentBillInfo, "PayFailed");
+           insertIntoTransactionsDB(paymentBody.paymentBillInfo, "PayFailed");
           // UtilsFunctions.createToast(
           //     "${paymentBody.paymentBillInfo} : PayFailed");
         }
@@ -219,7 +219,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           (route) => false,
         );
       } else {
-        insertIntoTransactionsDB(paymentBody.paymentBillInfo, "PayFailed");
+        // insertIntoTransactionsDB(paymentBody.paymentBillInfo, "PayFailed");
         // UtilsFunctions.createToast(
         //     "${paymentBody.paymentBillInfo} : PayFailed");
         // UtilsFunctions.createToast(paymentResponse.message!);
@@ -369,7 +369,7 @@ class ServicesCubit extends Cubit<ServicesState> {
               serviceId: serviceID,
               inqueryAmount: "0",
               khalesElectricityCard:
-                  KhalesElectricityCard(billingAcct: "", cardData: ""));
+                  KhalesElectricityCard(billingAcct: "", cardData: ""), MachineSerial: 'V1E0661889');
           Progress.show(context);
           BlocProvider.of<ServicesCubit>(context).enquiryServices(
               context, "V1", enquiryBody, serviceID, serviceName, paymentType);

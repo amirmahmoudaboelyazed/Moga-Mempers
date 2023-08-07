@@ -121,20 +121,24 @@ class _PaymentDetails extends State<PaymentDetails> {
       "${Translations.of(context)!.time} : ${data.printBill!.time!}",
     );
     printList.add("/line/");
-    if (data.printBill!.descriptionAr!.length <= 25) {
-      printList.add("/center/" + data.printBill!.descriptionAr!);
-    } else {
-      for (int x = 0; x < data.printBill!.descriptionAr!.length; x++) {
-        if (x >= 25 &&
-            data.printBill!.descriptionAr!.substring(0, x).endsWith(" ")) {
-          String s1 = data.printBill!.descriptionAr!.substring(0, x);
-          String s2 = data.printBill!.descriptionAr!.substring(x);
-          printList.add("/center/" + s1);
-          printList.add("/center/" + s2);
-          break;
-        }
-      }
-    }
+    printList.add("/center/" + data.printBill!.descriptionAr!);
+    // if (data.printBill!.descriptionAr!.length <= 25) {
+    //   printList.add("/center/" + data.printBill!.descriptionAr!);
+    // } else {
+    //   for (int x = 0; x < data.printBill!.descriptionAr!.length; x++) {
+    //     if (x >= 25 &&
+    //         data.printBill!.descriptionAr!.substring(0, x).endsWith(" ")) {
+    //       String s1 = data.printBill!.descriptionAr!.substring(0, x);
+    //       String s2 = data.printBill!.descriptionAr!.substring(x);
+    //       printList.add("/center/" + s1);
+    //       printList.add("/center/" + s2);
+    //       break;
+    //     }else{
+    //
+    //
+    //     }
+    //   }
+    // }
     printList.add("/line/");
     printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
 

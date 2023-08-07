@@ -246,8 +246,11 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
     } else {
       inquryAmount = "0";
     }
+    //V1E0661889
     EnquiryBody enquiryBody = EnquiryBody(
         fields: listFields,
+
+        MachineSerial: 'V1E0661889',
         currentServiceProviderId: int.parse(currentProviderID),
         serviceId: serviceID,
         inqueryAmount: inquryAmount, khalesElectricityCard: KhalesElectricityCard(billingAcct: "",cardData: ""));
