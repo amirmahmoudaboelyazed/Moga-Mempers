@@ -1,16 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skycash/Model/Response/ReportsResponse/CreditMovementsReportResponse.dart';
 import 'package:skycash/Ui/Screens/Reports/CreditMovementsReport/CreditMovementsReport.dart';
+import 'package:skycash/Ui/Utils/RoundedButton.dart';
 import 'package:skycash/Ui/Widgets/Reports/CreditMovementsReportsTile.dart';
 import 'package:skycash/Ui/Utils/AppBarCustom.dart';
 import 'package:skycash/Utils/Colors/GeneralColor.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
 
+import '../../../../Cubit/ReportsCubit/ReportsCubit.dart';
+import '../../../../Model/Body/ReportsBody/PrintBody.dart';
+import '../../../../Utils/FontSizeFile.dart';
+import '../../../Utils/Progress.dart';
+import 'CreditMovementsReportsTransferDetails.dart';
+
 class CreditMovementsReportResult extends StatefulWidget {
   List<Data> data;
   String userCode;
 
-  CreditMovementsReportResult(this.data,this.userCode);
+  CreditMovementsReportResult(this.data, this.userCode);
 
   @override
   _CreditMovementsReportResult createState() =>
@@ -22,6 +30,32 @@ class _CreditMovementsReportResult extends State<CreditMovementsReportResult> {
 
   _CreditMovementsReportResult(this.data);
 
+  TextEditingController transactionIdController = TextEditingController();
+  List<Data> operationIDList = [];
+  List<Data> searchedOperationList = [];
+
+  @override
+  void initState() {
+    setData();
+    super.initState();
+  }
+
+  setData() {
+    setState(() {
+      operationIDList = data;
+      searchedOperationList = data;
+    });
+  }
+
+  searchByTransactionId(String transactionId) {
+
+    setState(() {
+      transactionId.isNotEmpty
+          ? searchedOperationList = operationIDList
+          .where((item) => "${item.transactionId}".contains(transactionId)).toList() : searchedOperationList = operationIDList;
+
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,11 +70,34 @@ class _CreditMovementsReportResult extends State<CreditMovementsReportResult> {
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(
               Translations.of(context)!.transactionsReports,
-                  () {
+              () {
                 Navigator.pop(context);
               },
             ),
           ),
+          Container(
+            margin: const EdgeInsets.fromLTRB(10, 4, 10, 4),
+            decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.all(Radius.circular(12))),
+            child: TextField(
+                onChanged: (v) {
+                  print(v);
+                  searchByTransactionId(v);
+                },
+                controller: transactionIdController,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  hintText: Translations.of(context)!.operationID,
+                  border: OutlineInputBorder(
+                      borderSide: BorderSide(color: GeneralColor.appColor),
+                      borderRadius:
+                          const BorderRadius.all(Radius.circular(12))),
+                ),
+                textAlign: TextAlign.start,
+                style: const TextStyle(color: Colors.black)),
+          ),
+
           Expanded(
             child: SingleChildScrollView(
               physics: const ClampingScrollPhysics(),
@@ -53,9 +110,340 @@ class _CreditMovementsReportResult extends State<CreditMovementsReportResult> {
                     reverse: true,
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
-                    itemCount: data.length,
-                    itemBuilder: (context, index) =>
-                        CreditMovementsReportsTile(data[index],widget.userCode),
+                    itemCount: searchedOperationList.length,
+                    itemBuilder: (context, index) => Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10.0),
+                      ),
+                      margin: const EdgeInsets.fromLTRB(0, 10, 0, 5),
+                      child: Container(
+                        padding: const EdgeInsets.all(10),
+                        child: Column(
+                          children: [
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: (screenWidth / 2) - 40,
+                                    child: Text(
+                                      Translations.of(context)!.serviceName,
+                                      style: TextStyle(
+                                          color: GeneralColor.black,
+                                          fontSize: FontSizeFile.xs_size,
+                                          fontWeight: FontWeight.bold),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                  Text(
+                                    ":",
+                                    style: TextStyle(
+                                      color: GeneralColor.black,
+                                      fontSize: FontSizeFile.xs_size,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  Container(
+                                    width: (screenWidth / 2) - 40,
+                                    child: Text(
+                                      searchedOperationList[index].ServiceName??searchedOperationList[index].printServiceDetailes![0].value??"",
+                                      style: TextStyle(
+                                        color: GeneralColor.greyText,
+                                        fontSize: FontSizeFile.xs_size,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: (screenWidth / 2) - 40,
+                                    child: Text(
+                                      Translations.of(context)!.operationID,
+                                      style: TextStyle(
+                                          color: GeneralColor.black,
+                                          fontSize: FontSizeFile.xs_size,
+                                          fontWeight: FontWeight.bold),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                  Text(
+                                    ":",
+                                    style: TextStyle(
+                                      color: GeneralColor.black,
+                                      fontSize: FontSizeFile.xs_size,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  Container(
+                                    width: (screenWidth / 2) - 40,
+                                    child: Text(
+                                      searchedOperationList[index].transactionId.toString(),
+                                      style: TextStyle(
+                                        color: GeneralColor.greyText,
+                                        fontSize: FontSizeFile.xs_size,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: (screenWidth / 2) - 40,
+                                    child: Text(
+                                      Translations.of(context)!.date,
+                                      style: TextStyle(
+                                          color: GeneralColor.black,
+                                          fontSize: FontSizeFile.xs_size,
+                                          fontWeight: FontWeight.bold),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                  Text(
+                                    ":",
+                                    style: TextStyle(
+                                      color: GeneralColor.black,
+                                      fontSize: FontSizeFile.xs_size,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  Container(
+                                    width: (screenWidth / 2) - 40,
+                                    child: Text(
+                                      "${searchedOperationList[index].time!} ${searchedOperationList[index].date!}",
+                                      style: TextStyle(
+                                        color: GeneralColor.greyText,
+                                        fontSize: FontSizeFile.xs_size,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: (screenWidth / 2) - 40,
+                                    child: Text(
+                                      Translations.of(context)!.balanceBefore,
+                                      style: TextStyle(
+                                          color: GeneralColor.black,
+                                          fontSize: FontSizeFile.xs_size,
+                                          fontWeight: FontWeight.bold),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                  Text(
+                                    ":",
+                                    style: TextStyle(
+                                      color: GeneralColor.black,
+                                      fontSize: FontSizeFile.xs_size,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  Container(
+                                    width: (screenWidth / 2) - 40,
+                                    child: Text(
+                                      searchedOperationList[index].netBefore.toString(),
+                                      style: TextStyle(
+                                        color: GeneralColor.greyText,
+                                        fontSize: FontSizeFile.xs_size,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: (screenWidth / 2) - 40,
+                                    child: Text(
+                                      Translations.of(context)!.amount,
+                                      style: TextStyle(
+                                          color: GeneralColor.black,
+                                          fontSize: FontSizeFile.xs_size,
+                                          fontWeight: FontWeight.bold),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                  Text(
+                                    ":",
+                                    style: TextStyle(
+                                      color: GeneralColor.black,
+                                      fontSize: FontSizeFile.xs_size,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  Container(
+                                    width: (screenWidth / 2) - 40,
+                                    child: Text(
+                                      "${searchedOperationList[index].amountInServiceProvider!}",
+                                      style: TextStyle(
+                                        color: GeneralColor.greyText,
+                                        fontSize: FontSizeFile.xs_size,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: (screenWidth / 2) - 40,
+                                    child: Text(
+                                      Translations.of(context)!.commission,
+                                      style: TextStyle(
+                                          color: GeneralColor.black,
+                                          fontSize: FontSizeFile.xs_size,
+                                          fontWeight: FontWeight.bold),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                  Text(
+                                    ":",
+                                    style: TextStyle(
+                                      color: GeneralColor.black,
+                                      fontSize: FontSizeFile.xs_size,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  Container(
+                                    width: (screenWidth / 2) - 40,
+                                    child: Text(
+                                      searchedOperationList[index].serviceCost.toString(),
+                                      style: TextStyle(
+                                        color: GeneralColor.greyText,
+                                        fontSize: FontSizeFile.xs_size,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: (screenWidth / 2) - 40,
+                                    child: Text(
+                                      Translations.of(context)!.totalAmount,
+                                      style: TextStyle(
+                                          color: GeneralColor.black,
+                                          fontSize: FontSizeFile.xs_size,
+                                          fontWeight: FontWeight.bold),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                  Text(
+                                    ":",
+                                    style: TextStyle(
+                                      color: GeneralColor.black,
+                                      fontSize: FontSizeFile.xs_size,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  Container(
+                                    width: (screenWidth / 2) - 40,
+                                    child: Text(
+                                      searchedOperationList[index].amount.toString(),
+                                      style: TextStyle(
+                                        color: GeneralColor.greyText,
+                                        fontSize: FontSizeFile.xs_size,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(0, 0, 0, 10),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: (screenWidth / 2) - 40,
+                                    child: Text(
+                                      Translations.of(context)!.balanceAfter,
+                                      style: TextStyle(
+                                          color: GeneralColor.black,
+                                          fontSize: FontSizeFile.xs_size,
+                                          fontWeight: FontWeight.bold),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                  Text(
+                                    ":",
+                                    style: TextStyle(
+                                      color: GeneralColor.black,
+                                      fontSize: FontSizeFile.xs_size,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  Container(
+                                    width: (screenWidth / 2) - 40,
+                                    child: Text(
+                                      searchedOperationList[index].netAfter.toString(),
+                                      style: TextStyle(
+                                        color: GeneralColor.greyText,
+                                        fontSize: FontSizeFile.xs_size,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(
+                              width: screenWidth,
+                              child: RoundedButton(
+                                Translations.of(context)!.details,
+                                    () {
+                                      searchedOperationList[index].printServiceDetailes![0].value == "عملية تحويل رصيد" ||
+                                          searchedOperationList[index].printServiceDetailes![0].value!.contains(
+                                          "عملية تحويل رصيد من رصيد اجل لمندوب") ||
+                                          searchedOperationList[index].printServiceDetailes![0].value ==
+                                          "عملية ايداع رصيد" ||
+                                          searchedOperationList[index].printServiceDetailes![0].value!.contains("مكن") ||
+                                      (widget.userCode.isNotEmpty && widget.userCode != "0")
+                                      ? Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) =>
+                                              CreditMovementsReportTransferDetails(searchedOperationList[index])))
+                                      : _getDetails(searchedOperationList[index].transactionId);
+                                },
+                                GeneralColor.appColor,
+                                GeneralColor.white,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -64,6 +452,15 @@ class _CreditMovementsReportResult extends State<CreditMovementsReportResult> {
           // Expanded(child: child),
         ],
       ),
+    );
+  }
+  _getDetails(transactionId) {
+    PrintBody body = PrintBody(transactionNumber: transactionId);
+    Progress.show(context);
+    BlocProvider.of<ReportsCubit>(context).printReport(
+      context,
+      "V1",
+      body,
     );
   }
 }

@@ -1,8 +1,16 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:restart_app/restart_app.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:skycash/Ui/Screens/Authoriation/Login.dart';
 import 'package:skycash/Ui/Screens/Home/Home.dart';
 import 'package:skycash/Utils/Colors/GeneralColor.dart';
-
+import 'package:floor/floor.dart';
+import 'package:skycash/Utils/Common.dart';
+import 'package:sqflite/sqflite.dart';
+import '../../../Datebase/Datebase/datebase.dart';
 import '../Home/MainHome.dart';
 
 class Splash extends StatefulWidget {
@@ -22,22 +30,20 @@ class _Splash extends State<Splash> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(
-        const Duration(seconds: 4),
-        () => Navigator.pushAndRemoveUntil<dynamic>(
-          context,
-          MaterialPageRoute<dynamic>(
-            builder: (BuildContext context){
-              if (isLogin) {
-                return MainHome();
-              } else {
-                return Login();
-              }
-            }
-          ),
-              (route) => false,
-        ));
-
+    _deleteCacheDir();
+    // Future.delayed(
+    //     const Duration(seconds: 4),
+    //     () => Navigator.pushAndRemoveUntil<dynamic>(
+    //           context,
+    //           MaterialPageRoute<dynamic>(builder: (BuildContext context) {
+    //             if (isLogin) {
+    //               return MainHome();
+    //             } else {
+    //               return Login();
+    //             }
+    //           }),
+    //           (route) => false,
+    //         ));
   }
 
   @override
@@ -52,5 +58,60 @@ class _Splash extends State<Splash> {
         ),
       ),
     );
+  }
+
+  Future<void> _deleteCacheDir() async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+
+    String currentVersion = _prefs.getString("AppVersion") ?? "";
+    if (currentVersion == Common.version) {
+      Future.delayed(
+          const Duration(seconds: 4),
+          () => Navigator.pushAndRemoveUntil<dynamic>(
+                context,
+                MaterialPageRoute<dynamic>(builder: (BuildContext context) {
+                  if (isLogin) {
+                    return MainHome();
+                  } else {
+                    return Login();
+                  }
+                }),
+                (route) => false,
+              ));
+    } else {
+      await closeDatabaseConnections();
+      await deleteDatabaseFile();
+      _prefs.setString("AppVersion", Common.version);
+      Common.logout();
+      // _prefs.setString(Common.OldMessage, "");
+      // _prefs.setString(Common.LoginName, "");
+      // _prefs.setString(Common.Password, "");
+      // _prefs.setBool(Common.isSave, false);
+      Navigator.pushAndRemoveUntil<dynamic>(
+        context,
+        MaterialPageRoute<dynamic>(
+          builder: (BuildContext context) => Login(),
+        ),
+        (route) => false,
+      );
+    }
+  }
+
+  Future<void> closeDatabaseConnections() async {
+    final database =
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    await database.close();
+  }
+
+  Future<void> deleteDatabaseFile() async {
+    final dbPath = await getDatabasesPath();
+    final dbFile = File('$dbPath/app_database.db');
+
+    if (await dbFile.exists()) {
+      await dbFile.delete();
+      print('Database file deleted.');
+    } else {
+      print('Database file does not exist.');
+    }
   }
 }

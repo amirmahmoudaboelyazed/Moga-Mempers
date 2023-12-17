@@ -32,6 +32,7 @@ class Data {
   String? approvalNumber;
   CardVM? cardVM;
   List<String>? khalesCardData;
+  List<CardList>? cardList;
   PrintBill? printBill;
   dynamic amount;
   dynamic serviceCost;
@@ -42,19 +43,20 @@ class Data {
 
   Data(
       {this.date,
-        this.time,
-        this.transactionNumber,
-        this.refTransactionNumber,
-        this.approvalNumber,
-        this.cardVM,
-        this.khalesCardData,
-        this.printBill,
-        this.amount,
-        this.serviceCost,
-        this.commission,
-        this.paymentBillInfo,
-        this.balancePayable,
-        this.billDetailes});
+      this.time,
+      this.transactionNumber,
+      this.refTransactionNumber,
+      this.approvalNumber,
+      this.cardVM,
+      this.khalesCardData,
+      this.printBill,
+      this.amount,
+      this.serviceCost,
+      this.cardList,
+      this.commission,
+      this.paymentBillInfo,
+      this.balancePayable,
+      this.billDetailes});
 
   Data.fromJson(Map<String, dynamic> json) {
     date = json['Date'];
@@ -63,7 +65,7 @@ class Data {
     refTransactionNumber = json['RefTransactionNumber'];
     approvalNumber = json['ApprovalNumber'];
     cardVM =
-    json['CardVM'] != null ? new CardVM.fromJson(json['CardVM']) : null;
+        json['CardVM'] != null ? new CardVM.fromJson(json['CardVM']) : null;
     khalesCardData = json['KhalesCardData'].cast<String>();
     printBill = json['PrintBill'] != null
         ? new PrintBill.fromJson(json['PrintBill'])
@@ -77,6 +79,12 @@ class Data {
       billDetailes = <BillDetailes>[];
       json['BillDetailes'].forEach((v) {
         billDetailes!.add(new BillDetailes.fromJson(v));
+      });
+    }
+    if (json['CardList'] != null) {
+      cardList = <CardList>[];
+      json['CardList'].forEach((v) {
+        cardList!.add(new CardList.fromJson(v));
       });
     }
   }
@@ -102,6 +110,9 @@ class Data {
     data['BalancePayable'] = this.balancePayable;
     if (this.billDetailes != null) {
       data['BillDetailes'] = this.billDetailes!.map((v) => v.toJson()).toList();
+    }
+    if (this.cardList != null) {
+      data['CardList'] = this.cardList!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -138,6 +149,7 @@ class PrintBill {
   dynamic userCode;
   String? fullName;
   String? phoneNumber;
+  String? QRCodeValue;
   String? serviceName;
   String? descriptionAr;
   String? poweredByAr;
@@ -149,24 +161,25 @@ class PrintBill {
 
   PrintBill(
       {this.id,
-        this.transactionId,
-        this.amount,
-        this.serviceCost,
-        this.commission,
-        this.refNumber,
-        this.printServiceDetailes,
-        this.transactionStatus,
-        this.userCode,
-        this.fullName,
-        this.phoneNumber,
-        this.serviceName,
-        this.descriptionAr,
-        this.poweredByAr,
-        this.date,
-        this.time,
-        this.categoryName,
-        this.providerName,
-        this.serviceId});
+      this.transactionId,
+      this.amount,
+      this.serviceCost,
+      this.commission,
+      this.refNumber,
+      this.printServiceDetailes,
+      this.transactionStatus,
+      this.userCode,
+      this.fullName,
+      this.phoneNumber,
+      this.QRCodeValue,
+      this.serviceName,
+      this.descriptionAr,
+      this.poweredByAr,
+      this.date,
+      this.time,
+      this.categoryName,
+      this.providerName,
+      this.serviceId});
 
   PrintBill.fromJson(Map<String, dynamic> json) {
     id = json['Id'];
@@ -185,6 +198,7 @@ class PrintBill {
     userCode = json['UserCode'];
     fullName = json['FullName'];
     phoneNumber = json['PhoneNumber'];
+    QRCodeValue = json['QRCodeValue'];
     serviceName = json['ServiceName'];
     descriptionAr = json['DescriptionAr'];
     poweredByAr = json['PoweredByAr'];
@@ -211,6 +225,7 @@ class PrintBill {
     data['UserCode'] = this.userCode;
     data['FullName'] = this.fullName;
     data['PhoneNumber'] = this.phoneNumber;
+    data['QRCodeValue'] = this.QRCodeValue;
     data['ServiceName'] = this.serviceName;
     data['DescriptionAr'] = this.descriptionAr;
     data['PoweredByAr'] = this.poweredByAr;
@@ -241,6 +256,84 @@ class PrintServiceDetailes {
     data['Key'] = this.key;
     data['Value'] = this.value;
     data['IsSeperator'] = this.isSeperator;
+    return data;
+  }
+}
+
+class CardList {
+  String? date;
+  String? time;
+  String? transactionNumber;
+  String? refTransactionNumber;
+  String? approvalNumber;
+  List<String>? khalesCardData;
+  CardVM? cardVM;
+  dynamic amount;
+  dynamic serviceCost;
+  dynamic commission;
+  String? paymentBillInfo;
+  bool? balancePayable;
+  dynamic serviceProviderFees;
+  PrintBill? printBill;
+
+  CardList(
+      {this.date,
+      this.time,
+      this.transactionNumber,
+      this.refTransactionNumber,
+      this.approvalNumber,
+      this.khalesCardData,
+      this.cardVM,
+      this.amount,
+      this.serviceCost,
+      this.commission,
+      this.printBill,
+      this.paymentBillInfo,
+      this.balancePayable,
+      this.serviceProviderFees});
+
+  CardList.fromJson(Map<String, dynamic> json) {
+    date = json['Date'];
+    time = json['Time'];
+    transactionNumber = json['TransactionNumber'];
+    refTransactionNumber = json['RefTransactionNumber'];
+    approvalNumber = json['ApprovalNumber'];
+    khalesCardData = json['KhalesCardData'].cast<String>();
+    cardVM =
+        json['CardVM'] != null ? new CardVM.fromJson(json['CardVM']) : null;
+    printBill = json['PrintBill'] != null
+        ? new PrintBill.fromJson(json['PrintBill'])
+        : null;
+    amount = json['Amount'];
+    serviceCost = json['ServiceCost'];
+    commission = json['Commission'];
+    paymentBillInfo = json['PaymentBillInfo'];
+    balancePayable = json['BalancePayable'];
+    serviceProviderFees = json['ServiceProviderFees'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['Date'] = this.date;
+    data['Time'] = this.time;
+    data['TransactionNumber'] = this.transactionNumber;
+    data['RefTransactionNumber'] = this.refTransactionNumber;
+    data['ApprovalNumber'] = this.approvalNumber;
+    data['KhalesCardData'] = this.khalesCardData;
+    if (this.cardVM != null) {
+      data['CardVM'] = this.cardVM!.toJson();
+    }
+
+    data['Amount'] = this.amount;
+    if (this.printBill != null) {
+      data['PrintBill'] = this.printBill!.toJson();
+    }
+    data['ServiceCost'] = this.serviceCost;
+    data['Commission'] = this.commission;
+    data['PaymentBillInfo'] = this.paymentBillInfo;
+    data['BalancePayable'] = this.balancePayable;
+    data['ServiceProviderFees'] = this.serviceProviderFees;
+
     return data;
   }
 }

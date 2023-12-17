@@ -33,7 +33,6 @@ class DataBaseRepositry {
           item.id!, item.nameAr!, item.descriptionAr!, item.icon!, item.sort!);
       list.add(category);
       await categoriesDao.insertCategory(category);
-
     }
   }
 
@@ -70,7 +69,9 @@ class DataBaseRepositry {
           item.serviceConfig!.priceValue!,
           item.serviceConfig!.priceMinValue!,
           item.serviceConfig!.priceMaxValue!,
-          item.serviceConfig!.paymentType!,item.isFav!);
+          item.serviceConfig!.paymentType!,
+          item.isFav!,
+          item.serviceConfig!.ExceptionCase!);
       list.add(service);
       await servicesDao.insertService(service);
     }
@@ -91,6 +92,39 @@ class DataBaseRepositry {
     UtilsFunctions.createToast("Done");
   }
 
+  /////////////// get All Services//////////////
+  static bool isNumeric(String s) {
+    if (s == null) {
+      return false;
+    }
+    return double.tryParse(s) != null;
+  }
+
+  static Future<List<Service>> getAllServices(id) async {
+    final database =
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final servicesDao = database.serviceDao;
+    List<Service> list = await servicesDao.getAllServices();
+    List<Service> searchedList = [];
+    if (id == "") {
+      for (var element in list) {
+        searchedList.add(element);
+      }
+    } else {
+      if (isNumeric(id)) {
+        for (var element in list) {
+          element.id == int.parse(id) ? searchedList.add(element) : null;
+        }
+      } else {
+        for (var element in list) {
+          element.nameAr.contains(id) ? searchedList.add(element) : null;
+        }
+      }
+    }
+
+    return searchedList;
+  }
+
   ///////////////////////// retrieve ////////////////////////
 
   static Future<List<Category>> getCategories() async {
@@ -100,7 +134,6 @@ class DataBaseRepositry {
     List<Category> list = await categoriesDao.getCategories();
     return list;
   }
-
 
   static Future<List<Provider>> getProviders(String categoryID) async {
     final database =
@@ -184,13 +217,11 @@ class DataBaseRepositry {
     }
   }
 
-
-
   //////////////////////// favourite //////////////////////
 
   static Future<Service?> isFav(String serviceID) async {
     final database =
-    await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
     final servicesDao = database.serviceDao;
     Service? service = await servicesDao.isFavService(serviceID);
     return service;
@@ -198,22 +229,21 @@ class DataBaseRepositry {
 
   static Future<void> updateFavService(bool isFav, String serviceID) async {
     final database =
-    await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
     final servicesDao = database.serviceDao;
     await servicesDao.updateServices(isFav, serviceID);
   }
 
   static Future<List<Service>> getFavServices() async {
     final database =
-    await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
     final servicesDao = database.serviceDao;
-    List<Service> list= await servicesDao.getAllServices();
-    List<Service> favList=[];
+    List<Service> list = await servicesDao.getAllServices();
+    List<Service> favList = [];
     for (var element in list) {
-      element.isFavourite==true?favList.add(element):null;
+      element.isFavourite == true ? favList.add(element) : null;
     }
 
     return favList;
   }
-
 }

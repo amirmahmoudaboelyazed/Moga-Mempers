@@ -37,6 +37,7 @@ class _Login extends State<Login> {
   late String loginName;
   late String loginPass;
   String deviceID = "";
+
   @override
   void initState() {
     // TODO: implement initState
@@ -127,8 +128,7 @@ class _Login extends State<Login> {
                             child: RoundedButton(
                                 Translations.of(context)!.login, () {
                               validateFields();
-
-                            },  GeneralColor.appColor, GeneralColor.white),
+                            }, GeneralColor.appColor, GeneralColor.white),
                           ),
                           Center(
                             child: Text(
@@ -140,40 +140,35 @@ class _Login extends State<Login> {
                               ),
                             ),
                           ),
-
-
-                          InkWell(
-                              child: Container(
-                                padding: const EdgeInsets.all(10),
-                                child: Text(
-                                  Translations.of(context)!.createAcc,
-                                  style: TextStyle(
-                                      color: GeneralColor.black,
-                                      fontSize: FontSizeFile.xs_size,
-                                      fontWeight: FontWeight.bold),
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
-                              onTap: () {
-                                Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) =>
-                                            CreateNewAccount()));
-                              }),
+                          // InkWell(
+                          //     child: Container(
+                          //       padding: const EdgeInsets.all(10),
+                          //       child: Text(
+                          //         Translations.of(context)!.createAcc,
+                          //         style: TextStyle(
+                          //             color: GeneralColor.black,
+                          //             fontSize: FontSizeFile.xs_size,
+                          //             fontWeight: FontWeight.bold),
+                          //         textAlign: TextAlign.center,
+                          //       ),
+                          //     ),
+                          //     onTap: () {
+                          //       Navigator.push(
+                          //           context,
+                          //           MaterialPageRoute(
+                          //               builder: (context) =>
+                          //                   CreateNewAccount()));
+                          //     }),
                         ],
                       ),
                     ),
                   ),
                 ),
-
                 Container(
                   margin: const EdgeInsets.fromLTRB(0, 0, 0, 10),
                   child: InkWell(
                     onTap: () {
-                      setState(() {
-                        _getId();
-                      });
+                      _getId();
                     },
                     child: Center(
                       child: Text(
@@ -198,7 +193,6 @@ class _Login extends State<Login> {
                   ),
                 ),
                 Container(
-
                   margin: const EdgeInsets.fromLTRB(0, 0, 0, 10),
                   child: InkWell(
                     onTap: () {
@@ -215,8 +209,10 @@ class _Login extends State<Login> {
                             decoration: BoxDecoration(
                               border: Border.all(
                                 width: 2,
-                                color: GeneralColor.appColor,  // red as border color
-                              ),),
+                                color: GeneralColor
+                                    .appColor, // red as border color
+                              ),
+                            ),
                             child: Padding(
                               padding: const EdgeInsets.all(3.0),
                               child: Row(
@@ -229,17 +225,60 @@ class _Login extends State<Login> {
                                       fontSize: FontSizeFile.m_size,
                                     ),
                                   ),
-                                  SizedBox(width: 10,),
-                                  Icon(Icons.info_outline_rounded, color: GeneralColor.appColor,)
+                                  SizedBox(
+                                    width: 10,
+                                  ),
+                                  Icon(
+                                    Icons.info_outline_rounded,
+                                    color: GeneralColor.appColor,
+                                  )
                                 ],
                               ),
                             ),
                           ),
-
                         ],
                       ),
                     ),
                   ),
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Text(
+                            "جميع الحقوق محفوظة لشركة موجة لخدمات الدفع الالكترونى ",
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              color: GeneralColor.appColor,
+                              fontSize: FontSizeFile.m_size,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          " Powered By Mogapayment",
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: GeneralColor.appColor,
+                            fontSize: FontSizeFile.m_size,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -282,92 +321,92 @@ class _Login extends State<Login> {
               children: [
                 data.whatsNumber != null
                     ? Row(
-                  children: [
-                    InkWell(
-                      child: Image.asset(
-                        'assets/images/whatsapp.png',
-                        width: 40,
-                        height: 40,
-                      ),
-                      onTap: () {
-                        openWhatsapp(data.whatsNumber!);
-                      },
-                    ),
-                    Container(
-                      margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                    ),
-                  ],
-                )
+                        children: [
+                          InkWell(
+                            child: Image.asset(
+                              'assets/images/whatsapp.png',
+                              width: 40,
+                              height: 40,
+                            ),
+                            onTap: () {
+                              openWhatsapp(data.whatsNumber!);
+                            },
+                          ),
+                          Container(
+                            margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                          ),
+                        ],
+                      )
                     : Container(),
                 data.callNumber != null
                     ? Row(
-                  children: [
-                    InkWell(
-                      child: Image.asset(
-                        'assets/images/call.png',
-                        width: 40,
-                        height: 40,
-                      ),
-                      onTap: () {
-                        launch("tel:${data.callNumber!}");
-                      },
-                    ),
-                    Container(
-                      margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                    ),
-                  ],
-                )
+                        children: [
+                          InkWell(
+                            child: Image.asset(
+                              'assets/images/call.png',
+                              width: 40,
+                              height: 40,
+                            ),
+                            onTap: () {
+                              launch("tel:${data.callNumber!}");
+                            },
+                          ),
+                          Container(
+                            margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                          ),
+                        ],
+                      )
                     : Container(),
                 data.telegramPage != null
                     ? Row(
-                  children: [
-                    InkWell(
-                      child: Image.asset(
-                        'assets/images/telegram.png',
-                        width: 40,
-                        height: 40,
-                      ),
-                      onTap: () {
-                        openUrl(data.telegramPage!);
-                      },
-                    ),
-                    Container(
-                      margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                    ),
-                  ],
-                )
+                        children: [
+                          InkWell(
+                            child: Image.asset(
+                              'assets/images/telegram.png',
+                              width: 40,
+                              height: 40,
+                            ),
+                            onTap: () {
+                              openUrl(data.telegramPage!);
+                            },
+                          ),
+                          Container(
+                            margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                          ),
+                        ],
+                      )
                     : Container(),
                 data.facebookPage != null
                     ? Row(
-                  children: [
-                    InkWell(
-                      child: Image.asset(
-                        'assets/images/facebook.png',
-                        width: 40,
-                        height: 40,
-                      ),
-                      onTap: () {
-                        openUrl(data.facebookPage!);
-                      },
-                    ),
-                    Container(
-                      margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                    ),
-                  ],
-                )
+                        children: [
+                          InkWell(
+                            child: Image.asset(
+                              'assets/images/facebook.png',
+                              width: 40,
+                              height: 40,
+                            ),
+                            onTap: () {
+                              openUrl(data.facebookPage!);
+                            },
+                          ),
+                          Container(
+                            margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                          ),
+                        ],
+                      )
                     : Container(),
               ]),
-          SizedBox(height: 10,),
+          SizedBox(
+            height: 10,
+          ),
           Text(
             Translations.of(context)!.contactInformation,
             style: TextStyle(
                 color: GeneralColor.black,
                 fontSize: FontSizeFile.l_size,
                 fontWeight: FontWeight.bold,
-                fontFamily: "Cairo"
-            ),
+                fontFamily: "Cairo"),
           ),
-
         ],
       ),
     );
@@ -390,22 +429,32 @@ class _Login extends State<Login> {
       throw 'Could not launch $url';
     }
   }
+
   void _getId() async {
-    var deviceInfo = DeviceInfoPlugin();
-    if (Platform.isIOS) {
-      // import 'dart:io'
-      var iosDeviceInfo = await deviceInfo.iosInfo;
-      setState(() {
-        deviceID = iosDeviceInfo.identifierForVendor.toString();
+    await Common.platform.invokeMethod('getSerial').then((value) {
+      setState(() async {
+        if (value == "unknown") {
+          var deviceInfo = DeviceInfoPlugin();
+          if (Platform.isIOS) {
+            // import 'dart:io'
+            var iosDeviceInfo = await deviceInfo.iosInfo;
+            setState(() {
+              deviceID = iosDeviceInfo.identifierForVendor.toString();
+            });
+          } else if (Platform.isAndroid) {
+            String? deviceId = await PlatformDeviceId.getDeviceId;
+            setState(() {
+              deviceID = deviceId!;
+              print(deviceId);
+            });
+          }
+        } else {
+          deviceID = value.toString();
+        }
       });
-    } else if (Platform.isAndroid) {
-      var androidDeviceInfo = await deviceInfo.androidInfo;
-      String? deviceId = await PlatformDeviceId.getDeviceId;
-      setState(() {
-        deviceID = deviceId!;
-        print(deviceId);
-      });
-    }
+    }).catchError((onError) {});
+
+    //    _getId();
   }
 
   getUserPassword() async {
@@ -418,7 +467,6 @@ class _Login extends State<Login> {
       nameTextEditingController.text = "";
       //  passTextEditingController.text = "";
     }
-    setState(() {
-    });
+    setState(() {});
   }
 }

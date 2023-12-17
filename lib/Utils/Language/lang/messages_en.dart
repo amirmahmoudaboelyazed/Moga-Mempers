@@ -330,5 +330,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "transferCreditToReseller": MessageLookupByLibrary.simpleMessage("Transfer Credit To Reseller"),
     "collectCreditFromReseller": MessageLookupByLibrary.simpleMessage("Collect Credit From Reseller"),
     "TechnicalSupport": MessageLookupByLibrary.simpleMessage("Technical Support"),
+    "num": MessageLookupByLibrary.simpleMessage("Number"),
+    "serviceName": MessageLookupByLibrary.simpleMessage("Service Name"),
+    "accountName": MessageLookupByLibrary.simpleMessage("Account Holder's Name"),
+    "mobileNumber": MessageLookupByLibrary.simpleMessage("Mobile Number"),
+    "Requested": MessageLookupByLibrary.simpleMessage("Requested"),
+    "MerchantReports": MessageLookupByLibrary.simpleMessage("Merchant Reports"),
+    "payByService": MessageLookupByLibrary.simpleMessage("pay By Service"),
   };
 }

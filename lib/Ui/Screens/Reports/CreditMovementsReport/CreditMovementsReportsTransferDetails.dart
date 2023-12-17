@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../../../../Model/General/DetailsPayModel.dart';
 import '../../../../Utils/Colors/GeneralColor.dart';
+import '../../../../Utils/FontSizeFile.dart';
 import '../../../../Utils/Language/translation_strings.dart';
 import '../../../Utils/AppBarCustom.dart';
 import '../../../../Model/Response/ReportsResponse/CreditMovementsReportResponse.dart';
 import '../../../Widgets/Services/DetailsPayTile.dart';
+import '../../SellersServices/Tickets/AddTicket.dart';
 
 
 class CreditMovementsReportTransferDetails extends StatefulWidget {
@@ -58,11 +60,39 @@ class _CreditMovementsReportTransferDetails
                     margin: const EdgeInsets.fromLTRB(15, 15, 15, 15),
                     child: showDetails(),
                   ),
+                  InkWell(
+                    child: Container(
+                      height: 45,
+                      width: mediaQuery.size.width - 60,
+                      decoration: BoxDecoration(
+                        color: GeneralColor.appColor,
+                        borderRadius: BorderRadius.circular(10.0),
+                      ),
+                      child: Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          onTap: () {
+                            Navigator.push(context,
+                                MaterialPageRoute(builder: (context) => AddTicket()));
+                          },
+                          child: Center(
+                            child: Text(Translations.of(context)!.addTicket,
+                                style: TextStyle(
+                                  color: GeneralColor.white,
+                                  fontSize: FontSizeFile.xs_size,
+                                  fontWeight: FontWeight.w700,
+                                )),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
 
                 ],
               ),
             ),
           ),
+
         ],
       ),
     );

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../Cubit/HomeCubit/HomeCubit.dart';
 import '../../../Datebase/Entity/Service.dart';
 import '../../../Utils/Colors/GeneralColor.dart';
+import '../../../Utils/Common.dart';
 import '../../../Utils/Language/translation_strings.dart';
 import '../../Utils/AppBarCustom.dart';
 import '../../Utils/NetworkErrorFullPage.dart';
@@ -17,8 +19,18 @@ class Favourite extends StatefulWidget {
 }
 
 class _Favourite extends State<Favourite> {
+  String lan = "";
+
+  getLan() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      lan = prefs.getString(Common.LANGUAGE) ?? "ar";
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    getLan();
     double marginTop = MediaQuery.of(context).padding.top;
     return Scaffold(
       backgroundColor: GeneralColor.white,
@@ -61,21 +73,71 @@ class _Favourite extends State<Favourite> {
     );
   }
 
-  setFav(List<Service> list) {
-    double aspectRatio = 0.75;
+  setFav(List<Service> data) {
+    double aspectRatio = 1.3;
     if (MediaQuery.of(context).size.height < 500) {
-      aspectRatio = 0.45;
+      aspectRatio = 1.0;
     }
     return Container(
-      margin: const EdgeInsets.fromLTRB(5, 0, 5, 0),
+      margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
       child: MediaQuery.removePadding(
         context: context,
         removeTop: true,
-        child: ListView.builder(
+        child: GridView(
           physics: const NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          itemCount: list.length,
-          itemBuilder: (context, index) => FavouriteTile(list[index]),
+          // itemCount: data.length,
+          padding: EdgeInsets.zero,
+          children: [
+            // render all the cards with *automatic child placement*
+            for (var i = 0; i < data.length; i++)
+              Stack(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      i % 2 == 0
+                          ? Container(
+                              width: 10,
+                              height: 15,
+                            )
+                          : Container(
+                              width: 10,
+                              height: 15,
+                            ),
+                      Expanded(child: FavouriteTile(data[i])),
+                      i % 2 == 1
+                          ? Container(
+                              width: 10,
+                              height: 15,
+                            )
+                          : Container(
+                              width: 10,
+                              height: 15,
+                            )
+                    ],
+                  ),
+                  i % 2 == 1? i == data.length - 1
+                      ? SizedBox()
+                      :
+                       Transform.translate(
+                          offset: lan == "ar"
+                              ? const Offset(15, 125)
+                              : const Offset(-15, 125),
+                          child: CircleAvatar(
+                            backgroundImage: AssetImage(
+                              "assets/images/moga_orange.png",
+                            ),
+                            radius: 15,
+                          ),
+                        )
+                      : SizedBox(),
+                ],
+              ),
+          ],
+          // itemBuilder: (context, index) => CategoryTile(data[index]),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2, childAspectRatio: aspectRatio),
         ),
       ),
     );

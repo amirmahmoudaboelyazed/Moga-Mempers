@@ -90,7 +90,7 @@ class _$AppDatabase extends AppDatabase {
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `Provider` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `descriptionAr` TEXT NOT NULL, `icon` TEXT NOT NULL, `sort` INTEGER NOT NULL, `categoryId` INTEGER NOT NULL, PRIMARY KEY (`id`))');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `Service` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `icon` TEXT NOT NULL, `sort` INTEGER NOT NULL, `providerId` INTEGER NOT NULL, `currentServiceProviderId` INTEGER NOT NULL, `descriptionAr` TEXT NOT NULL, `poweredByAr` TEXT NOT NULL, `priceValue` REAL NOT NULL, `priceMinValue` REAL NOT NULL, `priceMaxValue` REAL NOT NULL, `paymentType` INTEGER NOT NULL, `isFavourite` INTEGER NOT NULL, PRIMARY KEY (`id`))');
+            'CREATE TABLE IF NOT EXISTS `Service` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `icon` TEXT NOT NULL, `sort` INTEGER NOT NULL, `providerId` INTEGER NOT NULL, `currentServiceProviderId` INTEGER NOT NULL, `descriptionAr` TEXT NOT NULL, `poweredByAr` TEXT NOT NULL, `priceValue` REAL NOT NULL, `priceMinValue` REAL NOT NULL, `priceMaxValue` REAL NOT NULL, `paymentType` INTEGER NOT NULL, `isFavourite` INTEGER NOT NULL,`ExceptionCase` INTEGER NOT NULL, PRIMARY KEY (`id`))');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `Parameter` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `minLength` INTEGER NOT NULL, `maxLength` INTEGER NOT NULL, `controleType` INTEGER NOT NULL, `serviceId` INTEGER NOT NULL, PRIMARY KEY (`id`))');
 
@@ -127,13 +127,13 @@ class _$CategoryDao extends CategoryDao {
         _categoryInsertionAdapter = InsertionAdapter(
             database,
             'Category',
-                (Category item) => <String, Object?>{
-              'id': item.id,
-              'nameAr': item.nameAr,
-              'descriptionAr': item.descriptionAr,
-              'icon': item.icon,
-              'sort': item.sort
-            });
+            (Category item) => <String, Object?>{
+                  'id': item.id,
+                  'nameAr': item.nameAr,
+                  'descriptionAr': item.descriptionAr,
+                  'icon': item.icon,
+                  'sort': item.sort
+                });
 
   final sqflite.DatabaseExecutor database;
 
@@ -177,14 +177,14 @@ class _$ProviderDao extends ProviderDao {
         _providerInsertionAdapter = InsertionAdapter(
             database,
             'Provider',
-                (Provider item) => <String, Object?>{
-              'id': item.id,
-              'nameAr': item.nameAr,
-              'descriptionAr': item.descriptionAr,
-              'icon': item.icon,
-              'sort': item.sort,
-              'categoryId': item.categoryId
-            });
+            (Provider item) => <String, Object?>{
+                  'id': item.id,
+                  'nameAr': item.nameAr,
+                  'descriptionAr': item.descriptionAr,
+                  'icon': item.icon,
+                  'sort': item.sort,
+                  'categoryId': item.categoryId
+                });
 
   final sqflite.DatabaseExecutor database;
 
@@ -243,21 +243,22 @@ class _$ServiceDao extends ServiceDao {
         _serviceInsertionAdapter = InsertionAdapter(
             database,
             'Service',
-                (Service item) => <String, Object?>{
-              'id': item.id,
-              'nameAr': item.nameAr,
-              'icon': item.icon,
-              'sort': item.sort,
-              'providerId': item.providerId,
-              'currentServiceProviderId': item.currentServiceProviderId,
-              'descriptionAr': item.descriptionAr,
-              'poweredByAr': item.poweredByAr,
-              'priceValue': item.priceValue,
-              'priceMinValue': item.priceMinValue,
-              'priceMaxValue': item.priceMaxValue,
-              'paymentType': item.paymentType,
-              'isFavourite': item.isFavourite ? 1 : 0
-            });
+            (Service item) => <String, Object?>{
+                  'id': item.id,
+                  'nameAr': item.nameAr,
+                  'icon': item.icon,
+                  'sort': item.sort,
+                  'providerId': item.providerId,
+                  'currentServiceProviderId': item.currentServiceProviderId,
+                  'descriptionAr': item.descriptionAr,
+                  'poweredByAr': item.poweredByAr,
+                  'priceValue': item.priceValue,
+                  'priceMinValue': item.priceMinValue,
+                  'priceMaxValue': item.priceMaxValue,
+                  'paymentType': item.paymentType,
+                  'isFavourite': item.isFavourite ? 1 : 0,
+                  'ExceptionCase': item.ExceptionCase,
+                });
 
   final sqflite.DatabaseExecutor database;
 
@@ -269,42 +270,46 @@ class _$ServiceDao extends ServiceDao {
 
   @override
   Future<List<Service>> getServices(String providerID) async {
-    return _queryAdapter.queryList(
-        'SELECT * FROM Service WHERE providerId = ?1 ORDER BY sort',
-        mapper: (Map<String, Object?> row) => Service(
-            row['id'] as int,
-            row['nameAr'] as String,
-            row['icon'] as String,
-            row['sort'] as int,
-            row['providerId'] as int,
-            row['currentServiceProviderId'] as int,
-            row['descriptionAr'] as String,
-            row['poweredByAr'] as String,
-            row['priceValue'] as double,
-            row['priceMinValue'] as double,
-            row['priceMaxValue'] as double,
-            row['paymentType'] as int,
-            (row['isFavourite'] as int) != 0),
-        arguments: [providerID]);
+    return _queryAdapter
+        .queryList('SELECT * FROM Service WHERE providerId = ?1 ORDER BY sort',
+            mapper: (Map<String, Object?> row) => Service(
+                  row['id'] as int,
+                  row['nameAr'] as String,
+                  row['icon'] as String,
+                  row['sort'] as int,
+                  row['providerId'] as int,
+                  row['currentServiceProviderId'] as int,
+                  row['descriptionAr'] as String,
+                  row['poweredByAr'] as String,
+                  row['priceValue'] as double,
+                  row['priceMinValue'] as double,
+                  row['priceMaxValue'] as double,
+                  row['paymentType'] as int,
+                  (row['isFavourite'] as int) != 0,
+                  row['ExceptionCase'] as int,
+                ),
+            arguments: [providerID]);
   }
 
   @override
   Future<List<Service>> getAllServices() async {
     return _queryAdapter.queryList('SELECT * FROM Service',
         mapper: (Map<String, Object?> row) => Service(
-            row['id'] as int,
-            row['nameAr'] as String,
-            row['icon'] as String,
-            row['sort'] as int,
-            row['providerId'] as int,
-            row['currentServiceProviderId'] as int,
-            row['descriptionAr'] as String,
-            row['poweredByAr'] as String,
-            row['priceValue'] as double,
-            row['priceMinValue'] as double,
-            row['priceMaxValue'] as double,
-            row['paymentType'] as int,
-            (row['isFavourite'] as int) != 0));
+              row['id'] as int,
+              row['nameAr'] as String,
+              row['icon'] as String,
+              row['sort'] as int,
+              row['providerId'] as int,
+              row['currentServiceProviderId'] as int,
+              row['descriptionAr'] as String,
+              row['poweredByAr'] as String,
+              row['priceValue'] as double,
+              row['priceMinValue'] as double,
+              row['priceMaxValue'] as double,
+              row['paymentType'] as int,
+              (row['isFavourite'] as int) != 0,
+              row['ExceptionCase'] as int,
+            ));
   }
 
   @override
@@ -317,38 +322,42 @@ class _$ServiceDao extends ServiceDao {
     return _queryAdapter.queryList(
         'SELECT * FROM Service WHERE isFavourite = true',
         mapper: (Map<String, Object?> row) => Service(
-            row['id'] as int,
-            row['nameAr'] as String,
-            row['icon'] as String,
-            row['sort'] as int,
-            row['providerId'] as int,
-            row['currentServiceProviderId'] as int,
-            row['descriptionAr'] as String,
-            row['poweredByAr'] as String,
-            row['priceValue'] as double,
-            row['priceMinValue'] as double,
-            row['priceMaxValue'] as double,
-            row['paymentType'] as int,
-            (row['isFavourite'] as int) != 0));
+              row['id'] as int,
+              row['nameAr'] as String,
+              row['icon'] as String,
+              row['sort'] as int,
+              row['providerId'] as int,
+              row['currentServiceProviderId'] as int,
+              row['descriptionAr'] as String,
+              row['poweredByAr'] as String,
+              row['priceValue'] as double,
+              row['priceMinValue'] as double,
+              row['priceMaxValue'] as double,
+              row['paymentType'] as int,
+              (row['isFavourite'] as int) != 0,
+              row['ExceptionCase'] as int,
+            ));
   }
 
   @override
   Future<Service?> isFavService(String serviceID) async {
     return _queryAdapter.query('SELECT * FROM Service WHERE id = ?1',
         mapper: (Map<String, Object?> row) => Service(
-            row['id'] as int,
-            row['nameAr'] as String,
-            row['icon'] as String,
-            row['sort'] as int,
-            row['providerId'] as int,
-            row['currentServiceProviderId'] as int,
-            row['descriptionAr'] as String,
-            row['poweredByAr'] as String,
-            row['priceValue'] as double,
-            row['priceMinValue'] as double,
-            row['priceMaxValue'] as double,
-            row['paymentType'] as int,
-            (row['isFavourite'] as int) != 0),
+              row['id'] as int,
+              row['nameAr'] as String,
+              row['icon'] as String,
+              row['sort'] as int,
+              row['providerId'] as int,
+              row['currentServiceProviderId'] as int,
+              row['descriptionAr'] as String,
+              row['poweredByAr'] as String,
+              row['priceValue'] as double,
+              row['priceMinValue'] as double,
+              row['priceMaxValue'] as double,
+              row['paymentType'] as int,
+              (row['isFavourite'] as int) != 0,
+              row['ExceptionCase'] as int,
+            ),
         arguments: [serviceID]);
   }
 
@@ -377,14 +386,14 @@ class _$ParameterDao extends ParameterDao {
         _parameterInsertionAdapter = InsertionAdapter(
             database,
             'Parameter',
-                (Parameter item) => <String, Object?>{
-              'id': item.id,
-              'nameAr': item.nameAr,
-              'minLength': item.minLength,
-              'maxLength': item.maxLength,
-              'controleType': item.controleType,
-              'serviceId': item.serviceId
-            });
+            (Parameter item) => <String, Object?>{
+                  'id': item.id,
+                  'nameAr': item.nameAr,
+                  'minLength': item.minLength,
+                  'maxLength': item.maxLength,
+                  'controleType': item.controleType,
+                  'serviceId': item.serviceId
+                });
 
   final sqflite.DatabaseExecutor database;
 

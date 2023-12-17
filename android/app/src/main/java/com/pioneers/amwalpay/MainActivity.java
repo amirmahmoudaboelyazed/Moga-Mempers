@@ -5,6 +5,9 @@ import static com.pioneers.amwalpay.ElectricityKhalesLibVeri.WRITE_ELEC_CARD_CMD
 
 import android.app.Activity;
 import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
 import android.util.Log;
 import android.widget.Toast;
 
@@ -24,34 +27,30 @@ public class MainActivity extends FlutterActivity implements Operations {
     MethodChannel.Result result;
     private static final String CHANNEL = "pioneers.flutter.dev/print";
     ElectricityKhalesLib electricityKhalesLib;
+    WaterKhalesLib waterKhalesLib;
     ElectricityKhalesLibVeri electricityKhalesLibVeri;
 
     @Override
     public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
         super.configureFlutterEngine(flutterEngine);
         electricityKhalesLib = new ElectricityKhalesLib(this);
+        waterKhalesLib = new WaterKhalesLib(this);
         electricityKhalesLibVeri = new ElectricityKhalesLibVeri(this);
 
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), CHANNEL)
                 .setMethodCallHandler(
                         (call, result) -> {
-                            this.result=result;
-                            if (call.method.contains("readElectricity")) {//call when press read
+                            this.result = result;
+                            if (call.method.contains("readElectricity")) {
+//                                Toast.makeText(MainActivity.this, "Test", Toast.LENGTH_SHORT).show();//call when press read
                                 handleElecLib = new HandleElecLib();
                                 if (call.method.contains("Verifone")) {
                                     electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_ELEC_CARD_CMD, "");
 
-                                } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
-                                    electricityKhalesLib.inquiryEfinanceMagneticCard();
+                                } else if (call.method.contains("Ciontek") ) {
+                                    electricityKhalesLib.inquiryEFinanceElectricity();
 
                                 }
-//                                Toast.makeText(MainActivity.this, electricity(), Toast.LENGTH_SHORT).show();
-//                                Map<String, Object> map = new HashMap<>();
-//                                map.put("statusCode", handleElecLib.statusCode);
-//                                map.put("cardId", handleElecLib.cardId);
-//                                map.put("cardData", handleElecLib.cardData);
-//                                map.put("message", handleElecLib.message);
-//                                result.success(map);
 
                             } else if (call.method.contains("writeElectricity")) {
                                 ArrayList<String> list = (ArrayList<String>) call.arguments;
@@ -61,34 +60,101 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 Log.d("writeElectricity : ", charge + cardId + cardData);
                                 if (call.method.contains("Verifone")) {
                                     CurrentData.getInstance().setUnifiedCardcharge(charge);
-                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_ELEC_CARD_CMD,charge);
+                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_ELEC_CARD_CMD, charge);
 
 
-                                } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
-                                    electricityKhalesLib.writeEfinanceMagneticCardCharge(cardId, charge);
+                                } else if (call.method.contains("Ciontek")) {
+                                    electricityKhalesLib.writeElectricityCharge(cardId, charge);
 
                                 }
 
 //                                Map<String, Object> map = new HashMap<>();
 //                                map.put("statusCode", returnedStatusCode);
 //                                result.success(map);
-                            } else {
+                            } else if (call.method.contains("readWater")) {
+//                                Toast.makeText(MainActivity.this, "Test", Toast.LENGTH_SHORT).show();//call when press read
+                                handleElecLib = new HandleElecLib();
+                              /*  if (call.method.contains("Verifone")) {
+                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_ELEC_CARD_CMD, "");
 
+                                } else*/
+                                if (call.method.contains("Ciontek")) {
+                                    waterKhalesLib.inquiryEFinanceWater();
+
+                                }
+
+                            } else if (call.method.contains("writeWater")) {
+                                ArrayList<String> list = (ArrayList<String>) call.arguments;
+                                String charge = list.get(0);
+                                String cardId = list.get(1);
+                                String cardData = list.get(2);
+                                Log.d("writeElectricity : ", charge + cardId + cardData);
+                                /*if (call.method.contains("Verifone")) {
+                                    CurrentData.getInstance().setUnifiedCardcharge(charge);
+                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_ELEC_CARD_CMD, charge);
+
+
+                                } else */
+                                if (call.method.contains("Ciontek") ) {
+                                    waterKhalesLib.writeWaterCharge(cardId, charge);
+
+                                }
+
+//                                Map<String, Object> map = new HashMap<>();
+//                                map.put("statusCode", returnedStatusCode);
+//                                result.success(map);
+                            } else if (call.method.contains("uninstall")) {
+                                String app_pkg_name = "com.pioneers.updateprintverifone";
+
+
+                                Intent intent = new Intent(Intent.ACTION_UNINSTALL_PACKAGE);
+                                intent.setData(Uri.parse("package:" + app_pkg_name));
+                                intent.putExtra(Intent.EXTRA_RETURN_RESULT, true);
+                                startActivityForResult(intent, 10);
+                            } else if (call.method.contains("getSerial")) {
+                                String brand = Build.BRAND;
+                                String serial = Build.SERIAL;
+                                String fullSerial = "";
+                                if (brand.equals("Verifone")) {
+                                    fullSerial = serial;
+
+                                } else if (brand.equals("MobiWire")) {
+                                    fullSerial = "mobe" + serial;
+
+                                } else if (brand.equals("Ciontek")) {
+                                    fullSerial = serial;
+
+                                }else{
+                                    fullSerial = serial;
+                                }
+                                result.success(fullSerial);
+                                System.out.println(serial);
+                                System.out.println(brand);
+
+                            } else {
                                 // This method is invoked on the main thread.
                                 if (call.method.contains("print")) {
                                     String type = "";
                                     if (call.method.contains("Verifone")) {
                                         type = "";
-                                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<String>) call.arguments, "Amwal", type);
+                                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
                                     } else if (call.method.contains("MobiWire")) {
                                         type = "mobiWire";
-                                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<String>) call.arguments, "Amwal", type);
+                                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+
+                                    }else if (call.method.contains("SUNMI")) {
+                                        type = "sunmi";
+                                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
 
                                     } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
                                         type = "pax";
-                                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<String>) call.arguments, "Amwal", type);
+                                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
 
-                                    } else {
+                                    } else if (call.method.contains("Ciontek")) {
+                                        type = "Ciontek";
+                                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+
+                                    }else {
 
                                         Toast.makeText(MainActivity.this, "غير متاح الطباعة ", Toast.LENGTH_SHORT).show();
 
@@ -104,16 +170,24 @@ public class MainActivity extends FlutterActivity implements Operations {
 
     }
 
-    public static void startUpdatePrintApp(@NonNull Activity activity, String flagType, ArrayList<String> list, String appName, String posType) {
-        Intent launchIntent = activity.getPackageManager().getLaunchIntentForPackage("com.pioneers.updateprintverifone");
+    public static void startUpdatePrintApp(@NonNull Activity activity, String flagType, ArrayList<ArrayList<String>> list, String appName, String posType) {
+        Intent launchIntent = activity.getPackageManager().getLaunchIntentForPackage("com.pioneers.updateprintmoga");
 //        Intent launchIntent = activity.getPackageManager().getLaunchIntentForPackage("com.updateprintersky");
-
+        Bundle bundle = new Bundle();
+//        list=new ArrayList<>();
+//        ArrayList list1=new ArrayList();
+//        list1.add("mohamed");
+//        list.add(list1);
+//        list.add(list1);
+        bundle.putSerializable("ListDataCards", list);
         if (launchIntent != null) {
-            launchIntent.putExtra("Domain", "");
-            launchIntent.putExtra("FlagType", flagType);
-            launchIntent.putExtra("ListData", list);
-            launchIntent.putExtra("AppName", appName);
-            launchIntent.putExtra("posType", posType);
+            bundle.putString("Domain", "");
+            bundle.putString("FlagType", flagType);
+
+            bundle.putString("AppName", appName);
+            bundle.putString("posType", posType);
+
+            launchIntent.putExtra("dataBundle", bundle);
 //            launchIntent.putExtra("AppLogo", b);
             if (!flagType.isEmpty()) {
                 activity.startActivity(launchIntent);//null pointer check in case package name was not found
@@ -124,18 +198,19 @@ public class MainActivity extends FlutterActivity implements Operations {
     }
 
 
-
     @Override
-    public void afterReadSuccessEleCard(String cardID, String cardData) {
+    public void afterReadSuccessEleCard(String cardID, String cardData, String companyId) {
 //after read success
 
         handleElecLib.setStatusCode(200);
         handleElecLib.setCardId(cardID);
         handleElecLib.setCardData(cardData);
+        handleElecLib.setCompanyId(companyId);
         Map<String, Object> map = new HashMap<>();
         map.put("statusCode", handleElecLib.statusCode);
         map.put("cardId", handleElecLib.cardId);
         map.put("cardData", handleElecLib.cardData);
+        map.put("companyId", handleElecLib.companyId == null ? "" : handleElecLib.companyId);
         map.put("message", handleElecLib.message);
         result.success(map);
     }
@@ -189,5 +264,19 @@ public class MainActivity extends FlutterActivity implements Operations {
     @Override
     public void powerOffEleCard(int res_power) {
 
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 10) {
+            if (resultCode == RESULT_OK) {
+                Log.d("TAG", "onActivityResult: user accepted the (un)install");
+            } else if (resultCode == RESULT_CANCELED) {
+                Log.d("TAG", "onActivityResult: user canceled the (un)install");
+            } else if (resultCode == RESULT_FIRST_USER) {
+                Log.d("TAG", "onActivityResult: failed to (un)install");
+            }
+        }
     }
 }

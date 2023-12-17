@@ -27,9 +27,10 @@ import '../Home/MainHome.dart';
 class PaymentDetails extends StatefulWidget {
   String serviceID;
   String serviceName;
+  String CardID;
   Data data;
 
-  PaymentDetails(this.serviceID, this.serviceName, this.data);
+  PaymentDetails(this.serviceID, this.serviceName, this.CardID, this.data);
 
   @override
   _PaymentDetails createState() =>
@@ -65,89 +66,225 @@ class _PaymentDetails extends State<PaymentDetails> {
   Future<void> _printToPos() async {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
-    String type = androidInfo.brand!;
-    UtilsFunctions.createToast(type);
-    List<DetailsPayModel> list = getListDetailsPay(true);
+    String type = androidInfo.brand;
+    // UtilsFunctions.createToast(type);
+    List<DetailsPayModel> list = getListDetailsPay(true,data);
+    List<List<String>> printCardList = [];
     List<String> printList = [];
-    // printList.add("/header/" + "ادفعلي للدفع الالكتروني");
-    // String s1 = "";
-    // String s2 = "";
-    //
-    // if (serviceName.toString().length <= 24) {
-    //   printList.add("/header/" + serviceName.toString());
-    // } else {
-    //   for (int i = 0; i <= serviceName.length; i++) {
-    //     if (i >= 24 && serviceName.substring(0, i).endsWith(" ")) {
-    //       s1 = serviceName.substring(0, i);
-    //       s2 = serviceName.substring(i);
-    //       printList.add("/header/" + s1);
-    //       printList.add("/header/" + s2);
-    //       break;
-    //     }
-    //   }
-    // }
-    //
-    // if (s1.isEmpty && serviceName.length > 24) {
-    //   String s1 = serviceName.substring(0, 24);
-    //   String s2 = serviceName.substring(24);
-    //   printList.add("/header/" + s1);
-    //   printList.add("/header/" + s2);
-    // }
+    String s1 = "";
+    String s2 = "";
     printList.add("/header/" + serviceName);
-    isCard ? printList.add("${Translations.of(context)!.chargeCode} ") : null;
-
-    isCard
-        ? printList.add("/chargeCard/" +
-            " ${data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").endsWith("-") ? data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").substring(0, data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").length - 1) : data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-")}")
-        : null;
-
-    isCard
-        ? printList.add(
-            "${Translations.of(context)!.serial} : ${data.cardVM!.serial!}")
-        : null;
-
+    printList.add("${Translations.of(context)!.serviceCode} : ${serviceID}");
     // printList.add("/line/");
-    // printList.add("/header/" + "(اعاده طباعه)");
 
     for (var element in list) {
-      element.isSeperator == true
-          ? printList.add("/line/")
-          : printList.add("${element.key!} : ${element.value!}");
+      if (element.isSeperator == true && element.key == "--" && isCard) {
+        printList.add("/line/");
+        isCard
+            ? printList.add("${Translations.of(context)!.chargeCode} ")
+            : null;
+
+        isCard
+            ? printList.add("/chargeCard/" +
+                " ${data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").endsWith("-") ? data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").substring(0, data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").length - 1) : data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-")}")
+            : null;
+
+        isCard
+            ? printList.add(
+                "${Translations.of(context)!.serial} : ${data.cardVM!.serial!}")
+            : null;
+        // printList.add("/line/");
+      } else if (element.isSeperator == true && element.key == "--") {
+        printList.add("/line/");
+      } else if (element.isSeperator == true) {
+      } else {
+        printList.add("${element.key!} : ${element.value!}");
+      }
     }
-    printList.add(
-      "${Translations.of(context)!.date} : ${data.printBill!.date!}",
-    );
-    printList.add(
-      "${Translations.of(context)!.time} : ${data.printBill!.time!}",
-    );
+    data.refTransactionNumber!.isEmpty
+        ? null
+        : printList.add(
+        "${Translations.of(context)!.refNumber} : ${data.refTransactionNumber}");
+
+    // printList.add("/line/");
+    printList.add("/center/" + "عمليه دفع ناجحه");
     printList.add("/line/");
-    printList.add("/center/" + data.printBill!.descriptionAr!);
-    // if (data.printBill!.descriptionAr!.length <= 25) {
-    //   printList.add("/center/" + data.printBill!.descriptionAr!);
-    // } else {
-    //   for (int x = 0; x < data.printBill!.descriptionAr!.length; x++) {
-    //     if (x >= 25 &&
-    //         data.printBill!.descriptionAr!.substring(0, x).endsWith(" ")) {
-    //       String s1 = data.printBill!.descriptionAr!.substring(0, x);
-    //       String s2 = data.printBill!.descriptionAr!.substring(x);
-    //       printList.add("/center/" + s1);
-    //       printList.add("/center/" + s2);
-    //       break;
-    //     }else{
-    //
-    //
-    //     }
-    //   }
-    // }
-    printList.add("/line/");
+
+
+    // data.refTransactionNumber!.isEmpty ? null : printList.add("/line/");
+
+    data.printBill!.descriptionAr!.isEmpty
+        ? null
+        : printList.add(data.printBill!.descriptionAr!);
+
+    // printList.add("/line/");
     printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
 
-    await Common.platform.invokeMethod('print' + type, printList);
+    data.printBill!.QRCodeValue == null || data.printBill!.QRCodeValue!.isEmpty
+        ? null
+        : await Common.toQrImageData(data.printBill!.QRCodeValue.toString())
+        .then((value) async {
+      printList.add("/base64Qr/" + value);
+    });
+
+
+    printCardList.add(printList);
+
+    if (data.cardList != null || data.cardList!.isNotEmpty) {
+      for (int i = 0; i < data.cardList!.length; i++) {
+        var e = data.cardList![i];
+        List<DetailsPayModel> list = getListDetailsPay(true,e);
+
+        printList = [];
+        printList.add("/header/" + serviceName);
+        printList
+            .add("${Translations.of(context)!.serviceCode} : ${serviceID}");
+        // printList.add("/line/");
+
+        for (var element in list) {
+          if (element.isSeperator == true && element.key == "--" && isCard) {
+            printList.add("/line/");
+            isCard
+                ? printList.add("${Translations.of(context)!.chargeCode} ")
+                : null;
+
+            isCard
+                ? printList.add("/chargeCard/" +
+                    " ${e.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").endsWith("-") ? e.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").substring(0, e.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").length - 1) : e.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-")}")
+                : null;
+
+            isCard
+                ? printList.add(
+                    "${Translations.of(context)!.serial} : ${e.cardVM!.serial!}")
+                : null;
+            // printList.add("/line/");
+          } else if (element.isSeperator == true && element.key == "--" ) {
+            printList.add("/line/");
+          } else if (element.isSeperator == true) {
+            // printList.add("/line/");
+          } else {
+            printList.add("${element.key!} : ${element.value!}");
+          }
+        }
+        e.refTransactionNumber!.isEmpty
+            ? null
+            : printList.add(
+            "${Translations.of(context)!.refNumber} : ${e.refTransactionNumber}");
+        // printList.add("/line/");
+        printList.add("/center/" + "عمليه دفع ناجحه");
+        printList.add("/line/");
+
+
+        // e.refTransactionNumber!.isEmpty ? null : printList.add("/line/");
+
+        data.printBill!.descriptionAr!.isEmpty
+            ? null
+            : printList.add(data.printBill!.descriptionAr!);
+        // printList.add("/line/");
+        printList
+            .add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
+
+        e.printBill!.QRCodeValue == null ||
+            e.printBill!.QRCodeValue!.isEmpty
+            ? null
+            : await Common.toQrImageData(
+            e.printBill!.QRCodeValue.toString())
+            .then((value) async {
+          printList.add("/base64Qr/" + value);
+        });
+
+
+        printCardList.add(printList);
+     }
+    } else {}
+
+    await Common.platform.invokeMethod('print' + type, printCardList);
+  }
+
+  Future<void> _printToElecPos() async {
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    String s1 = "";
+    String s2 = "";
+    String type = androidInfo.brand;
+    print(type);
+    // UtilsFunctions.createToast(type);
+    List<List<String>> printCardList = [];
+    List<String> printList = [];
+
+    printList.add("/header/" + serviceName);
+    printList.add("/line/");
+    printList.add("${"رقم المرجعي"} :");
+    printList.add(data.printBill!.refNumber.toString());
+    printList.add(
+        "${Translations.of(context)!.operNumber} : ${data.printBill!.transactionId}");
+    printList.add("${"رقم التاجر"} : ${data.printBill!.userCode}");
+    printList.add(
+      "${"التوقيت"} : ${data.date!} ${data.time!}",
+    );
+    printList.add("/line/");
+    printList.add("/center/" + "معلومات اضافية");
+    if (data.printBill!.printServiceDetailes != null &&
+        data.printBill!.printServiceDetailes!.isNotEmpty) {
+      for (int i = 0; i < data.printBill!.printServiceDetailes!.length; i++) {
+        if (!data.printBill!.printServiceDetailes!.elementAt(i).isSeperator!) {
+          if (data.printBill!.printServiceDetailes!
+                  .elementAt(i)
+                  .key!
+                  .contains("اقل قيمة") ||
+              data.printBill!.printServiceDetailes!
+                  .elementAt(i)
+                  .key!
+                  .contains("اقصى قيمة")) {
+          } else {
+            printList.add(
+                "${data.printBill!.printServiceDetailes!.elementAt(i).key} : ${data.printBill!.printServiceDetailes!.elementAt(i).value}");
+          }
+        }
+      }
+    }
+    printList.add("${"رقم الكارت"} : ${widget.CardID}");
+    printList.add("${"مبلغ الفاتورة"} : ${data.amount!}");
+    printList.add("${"مصاريف الخدمة"} : ${data.serviceCost!}");
+    printList.add("${"صافي الشحن"} : ${data.amount!}");
+    printList.add("${"المبلغ الكلي"} : ${data.amount! + data.serviceCost!}");
+    printList.add("/line/");
+    if (data.printBill!.descriptionAr!.length <= 25) {
+      printList.add("/center/" + data.printBill!.descriptionAr!);
+    } else {
+      for (int x = 0; x < data.printBill!.descriptionAr!.length; x++) {
+        if (x >= 25 &&
+            data.printBill!.descriptionAr!.substring(0, x).endsWith(" ")) {
+          s1 = data.printBill!.descriptionAr!.substring(0, x);
+          s2 = data.printBill!.descriptionAr!.substring(x);
+          printList.add("/center/" + s1);
+          printList.add("/center/" + s2);
+          break;
+        }
+      }
+    }
+    s1.isEmpty
+        ? printList.add("/center/" + data.printBill!.descriptionAr!)
+        : null;
+
+    printList.add("/line/");
+    printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
+    data.printBill!.QRCodeValue == null ||
+        data.printBill!.QRCodeValue!.isEmpty
+        ? null
+        : await Common.toQrImageData(
+        data.printBill!.QRCodeValue.toString())
+        .then((value) async {
+      printList.add("/base64Qr/" + value);
+    });
+    printCardList.add(printList);
+
+    await Common.platform.invokeMethod('print' + type, printCardList);
   }
 
   @override
   Widget build(BuildContext context) {
-    List<DetailsPayModel> listPrint = getListDetailsPay(true);
+    List<DetailsPayModel> listPrint = getListDetailsPay(true,data);
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     double screenWidth = MediaQuery.of(context).size.width;
@@ -178,114 +315,114 @@ class _PaymentDetails extends State<PaymentDetails> {
                     mainAxisSize: MainAxisSize.max,
                     children: [
                       showDetails(),
-                      Container(
-                        margin: const EdgeInsets.fromLTRB(5, 10, 5, 0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            InkWell(
-                              child: Container(
-                                height: 45,
-                                width: (screenWidth / 3) - 25,
-                                decoration: BoxDecoration(
-                                  color: GeneralColor.appColor,
-                                  borderRadius: BorderRadius.circular(10.0),
-                                ),
-                                child: Material(
-                                  color: Colors.transparent,
-                                  child: InkWell(
-                                    onTap: () {
-                                      getPrinterType().then((value) {
-                                        value == "bluetooth"
-                                            ? getBluetooth()
-                                            : _printToPos();
-                                      });
-                                    },
-                                    child: Center(
-                                      child:
-                                          Text(Translations.of(context)!.print,
-                                              style: TextStyle(
-                                                color: GeneralColor.white,
-                                                fontSize: FontSizeFile.xs_size,
-                                                fontWeight: FontWeight.w700,
-                                              )),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                            InkWell(
-                              child: Container(
-                                height: 45,
-                                width: (screenWidth / 3) - 25,
-                                decoration: BoxDecoration(
-                                  color: GeneralColor.wGrey,
-                                  borderRadius: BorderRadius.circular(10.0),
-                                ),
-                                child: Material(
-                                  color: Colors.transparent,
-                                  child: InkWell(
-                                    onTap: () {
-                                      // Navigator.pushAndRemoveUntil<dynamic>(
-                                      //   context,
-                                      //   MaterialPageRoute<dynamic>(
-                                      //     builder: (BuildContext context) =>
-                                      //         Home(),
-                                      //   ),
-                                      //   (route) =>
-                                      //       false,
-                                      // );
-                                      saveAndShare();
-                                    },
-                                    child: Center(
-                                      child:
-                                          Text(Translations.of(context)!.share,
-                                              style: TextStyle(
-                                                color: GeneralColor.appColor,
-                                                fontSize: FontSizeFile.xs_size,
-                                                fontWeight: FontWeight.w700,
-                                              )),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                            InkWell(
-                              child: Container(
-                                height: 45,
-                                width: (screenWidth / 3) - 25,
-                                decoration: BoxDecoration(
-                                  color: Colors.red,
-                                  borderRadius: BorderRadius.circular(10.0),
-                                ),
-                                child: Material(
-                                  color: Colors.transparent,
-                                  child: InkWell(
-                                    onTap: () {
-                                      Navigator.pop(context);
-                                      // Navigator.pop(context);
-                                    },
-                                    child: Center(
-                                      child: Text("خروج",
-                                          style: TextStyle(
-                                            color: GeneralColor.white,
-                                            fontSize: FontSizeFile.xs_size,
-                                            fontWeight: FontWeight.w700,
-                                          )),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
                       printLayout(listPrint),
                     ],
                   ),
                 ),
               ),
             ),
+            Container(
+              margin: const EdgeInsets.fromLTRB(5, 10, 5, 20),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  InkWell(
+                    child: Container(
+                      height: 45,
+                      width: (screenWidth / 3) - 25,
+                      decoration: BoxDecoration(
+                        color: GeneralColor.appColor,
+                        borderRadius: BorderRadius.circular(10.0),
+                      ),
+                      child: Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          onTap: () {
+                            getPrinterType().then((value) {
+                              value == "bluetooth"
+                                  ? getBluetooth()
+                                  : serviceName.contains("كهرباء")
+                                      ? _printToElecPos()
+                                      : _printToPos();
+                            });
+                          },
+                          child: Center(
+                            child: Text(Translations.of(context)!.print,
+                                style: TextStyle(
+                                  color: GeneralColor.white,
+                                  fontSize: FontSizeFile.xs_size,
+                                  fontWeight: FontWeight.w700,
+                                )),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  InkWell(
+                    child: Container(
+                      height: 45,
+                      width: (screenWidth / 3) - 25,
+                      decoration: BoxDecoration(
+                        color: GeneralColor.wGrey,
+                        borderRadius: BorderRadius.circular(10.0),
+                      ),
+                      child: Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          onTap: () {
+                            // Navigator.pushAndRemoveUntil<dynamic>(
+                            //   context,
+                            //   MaterialPageRoute<dynamic>(
+                            //     builder: (BuildContext context) =>
+                            //         Home(),
+                            //   ),
+                            //   (route) =>
+                            //       false,
+                            // );
+                            saveAndShare();
+                          },
+                          child: Center(
+                            child: Text(Translations.of(context)!.share,
+                                style: TextStyle(
+                                  color: GeneralColor.appColor,
+                                  fontSize: FontSizeFile.xs_size,
+                                  fontWeight: FontWeight.w700,
+                                )),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  InkWell(
+                    child: Container(
+                      height: 45,
+                      width: (screenWidth / 3) - 25,
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(10.0),
+                      ),
+                      child: Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          onTap: () {
+                            Navigator.pop(context);
+                            // Navigator.pop(context);
+                          },
+                          child: Center(
+                            child: Text("خروج",
+                                style: TextStyle(
+                                  color: GeneralColor.white,
+                                  fontSize: FontSizeFile.xs_size,
+                                  fontWeight: FontWeight.w700,
+                                )),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            )
           ],
         ),
       ),
@@ -467,278 +604,865 @@ class _PaymentDetails extends State<PaymentDetails> {
   Widget showDetails() {
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double screenWidth = MediaQuery.of(context).size.width;
-    List<DetailsPayModel> list = getListDetailsPay(false);
-    return Column(
-      children: [
-        Column(
-          children: [
-            Center(
-              child: Image.asset(
-                "assets/images/app_logo.png",
-                height: 100,
-                width: 200,
-              ),
-            ),
-            // Container(
-            //   margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-            //   child: Text(
-            //     Translations.of(context)!.appName,
-            //     textAlign: TextAlign.center,
-            //     style: TextStyle(
-            //       color: Colors.black,
-            //       fontSize: FontSizeFile.m_size,
-            //       fontWeight: FontWeight.w700,
-            //     ),
-            //   ),
-            // ),
-            Container(
-              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-              child: Text(
-                serviceName,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: FontSizeFile.m_size,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            Container(
-              margin: const EdgeInsets.fromLTRB(0, 5, 0, 0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    Translations.of(context)!.operDate,
-                    style: TextStyle(
-                        color: GeneralColor.black,
-                        fontWeight: FontWeight.w700,
-                        fontSize: FontSizeFile.xs_size),
-                  ),
-                  Text(
-                    data.date!,
-                    style: TextStyle(
-                        color: GeneralColor.black,
-                        fontWeight: FontWeight.w700,
-                        fontSize: FontSizeFile.xs_size),
-                  ),
-                ],
-              ),
-            ),
-            Container(
-              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    Translations.of(context)!.operTime,
-                    style: TextStyle(
-                        color: GeneralColor.black,
-                        fontWeight: FontWeight.w700,
-                        fontSize: FontSizeFile.xs_size),
-                  ),
-                  Text(
-                    data.time!,
-                    style: TextStyle(
-                        color: GeneralColor.black,
-                        fontWeight: FontWeight.w700,
-                        fontSize: FontSizeFile.xs_size),
-                  ),
-                ],
-              ),
-            ),
-            Container(
-              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    Translations.of(context)!.serviceCode,
-                    style: TextStyle(
-                        color: GeneralColor.black,
-                        fontWeight: FontWeight.w700,
-                        fontSize: FontSizeFile.xs_size),
-                  ),
-                  Text(
-                    serviceID,
-                    style: TextStyle(
-                        color: GeneralColor.black,
-                        fontWeight: FontWeight.w700,
-                        fontSize: FontSizeFile.xs_size),
-                  ),
-                ],
-              ),
-            ),
-            Container(
-              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    Translations.of(context)!.accNumber,
-                    style: TextStyle(
-                        color: GeneralColor.black,
-                        fontWeight: FontWeight.w700,
-                        fontSize: FontSizeFile.xs_size),
-                  ),
-                  Text(
-                    data.printBill!.userCode!.toString(),
-                    style: TextStyle(
-                        color: GeneralColor.black,
-                        fontWeight: FontWeight.w700,
-                        fontSize: FontSizeFile.xs_size),
-                  ),
-                ],
-              ),
-            ),
-            Container(
-              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    Translations.of(context)!.operNumber,
-                    style: TextStyle(
-                        color: GeneralColor.black,
-                        fontWeight: FontWeight.w700,
-                        fontSize: FontSizeFile.xs_size),
-                  ),
-                  Text(
-                    data.printBill!.transactionId.toString(),
-                    style: TextStyle(
-                        color: GeneralColor.black,
-                        fontWeight: FontWeight.w700,
-                        fontSize: FontSizeFile.xs_size),
-                  ),
-                ],
-              ),
-            ),
-            Container(
-              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    Translations.of(context)!.successProcess,
-                    style: TextStyle(
-                        color: GeneralColor.black,
-                        fontWeight: FontWeight.w700,
-                        fontSize: FontSizeFile.s_size),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-        isCard
-            ? Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    width: screenWidth,
-                    child: Text(
-                      Translations.of(context)!.chargeCode,
-                      style: TextStyle(
-                          color: GeneralColor.black,
-                          fontWeight: FontWeight.w700,
-                          fontSize: FontSizeFile.xs_size),
+    List<DetailsPayModel> list = getListDetailsPay(false,data);
+
+    return isCard
+        ? MediaQuery.removePadding(
+            context: context,
+            removeTop: true,
+            child: Column(
+              children: [
+                Column(
+                  children: [
+                    Column(
+                      children: [
+                        Center(
+                          child: Image.asset(
+                            "assets/images/app_logo.png",
+                            height: 100,
+                            width: 200,
+                          ),
+                        ),
+                        // Container(
+                        //   margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                        //   child: Text(
+                        //     Translations.of(context)!.appName,
+                        //     textAlign: TextAlign.center,
+                        //     style: TextStyle(
+                        //       color: Colors.black,
+                        //       fontSize: FontSizeFile.m_size,
+                        //       fontWeight: FontWeight.w700,
+                        //     ),
+                        //   ),
+                        // ),
+                        Container(
+                          margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                          child: Text(
+                            serviceName,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Colors.black,
+                              fontSize: FontSizeFile.m_size,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.fromLTRB(0, 5, 0, 0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                Translations.of(context)!.operDate,
+                                style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: FontSizeFile.xs_size),
+                              ),
+                              Text(
+                                data.date!,
+                                style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: FontSizeFile.xs_size),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                Translations.of(context)!.operTime,
+                                style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: FontSizeFile.xs_size),
+                              ),
+                              Text(
+                                data.time!,
+                                style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: FontSizeFile.xs_size),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                Translations.of(context)!.serviceCode,
+                                style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: FontSizeFile.xs_size),
+                              ),
+                              Text(
+                                serviceID,
+                                style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: FontSizeFile.xs_size),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                Translations.of(context)!.accNumber,
+                                style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: FontSizeFile.xs_size),
+                              ),
+                              Text(
+                                data.printBill!.userCode!.toString(),
+                                style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: FontSizeFile.xs_size),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                Translations.of(context)!.operNumber,
+                                style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: FontSizeFile.xs_size),
+                              ),
+                              Text(
+                                data.printBill!.transactionId.toString(),
+                                style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: FontSizeFile.xs_size),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                Translations.of(context)!.successProcess,
+                                style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: FontSizeFile.s_size),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                  Container(
-                    child: Text(
-                      data.cardVM!.code ?? "",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: GeneralColor.black,
-                          fontWeight: FontWeight.w700,
-                          fontSize: FontSizeFile.l_size),
+                    isCard
+                        ? Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                width: screenWidth,
+                                child: Text(
+                                  Translations.of(context)!.chargeCode,
+                                  style: TextStyle(
+                                      color: GeneralColor.black,
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: FontSizeFile.xs_size),
+                                ),
+                              ),
+                              Container(
+                                child: Text(
+                                  data.cardVM!.code ?? "",
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                      color: GeneralColor.black,
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: FontSizeFile.l_size),
+                                ),
+                              ),
+                              // Container(
+                              //   margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
+                              //   child: Text(
+                              //     Translations.of(context)!.serial,
+                              //     style: TextStyle(
+                              //         color: GeneralColor.black,
+                              //         fontWeight: FontWeight.w700,
+                              //         fontSize: FontSizeFile.xs_size),
+                              //   ),
+                              // ),
+                              // Container(
+                              //   margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
+                              //   child: Text(
+                              //     data.cardVM!.serial! ?? "",
+                              //     textAlign: TextAlign.center,
+                              //     style: TextStyle(
+                              //         color: GeneralColor.black,
+                              //         fontWeight: FontWeight.w700,
+                              //         fontSize: FontSizeFile.m_size),
+                              //   ),
+                              // ),
+                            ],
+                          )
+                        : Container(),
+                    MediaQuery.removePadding(
+                      context: context,
+                      removeTop: true,
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: list.length,
+                        itemBuilder: (context, index) =>
+                            DetailsPrintTile(list[index]),
+                      ),
                     ),
-                  ),
-                  // Container(
-                  //   margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
-                  //   child: Text(
-                  //     Translations.of(context)!.serial,
-                  //     style: TextStyle(
-                  //         color: GeneralColor.black,
-                  //         fontWeight: FontWeight.w700,
-                  //         fontSize: FontSizeFile.xs_size),
-                  //   ),
-                  // ),
-                  // Container(
-                  //   margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
-                  //   child: Text(
-                  //     data.cardVM!.serial! ?? "",
-                  //     textAlign: TextAlign.center,
-                  //     style: TextStyle(
-                  //         color: GeneralColor.black,
-                  //         fontWeight: FontWeight.w700,
-                  //         fontSize: FontSizeFile.m_size),
-                  //   ),
-                  // ),
-                ],
-              )
-            : Container(),
-        MediaQuery.removePadding(
-          context: context,
-          removeTop: true,
-          child: ListView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: list.length,
-            itemBuilder: (context, index) => DetailsPrintTile(list[index]),
-          ),
-        ),
-        Column(
-          children: [
-            data.printBill!.descriptionAr!.isEmpty
-                ? Container()
-                : Column(
-                    children: [
-                      Container(
-                        alignment: Alignment.center,
-                        width: screenWidth,
-                        margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                        child: Text(
-                          data.printBill!.descriptionAr!,
+                    Column(
+                      children: [
+                        data.printBill!.descriptionAr!.isEmpty
+                            ? Container()
+                            : Column(
+                                children: [
+                                  Container(
+                                    alignment: Alignment.center,
+                                    width: screenWidth,
+                                    margin:
+                                        const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                                    child: Text(
+                                      data.printBill!.descriptionAr!,
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                          color: GeneralColor.black,
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: FontSizeFile.s_size),
+                                    ),
+                                  ),
+                                  Divider(
+                                    height: 8,
+                                    color: GeneralColor.black,
+                                  ),
+                                ],
+                              ),
+                        Text(
+                          "Powered by " + data.printBill!.poweredByAr!,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               color: GeneralColor.black,
                               fontWeight: FontWeight.w700,
                               fontSize: FontSizeFile.s_size),
                         ),
-                      ),
-                      Divider(
-                        height: 8,
-                        color: GeneralColor.black,
-                      ),
-                    ],
-                  ),
-            Text(
-              "Powered by " + data.printBill!.poweredByAr!,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  color: GeneralColor.black,
-                  fontWeight: FontWeight.w700,
-                  fontSize: FontSizeFile.s_size),
+                        // Divider(
+                        //   height: 8,
+                        //   color: GeneralColor.black,
+                        // )
+                      ],
+                    ),
+                  ],
+                ),
+                ListView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: data.cardList!.length,
+                  itemBuilder: (context, index) {
+                    List<DetailsPayModel> list = getListDetailsPay(false,data.cardList![index]);
+                    return Column(
+                      children: [
+                        Column(
+                          children: [
+                            Center(
+                              child: Image.asset(
+                                "assets/images/app_logo.png",
+                                height: 100,
+                                width: 200,
+                              ),
+                            ),
+                            // Container(
+                            //   margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                            //   child: Text(
+                            //     Translations.of(context)!.appName,
+                            //     textAlign: TextAlign.center,
+                            //     style: TextStyle(
+                            //       color: Colors.black,
+                            //       fontSize: FontSizeFile.m_size,
+                            //       fontWeight: FontWeight.w700,
+                            //     ),
+                            //   ),
+                            // ),
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                              child: Text(
+                                serviceName,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: Colors.black,
+                                  fontSize: FontSizeFile.m_size,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(0, 5, 0, 0),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    Translations.of(context)!.operDate,
+                                    style: TextStyle(
+                                        color: GeneralColor.black,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: FontSizeFile.xs_size),
+                                  ),
+                                  Text(
+                                    data.date!,
+                                    style: TextStyle(
+                                        color: GeneralColor.black,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: FontSizeFile.xs_size),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    Translations.of(context)!.operTime,
+                                    style: TextStyle(
+                                        color: GeneralColor.black,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: FontSizeFile.xs_size),
+                                  ),
+                                  Text(
+                                    data.time!,
+                                    style: TextStyle(
+                                        color: GeneralColor.black,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: FontSizeFile.xs_size),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    Translations.of(context)!.serviceCode,
+                                    style: TextStyle(
+                                        color: GeneralColor.black,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: FontSizeFile.xs_size),
+                                  ),
+                                  Text(
+                                    serviceID,
+                                    style: TextStyle(
+                                        color: GeneralColor.black,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: FontSizeFile.xs_size),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    Translations.of(context)!.accNumber,
+                                    style: TextStyle(
+                                        color: GeneralColor.black,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: FontSizeFile.xs_size),
+                                  ),
+                                  Text(
+                                    data.printBill!.userCode!.toString(),
+                                    style: TextStyle(
+                                        color: GeneralColor.black,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: FontSizeFile.xs_size),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    Translations.of(context)!.operNumber,
+                                    style: TextStyle(
+                                        color: GeneralColor.black,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: FontSizeFile.xs_size),
+                                  ),
+                                  Text(
+                                    data.printBill!.transactionId.toString(),
+                                    style: TextStyle(
+                                        color: GeneralColor.black,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: FontSizeFile.xs_size),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    Translations.of(context)!.successProcess,
+                                    style: TextStyle(
+                                        color: GeneralColor.black,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: FontSizeFile.s_size),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        isCard
+                            ? Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: screenWidth,
+                              child: Text(
+                                Translations.of(context)!.chargeCode,
+                                style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: FontSizeFile.xs_size),
+                              ),
+                            ),
+                            Container(
+                              child: Text(
+                                data.cardList![index].cardVM!.code ?? "",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: FontSizeFile.l_size),
+                              ),
+                            ),
+                            // Container(
+                            //   margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
+                            //   child: Text(
+                            //     Translations.of(context)!.serial,
+                            //     style: TextStyle(
+                            //         color: GeneralColor.black,
+                            //         fontWeight: FontWeight.w700,
+                            //         fontSize: FontSizeFile.xs_size),
+                            //   ),
+                            // ),
+                            // Container(
+                            //   margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
+                            //   child: Text(
+                            //     data.cardVM!.serial! ?? "",
+                            //     textAlign: TextAlign.center,
+                            //     style: TextStyle(
+                            //         color: GeneralColor.black,
+                            //         fontWeight: FontWeight.w700,
+                            //         fontSize: FontSizeFile.m_size),
+                            //   ),
+                            // ),
+                          ],
+                        )
+                            : Container(),
+                        MediaQuery.removePadding(
+                          context: context,
+                          removeTop: true,
+                          child: ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: list.length,
+                            itemBuilder: (context, index) =>
+                                DetailsPrintTile(list[index]),
+                          ),
+                        ),
+                        Column(
+                          children: [
+                            data.printBill!.descriptionAr!.isEmpty
+                                ? Container()
+                                : Column(
+                              children: [
+                                Container(
+                                  alignment: Alignment.center,
+                                  width: screenWidth,
+                                  margin:
+                                  const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                                  child: Text(
+                                    data.printBill!.descriptionAr!,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                        color: GeneralColor.black,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: FontSizeFile.s_size),
+                                  ),
+                                ),
+                                Divider(
+                                  height: 8,
+                                  color: GeneralColor.black,
+                                ),
+                              ],
+                            ),
+                            Text(
+                              "Powered by " + data.printBill!.poweredByAr!,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                  color: GeneralColor.black,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: FontSizeFile.s_size),
+                            ),
+                            // Divider(
+                            //   height: 8,
+                            //   color: GeneralColor.black,
+                            // )
+                          ],
+                        ),
+                      ],
+                    );
+
+                  },
+                ),
+              ],
             ),
-            // Divider(
-            //   height: 8,
-            //   color: GeneralColor.black,
-            // )
-          ],
-        ),
-      ],
-    );
+          )
+        : Column(
+            children: [
+              Column(
+                children: [
+                  Center(
+                    child: Image.asset(
+                      "assets/images/app_logo.png",
+                      height: 100,
+                      width: 200,
+                    ),
+                  ),
+                  // Container(
+                  //   margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                  //   child: Text(
+                  //     Translations.of(context)!.appName,
+                  //     textAlign: TextAlign.center,
+                  //     style: TextStyle(
+                  //       color: Colors.black,
+                  //       fontSize: FontSizeFile.m_size,
+                  //       fontWeight: FontWeight.w700,
+                  //     ),
+                  //   ),
+                  // ),
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                    child: Text(
+                      serviceName,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: FontSizeFile.m_size,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(0, 5, 0, 0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          Translations.of(context)!.operDate,
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.w700,
+                              fontSize: FontSizeFile.xs_size),
+                        ),
+                        Text(
+                          data.date!,
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.w700,
+                              fontSize: FontSizeFile.xs_size),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          Translations.of(context)!.operTime,
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.w700,
+                              fontSize: FontSizeFile.xs_size),
+                        ),
+                        Text(
+                          data.time!,
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.w700,
+                              fontSize: FontSizeFile.xs_size),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          Translations.of(context)!.serviceCode,
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.w700,
+                              fontSize: FontSizeFile.xs_size),
+                        ),
+                        Text(
+                          serviceID,
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.w700,
+                              fontSize: FontSizeFile.xs_size),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          Translations.of(context)!.accNumber,
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.w700,
+                              fontSize: FontSizeFile.xs_size),
+                        ),
+                        Text(
+                          data.printBill!.userCode!.toString(),
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.w700,
+                              fontSize: FontSizeFile.xs_size),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          Translations.of(context)!.operNumber,
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.w700,
+                              fontSize: FontSizeFile.xs_size),
+                        ),
+                        Text(
+                          data.printBill!.transactionId.toString(),
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.w700,
+                              fontSize: FontSizeFile.xs_size),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          Translations.of(context)!.successProcess,
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.w700,
+                              fontSize: FontSizeFile.s_size),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              isCard
+                  ? Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: screenWidth,
+                          child: Text(
+                            Translations.of(context)!.chargeCode,
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.xs_size),
+                          ),
+                        ),
+                        Container(
+                          child: Text(
+                            data.cardVM!.code ?? "",
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.l_size),
+                          ),
+                        ),
+                        // Container(
+                        //   margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
+                        //   child: Text(
+                        //     Translations.of(context)!.serial,
+                        //     style: TextStyle(
+                        //         color: GeneralColor.black,
+                        //         fontWeight: FontWeight.w700,
+                        //         fontSize: FontSizeFile.xs_size),
+                        //   ),
+                        // ),
+                        // Container(
+                        //   margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
+                        //   child: Text(
+                        //     data.cardVM!.serial! ?? "",
+                        //     textAlign: TextAlign.center,
+                        //     style: TextStyle(
+                        //         color: GeneralColor.black,
+                        //         fontWeight: FontWeight.w700,
+                        //         fontSize: FontSizeFile.m_size),
+                        //   ),
+                        // ),
+                      ],
+                    )
+                  : Container(),
+              MediaQuery.removePadding(
+                context: context,
+                removeTop: true,
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: list.length,
+                  itemBuilder: (context, index) =>
+                      DetailsPrintTile(list[index]),
+                ),
+              ),
+              Column(
+                children: [
+                  data.printBill!.descriptionAr!.isEmpty
+                      ? Container()
+                      : Column(
+                          children: [
+                            Container(
+                              alignment: Alignment.center,
+                              width: screenWidth,
+                              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                              child: Text(
+                                data.printBill!.descriptionAr!,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: FontSizeFile.s_size),
+                              ),
+                            ),
+                            Divider(
+                              height: 8,
+                              color: GeneralColor.black,
+                            ),
+                          ],
+                        ),
+                  Text(
+                    "Powered by " + data.printBill!.poweredByAr!,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.w700,
+                        fontSize: FontSizeFile.s_size),
+                  ),
+                  // Divider(
+                  //   height: 8,
+                  //   color: GeneralColor.black,
+                  // )
+                ],
+              ),
+            ],
+          );
   }
 
-  List<DetailsPayModel> getListDetailsPay(bool isPrint) {
+  List<DetailsPayModel> getListDetailsPay(bool isPrint,data) {
     List<DetailsPayModel> list = [];
+    if (!isPrint) {
+      DetailsPayModel detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.serviceName,
+          value: serviceName.toString(),
+          isSeperator: false);
+      list.add(detailsPayModel);
+    }
+
+    if (isPrint) {
+      // detailsPayModel = DetailsPayModel(key: "", value: "", isSeperator: true);
+      // list.add(detailsPayModel);
+
+      DetailsPayModel detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.centerNumber,
+          value: "${data.printBill!.userCode}",
+          isSeperator: false);
+      list.add(detailsPayModel);
+      detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.centerName,
+          value: "${data.printBill!.fullName}",
+          isSeperator: false);
+
+      list.add(detailsPayModel);
+      detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.date,
+          value: data.date.toString(),
+          isSeperator: false);
+      list.add(detailsPayModel);
+      detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.time,
+          value: data.time.toString(),
+          isSeperator: false);
+      list.add(detailsPayModel);
+      detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.operNumber,
+          value: data.transactionNumber.toString(),
+          isSeperator: false);
+      list.add(detailsPayModel);
+      detailsPayModel =
+          DetailsPayModel(key: "--", value: "", isSeperator: true);
+      list.add(detailsPayModel);
+    }
 
     double total = data.amount! + data.serviceCost!;
-    print(data.billDetailes);
     if (!isCard) {
       if (data.printBill!.printServiceDetailes!.isNotEmpty) {
-        for (int i = 0; i < data.billDetailes!.length; i++) {
+        for (int i = 0; i < data.printBill!.printServiceDetailes!.length; i++) {
           DetailsPayModel detailsPayModel = DetailsPayModel(
               key: data.printBill!.printServiceDetailes!.elementAt(i).key,
               value: data.printBill!.printServiceDetailes!.elementAt(i).value,
@@ -749,11 +1473,15 @@ class _PaymentDetails extends State<PaymentDetails> {
         }
       }
     }
-    DetailsPayModel detailsPayModel =
-        DetailsPayModel(key: "", value: "", isSeperator: true);
-    list.add(detailsPayModel);
 
-    detailsPayModel = DetailsPayModel(
+    // if (list[list.length - 1].isSeperator == true) {
+    // } else {
+    //   DetailsPayModel detailsPayModel =
+    //       DetailsPayModel(key: "", value: "", isSeperator: true);
+    //   list.add(detailsPayModel);
+    // }
+
+    DetailsPayModel detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.amount,
         value: data.printBill!.amount.toString(),
         isSeperator: false);
@@ -772,16 +1500,16 @@ class _PaymentDetails extends State<PaymentDetails> {
 
     // detailsPayModel = DetailsPayModel(key: "", value: "", isSeperator: true);
     // list.add(detailsPayModel);
-    (data.printBill!.refNumber == null || data.printBill!.refNumber == "")
-        ? null
-        : detailsPayModel = DetailsPayModel(
-            key: Translations.of(context)!.refNumber,
-            value: data.printBill!.refNumber ?? "",
-            isSeperator: false);
-
-    (data.printBill!.refNumber == null || data.printBill!.refNumber == "")
-        ? null
-        : list.add(detailsPayModel);
+    // (data.printBill!.refNumber == null || data.printBill!.refNumber == "")
+    //     ? null
+    //     : detailsPayModel = DetailsPayModel(
+    //         key: Translations.of(context)!.refNumber,
+    //         value: data.printBill!.refNumber ?? "",
+    //         isSeperator: false);
+    //
+    // (data.printBill!.refNumber == null || data.printBill!.refNumber == "")
+    //     ? null
+    //     : list.add(detailsPayModel);
 
     if (!isPrint) {
       detailsPayModel = DetailsPayModel(
@@ -799,25 +1527,6 @@ class _PaymentDetails extends State<PaymentDetails> {
     }
     detailsPayModel = DetailsPayModel(key: "", value: "", isSeperator: true);
     list.add(detailsPayModel);
-
-    if (isPrint) {
-      detailsPayModel = DetailsPayModel(
-          key: Translations.of(context)!.centerNumber,
-          value: "${data.printBill!.userCode}",
-          isSeperator: false);
-      list.add(detailsPayModel);
-      detailsPayModel = DetailsPayModel(
-          key: Translations.of(context)!.centerName,
-          value: "${data.printBill!.fullName}",
-          isSeperator: false);
-
-      list.add(detailsPayModel);
-      detailsPayModel = DetailsPayModel(
-          key: Translations.of(context)!.operNumber,
-          value: data.printBill!.transactionId.toString(),
-          isSeperator: false);
-      list.add(detailsPayModel);
-    }
 
     return list;
   }

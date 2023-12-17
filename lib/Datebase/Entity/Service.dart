@@ -40,6 +40,8 @@ class Service {
 
   @ColumnInfo(name: "isFavourite")
   final bool isFavourite;
+  @ColumnInfo(name: "ExceptionCase")
+  final int ExceptionCase;
 
   Service(
       this.id,
@@ -54,5 +56,7 @@ class Service {
       this.priceMinValue,
       this.priceMaxValue,
       this.paymentType,
-      this.isFavourite);
+      this.isFavourite,
+      this.ExceptionCase
+      );
 }

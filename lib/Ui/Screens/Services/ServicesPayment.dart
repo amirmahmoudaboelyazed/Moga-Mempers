@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skycash/Cubit/ServicesCubit/ServicesCubit.dart';
@@ -12,12 +14,17 @@ import 'package:skycash/Ui/Utils/AppBarCustom.dart';
 import 'package:skycash/Ui/Utils/GeneralInputField.dart';
 import 'package:skycash/Ui/Utils/Progress.dart';
 import 'package:skycash/Ui/Utils/RoundedButton.dart';
+import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
 import 'package:skycash/Ui/Widgets/Services/DetailsPayTile.dart';
 import 'package:skycash/Utils/Colors/GeneralColor.dart';
 import 'package:skycash/Utils/FontSizeFile.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
 import 'package:skycash/Model/Response/ServicesResponse/PaymentResponse.dart'
     as c2;
+import '../../../Model/Response/ServicesResponse/CalculateFessResponse.dart'
+    as CF;
+
+import '../../../Repositry/ServicesRepositry.dart';
 
 class ServicesPayment extends StatefulWidget {
   String serviceID;
@@ -27,6 +34,8 @@ class ServicesPayment extends StatefulWidget {
   int? currentServiceProviderId;
   int paymentType;
   en.KhalesElectricityCard khalesElectricityCard;
+  String CardCount;
+  String cardType;
 
   ServicesPayment(
       this.serviceID,
@@ -35,11 +44,13 @@ class ServicesPayment extends StatefulWidget {
       this.fields,
       this.currentServiceProviderId,
       this.paymentType,
-      this.khalesElectricityCard);
+      this.khalesElectricityCard,
+      this.CardCount,
+      this.cardType);
 
   @override
   _ServicesPayment createState() => _ServicesPayment(serviceID, serviceName,
-      data, fields, currentServiceProviderId, paymentType);
+      data, fields, currentServiceProviderId, paymentType, CardCount);
 }
 
 class _ServicesPayment extends State<ServicesPayment> {
@@ -50,9 +61,10 @@ class _ServicesPayment extends State<ServicesPayment> {
   List<c1.Fields> fields;
   int? currentServiceProviderId;
   int paymentType;
+  String CardCount;
 
   _ServicesPayment(this.serviceID, this.serviceName, this.data, this.fields,
-      this.currentServiceProviderId, this.paymentType);
+      this.currentServiceProviderId, this.paymentType, this.CardCount);
 
   @override
   Widget build(BuildContext context) {
@@ -191,7 +203,7 @@ class _ServicesPayment extends State<ServicesPayment> {
   List<DetailsPayModel> getListDetailsPay() {
     List<DetailsPayModel> list = [];
 
-    double total = data.amount! + data.serviceCost!;
+    double total = (data.amount! + data.serviceCost!) * double.parse(CardCount);
     if (data.billDetailes != null) {
       for (int i = 0; i < data.billDetailes!.length; i++) {
         if (!data.billDetailes!.elementAt(i).isSeperator!) {
@@ -202,6 +214,11 @@ class _ServicesPayment extends State<ServicesPayment> {
         }
       }
     }
+    if (paymentType == 4) {
+      DetailsPayModel detailsPayModel =
+          DetailsPayModel(key: Translations.of(context)!.num, value: CardCount);
+      list.add(detailsPayModel);
+    } else {}
     DetailsPayModel detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.amount, value: data.amount.toString());
     list.add(detailsPayModel);
@@ -209,10 +226,10 @@ class _ServicesPayment extends State<ServicesPayment> {
         key: Translations.of(context)!.serviceCost,
         value: data.serviceCost.toString());
     list.add(detailsPayModel);
-    detailsPayModel = DetailsPayModel(
-        key: Translations.of(context)!.commission,
-        value: data.commission.toString());
-    list.add(detailsPayModel);
+    // detailsPayModel = DetailsPayModel(
+    //     key: Translations.of(context)!.commission,
+    //     value: data.commission.toString());
+    // list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.totalAmount, value: total.toString());
     list.add(detailsPayModel);
@@ -232,7 +249,8 @@ class _ServicesPayment extends State<ServicesPayment> {
         fields: listNewFiled,
         paymentBillInfo: data.paymentBillInfo,
         khalesElectricityCard: widget.khalesElectricityCard,
-        inqueryAmount: "0");
+        inqueryAmount: "0",
+        CardCount: CardCount);
 
     // Navigator.push(
     //     context,
@@ -240,8 +258,8 @@ class _ServicesPayment extends State<ServicesPayment> {
     //         builder: (context) => PaymentDetails(
     //             serviceID, serviceName, c2.PaymentResponse(code: 200,message: "",data: c2.Data()))));
     // Progress.show(context);
-    BlocProvider.of<ServicesCubit>(context)
-        .payServices(context, "V1", paymentBody, serviceID, serviceName);
+    BlocProvider.of<ServicesCubit>(context).payServices(
+        context, "V1", paymentBody, serviceID, serviceName, widget.cardType);
   }
 
   _showDialogUpdate(BuildContext context2) {
@@ -274,7 +292,84 @@ class _ServicesPayment extends State<ServicesPayment> {
                         Translations.of(context2)!.pay,
                         () {
                           Navigator.pop(context);
-                          validate(newValueController.text);
+                          Progress.show(context2);
+                          CalculateFeesApi(newValueController.text, serviceID)
+                              .then((value) {
+                            Progress.dismiss();
+                            if (value.code == 200) {
+                              _showDialogConfirmUpdate(context2, value.data!,newValueController.text);
+                            } else {
+                              UtilsFunctions.createToast(value.message!);
+                            }
+                          }).catchError((onError) {
+                            print(onError);
+                            Progress.dismiss();
+                            UtilsFunctions.createToast("يوجد خطا");
+                          });
+                          // validate(newValueController.text);
+                        },
+                        GeneralColor.appColor,
+                        GeneralColor.white,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            ),
+          );
+        });
+  }
+
+  _showDialogConfirmUpdate(BuildContext context2, CF.Data data,amount) {
+    TextEditingController newValueController = TextEditingController();
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return Dialog(
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20.0)), //this right here
+            child: Directionality(
+              textDirection: TextDirection.rtl,
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(15, 15, 15, 15),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                        "${Translations.of(context2)!.amount} : ${data.amount}",
+                        style: TextStyle(
+                          color: GeneralColor.black,
+                          fontSize: FontSizeFile.s_size,
+                          fontWeight: FontWeight.w700,
+                        )),
+                    Text(
+                        "${Translations.of(context2)!.serviceCost} : ${data.serviceCost}",
+                        style: TextStyle(
+                          color: GeneralColor.black,
+                          fontSize: FontSizeFile.s_size,
+                          fontWeight: FontWeight.w700,
+                        )),
+                    // Text(
+                    //     "${Translations.of(context2)!.commission} : ${data.commission}",
+                    //     style: TextStyle(
+                    //       color: GeneralColor.black,
+                    //       fontSize: FontSizeFile.s_size,
+                    //       fontWeight: FontWeight.w700,
+                    //     )),
+                    Text(
+                        "${Translations.of(context2)!.totalAmount} : ${data.totalAmount}",
+                        style: TextStyle(
+                          color: GeneralColor.black,
+                          fontSize: FontSizeFile.s_size,
+                          fontWeight: FontWeight.w700,
+                        )),
+                    Container(
+                      margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+                      child: RoundedButton(
+                        Translations.of(context2)!.confirm,
+                        () {
+                          Navigator.pop(context);
+                          validate(amount);
                         },
                         GeneralColor.appColor,
                         GeneralColor.white,

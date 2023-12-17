@@ -34,9 +34,8 @@ class _ServiceTile extends State<ServiceTile> {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      child: Container(
-          decoration: BoxDecoration(
-            border: Border.all(width: 2, color: GeneralColor.appColor),
+      child: Card(
+          shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(15.0),
           ),
           margin: const EdgeInsets.fromLTRB(5, 10, 5, 5),
@@ -45,33 +44,33 @@ class _ServiceTile extends State<ServiceTile> {
             child: Stack(
               children: [
                 Align(
-                    alignment: Alignment.topCenter,
-                    child:
-                    Image.network(
-                      "https://${AppUrl.AppDomain}${service.icon}",
-                      height: 70,
-                      width: 70,
-                      fit: BoxFit.fill,
-                      errorBuilder: (context, error, stackTrace) {
-                        // print(error); //do something
-                        return const SizedBox(
-                          height: 70,
-                          width: 70,
-                        );
-                      },
+                  alignment: Alignment.topCenter,
+                  child:
+                  Image.network(
+                    "https://${AppUrl.AppDomain}${service.icon}",
+                    height: 60,
+                    width: 60,
+                    fit: BoxFit.fill,
+                    errorBuilder: (context, error, stackTrace) {
+                      // print(error); //do something
+                      return const SizedBox(
+                        height: 60,
+                        width: 60,
+                      );
+                    },
 
-                      // width: screenWidth.width,
-                    )
+                    // width: screenWidth.width,
+                  )
 
                 ),
                 Container(
                   alignment: Alignment.center,
-                  margin: const EdgeInsets.fromLTRB(5, 80, 5, 0),
+                  margin: const EdgeInsets.fromLTRB(5, 70, 5, 0),
                   child: Text(
                     service.nameAr,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                        color: Colors.black,
+                        color: GeneralColor.appColor,
                         fontSize: FontSizeFile.xxs_size,
                         fontWeight: FontWeight.w700),
                   ),
@@ -85,7 +84,7 @@ class _ServiceTile extends State<ServiceTile> {
             service.nameAr,
             service.currentServiceProviderId.toString(),
             providerID,providerName,categoryID,categoryName,service.paymentType,
-            context);
+            context,service.ExceptionCase);
         // Navigator.push(
         //     context,
         //     MaterialPageRoute(

@@ -13,6 +13,7 @@ class EnquiryBody {
   int currentServiceProviderId;
   String inqueryAmount;
   String MachineSerial;
+  String CardCount;
   dynamic serviceId;
   KhalesElectricityCard khalesElectricityCard;
 
@@ -21,6 +22,7 @@ class EnquiryBody {
     required this.currentServiceProviderId,
     required this.inqueryAmount,
     required this.MachineSerial,
+    required this.CardCount,
     required this.serviceId,
     required this.khalesElectricityCard,
   });
@@ -30,6 +32,7 @@ class EnquiryBody {
     currentServiceProviderId: json["CurrentServiceProviderId"],
     inqueryAmount: json["InqueryAmount"],
     MachineSerial: json["MachineSerial"],
+    CardCount: json["CardCount"],
     serviceId: json["ServiceId"],
     khalesElectricityCard: KhalesElectricityCard.fromJson(json["KhalesElectricityCard"]),
   );
@@ -39,6 +42,7 @@ class EnquiryBody {
     "CurrentServiceProviderId": currentServiceProviderId,
     "InqueryAmount": inqueryAmount,
     "MachineSerial": MachineSerial,
+    "CardCount": CardCount,
     "ServiceId": serviceId,
     "KhalesElectricityCard": khalesElectricityCard.toJson(),
   };
@@ -67,19 +71,23 @@ class Fields {
 class KhalesElectricityCard {
   String billingAcct;
   String cardData;
+  String COMPANY_IDENTIFIER;
 
   KhalesElectricityCard({
     required this.billingAcct,
     required this.cardData,
+    required this.COMPANY_IDENTIFIER,
   });
 
   factory KhalesElectricityCard.fromJson(Map<String, dynamic> json) => KhalesElectricityCard(
     billingAcct: json["BillingAcct"],
     cardData: json["CARD_DATA"],
+    COMPANY_IDENTIFIER: json["COMPANY_IDENTIFIER"],
   );
 
   Map<String, dynamic> toJson() => {
     "BillingAcct": billingAcct,
     "CARD_DATA": cardData,
+    "COMPANY_IDENTIFIER": COMPANY_IDENTIFIER,
   };
 }

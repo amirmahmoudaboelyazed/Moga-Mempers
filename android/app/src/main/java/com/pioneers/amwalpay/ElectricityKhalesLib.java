@@ -35,7 +35,7 @@ public class ElectricityKhalesLib {
     /**
      * Making the Efinance Magentic Card Inquiry
      */
-    public void inquiryEfinanceMagneticCard() {
+    public void inquiryEFinanceElectricity() {
         String err = "";
         initVariables();
         try {
@@ -84,7 +84,7 @@ public class ElectricityKhalesLib {
 
 
                         }
-                        handleMagenticCardError(err);
+                        handleMagneticCardError(err);
                         return;
                     }
                     //endregion
@@ -111,7 +111,7 @@ public class ElectricityKhalesLib {
                                     + "\nResponse Code : " + responseCodeResult
                                     + "\nMSG : " + cardResponse.responseMessage;
                         }
-                        handleMagenticCardError(err);
+                        handleMagneticCardError(err);
                         return;
                     }
                     //endregion
@@ -121,17 +121,17 @@ public class ElectricityKhalesLib {
                 } else {
                     //Check Any Errors While Reading Card Data
                     //show error dialog
-                    handleMagenticCardError(cardResponse.responseCode + cardResponse.responseMessage);
+                    handleMagneticCardError(cardResponse.responseCode + cardResponse.responseMessage);
                     return;
                 }
 
                 //Start Inquiry
 //                makeElectricityInquiry(cardId, cardData, prePaidCard, cardResponse);
                 session = true;
-                operation.afterReadSuccessEleCard(cardId, cardData);
+                operation.afterReadSuccessEleCard(cardId, cardData,"");
             } else {
                 //show error dialog
-                handleMagenticCardError("error createCardObject");
+                handleMagneticCardError("error createCardObject");
 
             }
 
@@ -139,11 +139,11 @@ public class ElectricityKhalesLib {
         } catch (Exception ex) {
             Log.e("Efinance", "Error Inquiry Magnetic Card => " + ex.getMessage());
             if (Objects.requireNonNull(ex.getMessage()).contains("Constants.ERR_NO_EXISTING_CARD")) {
-                handleMagenticCardError("err_no_existing_card");
+                handleMagneticCardError("err_no_existing_card");
                 //call where card is not existed
 
             } else {
-                handleMagenticCardError(ex.getMessage());
+                handleMagneticCardError(ex.getMessage());
             }
 
         } finally {
@@ -155,8 +155,8 @@ public class ElectricityKhalesLib {
         }
     }
 
-    private void handleMagenticCardError(String message) {
-        Log.e("Efinance", "handleMagenticCardError: " + message);
+    private void handleMagneticCardError(String message) {
+        Log.e("Efinance", "handleMagneticCardError: " + message);
         operation.afterReadFailEleCard(message);
     }
 
@@ -170,7 +170,7 @@ public class ElectricityKhalesLib {
      * 5- Failed To Write Charge -> Cancel Transaction
      * 6- Catch Any Errors -> Cancel Transaction
      */
-    public void writeEfinanceMagneticCardCharge(String returnedCardId, String charge) {
+    public void writeElectricityCharge(String returnedCardId, String charge) {
 
 //        prgDialog.get().show();
 

@@ -104,12 +104,15 @@ public class ElectricityKhalesLibVeri {
 //                        CurrentData.getInstance().setELEC_WATER_LIB_Status(1);
                         CurrentData.getInstance().setUnifiedCardID(msg.getData().getString(READ_ELEC_WATER_CARD_TAG_UnifiedCardID));
                         CurrentData.getInstance().setUnifiedCardData(msg.getData().getString(READ_ELEC_WATER_CARD_TAG_UnifiedCardData));
-                        operations.afterReadSuccessEleCard(msg.getData().getString(READ_ELEC_WATER_CARD_TAG_UnifiedCardID), msg.getData().getString(READ_ELEC_WATER_CARD_TAG_UnifiedCardData));
+                        operations.afterReadSuccessEleCard(msg.getData().getString(READ_ELEC_WATER_CARD_TAG_UnifiedCardID), msg.getData().getString(READ_ELEC_WATER_CARD_TAG_UnifiedCardData),"");
                     } else {
-                        operations.afterReadFailEleCard("حدث خطأ في قراءة الكارت" + "\n" + "RESPONSE_CODE : " +
-                                msg.getData().getString(LIBRARY_RESPONSE_CODE) + "\n" + "LIBRARY_STATUS : " +
-                                msg.getData().getString(LIBRARY_STATUS) + "FAIL_MESSAGE : " +
-                                msg.getData().getString(FAIL_MESSAGE));
+                        operations.afterReadFailEleCard("حدث خطأ في قراءة الكارت"
+                                + "\n" + " RESPONSE_CODE : " +
+                                msg.getData().getString(LIBRARY_RESPONSE_CODE)
+                                + "\n" + ", LIBRARY_STATUS : " +
+                                msg.getData().getString(LIBRARY_STATUS)
+                                + ", FAIL_MESSAGE : "
+                                +msg.getData().getString(FAIL_MESSAGE));
 //                        CurrentData.getInstance().setELEC_WATER_LIB_Status(0);
                         CurrentData.getInstance().setTransFailResultMsg(msg.getData().getString(FAIL_MESSAGE));
 //                        Toast.makeText(context, "حدث خطأ في قرأة الكارت", Toast.LENGTH_SHORT).show();
@@ -127,7 +130,7 @@ public class ElectricityKhalesLibVeri {
 //                        CurrentData.getInstance().setELEC_WATER_LIB_Status(1);
                         CurrentData.getInstance().setUnifiedCardID(msg.getData().getString(READ_GAS_CARD_TAG_UnifiedCardID));
                         CurrentData.getInstance().setUnifiedCardData(msg.getData().getString(READ_GAS_CARD_TAG_UnifiedCardData));
-                        operations.afterReadSuccessEleCard(msg.getData().getString(READ_GAS_CARD_TAG_UnifiedCardID), msg.getData().getString(READ_GAS_CARD_TAG_UnifiedCardData));
+                        operations.afterReadSuccessEleCard(msg.getData().getString(READ_GAS_CARD_TAG_UnifiedCardID), msg.getData().getString(READ_GAS_CARD_TAG_UnifiedCardData),"");
                     } else {
                         operations.afterReadFailEleCard("حدث خطأ في قراءة الكارت" + "\n" + "RESPONSE_CODE : " +
                                 msg.getData().getString(LIBRARY_RESPONSE_CODE) + "\n" + "LIBRARY_STATUS : " +

@@ -14,7 +14,6 @@ import 'package:skycash/Utils/Colors/GeneralColor.dart';
 import 'package:skycash/Utils/FontSizeFile.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 import '../../../Cubit/HomeCubit/HomeCubit.dart';
 import '../../../Repositry/SellersRepositry.dart';
 import '../../../Utils/Common.dart';
@@ -363,6 +362,29 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                           context,
                           MaterialPageRoute(
                               builder: (context) => TechnicalSupport()));
+                    },
+                  ),
+                  InkWell(
+                    child: Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15.0),
+                      ),
+                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                      child: Container(
+                        padding: const EdgeInsets.all(15),
+                        child: Center(
+                          child: Text(
+                            "ازاله التطبيق الوسيط",
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.s_size),
+                          ),
+                        ),
+                      ),
+                    ),
+                    onTap: () async {
+                      await Common.platform.invokeMethod('uninstall', []);
                     },
                   ),
                   SizedBox(

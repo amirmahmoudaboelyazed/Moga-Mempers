@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'dart:convert';
@@ -119,6 +121,7 @@ class ReportsCubit extends Cubit<ReportsState> {
       http.Response response = await printApi(version, body);
       int statusCode = response.statusCode;
       Progress.dismiss();
+      log(response.body);
       if (statusCode == 200) {
         PrintResponse printResponse =
             PrintResponse.fromJson(json.decode(response.body));

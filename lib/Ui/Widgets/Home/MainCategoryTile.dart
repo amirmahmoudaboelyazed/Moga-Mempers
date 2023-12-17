@@ -20,6 +20,7 @@ import '../../Screens/SellersServices/CreditTransfer.dart';
 import '../../Screens/SellersServices/Merchant/followMerchantBalances.dart';
 import '../../Screens/SellersServices/Merchant/marchantList.dart';
 import '../../Screens/SellersServices/SellersServicesCategory.dart';
+import '../../Screens/Services/SearchByService.dart';
 import '../../Screens/Settings/ChangeLanguage.dart';
 import '../../Screens/Settings/ChangePassword.dart';
 import '../../Screens/Settings/PrinterSettings.dart';
@@ -86,9 +87,8 @@ class _MainCategoryTile extends State<MainCategoryTile> {
 
   onTap(String name) {
     if (name == Translations.of(context)!.services) {
-      Navigator.push(
-          context, MaterialPageRoute(builder: (context) => Home()));
-    } else if (name == Translations.of(context)!.reports) {
+      Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+    } else if (name == Translations.of(context)!.MerchantReports) {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => ReportsCategory()));
     } else if (name == Translations.of(context)!.sellersServices) {
@@ -101,7 +101,7 @@ class _MainCategoryTile extends State<MainCategoryTile> {
         MaterialPageRoute<dynamic>(
           builder: (BuildContext context) => Login(),
         ),
-            (route) => false, //if you want to disable back feature set to false
+        (route) => false, //if you want to disable back feature set to false
       );
     } else if (name == Translations.of(context)!.transactionsReports) {
       Navigator.push(
@@ -123,7 +123,7 @@ class _MainCategoryTile extends State<MainCategoryTile> {
     } else if (name == Translations.of(context)!.changePass) {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => ChangePassword()));
-    }  else if (name == Translations.of(context)!.dailyCredit) {
+    } else if (name == Translations.of(context)!.dailyCredit) {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => DailyCredit()));
     } else if (name == Translations.of(context)!.detailedReport) {
@@ -138,9 +138,17 @@ class _MainCategoryTile extends State<MainCategoryTile> {
     } else if (name == Translations.of(context)!.followMerchantBalances) {
       Navigator.push(context,
           MaterialPageRoute(builder: (context) => FollowMerchantBalances()));
-    }else if (name == Translations.of(context)!.transferBalance) {
-      Navigator.push(context,
-          MaterialPageRoute(builder: (context) => TransferCredit(userCode: '', userName: '',)));
+    } else if (name == Translations.of(context)!.payByService) {
+      Navigator.push(
+          context, MaterialPageRoute(builder: (context) => SearchByService()));
+    } else if (name == Translations.of(context)!.transferBalance) {
+      Navigator.push(
+          context,
+          MaterialPageRoute(
+              builder: (context) => TransferCredit(
+                    userCode: '',
+                    userName: '',
+                  )));
     }
   }
 

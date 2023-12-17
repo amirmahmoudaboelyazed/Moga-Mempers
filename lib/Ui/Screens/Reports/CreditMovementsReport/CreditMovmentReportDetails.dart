@@ -21,11 +21,10 @@ import 'package:bluetooth_thermal_printer/bluetooth_thermal_printer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:io';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/foundation.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
-
 import '../../Home/MainHome.dart';
+import '../../SellersServices/Tickets/AddTicket.dart';
 
 class CreditMovementsReportDetails extends StatefulWidget {
   Data data;
@@ -53,36 +52,20 @@ class _CreditMovementsReportDetails
   Future<void> _printToPos() async {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
-
-    String type = androidInfo.brand!;
+    String s1 = "";
+    String s2 = "";
+    String type = androidInfo.brand;
     print(type);
     UtilsFunctions.createToast(type);
     List<DetailsPayModel> list = getListDetailsPay(true);
+    List<List<String>> printCardList = [];
     List<String> printList = [];
-    // String s1 = "";
-    // String s2 = "";
 
-    // if (data.serviceName.toString().length <= 24) {
-    //   printList.add("/header/" + data.serviceName.toString());
-    // } else {
-    //   for (int i = 0; i <= data.serviceName!.length; i++) {
-    //     if (i >= 24 && data.serviceName!.substring(0, i).endsWith(" ")) {
-    //       s1 = data.serviceName!.substring(0, i);
-    //       s2 = data.serviceName!.substring(i);
-    //       printList.add("/header/" + s1);
-    //       printList.add("/header/" + s2);
-    //       break;
-    //     }
-    //   }
-    // }
-    //
-    // if(s1.isEmpty && data.serviceName!.length>24){
-    // String  s1 = data.serviceName!.substring(0, 24);
-    // String s2 = data.serviceName!.substring(24);
-    //   printList.add("/header/" + s1);
-    //   printList.add("/header/" + s2);
-    // }
     printList.add("/header/" + data.serviceName!);
+    printList
+        .add("${Translations.of(context)!.serviceCode} : ${data.serviceId}");
+
+    // printList.add("/line/");
 
     for (int i = 0; i < list.length; i++) {
       if (list[i].key == "كود الشحن") {
@@ -92,36 +75,157 @@ class _CreditMovementsReportDetails
       } else if (list[i].key == "العمولة") {
       } else if (list[i].value!.contains("الاسم")) {
         printList.add("${list[i].value}");
-      } else if (list[i].isSeperator == true) {
+      } else if (list[i].key == "--") {
         printList.add("/line/");
+      } else if (list[i].isSeperator == true) {
+        // printList.add("/line/");
       } else {
         printList.add("${list[i].key} : ${list[i].value}");
       }
     }
+    data.refNumber!.isEmpty
+        ? null
+        : printList
+            .add("${Translations.of(context)!.refNumber} : ${data.refNumber}");
+    // printList.add("/line/");
+    printList.add("/center/" + "عمليه دفع ناجحه");
+    printList.add("/line/");
+
+    // data.refNumber!.isEmpty ? null : printList.add("/line/");
+
+    data.descriptionAr!.isEmpty ? null : printList.add(data.descriptionAr!);
+    // printList.add("/line/");
+    printList.add("/center/" + "Powered by " + data.poweredByAr!);
+
+    data.QRCodeValue == null || data.QRCodeValue!.isEmpty
+        ? null
+        : await Common.toQrImageData(data.QRCodeValue.toString())
+            .then((value) async {
+            printList.add("/base64Qr/" + value);
+          });
+
+    printCardList.add(printList);
+
+    // for (int i = 0; i < 2; i++) {
+    //   printList=[];
+    //   printList.add("/header/" + data.serviceName!);
+    //
+    //   for (int i = 0; i < list.length; i++) {
+    //     if (list[i].key == "كود الشحن") {
+    //       printList.add(list[i].key!);
+    //       printList.add("/chargeCard/" +
+    //           " ${list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").endsWith("-") ? list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").substring(0, list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").length - 1) : list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-")}");
+    //     } else if (list[i].key == "العمولة") {
+    //     } else if (list[i].value!.contains("الاسم")) {
+    //       printList.add("${list[i].value}");
+    //     } else if (list[i].isSeperator == true) {
+    //       printList.add("/line/");
+    //     } else {
+    //       printList.add("${list[i].key} : ${list[i].value}");
+    //     }
+    //   }
+    //   printList.add(
+    //     "${Translations.of(context)!.date} : ${data.date!}",
+    //   );
+    //   printList.add(
+    //     "${Translations.of(context)!.time} : ${data.time!}",
+    //   );
+    //   printList.add("/line/");
+    //   if (data.descriptionAr!.length <= 25) {
+    //     printList.add("/center/" + data.descriptionAr!);
+    //   } else {
+    //     for (int x = 0; x < data.descriptionAr!.length; x++) {
+    //       if (x >= 25 && data.descriptionAr!.substring(0, x).endsWith(" ")) {
+    //         s1 = data.descriptionAr!.substring(0, x);
+    //         s2 = data.descriptionAr!.substring(x);
+    //         printList.add("/center/" + s1);
+    //         printList.add("/center/" + s2);
+    //         break;
+    //       }
+    //     }
+    //   }
+    //   s1.isEmpty ? printList.add("/center/" + data.descriptionAr!) : null;
+    //   printList.add("/line/");
+    //   printList.add("/center/" + "Powered by " + data.poweredByAr!);
+    //   printCardList.add(printList);
+    // }
+
+    await Common.platform.invokeMethod('print' + type, printCardList);
+  }
+
+  Future<void> _printToElecPos() async {
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    String s1 = "";
+    String s2 = "";
+    String type = androidInfo.brand;
+    print(type);
+    UtilsFunctions.createToast(type);
+    List<DetailsPayModel> list = getListDetailsPay(true);
+    List<List<String>> printCardList = [];
+    List<String> printList = [];
+
+    printList.add("/header/" + data.serviceName!);
+    printList.add("/line/");
+    printList.add("${"رقم المرجعي"} :");
+    printList.add(data.refNumber.toString());
+    printList
+        .add("${Translations.of(context)!.operNumber} : ${data.transactionId}");
+    printList.add("${"رقم التاجر"} : ${data.userCode}");
     printList.add(
-      "${Translations.of(context)!.date} : ${data.date!}",
-    );
-    printList.add(
-      "${Translations.of(context)!.time} : ${data.time!}",
+      "${"توقيت العملية"} : ${data.date!} ${data.time!}",
     );
     printList.add("/line/");
+    printList.add("/center/" + "معلومات اضافية");
+    if (data.printServiceDetailes != null &&
+        data.printServiceDetailes!.isNotEmpty) {
+      for (int i = 0; i < data.printServiceDetailes!.length; i++) {
+        if (!data.printServiceDetailes!.elementAt(i).isSeperator!) {
+          if (data.printServiceDetailes!
+                  .elementAt(i)
+                  .key!
+                  .contains("اقل قيمة") ||
+              data.printServiceDetailes!
+                  .elementAt(i)
+                  .key!
+                  .contains("اقصى قيمة")) {
+          } else {
+            printList.add(
+                "${data.printServiceDetailes!.elementAt(i).key} : ${data.printServiceDetailes!.elementAt(i).value}");
+          }
+        }
+      }
+    }
+    printList.add("${"مبلغ الفاتورة"} : ${data.amount!}");
+    printList.add("${"مصاريف الخدمة"} : ${data.serviceCost!}");
+    printList.add("${"صافي الشحن"} : ${data.amount!}");
+    printList.add("${"المبلغ الكلي"} : ${data.amount! + data.serviceCost!}");
+    printList.add("/line/");
     if (data.descriptionAr!.length <= 25) {
-      printList.add("/center/" + data.descriptionAr!);
+      // printList.add("/center/" + data.descriptionAr!);
     } else {
       for (int x = 0; x < data.descriptionAr!.length; x++) {
         if (x >= 25 && data.descriptionAr!.substring(0, x).endsWith(" ")) {
-          String s1 = data.descriptionAr!.substring(0, x);
-          String s2 = data.descriptionAr!.substring(x);
+          s1 = data.descriptionAr!.substring(0, x);
+          s2 = data.descriptionAr!.substring(x);
           printList.add("/center/" + s1);
           printList.add("/center/" + s2);
           break;
         }
       }
     }
+    s1.isEmpty ? printList.add("/center/" + data.descriptionAr!) : null;
+
     printList.add("/line/");
     printList.add("/center/" + "Powered by " + data.poweredByAr!);
-
-    await Common.platform.invokeMethod('print' + type, printList);
+    printCardList.add(printList);
+    data.QRCodeValue == null || data.QRCodeValue!.isEmpty
+        ? null
+        : await Common.toQrImageData(data.QRCodeValue.toString())
+            .then((value) async {
+            printList.add("/base64Qr/" + value);
+          });
+    await Common.platform.invokeMethod('print' + type, printCardList);
   }
 
   @override
@@ -151,7 +255,6 @@ class _CreditMovementsReportDetails
               child: Column(
                 children: [
                   Container(
-
                     margin: const EdgeInsets.fromLTRB(15, 15, 15, 15),
                     child: showDetails(),
                   ),
@@ -163,9 +266,9 @@ class _CreditMovementsReportDetails
                         InkWell(
                           child: Container(
                             height: 45,
-                            width: (screenWidth / 2) - 60,
+                            width: (screenWidth / 3) - 30,
                             decoration: BoxDecoration(
-                              color:GeneralColor.appColor,
+                              color: GeneralColor.appColor,
                               borderRadius: BorderRadius.circular(10.0),
                             ),
                             child: Material(
@@ -175,7 +278,9 @@ class _CreditMovementsReportDetails
                                   getPrinterType().then((value) {
                                     value == "bluetooth"
                                         ? getBluetooth()
-                                        : _printToPos();
+                                        : data.serviceName!.contains("كهرباء")
+                                            ? _printToElecPos()
+                                            : _printToPos();
                                   });
                                 },
                                 child: Center(
@@ -193,7 +298,7 @@ class _CreditMovementsReportDetails
                         InkWell(
                           child: Container(
                             height: 45,
-                            width: (screenWidth / 2) - 60,
+                            width: (screenWidth / 3) - 30,
                             decoration: BoxDecoration(
                               color: GeneralColor.white,
                               borderRadius: BorderRadius.circular(10.0),
@@ -211,6 +316,36 @@ class _CreditMovementsReportDetails
                                         fontSize: FontSizeFile.xs_size,
                                         fontWeight: FontWeight.w700,
                                       )),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        InkWell(
+                          child: Container(
+                            height: 45,
+                            width: (screenWidth / 3) - 30,
+                            decoration: BoxDecoration(
+                              color: GeneralColor.white,
+                              borderRadius: BorderRadius.circular(10.0),
+                            ),
+                            child: Material(
+                              color: Colors.transparent,
+                              child: InkWell(
+                                onTap: () {
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => AddTicket()));
+                                },
+                                child: Center(
+                                  child:
+                                      Text(Translations.of(context)!.addTicket,
+                                          style: TextStyle(
+                                            color: GeneralColor.appColor,
+                                            fontSize: FontSizeFile.xs_size,
+                                            fontWeight: FontWeight.w700,
+                                          )),
                                 ),
                               ),
                             ),
@@ -434,6 +569,50 @@ class _CreditMovementsReportDetails
   List<DetailsPayModel> getListDetailsPay(bool isPrint) {
     List<DetailsPayModel> list = [];
 
+    if (!isPrint) {
+      DetailsPayModel detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.serviceName,
+          value: data.serviceName.toString(),
+          isSeperator: false);
+      list.add(detailsPayModel);
+    }
+
+    if (isPrint) {
+      // detailsPayModel = DetailsPayModel(key: "", value: "", isSeperator: true);
+      // list.add(detailsPayModel);
+
+      DetailsPayModel detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.centerNumber,
+          value: "${data.userCode}",
+          isSeperator: false);
+      list.add(detailsPayModel);
+      detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.centerName,
+          value: "${data.fullName}",
+          isSeperator: false);
+
+      list.add(detailsPayModel);
+
+      detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.date,
+          value: data.date.toString(),
+          isSeperator: false);
+      list.add(detailsPayModel);
+      detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.time,
+          value: data.time.toString(),
+          isSeperator: false);
+      list.add(detailsPayModel);
+      detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.operNumber,
+          value: data.transactionId.toString(),
+          isSeperator: false);
+      list.add(detailsPayModel);
+      detailsPayModel =
+          DetailsPayModel(key: "--", value: "", isSeperator: true);
+      list.add(detailsPayModel);
+    }
+
     if (data.printServiceDetailes != null &&
         data.printServiceDetailes!.isNotEmpty) {
       for (int i = 0; i < data.printServiceDetailes!.length; i++) {
@@ -473,7 +652,8 @@ class _CreditMovementsReportDetails
         value: total.toString(),
         isSeperator: false);
     list.add(detailsPayModel);
-    detailsPayModel = DetailsPayModel(key: "", value: "", isSeperator: true);
+    detailsPayModel =
+        DetailsPayModel(key: "true", value: "", isSeperator: true);
     list.add(detailsPayModel);
     if (!isPrint) {
       detailsPayModel = DetailsPayModel(
@@ -488,38 +668,16 @@ class _CreditMovementsReportDetails
           isSeperator: false);
       list.add(detailsPayModel);
     }
-    (data.refNumber == null || data.refNumber == "")
-        ? null
-        : detailsPayModel = DetailsPayModel(
-            key: Translations.of(context)!.refNumber,
-            value: data.refNumber ?? "",
-            isSeperator: false);
-
-    (data.refNumber == null || data.refNumber == "")
-        ? null
-        : list.add(detailsPayModel);
-    if (isPrint) {
-      // detailsPayModel = DetailsPayModel(key: "", value: "", isSeperator: true);
-      // list.add(detailsPayModel);
-
-      detailsPayModel = DetailsPayModel(
-          key: Translations.of(context)!.centerNumber,
-          value: "${data.userCode}",
-          isSeperator: false);
-      list.add(detailsPayModel);
-      detailsPayModel = DetailsPayModel(
-          key: Translations.of(context)!.centerName,
-          value: "${data.fullName}",
-          isSeperator: false);
-
-      list.add(detailsPayModel);
-
-      detailsPayModel = DetailsPayModel(
-          key: Translations.of(context)!.operNumber,
-          value: data.transactionId.toString(),
-          isSeperator: false);
-      list.add(detailsPayModel);
-    }
+    // (data.refNumber == null || data.refNumber == "")
+    //     ? null
+    //     : detailsPayModel = DetailsPayModel(
+    //         key: Translations.of(context)!.refNumber,
+    //         value: data.refNumber ?? "",
+    //         isSeperator: false);
+    //
+    // (data.refNumber == null || data.refNumber == "")
+    //     ? null
+    //     : list.add(detailsPayModel);
 
     return list;
   }

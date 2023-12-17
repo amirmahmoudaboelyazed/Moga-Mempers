@@ -1,7 +1,13 @@
+import 'dart:convert';
 import 'dart:io';
+import 'dart:ui';
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'Colors/HexColor.dart';
 
 class Common {
   static const String LANGUAGE = 'language';
@@ -22,7 +28,7 @@ class Common {
   static const String PrinterType = 'printerType';
   static const String Version = 'version';
   static const String OldMessage = 'OldMessage';
-  static const String version = 'V03082023';
+  static const String version = 'V05122023';
   static const platform = MethodChannel('pioneers.flutter.dev/print');
 
   static Future requestHeader() async {
@@ -48,5 +54,28 @@ class Common {
     prefs.setString(Common.AccessToken, "");
     prefs.setString(Common.RefreshToken, "");
     prefs.setBool(Common.isLogin, false);
+  }
+
+  static Future<void> speak(i) async {
+   AudioPlayer().play(AssetSource('sounds/${i}.mp3'));
+  }
+
+  static Future<String> toQrImageData(String refNum) async {
+    try {
+      final image = await QrPainter(
+        data: refNum,
+        version: QrVersions.auto,
+        gapless: false,
+        color: HexColor('#000000'),
+        emptyColor: HexColor('#ffffff'),
+      ).toImage(300);
+      final a = await image.toByteData(format: ImageByteFormat.png);
+
+      final bytes = a!.buffer.asUint8List();
+      String base64String = base64Encode(bytes);
+      return base64String;
+    } catch (e) {
+      throw e;
+    }
   }
 }

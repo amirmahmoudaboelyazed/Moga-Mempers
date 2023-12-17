@@ -78,8 +78,13 @@ class _BillsReportsDetails extends State<BillsReportsDetails> {
     List<DetailsPayModel> list = [];
 
     double total = data.amount! + data.serviceCost!;
-
     DetailsPayModel detailsPayModel = DetailsPayModel(
+        key: Translations.of(context)!.serviceName, value: data.serviceName.toString());
+    list.add(detailsPayModel);
+
+
+
+     detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.amount, value: data.amount.toString());
     list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(

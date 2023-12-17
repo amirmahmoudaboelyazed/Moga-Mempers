@@ -7,7 +7,6 @@ import 'package:skycash/Utils/FontSizeFile.dart';
 import '../../../Cubit/ServicesCubit/ServicesCubit.dart';
 import '../../../Datebase/Entity/Service.dart';
 
-
 class FavouriteTile extends StatefulWidget {
   Service service;
 
@@ -25,49 +24,57 @@ class _FavouriteTile extends State<FavouriteTile> {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      child:  Card(
+      child: Card(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(15.0),
           ),
-          margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+          margin: const EdgeInsets.fromLTRB(5, 10, 5, 5),
           child: Container(
-            padding: const EdgeInsets.fromLTRB(15, 15, 15, 15),
-            child: Row(
+            padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
+            child: Stack(
               children: [
-                Image.network(
-                  "https://${AppUrl.AppDomain}${service.icon}",
-                  height: 30,
-                  width: 30,
-                  errorBuilder: (context, error, stackTrace) {
-                    // print(error); //do something
-                    return const SizedBox(
-                      height: 30,
-                      width: 30,
-                    );
-                  },
+                Align(
+                    alignment: Alignment.topCenter,
+                    child:
+                    Image.network(
+                      "https://${AppUrl.AppDomain}${service.icon}",
+                      height: 60,
+                      width: 60,
+                      fit: BoxFit.fill,
+                      errorBuilder: (context, error, stackTrace) {
+                        // print(error); //do something
+                        return const SizedBox(
+                          height: 60,
+                          width: 60,
+                        );
+                      },
 
-                  // width: screenWidth.width,
+                      // width: screenWidth.width,
+                    )
+
                 ),
-
                 Container(
-                  margin: const EdgeInsets.fromLTRB(15, 0, 15, 0),
+                  alignment: Alignment.center,
+                  margin: const EdgeInsets.fromLTRB(5, 70, 5, 0),
                   child: Text(
                     service.nameAr,
+                    textAlign: TextAlign.center,
                     style: TextStyle(
-                        color: GeneralColor.black,
-                        fontSize: FontSizeFile.s_size,
+                        color: GeneralColor.appColor,
+                        fontSize: FontSizeFile.xxs_size,
                         fontWeight: FontWeight.w700),
                   ),
                 ),
               ],
             ),
           )),
-      onTap: (){
+      onTap: () {
         enquiry();
       },
     );
   }
-  enquiry(){
+
+  enquiry() {
     BlocProvider.of<ServicesCubit>(context).checkDirectPay(
         service.id.toString(),
         service.nameAr,
@@ -77,6 +84,7 @@ class _FavouriteTile extends State<FavouriteTile> {
         "",
         "",
         service.paymentType,
-        context);
+        context,
+        service.ExceptionCase);
   }
 }

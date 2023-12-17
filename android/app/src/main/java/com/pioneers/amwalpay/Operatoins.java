@@ -1,7 +1,7 @@
 package com.pioneers.amwalpay;
 
 interface Operations {
-    void afterReadSuccessEleCard(String cardID, String cardData);
+    void afterReadSuccessEleCard(String cardID, String cardData,String companyId);
 
     void afterReadFailEleCard(String msg);
 

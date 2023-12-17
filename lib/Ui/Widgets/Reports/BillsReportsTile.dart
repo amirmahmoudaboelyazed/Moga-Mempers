@@ -24,7 +24,7 @@ class _BillsReportsTile extends State<BillsReportsTile> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
-    return Card(
+    return data.transactionStatus=="مدفوعه"? Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10.0),
       ),
@@ -195,6 +195,6 @@ class _BillsReportsTile extends State<BillsReportsTile> {
           ],
         ),
       ),
-    );
+    ):SizedBox();
   }
 }

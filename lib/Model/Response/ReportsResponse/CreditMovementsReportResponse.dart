@@ -83,7 +83,8 @@ class Data {
       int? id, 
       String? date, 
       String? time, 
-      String? creditProcessType, 
+      String? ServiceName,
+      String? creditProcessType,
       bool? isTotalCommission, 
       double? netBefore, 
       double? amount,
@@ -104,6 +105,7 @@ class Data {
     _id = id;
     _date = date;
     _time = time;
+    _ServiceName = ServiceName;
     _creditProcessType = creditProcessType;
     _isTotalCommission = isTotalCommission;
     _netBefore = netBefore;
@@ -128,6 +130,7 @@ class Data {
     _id = json['Id'];
     _date = json['Date'];
     _time = json['Time'];
+    _ServiceName = json['ServiceName'];
     _creditProcessType = json['CreditProcessType'];
     _isTotalCommission = json['IsTotalCommission'];
     _netBefore = json['NetBefore'];
@@ -155,6 +158,7 @@ class Data {
   int? _id;
   String? _date;
   String? _time;
+  String? _ServiceName;
   String? _creditProcessType;
   bool? _isTotalCommission;
   double? _netBefore;
@@ -176,6 +180,7 @@ Data copyWith({  int? userCode,
   int? id,
   String? date,
   String? time,
+  String? ServiceName,
   String? creditProcessType,
   bool? isTotalCommission,
   double? netBefore,
@@ -197,6 +202,7 @@ Data copyWith({  int? userCode,
   id: id ?? _id,
   date: date ?? _date,
   time: time ?? _time,
+  ServiceName: ServiceName ?? _ServiceName,
   creditProcessType: creditProcessType ?? _creditProcessType,
   isTotalCommission: isTotalCommission ?? _isTotalCommission,
   netBefore: netBefore ?? _netBefore,
@@ -219,6 +225,7 @@ Data copyWith({  int? userCode,
   int? get id => _id;
   String? get date => _date;
   String? get time => _time;
+  String? get ServiceName => _ServiceName;
   String? get creditProcessType => _creditProcessType;
   bool? get isTotalCommission => _isTotalCommission;
   double? get netBefore => _netBefore;
@@ -243,6 +250,7 @@ Data copyWith({  int? userCode,
     map['Id'] = _id;
     map['Date'] = _date;
     map['Time'] = _time;
+    map['ServiceName'] = _ServiceName;
     map['CreditProcessType'] = _creditProcessType;
     map['IsTotalCommission'] = _isTotalCommission;
     map['NetBefore'] = _netBefore;

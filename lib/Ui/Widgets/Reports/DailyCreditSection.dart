@@ -43,8 +43,9 @@ class _DailyCreditSection extends State<DailyCreditSection> {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String type = androidInfo.brand!;
-    UtilsFunctions.createToast(type);
+    // UtilsFunctions.createToast(type);
     List<String> printList = [];
+    List<List<String>> printCardList = [];
     // printList.add("/header/" + "ادفعلي للدفع الالكتروني");
     printList.add("/header/" + "يومية حساب");
 
@@ -52,8 +53,9 @@ class _DailyCreditSection extends State<DailyCreditSection> {
       printList.add("${element.key!} : ${element.value!}");
     }
     printList.add("/line/");
+    printCardList.add(printList);
 
-    await Common.platform.invokeMethod('print' + type, printList);
+    await Common.platform.invokeMethod('print' + type, printCardList);
   }
 
   @override
@@ -86,7 +88,7 @@ class _DailyCreditSection extends State<DailyCreditSection> {
             height: 45,
             width: screenWidth - 60,
             decoration: BoxDecoration(
-              color:GeneralColor.appColor,
+              color: GeneralColor.appColor,
               borderRadius: BorderRadius.circular(10.0),
             ),
             child: Material(
@@ -345,7 +347,7 @@ class _DailyCreditSection extends State<DailyCreditSection> {
         MaterialPageRoute<dynamic>(
           builder: (BuildContext context) => MainHome(),
         ),
-            (route) => false,
+        (route) => false,
       );
       print("Print $result");
     } else {

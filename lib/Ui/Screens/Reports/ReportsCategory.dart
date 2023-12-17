@@ -34,7 +34,7 @@ class _ReportsCategory extends State<ReportsCategory> {
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(
-              Translations.of(context)!.reports,
+              Translations.of(context)!.MerchantReports,
               () {
                 Navigator.pop(context);
               },
@@ -67,7 +67,9 @@ class _ReportsCategory extends State<ReportsCategory> {
                       Navigator.push(
                           context,
                           MaterialPageRoute(
-                              builder: (context) => CreditMovementsReport(userCode: '',)));
+                              builder: (context) => CreditMovementsReport(
+                                    userCode: '',
+                                  )));
                     },
                   ),
                   InkWell(
@@ -149,84 +151,84 @@ class _ReportsCategory extends State<ReportsCategory> {
                                   ResellerRequestedCreditReport()));
                     },
                   ),
-                  InkWell(
-                    child: Card(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15.0),
-                      ),
-                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                      child: Container(
-                        padding: const EdgeInsets.all(15),
-                        child: Center(
-                          child: Text(
-                            Translations.of(context)!.collectedCommission,
-                            style: TextStyle(
-                                color: GeneralColor.black,
-                                fontWeight: FontWeight.w700,
-                                fontSize: FontSizeFile.s_size),
-                          ),
-                        ),
-                      ),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => CollectedCommission()));
-                    },
-                  ),
-                  InkWell(
-                    child: Card(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15.0),
-                      ),
-                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                      child: Container(
-                        padding: const EdgeInsets.all(15),
-                        child: Center(
-                          child: Text(
-                            Translations.of(context)!.showReceipts,
-                            style: TextStyle(
-                                color: GeneralColor.black,
-                                fontWeight: FontWeight.w700,
-                                fontSize: FontSizeFile.s_size),
-                          ),
-                        ),
-                      ),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => ViewReceipts()));
-                    },
-                  ),
-                  InkWell(
-                    child: Card(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15.0),
-                      ),
-                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                      child: Container(
-                        padding: const EdgeInsets.all(15),
-                        child: Center(
-                          child: Text(
-                            Translations.of(context)!.search,
-                            style: TextStyle(
-                                color: GeneralColor.black,
-                                fontWeight: FontWeight.w700,
-                                fontSize: FontSizeFile.s_size),
-                          ),
-                        ),
-                      ),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => Search()));
-                    },
-                  ),
+                  // InkWell(
+                  //   child: Card(
+                  //     shape: RoundedRectangleBorder(
+                  //       borderRadius: BorderRadius.circular(15.0),
+                  //     ),
+                  //     margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                  //     child: Container(
+                  //       padding: const EdgeInsets.all(15),
+                  //       child: Center(
+                  //         child: Text(
+                  //           Translations.of(context)!.collectedCommission,
+                  //           style: TextStyle(
+                  //               color: GeneralColor.black,
+                  //               fontWeight: FontWeight.w700,
+                  //               fontSize: FontSizeFile.s_size),
+                  //         ),
+                  //       ),
+                  //     ),
+                  //   ),
+                  //   onTap: () {
+                  //     Navigator.push(
+                  //         context,
+                  //         MaterialPageRoute(
+                  //             builder: (context) => CollectedCommission()));
+                  //   },
+                  // ),
+                  // InkWell(
+                  //   child: Card(
+                  //     shape: RoundedRectangleBorder(
+                  //       borderRadius: BorderRadius.circular(15.0),
+                  //     ),
+                  //     margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                  //     child: Container(
+                  //       padding: const EdgeInsets.all(15),
+                  //       child: Center(
+                  //         child: Text(
+                  //           Translations.of(context)!.showReceipts,
+                  //           style: TextStyle(
+                  //               color: GeneralColor.black,
+                  //               fontWeight: FontWeight.w700,
+                  //               fontSize: FontSizeFile.s_size),
+                  //         ),
+                  //       ),
+                  //     ),
+                  //   ),
+                  //   onTap: () {
+                  //     Navigator.push(
+                  //         context,
+                  //         MaterialPageRoute(
+                  //             builder: (context) => ViewReceipts()));
+                  //   },
+                  // ),
+                  // InkWell(
+                  //   child: Card(
+                  //     shape: RoundedRectangleBorder(
+                  //       borderRadius: BorderRadius.circular(15.0),
+                  //     ),
+                  //     margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                  //     child: Container(
+                  //       padding: const EdgeInsets.all(15),
+                  //       child: Center(
+                  //         child: Text(
+                  //           Translations.of(context)!.search,
+                  //           style: TextStyle(
+                  //               color: GeneralColor.black,
+                  //               fontWeight: FontWeight.w700,
+                  //               fontSize: FontSizeFile.s_size),
+                  //         ),
+                  //       ),
+                  //     ),
+                  //   ),
+                  //   onTap: () {
+                  //     Navigator.push(
+                  //         context,
+                  //         MaterialPageRoute(
+                  //             builder: (context) => Search()));
+                  //   },
+                  // ),
                   InkWell(
                     child: Card(
                       shape: RoundedRectangleBorder(
@@ -247,38 +249,36 @@ class _ReportsCategory extends State<ReportsCategory> {
                       ),
                     ),
                     onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => Tickets()));
+                      Navigator.push(context,
+                          MaterialPageRoute(builder: (context) => Tickets()));
                     },
                   ),
-                  InkWell(
-                    child: Card(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15.0),
-                      ),
-                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                      child: Container(
-                        padding: const EdgeInsets.all(15),
-                        child: Center(
-                          child: Text(
-                            Translations.of(context)!.returnedReports,
-                            style: TextStyle(
-                                color: GeneralColor.black,
-                                fontWeight: FontWeight.w700,
-                                fontSize: FontSizeFile.s_size),
-                          ),
-                        ),
-                      ),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => ReturnedReports()));
-                    },
-                  ),
+                  // InkWell(
+                  //   child: Card(
+                  //     shape: RoundedRectangleBorder(
+                  //       borderRadius: BorderRadius.circular(15.0),
+                  //     ),
+                  //     margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                  //     child: Container(
+                  //       padding: const EdgeInsets.all(15),
+                  //       child: Center(
+                  //         child: Text(
+                  //           Translations.of(context)!.returnedReports,
+                  //           style: TextStyle(
+                  //               color: GeneralColor.black,
+                  //               fontWeight: FontWeight.w700,
+                  //               fontSize: FontSizeFile.s_size),
+                  //         ),
+                  //       ),
+                  //     ),
+                  //   ),
+                  //   onTap: () {
+                  //     Navigator.push(
+                  //         context,
+                  //         MaterialPageRoute(
+                  //             builder: (context) => ReturnedReports()));
+                  //   },
+                  // ),
                   InkWell(
                     child: Card(
                       shape: RoundedRectangleBorder(
@@ -331,7 +331,9 @@ class _ReportsCategory extends State<ReportsCategory> {
                               builder: (context) => DetailedReport()));
                     },
                   ),
-                  SizedBox(height: 100,)
+                  SizedBox(
+                    height: 100,
+                  )
                 ],
               ),
             ),

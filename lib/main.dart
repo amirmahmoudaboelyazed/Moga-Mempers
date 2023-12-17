@@ -18,7 +18,7 @@ import 'package:sqflite/sqflite.dart';
 import 'Cubit/SellersCubit/sellers_cubit.dart';
 import 'Cubit/SettingsCubit/setting_cubit.dart';
 import 'Provider/ProviderAccount.dart';
-
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'Utils/Colors/GeneralColor.dart';
 import 'Utils/Common.dart';
 import 'Utils/Language/translation.dart';
@@ -28,6 +28,7 @@ Future<void> main() async {
   HttpOverrides.global = MyHttpOverrides();
 
   WidgetsFlutterBinding.ensureInitialized();
+  // DefaultCacheManager().emptyCache();
   SharedPreferences _prefs = await SharedPreferences.getInstance();
   String language = _prefs.getString(Common.LANGUAGE) ?? 'ar';
   bool login = _prefs.getBool(Common.isLogin) ?? false;
@@ -183,7 +184,7 @@ class _RestartWidgetState extends State<RestartWidget> {
                 Locale('en', ''), // English
               ],
               debugShowCheckedModeBanner: false,
-              title: "Amwal Pay",
+              title: "Mpga Pay",
               home: Splash(isLogin),
               routes: routes)),
     );

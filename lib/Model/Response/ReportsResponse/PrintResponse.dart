@@ -69,7 +69,8 @@ class Data {
   Data({
       int? id, 
       int? transactionId, 
-      double? amount, 
+      int? serviceId,
+      double? amount,
       double? serviceCost, 
       double? commission, 
       String? refNumber, 
@@ -78,12 +79,14 @@ class Data {
       int? userCode, 
       String? fullName, 
       String? phoneNumber, 
-      String? serviceName, 
+      String? QRCodeValue,
+      String? serviceName,
       String? descriptionAr, 
       String? poweredByAr, 
       String? date, 
       String? time,}){
     _id = id;
+    _serviceId = serviceId;
     _transactionId = transactionId;
     _amount = amount;
     _serviceCost = serviceCost;
@@ -94,6 +97,7 @@ class Data {
     _userCode = userCode;
     _fullName = fullName;
     _phoneNumber = phoneNumber;
+    _QRCodeValue = QRCodeValue;
     _serviceName = serviceName;
     _descriptionAr = descriptionAr;
     _poweredByAr = poweredByAr;
@@ -103,6 +107,7 @@ class Data {
 
   Data.fromJson(dynamic json) {
     _id = json['Id'];
+    _serviceId = json['serviceId'];
     _transactionId = json['TransactionId'];
     _amount = json['Amount'];
     _serviceCost = json['ServiceCost'];
@@ -118,6 +123,7 @@ class Data {
     _userCode = json['UserCode'];
     _fullName = json['FullName'];
     _phoneNumber = json['PhoneNumber'];
+    _QRCodeValue = json['QRCodeValue'];
     _serviceName = json['ServiceName'];
     _descriptionAr = json['DescriptionAr'];
     _poweredByAr = json['PoweredByAr'];
@@ -126,6 +132,7 @@ class Data {
   }
   int? _id;
   int? _transactionId;
+  int? _serviceId;
   double? _amount;
   double? _serviceCost;
   double? _commission;
@@ -135,6 +142,7 @@ class Data {
   int? _userCode;
   String? _fullName;
   String? _phoneNumber;
+  String? _QRCodeValue;
   String? _serviceName;
   String? _descriptionAr;
   String? _poweredByAr;
@@ -142,6 +150,7 @@ class Data {
   String? _time;
 Data copyWith({  int? id,
   int? transactionId,
+  int? serviceId,
   double? amount,
   double? serviceCost,
   double? commission,
@@ -151,6 +160,7 @@ Data copyWith({  int? id,
   int? userCode,
   String? fullName,
   String? phoneNumber,
+  String? QRCodeValue,
   String? serviceName,
   String? descriptionAr,
   String? poweredByAr,
@@ -158,6 +168,7 @@ Data copyWith({  int? id,
   String? time,
 }) => Data(  id: id ?? _id,
   transactionId: transactionId ?? _transactionId,
+  serviceId: serviceId ?? _serviceId,
   amount: amount ?? _amount,
   serviceCost: serviceCost ?? _serviceCost,
   commission: commission ?? _commission,
@@ -167,6 +178,7 @@ Data copyWith({  int? id,
   userCode: userCode ?? _userCode,
   fullName: fullName ?? _fullName,
   phoneNumber: phoneNumber ?? _phoneNumber,
+  QRCodeValue: QRCodeValue ?? _QRCodeValue,
   serviceName: serviceName ?? _serviceName,
   descriptionAr: descriptionAr ?? _descriptionAr,
   poweredByAr: poweredByAr ?? _poweredByAr,
@@ -175,6 +187,7 @@ Data copyWith({  int? id,
 );
   int? get id => _id;
   int? get transactionId => _transactionId;
+  int? get serviceId => _serviceId;
   double? get amount => _amount;
   double? get serviceCost => _serviceCost;
   double? get commission => _commission;
@@ -184,6 +197,7 @@ Data copyWith({  int? id,
   int? get userCode => _userCode;
   String? get fullName => _fullName;
   String? get phoneNumber => _phoneNumber;
+  String? get QRCodeValue => _QRCodeValue;
   String? get serviceName => _serviceName;
   String? get descriptionAr => _descriptionAr;
   String? get poweredByAr => _poweredByAr;
@@ -193,6 +207,7 @@ Data copyWith({  int? id,
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['Id'] = _id;
+    map['serviceId'] = _serviceId;
     map['TransactionId'] = _transactionId;
     map['Amount'] = _amount;
     map['ServiceCost'] = _serviceCost;
@@ -205,6 +220,7 @@ Data copyWith({  int? id,
     map['UserCode'] = _userCode;
     map['FullName'] = _fullName;
     map['PhoneNumber'] = _phoneNumber;
+    map['QRCodeValue'] = _QRCodeValue;
     map['ServiceName'] = _serviceName;
     map['DescriptionAr'] = _descriptionAr;
     map['PoweredByAr'] = _poweredByAr;

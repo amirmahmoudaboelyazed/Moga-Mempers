@@ -30,6 +30,19 @@ class HomeCubit extends Cubit<HomeState> {
   HomeCubit() : super(InitialHomeState());
 
   static HomeCubit get(context) => BlocProvider.of(context);
+  List<Service> searchedList = [];
+
+//////get all services /////////
+  getAllServices(BuildContext context, id) async {
+    try {
+      emit(FavouritesLoadState());
+      searchedList = [];
+      searchedList = await DataBaseRepositry.getAllServices(id);
+      emit(FavouritesSuccessState(searchedList));
+    } catch (ex) {
+      emit(FavouritesErrorState(ex.toString()));
+    }
+  }
 
   //////////////// Categories ////////////////////
 
@@ -42,16 +55,13 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-
   getFavServices(BuildContext context) async {
-
     try {
       emit(FavouritesLoadState());
 
       var response = await DataBaseRepositry.getFavServices();
       emit(FavouritesSuccessState(response));
     } catch (ex) {
-
       emit(FavouritesErrorState(ex.toString()));
     }
   }
@@ -65,7 +75,7 @@ class HomeCubit extends Cubit<HomeState> {
       Progress.dismiss();
       if (statusCode == 200) {
         c2.AccountInfoResponse res =
-        c2.AccountInfoResponse.fromJson(json.decode(response.body));
+            c2.AccountInfoResponse.fromJson(json.decode(response.body));
         if (res.code == 200) {
           BlocProvider.of<ServicesCubit>(context)
               .updateFavServices(context, isFav, serviceID);
@@ -80,7 +90,7 @@ class HomeCubit extends Cubit<HomeState> {
           MaterialPageRoute<dynamic>(
             builder: (BuildContext context) => Login(),
           ),
-              (route) => false,
+          (route) => false,
         );
       } else {
         UtilsFunctions.createToast(
@@ -91,12 +101,6 @@ class HomeCubit extends Cubit<HomeState> {
       UtilsFunctions.createToast(ex.toString());
     }
   }
-
-
-
-
-
-
 
   //////////////// update services ////////////////////
 
@@ -117,7 +121,7 @@ class HomeCubit extends Cubit<HomeState> {
           MaterialPageRoute<dynamic>(
             builder: (BuildContext context) => Login(),
           ),
-              (route) => false,
+          (route) => false,
         );
       }
     } catch (e) {
@@ -184,8 +188,9 @@ class HomeCubit extends Cubit<HomeState> {
         MaterialPageRoute<dynamic>(
           builder: (BuildContext context) => MainHome(),
         ),
-            (route) => false,
-      );    } catch (e) {
+        (route) => false,
+      );
+    } catch (e) {
       errorMessage(context);
     }
   }
@@ -213,7 +218,7 @@ class HomeCubit extends Cubit<HomeState> {
           MaterialPageRoute<dynamic>(
             builder: (BuildContext context) => Login(),
           ),
-              (route) => false,
+          (route) => false,
         );
       } else {
         emit(AccountInfoErrorState(
@@ -233,7 +238,9 @@ class HomeCubit extends Cubit<HomeState> {
       int statusCode = response.statusCode;
       if (statusCode == 200) {
         c3.BalanceResponse balanceResponse =
-        c3.BalanceResponse.fromJson(json.decode(response.body));
+            c3.BalanceResponse.fromJson(json.decode(response.body));
+        balanceResponse.data!.serviceCredit! < 500 ? Common.speak("1") : null;
+
         emit(BalanceSuccessState(balanceResponse));
       } else if (statusCode == 401) {
         Common.logout();
@@ -242,22 +249,19 @@ class HomeCubit extends Cubit<HomeState> {
           MaterialPageRoute<dynamic>(
             builder: (BuildContext context) => Login(),
           ),
-              (route) => false,
+          (route) => false,
         );
       } else {
-        emit(BalanceErrorState(
-            Translations.of(context)!.errorPleaseTryAgain));
+        emit(BalanceErrorState(Translations.of(context)!.errorPleaseTryAgain));
       }
     } catch (ex) {
       emit(BalanceErrorState(ex.toString()));
     }
   }
 
-
   //////////////////// app info //////////////
 
   getAppInfo(BuildContext context) async {
-
     try {
       emit(AppInfoLoadingState());
       var response = await getAppInfoApi();

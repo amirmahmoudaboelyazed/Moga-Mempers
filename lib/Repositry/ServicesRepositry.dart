@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'package:http/http.dart' as http;
 import 'package:skycash/Model/Body/AuthorizationBody/LoginBody.dart';
 import 'package:skycash/Model/Body/ServicesBody/EnquiryBody.dart';
@@ -10,6 +11,8 @@ import 'package:skycash/Model/Response/ServicesResponse/ServicesListResponse.dar
 import 'package:skycash/Utils/AppUrl.dart';
 import 'package:skycash/Utils/Common.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../Model/Response/ServicesResponse/CalculateFessResponse.dart';
 
 Future<ServicesListResponse> getServicesListApi() async {
   try {
@@ -86,9 +89,40 @@ Future<http.Response> payServicesApi(
       // print("body" + paymentBody.toJson().toString());
       //
       // print("statusCode" + statusCode.toString());
-      // print("res" + response.body.toString());
+     log("res" + response.body.toString());
 
       return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<CalculateFessResponse> CalculateFeesApi(
+    String Amount,String ServiceId) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+  print(ServiceId);
+    var url = "/api/V1/Transactions/CalculateFess";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: jsonEncode(<String, String>{
+        'Amount': Amount,
+        'ServiceId': ServiceId,
+      }),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+     print("statusCode" + statusCode.toString());
+     print("res" + response.body.toString());
+
+      CalculateFessResponse calculateFessResponse =
+      CalculateFessResponse.fromJson(json.decode(response.body));
+
+      return calculateFessResponse;
     });
   } catch (e) {
     throw Exception("Error while fetching data");

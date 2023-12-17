@@ -1,6 +1,7 @@
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:platform_device_id/platform_device_id.dart';
 import 'package:skycash/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:skycash/Datebase/Entity/Parameter.dart';
 import 'package:skycash/Model/Body/ServicesBody/EnquiryBody.dart';
@@ -30,6 +31,7 @@ class ElectricityEnquiry extends StatefulWidget {
   int paymentType;
   String phone;
   int indexValue;
+  String cardType;
 
   ElectricityEnquiry(
       this.serviceID,
@@ -41,7 +43,8 @@ class ElectricityEnquiry extends StatefulWidget {
       this.categoryName,
       this.paymentType,
       this.phone,
-      this.indexValue);
+      this.indexValue,
+      this.cardType);
 
   @override
   _ElectricityEnquiry createState() => _ElectricityEnquiry(
@@ -72,6 +75,7 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
   TextEditingController amountController = TextEditingController();
   String cardId = "";
   String cardData = "";
+  String companyId = "";
   bool isRead = false;
 
   _ElectricityEnquiry(
@@ -85,6 +89,12 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
       this.paymentType,
       this.phone,
       this.indexValue);
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    Common.speak("4");
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -141,10 +151,12 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
                             width: mediaQuery.size.width / 2,
                             child: RoundedButton(
                               Translations.of(context)!.enquiry,
-                              () {
+                              () async {
+                                String? deviceId =
+                                    await PlatformDeviceId.getDeviceId;
                                 EnquiryBody enquiryBody = EnquiryBody(
                                     fields: [],
-                                    MachineSerial: 'V1E0661889',
+                                    MachineSerial: deviceId ?? "0000",
                                     currentServiceProviderId:
                                         int.parse(currentProviderID),
                                     serviceId: serviceID,
@@ -152,11 +164,20 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
                                     khalesElectricityCard:
                                         KhalesElectricityCard(
                                             billingAcct: cardId,
-                                            cardData: cardData));
+                                            cardData: cardData,
+                                            COMPANY_IDENTIFIER: companyId),
+                                    CardCount: '1');
+
                                 Progress.show(context);
                                 BlocProvider.of<ServicesCubit>(context)
-                                    .enquiryServices(context, "V1", enquiryBody,
-                                        serviceID, serviceName, paymentType);
+                                    .enquiryServices(
+                                        context,
+                                        "V1",
+                                        enquiryBody,
+                                        serviceID,
+                                        serviceName,
+                                        paymentType,
+                                        widget.cardType);
                               },
                               GeneralColor.appColor,
                               GeneralColor.white,
@@ -173,8 +194,10 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
   validate() async {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
-    String type = androidInfo.brand!;
-    await Common.platform.invokeMethod('readElectricity' + type).then((value) {
+    String type = androidInfo.brand;
+    await Common.platform
+        .invokeMethod('read${widget.cardType}' + type)
+        .then((value) {
       setState(() {
         isRead = false;
       });
@@ -187,6 +210,7 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
           setState(() {
             cardId = value["cardId"];
             cardData = value["cardData"];
+            companyId = value["companyId"];
             isRead = false;
           });
 
@@ -195,6 +219,12 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
         default:
           UtilsFunctions.createToast(value["message"]);
 
+          if (value["message"].toString().contains("الكارت غير موجود")) {
+            Common.speak("4");
+          } else if (value["message"].toString().contains(
+              "يوجد شحنة بالكارت , من فضلك ادخل الكارت بالعداد و أعد المحاولة")) {
+            Common.speak("3");
+          }
 
           break;
       }

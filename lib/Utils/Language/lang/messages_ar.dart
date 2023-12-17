@@ -57,9 +57,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmCode": MessageLookupByLibrary.simpleMessage("تم ارسال الكود"),
         "login": MessageLookupByLibrary.simpleMessage("تسجيل دخول"),
         "doneSend": MessageLookupByLibrary.simpleMessage("تم ارسال الكود"),
-        "services": MessageLookupByLibrary.simpleMessage("خدمات"),
+        "services": MessageLookupByLibrary.simpleMessage("قائمة الخدمات"),
         "requestBalance": MessageLookupByLibrary.simpleMessage("للرصيد"),
         "reports": MessageLookupByLibrary.simpleMessage("التقارير"),
+        "MerchantReports": MessageLookupByLibrary.simpleMessage("تقارير التجار"),
         "search": MessageLookupByLibrary.simpleMessage("بحث"),
         "time": MessageLookupByLibrary.simpleMessage("التوقيت"),
         "processes": MessageLookupByLibrary.simpleMessage("العمليات"),
@@ -328,5 +329,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "transferCreditToReseller": MessageLookupByLibrary.simpleMessage("رصيد محول للتجار"),
         "collectCreditFromReseller": MessageLookupByLibrary.simpleMessage("رصيد محصل من التجار"),
         "TechnicalSupport": MessageLookupByLibrary.simpleMessage("الدعم الفني"),
+        "num": MessageLookupByLibrary.simpleMessage("العدد"),
+        "serviceName": MessageLookupByLibrary.simpleMessage("اسم الخدمة"),
+        "accountName": MessageLookupByLibrary.simpleMessage("اسم صاحب الحساب"),
+        "mobileNumber": MessageLookupByLibrary.simpleMessage("رقم الموبيل"),
+        "Requested": MessageLookupByLibrary.simpleMessage("الأجل"),
+        "payByService": MessageLookupByLibrary.simpleMessage("الدفع بكود الخدمة"),
   };
 }

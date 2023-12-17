@@ -384,13 +384,17 @@ class ServiceConfig {
     double? priceValue,
     double? priceMinValue,
     double? priceMaxValue,
-    int? paymentType,}){
+    int? paymentType,
+    int? ExceptionCase,
+
+  }){
     _descriptionAr = descriptionAr;
     _poweredByAr = poweredByAr;
     _priceValue = priceValue;
     _priceMinValue = priceMinValue;
     _priceMaxValue = priceMaxValue;
     _paymentType = paymentType;
+    _ExceptionCase = ExceptionCase;
   }
 
   ServiceConfig.fromJson(dynamic json) {
@@ -400,6 +404,7 @@ class ServiceConfig {
     _priceMinValue = json['PriceMinValue'];
     _priceMaxValue = json['PriceMaxValue'];
     _paymentType = json['PaymentType'];
+    _ExceptionCase = json['ExceptionCase'];
   }
   String? _descriptionAr;
   String? _poweredByAr;
@@ -407,18 +412,21 @@ class ServiceConfig {
   double? _priceMinValue;
   double? _priceMaxValue;
   int? _paymentType;
+  int? _ExceptionCase;
   ServiceConfig copyWith({  String? descriptionAr,
     String? poweredByAr,
     double? priceValue,
     double? priceMinValue,
     double? priceMaxValue,
     int? paymentType,
+    int? ExceptionCase,
   }) => ServiceConfig(  descriptionAr: descriptionAr ?? _descriptionAr,
     poweredByAr: poweredByAr ?? _poweredByAr,
     priceValue: priceValue ?? _priceValue,
     priceMinValue: priceMinValue ?? _priceMinValue,
     priceMaxValue: priceMaxValue ?? _priceMaxValue,
     paymentType: paymentType ?? _paymentType,
+    ExceptionCase: ExceptionCase ?? _ExceptionCase,
   );
   String? get descriptionAr => _descriptionAr;
   String? get poweredByAr => _poweredByAr;
@@ -426,6 +434,7 @@ class ServiceConfig {
   double? get priceMinValue => _priceMinValue;
   double? get priceMaxValue => _priceMaxValue;
   int? get paymentType => _paymentType;
+  int? get ExceptionCase => _ExceptionCase;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -435,6 +444,7 @@ class ServiceConfig {
     map['PriceMinValue'] = _priceMinValue;
     map['PriceMaxValue'] = _priceMaxValue;
     map['PaymentType'] = _paymentType;
+    map['ExceptionCase'] = _ExceptionCase;
     return map;
   }
 

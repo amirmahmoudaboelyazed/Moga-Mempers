@@ -1,9 +1,13 @@
+import 'package:badges/badges.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:skycash/Ui/Utils/Progress.dart';
+import 'package:badges/badges.dart' as badges;
 
 import '../../Cubit/HomeCubit/HomeCubit.dart';
 import '../../Utils/Colors/GeneralColor.dart';
+import '../../Utils/Common.dart';
 import '../../Utils/FontSizeFile.dart';
 import '../../Utils/Language/translation_strings.dart';
 import '../Screens/Home/notifications/notifications_screen.dart';
@@ -15,39 +19,94 @@ class MainHeader extends StatefulWidget {
 
 class _MainHeader extends State<MainHeader> {
   @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    getUserCode();
+  }
+
+  String UserCode = "0";
+
+  getUserCode() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      UserCode = prefs.getString(Common.UserCode) ?? "0";
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     double marginTop = MediaQuery.of(context).padding.top;
     return Stack(
       children: [
         Image.asset(
-          'assets/images/header.png',
+          'assets/images/header3.jpg',
           width: screenWidth,
-          height: 140,
+          height: 165,
           fit: BoxFit.fill,
         ),
         Positioned.fill(
           child: Container(
             alignment: Alignment.centerRight,
-            margin: const EdgeInsets.fromLTRB(0, 0, 80, 55),
+            margin: const EdgeInsets.fromLTRB(0, 0, 80, 75),
             child: InkWell(
-              onTap: () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => NotificationsScreen()));
-              },
-              child: Image.asset(
-                'assets/images/bell.png',
-                width: 35,
-                height: 35,
-              ),
-            ),
+                onTap: () {
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => NotificationsScreen()));
+                },
+                child: badges.Badge(
+                  position: BadgePosition.topStart(),
+                  showBadge: true,
+                  badgeContent: Text(
+                    "0",
+                    style: (TextStyle(color: Colors.white)),
+                  ),
+                  child: Image.asset(
+                    'assets/images/bell.png',
+                    width: 35,
+                    height: 35,
+                  ),
+                )
+
+                // Stack(
+                //   children: [
+                //     Image.asset(
+                //       'assets/images/bell.png',
+                //       width: 35,
+                //       height: 35,
+                //     ),
+                //     Positioned(
+                //       // draw a red marble
+                //       top: 0.0,
+                //       right: 0.0,
+                //       bottom: 0,
+                //       child: Container(
+                //         padding: EdgeInsets.all(3),
+                //         decoration: BoxDecoration(
+                //           color: Colors.red,
+                //
+                //           shape: BoxShape.circle,
+                //         ),
+                //         child: Center(
+                //           child: Text("0",
+                //               style: new TextStyle(
+                //                   color: Colors.white,
+                //                   fontSize: 12.0,
+                //                   fontWeight: FontWeight.w500)),
+                //         ),
+                //       ),
+                //     ),
+                //   ],
+                // ),
+                ),
           ),
         ),
         Container(
           alignment: Alignment.centerRight,
-          margin: const EdgeInsets.fromLTRB(0, 35, 30, 0),
+          margin: const EdgeInsets.fromLTRB(0, 25, 30, 0),
           child: InkWell(
             onTap: () {
               Progress.show(context);
@@ -61,15 +120,18 @@ class _MainHeader extends State<MainHeader> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(left: 20, right: 20, top: 80),
+          padding: const EdgeInsets.only(left: 8, right: 8, top: 60),
           child: BlocProvider(
             create: (_) => HomeCubit()..getBalance(context),
             child: BlocConsumer<HomeCubit, HomeState>(
               listener: (context, state) {},
               builder: (context, state) {
                 if (state is BalanceLoadingState) {
-                  return CircularProgressIndicator();
+                  return CircularProgressIndicator(
+                    color: GeneralColor.appColor,
+                  );
                 } else if (state is BalanceSuccessState) {
+
                   return InkWell(
                     onTap: () {
                       BlocProvider.of<HomeCubit>(context).getBalance(context);
@@ -78,6 +140,61 @@ class _MainHeader extends State<MainHeader> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Text(
+                              "رقم المركز",
+                              style: TextStyle(
+                                  color: GeneralColor.white,
+                                  fontSize: FontSizeFile.xxs_size,
+                                  fontWeight: FontWeight.w700),
+                            ),
+                            Text(
+                              " : ",
+                              style: TextStyle(
+                                  color: GeneralColor.white,
+                                  fontSize: FontSizeFile.xxs_size,
+                                  fontWeight: FontWeight.w700),
+                            ),
+                            Text(
+                              UserCode.toString(),
+                              style: TextStyle(
+                                color: GeneralColor.white,
+                                fontSize: FontSizeFile.xxxs_size,
+                              ),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Text(
+                              Translations.of(context)!.Requested,
+                              style: TextStyle(
+                                  color: GeneralColor.white,
+                                  fontSize: FontSizeFile.xxs_size,
+                                  fontWeight: FontWeight.w700),
+                            ),
+                            Text(
+                              " : ",
+                              style: TextStyle(
+                                  color: GeneralColor.white,
+                                  fontSize: FontSizeFile.xxs_size,
+                                  fontWeight: FontWeight.w700),
+                            ),
+                            Text(
+                              state.balanceResponse.data!.RequestedServiceCredit
+                                  .toString(),
+                              style: TextStyle(
+                                color: GeneralColor.white,
+                                fontSize: FontSizeFile.xxxs_size,
+                              ),
+                            ),
+                          ],
+                        ),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.start,
@@ -154,26 +271,26 @@ class _MainHeader extends State<MainHeader> {
             ),
           ),
         ),
-        Container(
-          height: 160,
-          padding: EdgeInsets.fromLTRB(10, marginTop, 10, 5),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Spacer(),
-                  Image.asset(
-                    'assets/images/app_logo.png',
-                    width: 160,
-                    height: 115,
-                    fit: BoxFit.fill,
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
+        // Container(
+        //   height: 160,
+        //   padding: EdgeInsets.fromLTRB(0, marginTop, 10, 0),
+        //   child: Column(
+        //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        //     children: [
+        //       Row(
+        //         children: [
+        //           Spacer(),
+        //           Image.asset(
+        //             'assets/images/app_logo.png',
+        //             width: screenWidth / 2,
+        //             height: 110,
+        //             fit: BoxFit.fill,
+        //           ),
+        //         ],
+        //       ),
+        //     ],
+        //   ),
+        // ),
       ],
     );
   }

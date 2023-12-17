@@ -46,6 +46,80 @@ class _CreditMovementsReportsTile extends State<CreditMovementsReportsTile> {
                   Container(
                     width: (screenWidth / 2) - 40,
                     child: Text(
+                      Translations.of(context)!.serviceName,
+                      style: TextStyle(
+                          color: GeneralColor.black,
+                          fontSize: FontSizeFile.xs_size,
+                          fontWeight: FontWeight.bold),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  Text(
+                    ":",
+                    style: TextStyle(
+                      color: GeneralColor.black,
+                      fontSize: FontSizeFile.xs_size,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  Container(
+                    width: (screenWidth / 2) - 40,
+                    child: Text(
+                      data.ServiceName??data.printServiceDetailes![0].value??"",
+                      style: TextStyle(
+                        color: GeneralColor.greyText,
+                        fontSize: FontSizeFile.xs_size,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+              child: Row(
+                children: [
+                  Container(
+                    width: (screenWidth / 2) - 40,
+                    child: Text(
+                      Translations.of(context)!.operationID,
+                      style: TextStyle(
+                          color: GeneralColor.black,
+                          fontSize: FontSizeFile.xs_size,
+                          fontWeight: FontWeight.bold),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  Text(
+                    ":",
+                    style: TextStyle(
+                      color: GeneralColor.black,
+                      fontSize: FontSizeFile.xs_size,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  Container(
+                    width: (screenWidth / 2) - 40,
+                    child: Text(
+                      data.transactionId.toString(),
+                      style: TextStyle(
+                        color: GeneralColor.greyText,
+                        fontSize: FontSizeFile.xs_size,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+              child: Row(
+                children: [
+                  Container(
+                    width: (screenWidth / 2) - 40,
+                    child: Text(
                       Translations.of(context)!.date,
                       style: TextStyle(
                           color: GeneralColor.black,
@@ -76,6 +150,7 @@ class _CreditMovementsReportsTile extends State<CreditMovementsReportsTile> {
                 ],
               ),
             ),
+
             Container(
               margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
               child: Row(
@@ -139,7 +214,7 @@ class _CreditMovementsReportsTile extends State<CreditMovementsReportsTile> {
                   Container(
                     width: (screenWidth / 2) - 40,
                     child: Text(
-                      data.amount.toString(),
+                      "${data.amountInServiceProvider!}",
                       style: TextStyle(
                         color: GeneralColor.greyText,
                         fontSize: FontSizeFile.xs_size,
@@ -176,7 +251,44 @@ class _CreditMovementsReportsTile extends State<CreditMovementsReportsTile> {
                   Container(
                     width: (screenWidth / 2) - 40,
                     child: Text(
-                      data.commission.toString(),
+                      data.serviceCost.toString(),
+                      style: TextStyle(
+                        color: GeneralColor.greyText,
+                        fontSize: FontSizeFile.xs_size,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+              child: Row(
+                children: [
+                  Container(
+                    width: (screenWidth / 2) - 40,
+                    child: Text(
+                      Translations.of(context)!.totalAmount,
+                      style: TextStyle(
+                          color: GeneralColor.black,
+                          fontSize: FontSizeFile.xs_size,
+                          fontWeight: FontWeight.bold),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  Text(
+                    ":",
+                    style: TextStyle(
+                      color: GeneralColor.black,
+                      fontSize: FontSizeFile.xs_size,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  Container(
+                    width: (screenWidth / 2) - 40,
+                    child: Text(
+                      data.amount.toString(),
                       style: TextStyle(
                         color: GeneralColor.greyText,
                         fontSize: FontSizeFile.xs_size,
@@ -235,6 +347,7 @@ class _CreditMovementsReportsTile extends State<CreditMovementsReportsTile> {
                               "عملية تحويل رصيد من رصيد اجل لمندوب") ||
                           data.printServiceDetailes![0].value ==
                               "عملية ايداع رصيد" ||
+                          data.printServiceDetailes![0].value!.contains("مكن") ||
                           (widget.userCode.isNotEmpty && widget.userCode != "0")
                       ? Navigator.push(
                           context,

@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:audioplayers/audioplayers.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -11,21 +13,44 @@ import 'package:sqflite/sqflite.dart';
 import 'package:http/http.dart' as http;
 import '../../../Model/Response/ServicesResponse/PaymentResponse.dart';
 import '../../../Repositry/ServicesRepositry.dart';
+import '../../../Utils/AppUrl.dart';
 import '../../../Utils/Colors/GeneralColor.dart';
 import '../../../Utils/Common.dart';
+import '../../../Utils/FontSizeFile.dart';
 import '../../../Utils/Language/translation_strings.dart';
 import '../../Utils/MainHeader.dart';
 import '../../Utils/Progress.dart';
 import '../../Utils/UtilsFunctions.dart';
 import '../../Widgets/Home/MainCategoryTile.dart';
 import '../Authoriation/Login.dart';
+import 'Offers/OfferResponse.dart';
+import 'Offers/OffersRepositry.dart';
 
 class MainHome extends StatefulWidget {
   @override
   _MainHome createState() => _MainHome();
 }
 
-class _MainHome extends State<MainHome> {
+class _MainHome extends State<MainHome> with WidgetsBindingObserver {
+  OffersResponse? offersResponse;
+
+  getOffersList() {
+    getOffersApi().then((value) {
+      setState(() {
+        offersResponse = value;
+        offersResponse!.data!.forEach((element) {
+          element.imageFile!.forEach((e) {
+            images.add(e.path!);
+          });
+        });
+        print(offersResponse!.data!.length);
+      });
+    }).catchError((onError) {
+      getOffersList();
+      print(onError);
+    });
+  }
+
   setPermissions() async {
     final Permission bluetoothPermission = Permission.bluetoothAdvertise;
     final Permission bluetooth = Permission.bluetoothConnect;
@@ -35,12 +60,38 @@ class _MainHome extends State<MainHome> {
     await bluetoothScan.request();
   }
 
+  int _current = 0;
+  List<String> images = [];
+  CarouselController controller = CarouselController();
+
+  Widget _imageView(String image) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 10, right: 10),
+      child: ClipRRect(
+        clipBehavior: Clip.antiAlias,
+        borderRadius: BorderRadius.circular(8),
+        child: Image.network("https://${AppUrl.AppDomain}${image}",
+            fit: BoxFit.fill),
+      ),
+    );
+  }
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     getAllTransactions();
+    getOffersList();
     setPermissions();
   }
+
+  // @override
+  // void didChangeAppLifecycleState(AppLifecycleState state) {
+  //   print(state);
+  //   if (state == AppLifecycleState.inactive) {
+  //     Common.speak("7");
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -56,55 +107,240 @@ class _MainHome extends State<MainHome> {
         backgroundColor: GeneralColor.white,
         body: Container(
           color: GeneralColor.white,
-          child: Column(
-            children: [
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                MainHeader(),
+                SizedBox(
+                  height: 20,
+                ),
 
+                offersResponse == null
+                    ? Padding(
+                        padding: const EdgeInsets.only(bottom: 30),
+                        child: Center(
+                          child: CircularProgressIndicator(
+                            color: GeneralColor.appColor,
+                          ),
+                        ),
+                      )
+                    : offersResponse!.data!.isEmpty
+                        ? SizedBox()
+                        : Padding(
+                            padding: const EdgeInsets.only(bottom: 20),
+                            child: Column(
+                              children: [
+                                CarouselSlider(
+                                  carouselController: controller,
+                                  options: CarouselOptions(
+                                      height: 120.0,
+                                      autoPlay: true,
+                                      aspectRatio: 16 / 9,
+                                      viewportFraction: 0.9,
+                                      initialPage: 0,
+                                      enableInfiniteScroll: true,
+                                      reverse: false,
+                                      autoPlayInterval: Duration(seconds: 3),
+                                      autoPlayAnimationDuration:
+                                          Duration(milliseconds: 800),
+                                      autoPlayCurve: Curves.fastOutSlowIn,
+                                      enlargeCenterPage: true,
+                                      enlargeFactor: 0.3,
+                                      scrollDirection: Axis.horizontal,
+                                      onPageChanged: (val, _) {
+                                        setState(() {
+                                          _current = val;
+                                        });
+                                      }),
+                                  items: images.map((i) {
+                                    return Builder(
+                                      builder: (BuildContext context) {
+                                        return Container(
+                                            width: MediaQuery.of(context)
+                                                .size
+                                                .width,
+                                            child: _imageView(i));
+                                      },
+                                    );
+                                  }).toList(),
+                                ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: images.map(
+                                    (image) {
+                                      int index = images.indexOf(image);
+                                      return Container(
+                                        width: _current == index ? 10.0 : 8.0,
+                                        height: _current == index ? 10.0 : 8.0,
+                                        margin: EdgeInsets.symmetric(
+                                            vertical: 10.0, horizontal: 2.0),
+                                        decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            color: _current == index
+                                                ? GeneralColor.appColor
+                                                : Color.fromRGBO(0, 0, 0, 0.3)),
+                                      );
+                                    },
+                                  ).toList(), // this was the part the I had to add
+                                ),
+                              ],
+                            ),
+                          ),
 
-
-              MainHeader(),
-              Container(
-                margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                child: MediaQuery.removePadding(
-                  context: context,
-                  removeTop: true,
-                  child: GridView.builder(
-                    physics: const NeverScrollableScrollPhysics(),
-                    shrinkWrap: true,
-                    itemCount: data.length,
-                    itemBuilder: (context, index) =>
-                        MainCategoryTile(data[index]),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2, childAspectRatio: aspectRatio),
+                Container(
+                  margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                  child: MediaQuery.removePadding(
+                    context: context,
+                    removeTop: true,
+                    child: GridView.builder(
+                      physics: const NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      itemCount: data.length,
+                      itemBuilder: (context, index) =>
+                          MainCategoryTile(data[index]),
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2, childAspectRatio: aspectRatio),
+                    ),
                   ),
                 ),
-              ),
-              // Container(
-              //   width: 250,
-              //   child: RoundedButton("writeElectricity", () async {
-              //     var result = await Common.platform
-              //         .invokeMethod('writeElectricityPAX')
-              //         .then((value) {
-              //       print(value["statusCode"]);
-              //       switch (value["statusCode"]) {
-              //         case 100:
-              //           insertIntoTransactionsDB("hgjjkhgjkj=", "kmlnk");
-              //           UtilsFunctions.createToast("WriteSuccess");
-              //           UtilsFunctions.createToast("تمت العملية بنجاح");
-              //           // Navigator.pushReplacement(
-              //           // context,
-              //           // MaterialPageRoute(
-              //           // builder: (context) => PaymentDetails(
-              //           // serviceID, serviceName, paymentResponse.data!)));
-              //           break;
-              //       }
-              //     }).catchError((onError) {
-              //       print(onError);
-              //     });
-              //
-              //     // await Common.platform.invokeMethod('writeElectricity', ["الشحنة","رقم الكارت","بيانات الكارت"]);
-              //   }, GeneralColor.appColor, GeneralColor.white),
-              // ),
-            ],
+                SizedBox(
+                  height: 10,
+                ),
+
+                InkWell(
+                    child: Container(
+                        width: MediaQuery.of(context).size.width - 30,
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                              width: 2, color: GeneralColor.appColor),
+                          borderRadius: BorderRadius.circular(15.0),
+                        ),
+                        margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
+                        child: Container(
+                          padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Container(
+                                  margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
+                                  child: Text(
+                                    Translations.of(context)!.logout,
+                                    textAlign: TextAlign.center,
+                                    overflow: TextOverflow.visible,
+                                    style: TextStyle(
+                                        color: Colors.black,
+                                        fontSize: FontSizeFile.xs_size,
+                                        fontWeight: FontWeight.w700),
+                                  ),
+                                ),
+                              ),
+                              Container(
+                                margin: const EdgeInsets.fromLTRB(0, 10, 0, 5),
+                                child: Center(
+                                  child: Image.asset(
+                                    "assets/images/logout.png",
+                                    height: 30.0,
+                                    width: 30.0,
+                                    fit: BoxFit.fill,
+                                    color: Colors.red,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        )),
+                    onTap: () {
+                      Common.speak("22");
+                      Common.logout();
+                      Navigator.pushAndRemoveUntil<dynamic>(
+                        context,
+                        MaterialPageRoute<dynamic>(
+                          builder: (BuildContext context) => Login(),
+                        ),
+                        (route) =>
+                            false, //if you want to disable back feature set to false
+                      );
+                    }),
+
+                Center(
+                  child: Text(
+                    Common.version,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: GeneralColor.greyText,
+                      fontSize: FontSizeFile.m_size,
+                    ),
+                  ),
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Text(
+                            "جميع الحقوق محفوظة لشركة موجة لخدمات الدفع الالكترونى ",
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              color: GeneralColor.appColor,
+                              fontSize: FontSizeFile.m_size,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          " Powered By Mogapayment",
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: GeneralColor.appColor,
+                            fontSize: FontSizeFile.m_size,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+
+                // Container(
+                //   width: 250,
+                //   child: RoundedButton("writeElectricity", () async {
+                //     var result = await Common.platform
+                //         .invokeMethod('writeElectricityPAX')
+                //         .then((value) {
+                //       print(value["statusCode"]);
+                //       switch (value["statusCode"]) {
+                //         case 100:
+                //           insertIntoTransactionsDB("hgjjkhgjkj=", "kmlnk");
+                //           UtilsFunctions.createToast("WriteSuccess");
+                //           UtilsFunctions.createToast("تمت العملية بنجاح");
+                //           // Navigator.pushReplacement(
+                //           // context,
+                //           // MaterialPageRoute(
+                //           // builder: (context) => PaymentDetails(
+                //           // serviceID, serviceName, paymentResponse.data!)));
+                //           break;
+                //       }
+                //     }).catchError((onError) {
+                //       print(onError);
+                //     });
+                //
+                //     // await Common.platform.invokeMethod('writeElectricity', ["الشحنة","رقم الكارت","بيانات الكارت"]);
+                //   }, GeneralColor.appColor, GeneralColor.white),
+                // ),
+              ],
+            ),
           ),
         ),
       ),
@@ -117,14 +353,14 @@ class _MainHome extends State<MainHome> {
         name: Translations.of(context)!.services,
         img: "assets/images/creditcard.png"));
     list.add(MainCategory(
-        name: Translations.of(context)!.reports,
-        img: "assets/images/statistics.png"));
+        name: Translations.of(context)!.payByService,
+        img: "assets/images/payByService.png"));
     list.add(MainCategory(
         name: Translations.of(context)!.sellersServices,
         img: "assets/images/users.png"));
     list.add(MainCategory(
-        name: Translations.of(context)!.logout,
-        img: "assets/images/logout.png"));
+        name: Translations.of(context)!.MerchantReports,
+        img: "assets/images/statistics.png"));
     return list;
   }
 
@@ -161,8 +397,13 @@ class _MainHome extends State<MainHome> {
             child: Text("لا"),
           ),
           new TextButton(
-            onPressed: () =>
-                Platform.isAndroid ? SystemNavigator.pop() : exit(0),
+            onPressed: () {
+              Common.speak("7").then((value) {
+                Future.delayed(Duration(seconds: 2), () {
+                  Platform.isAndroid ? SystemNavigator.pop() : exit(0);
+                });
+              });
+            },
             child: Text("نعم"),
           ),
         ],
@@ -179,6 +420,7 @@ class _MainHome extends State<MainHome> {
 
       items.forEach((element) {
         if (element["status"] == "PaySuccess" ||
+            element["status"] == "CancelFailed" ||
             element["status"] == "Pending" ||
             element["status"] == "WriteFailed") {
           reversalCardEelectricity(element["transactionsId"]);
@@ -194,6 +436,7 @@ class _MainHome extends State<MainHome> {
 
   reversalCardEelectricity(PaymentBillInfo) async {
     try {
+      Common.speak("23");
       http.Response response =
           await reversalCardEelectricityApi(PaymentBillInfo);
       int statusCode = response.statusCode;
@@ -218,7 +461,7 @@ class _MainHome extends State<MainHome> {
     } catch (e) {
       insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed");
       print("e" + e.toString());
-      reversalCardEelectricity(PaymentBillInfo);
+      // reversalCardEelectricity(PaymentBillInfo);
       // UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }

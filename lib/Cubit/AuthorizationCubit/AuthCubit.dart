@@ -60,12 +60,14 @@ class AuthCubit extends Cubit<AuthState> {
                       password: loginBody.password!,
                       deviceID: loginBody.AppId!,
                     )));
-      } else if (response.code == 401) {
-        Progress.dismiss();
-        UtilsFunctions.createToast(response.message!);
       } else {
         Progress.dismiss();
         UtilsFunctions.createToast(response.message!);
+        if (response.message!.contains("اسم مستخدم او كلمه مرور خطأ")) {
+          Common.speak("6");
+        } else if (response.message!.contains("ليس لديك صلاحيات للدخول من هنا")) {
+          Common.speak("9");
+        }
       }
     } catch (e) {
       Progress.dismiss();
@@ -87,6 +89,8 @@ class AuthCubit extends Cubit<AuthState> {
             Common.UserCode, accountInfoResponse.data!.userCode.toString());
         print(accountInfoResponse.data!.userCode.toString());
         Progress.dismiss();
+        Common.speak("5");
+
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(

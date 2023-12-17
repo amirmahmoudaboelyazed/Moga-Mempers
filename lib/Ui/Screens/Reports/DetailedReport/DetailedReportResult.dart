@@ -47,6 +47,7 @@ class _DetailedReportResult extends State<DetailedReportResult> {
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String type = androidInfo.brand!;
     UtilsFunctions.createToast(type);
+    List<List<String>> printCardList = [];
     List<String> printList = [];
 
     printList.add("/header/" + "كشف حساب تفصيلي");
@@ -59,9 +60,9 @@ class _DetailedReportResult extends State<DetailedReportResult> {
       printList.add("المستهلك" + "  :  " + element.consumer.toString());
       printList.add("/line/");
     }
+    printCardList.add(printList);
 
-
-    await Common.platform.invokeMethod('print' + type, printList);  }
+    await Common.platform.invokeMethod('print' + type, printCardList);  }
 
   @override
   Widget build(BuildContext context) {
@@ -180,16 +181,6 @@ class _DetailedReportResult extends State<DetailedReportResult> {
                 width: 120,
                 height: 40,
               ),
-              // SizedBox(
-              //   height: 25,
-              //   child: Text(
-              //     "سكاي كاش للدفع الالكتروني",
-              //     style: TextStyle(
-              //         fontSize: 12,
-              //         fontWeight: FontWeight.bold,
-              //         color: GeneralColor.black),
-              //   ),
-              // ),
               SizedBox(
                 height: 25,
                 child: Text(

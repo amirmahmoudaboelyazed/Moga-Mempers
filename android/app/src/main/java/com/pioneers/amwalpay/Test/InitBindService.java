@@ -43,7 +43,7 @@ class InitBindService {
         {
             //super.onStart();
             //Intent intent = new Intent(this, BoundService.class);
-            ComponentName componentName = new ComponentName("com.khalesunified", "com.khalesunified.UnifiedService");
+            ComponentName componentName = new ComponentName("com.example.unified_moga", "com.example.unified_moga.UnifiedService");
             Intent intent = new Intent();
             intent.setComponent(componentName);
             AppContext.startService(intent);

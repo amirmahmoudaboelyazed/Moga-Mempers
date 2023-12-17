@@ -4,16 +4,26 @@ public class HandleElecLib {
     int statusCode=0;
     String cardId="";
     String cardData="";
+    String companyId="";
     String message="";
 
     public HandleElecLib() {
     }
 
-    public HandleElecLib(int statusCode, String cardId, String cardData, String message) {
+    public HandleElecLib(int statusCode, String cardId, String cardData, String companyId, String message) {
         this.statusCode = statusCode;
         this.cardId = cardId;
         this.cardData = cardData;
+        this.companyId = companyId;
         this.message = message;
+    }
+
+    public String getCompanyId() {
+        return companyId;
+    }
+
+    public void setCompanyId(String companyId) {
+        this.companyId = companyId;
     }
 
     public int getStatusCode() {
