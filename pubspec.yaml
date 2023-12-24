@@ -58,7 +58,7 @@ dependencies:
   screenshot: ^1.2.3
   url_launcher: ^6.0.3
   image_picker: ^0.8.5+3
-  flutter_contacts:
+#  flutter_contacts: 1.1.7+1
   path_provider: ^2.0.15
   flutter_share: ^2.0.0
   basic_utils: any
@@ -76,9 +76,11 @@ dependencies:
   sqflite:
   badges:
   carousel_slider: ^4.2.1
-  syncfusion_flutter_datagrid:
+  syncfusion_flutter_datagrid: 20.1.50
   audioplayers:
   qr_flutter: ^4.0.0
+  flutter_native_contact_picker: ^0.0.4
+
 
 
 

@@ -146,7 +146,7 @@ class _CreditMovementsReportResult extends State<CreditMovementsReportResult> {
                                   Container(
                                     width: (screenWidth / 2) - 40,
                                     child: Text(
-                                      searchedOperationList[index].ServiceName??searchedOperationList[index].printServiceDetailes![0].value??"",
+                                      searchedOperationList[index].printServiceDetailes!.isEmpty?"-":   searchedOperationList[index].ServiceName??searchedOperationList[index].printServiceDetailes![0].value??"",
                                       style: TextStyle(
                                         color: GeneralColor.greyText,
                                         fontSize: FontSizeFile.xs_size,
@@ -422,7 +422,7 @@ class _CreditMovementsReportResult extends State<CreditMovementsReportResult> {
                               child: RoundedButton(
                                 Translations.of(context)!.details,
                                     () {
-                                      searchedOperationList[index].printServiceDetailes![0].value == "عملية تحويل رصيد" ||
+                                      searchedOperationList[index].printServiceDetailes!.isEmpty? _getDetails(searchedOperationList[index].transactionId) : searchedOperationList[index].printServiceDetailes![0].value == "عملية تحويل رصيد" ||
                                           searchedOperationList[index].printServiceDetailes![0].value!.contains(
                                           "عملية تحويل رصيد من رصيد اجل لمندوب") ||
                                           searchedOperationList[index].printServiceDetailes![0].value ==

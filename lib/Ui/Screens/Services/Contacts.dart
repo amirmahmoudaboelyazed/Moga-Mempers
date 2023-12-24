@@ -1,7 +1,6 @@
 import 'package:skycash/Ui/Screens/Services/ServicesEnquiry.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:skycash/Ui/Widgets/Services/ContactsSection.dart';
 
 import '../../../Cubit/ServicesCubit/ServicesCubit.dart';
@@ -87,39 +86,39 @@ class _Contacts extends State<Contacts> {
               },
             ),
           ),
-          Expanded(
-            child: SingleChildScrollView(
-              physics: const ClampingScrollPhysics(),
-              child: BlocProvider(
-                create: (_) => ServicesCubit()..getContacts(),
-                child: BlocConsumer<ServicesCubit, ServicesState>(
-                  listener: (context, state) {},
-                  builder: (context, state) {
-                    if (state is LoadState) {
-                      return ProgressWidget();
-                    } else if (state is ContactsSuccessState) {
-                      return ContactsSection(
-                          serviceID,
-                          serviceName,
-                          currentProviderID,
-                          providerID,
-                          providerName,
-                          categoryID,
-                          categoryName,
-                          indexValue,
-                          paymentType,
-                          state.contacts);
-                    } else if (state is ErrorState) {
-                      UtilsFunctions.createToast(state.message);
-                      return NetworkErrorFullPage();
-                    } else {
-                      return Container();
-                    }
-                  },
-                ),
-              ),
-            ),
-          ),
+          // Expanded(
+          //   child: SingleChildScrollView(
+          //     physics: const ClampingScrollPhysics(),
+          //     child: BlocProvider(
+          //       create: (_) => ServicesCubit()..getContacts(),
+          //       child: BlocConsumer<ServicesCubit, ServicesState>(
+          //         listener: (context, state) {},
+          //         builder: (context, state) {
+          //           if (state is LoadState) {
+          //             return ProgressWidget();
+          //           } else if (state is ContactsSuccessState) {
+          //             // return ContactsSection(
+          //             //     serviceID,
+          //             //     serviceName,
+          //             //     currentProviderID,
+          //             //     providerID,
+          //             //     providerName,
+          //             //     categoryID,
+          //             //     categoryName,
+          //             //     indexValue,
+          //             //     paymentType,
+          //             //     state.contacts);
+          //           } else if (state is ErrorState) {
+          //             UtilsFunctions.createToast(state.message);
+          //             return NetworkErrorFullPage();
+          //           } else {
+          //             return Container();
+          //           }
+          //         },
+          //       ),
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );

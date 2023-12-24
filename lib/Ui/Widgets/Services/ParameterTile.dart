@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_native_contact_picker/flutter_native_contact_picker.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:skycash/Datebase/Entity/Parameter.dart';
 import 'package:skycash/Ui/Screens/Services/Contacts.dart';
 import 'package:skycash/Utils/Colors/GeneralColor.dart';
@@ -61,7 +63,8 @@ class _ParameterTile extends State<ParameterTile> {
   int paymentType;
 
   int max = 0;
-
+  final FlutterContactPicker _contactPicker = new FlutterContactPicker();
+  Contact? _contact;
   _ParameterTile(
       this.parameter,
       this.controller,
@@ -115,20 +118,27 @@ class _ParameterTile extends State<ParameterTile> {
                           width: 30,
                           height: 30,
                         ),
-                        onTap: () {
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => Contacts(
-                                      serviceID,
-                                      serviceName,
-                                      currentProviderID,
-                                      providerID,
-                                      providerName,
-                                      categoryID,
-                                      categoryName,
-                                      index,
-                                      paymentType)));
+                        onTap: () async {
+                          Permission permission = Permission.contacts;
+                          permission.request();
+                          Contact? contact =
+                              await _contactPicker.selectContact();
+
+                          setState(() {
+                            _contact = contact;
+                            controller.text = _contact!.phoneNumbers![0];
+                            if (controller.text.isNotEmpty) {
+                              controller.text = controller.text
+                                  .replaceAll(" ", "")
+                                  .replaceAll(".", "")
+                                  .replaceAll("-", "")
+                                  .replaceAll("+2", "")
+                                  .replaceAll("+", "");
+                              if (controller.text.startsWith("002")) {
+                                controller.text = controller.text.substring(2);
+                              }
+                            }
+                          });
                         },
                       )
                     : Container(),

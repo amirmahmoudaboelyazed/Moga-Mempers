@@ -5,7 +5,6 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:platform_device_id/platform_device_id.dart';
 import 'package:skycash/Datebase/DatebaseRepositry.dart';
 import 'package:skycash/Datebase/Entity/Parameter.dart';
@@ -495,19 +494,19 @@ class ServicesCubit extends Cubit<ServicesState> {
     }
   }
 
-  getContacts() async {
-    try {
-      emit(LoadState());
-      if (await FlutterContacts.requestPermission()) {
-        List<Contact> contacts = await FlutterContacts.getContacts(
-            withProperties: true, withPhoto: true);
-        print(contacts);
-        emit(ContactsSuccessState(contacts));
-      } else {
-        emit(ErrorState("Take permission"));
-      }
-    } catch (ex) {
-      emit(ErrorState(ex.toString()));
-    }
-  }
+  // getContacts() async {
+  //   // try {
+  //   //   emit(LoadState());
+  //   //   if (await FlutterContacts.requestPermission()) {
+  //   //     List<Contact> contacts = await FlutterContacts.getContacts(
+  //   //         withProperties: true, withPhoto: true);
+  //   //     print(contacts);
+  //   //     emit(ContactsSuccessState(contacts));
+  //   //   } else {
+  //   //     emit(ErrorState("Take permission"));
+  //   //   }
+  //   // } catch (ex) {
+  //   //   emit(ErrorState(ex.toString()));
+  //   // }
+  // }
 }
