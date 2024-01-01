@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:skycash/Ui/Screens/Home/Home.dart';
+import 'package:skycash/Ui/Screens/Home/MainHome.dart';
 import 'package:skycash/Ui/Screens/Reports/BillsReports/BillsReports.dart';
 import 'package:skycash/Ui/Screens/Reports/CreditMovementsReport/CreditMovementsReport.dart';
 import 'package:skycash/Ui/Screens/Reports/ViewReceipts.dart';
@@ -37,6 +38,10 @@ class _ReportsCategory extends State<ReportsCategory> {
               Translations.of(context)!.MerchantReports,
               () {
                 Navigator.pop(context);
+                // Navigator.push(
+                //     context,
+                //     MaterialPageRoute(
+                //         builder: (context) => MainHome()));
               },
             ),
           ),

@@ -93,10 +93,11 @@ class _DetailedReportResult extends State<DetailedReportResult> {
                     children: [
                       IconButton(
                         onPressed: () {
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => DetailedReport()));
+                          Navigator.pop(context);
+                          // Navigator.push(
+                          //     context,
+                          //     MaterialPageRoute(
+                          //         builder: (context) => DetailedReport()));
                         },
                         icon: const Icon(
                           Icons.arrow_back,

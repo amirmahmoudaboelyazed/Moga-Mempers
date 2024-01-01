@@ -45,7 +45,7 @@ class _ServiceTile extends State<ServiceTile> {
               children: [
                 Align(
                   alignment: Alignment.topCenter,
-                  child:
+                  child: service.icon.isNotEmpty?
                   Image.network(
                     "https://${AppUrl.AppDomain}${service.icon}",
                     height: 60,
@@ -53,14 +53,14 @@ class _ServiceTile extends State<ServiceTile> {
                     fit: BoxFit.fill,
                     errorBuilder: (context, error, stackTrace) {
                       // print(error); //do something
-                      return const SizedBox(
+                      return  SizedBox(
                         height: 60,
                         width: 60,
                       );
                     },
 
                     // width: screenWidth.width,
-                  )
+                  ): Image.asset("assets/images/app_logo.png")
 
                 ),
                 Container(

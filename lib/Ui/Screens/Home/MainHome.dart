@@ -55,9 +55,11 @@ class _MainHome extends State<MainHome> with WidgetsBindingObserver {
     final Permission bluetoothPermission = Permission.bluetoothAdvertise;
     final Permission bluetooth = Permission.bluetoothConnect;
     final Permission bluetoothScan = Permission.bluetoothScan;
+    final Permission audio = Permission.audio;
     await bluetoothPermission.request();
     await bluetooth.request();
     await bluetoothScan.request();
+    await audio.request();
   }
 
   int _current = 0;
@@ -140,9 +142,9 @@ class _MainHome extends State<MainHome> with WidgetsBindingObserver {
                                       initialPage: 0,
                                       enableInfiniteScroll: true,
                                       reverse: false,
-                                      autoPlayInterval: Duration(seconds: 3),
+                                      autoPlayInterval: Duration(seconds: 4),
                                       autoPlayAnimationDuration:
-                                          Duration(milliseconds: 800),
+                                          Duration(milliseconds: 4000),
                                       autoPlayCurve: Curves.fastOutSlowIn,
                                       enlargeCenterPage: true,
                                       enlargeFactor: 0.3,
@@ -199,7 +201,7 @@ class _MainHome extends State<MainHome> with WidgetsBindingObserver {
                       itemBuilder: (context, index) =>
                           MainCategoryTile(data[index]),
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2, childAspectRatio: aspectRatio),
+                          crossAxisCount: 2, childAspectRatio: aspectRatio,mainAxisExtent: 175),
                     ),
                   ),
                 ),
@@ -279,7 +281,7 @@ class _MainHome extends State<MainHome> with WidgetsBindingObserver {
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Padding(
-                          padding: const EdgeInsets.all(8.0),
+                          padding: const EdgeInsets.symmetric(vertical: 8.0,horizontal: 10),
                           child: Text(
                             "جميع الحقوق محفوظة لشركة موجة لخدمات الدفع الالكترونى ",
                             style: TextStyle(

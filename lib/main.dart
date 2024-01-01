@@ -1,30 +1,33 @@
 import 'dart:io';
+
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:overlay_support/overlay_support.dart';
+import 'package:provider/provider.dart';
+import 'package:scoped_model/scoped_model.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:skycash/Cubit/AuthorizationCubit/AuthCubit.dart';
 import 'package:skycash/Cubit/HomeCubit/HomeCubit.dart';
 import 'package:skycash/Cubit/ReportsCubit/ReportsCubit.dart';
 import 'package:skycash/Cubit/ServicesCubit/ServicesCubit.dart';
-import 'package:skycash/Ui/Screens/Authoriation/Login.dart';
 import 'package:skycash/Ui/Screens/Authoriation/Splash.dart';
-import 'package:skycash/Ui/Screens/Home/Home.dart';
-import 'package:provider/provider.dart';
-import 'package:scoped_model/scoped_model.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sqflite/sqflite.dart';
 import 'Cubit/SellersCubit/sellers_cubit.dart';
 import 'Cubit/SettingsCubit/setting_cubit.dart';
 import 'Provider/ProviderAccount.dart';
-import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'Utils/Colors/GeneralColor.dart';
 import 'Utils/Common.dart';
 import 'Utils/Language/translation.dart';
 import 'Utils/MyHttpOverrides.dart';
 
 Future<void> main() async {
+
+
+
+
   HttpOverrides.global = MyHttpOverrides();
 
   WidgetsFlutterBinding.ensureInitialized();
@@ -42,7 +45,9 @@ Future<void> main() async {
   return runApp(MyApp(
     defaultLanguage: language,
     isLogin: login,
+
   ));
+
 }
 
 class MyApp extends StatelessWidget {
@@ -194,4 +199,6 @@ class _RestartWidgetState extends State<RestartWidget> {
     // "/home": (BuildContext context) => MainScreen(),
     // "/intro": (BuildContext context) => IntroScreen(),
   };
+
+
 }

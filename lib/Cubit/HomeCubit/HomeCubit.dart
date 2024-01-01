@@ -239,7 +239,12 @@ class HomeCubit extends Cubit<HomeState> {
       if (statusCode == 200) {
         c3.BalanceResponse balanceResponse =
             c3.BalanceResponse.fromJson(json.decode(response.body));
-        balanceResponse.data!.serviceCredit! < 500 ? Common.speak("1") : null;
+        Future.delayed(Duration(seconds: 2), () {
+          balanceResponse.data!.serviceCredit! < 500 ?
+
+          Common.speak("1") : null;
+        });
+
 
         emit(BalanceSuccessState(balanceResponse));
       } else if (statusCode == 401) {

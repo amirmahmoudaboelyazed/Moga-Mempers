@@ -52,6 +52,10 @@ class _DetailedReport extends State<DetailedReport> {
               Translations.of(context)!.detailedReport,
               () {
                 Navigator.pop(context);
+                // Navigator.push(
+                //     context,
+                //     MaterialPageRoute(
+                //         builder: (context) => ReportsCategory()));
               },
             ),
           ),

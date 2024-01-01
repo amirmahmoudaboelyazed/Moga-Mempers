@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.pioneers.amwalpay">
+    package="com.pioneers.newpaymogapay">
 
 
     <uses-permission android:name="android.permission.INTERNET" />
@@ -15,6 +15,18 @@
     <uses-permission android:name="android.permission.WRITE_CONTACTS" />
     <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+<!--    Sunmi Permissions -->
+    <uses-permission android:name="com.sunmi.perm.LED" />
+    <uses-permission android:name="com.sunmi.perm.MSR" />
+    <uses-permission android:name="com.sunmi.perm.ICC" />
+    <uses-permission android:name="com.sunmi.perm.PINPAD" />
+    <uses-permission android:name="com.sunmi.perm.PRINTER" />
+    <uses-permission android:name="com.sunmi.perm.SECURITY" />
+    <uses-permission android:name="android.permission.SET_TIME" />
+
+    <uses-permission android:name="com.sunmi.perm.CONTACTLESS_CARD" />
 
 
     <!--    <uses-permission android:name="com.sunmi.perm.LED" />-->
@@ -27,11 +39,11 @@
 
     <!--    <uses-permission android:name="com.sunmi.perm.CONTACTLESS_CARD" />-->
 
-    <uses-sdk tools:overrideLibrary="com.efinance.eppclib,com.example.iskrawater,com.center.khaless_water_handheld,com.efinance.eppclibwater,com.vfi.smartpos.deviceservice,com.electrometer.gas,io.github.ponnamkarthik.toast.fluttertoast" />
+    <uses-sdk tools:overrideLibrary="com.efinance.eppclib,com.example.iskrawater,com.center.khaless_water_handheld,com.efinance.eppclibwater,com.vfi.smartpos.deviceservice,com.electrometer.gas,io.github.ponnamkarthik.toast.fluttertoast,com.sunmi.library" />
 
     <application
-        android:name=".Test.BasicClass"
-        android:allowBackup="false"
+        android:name=".BasicClass"
+        android:allowBackup="true"
         android:extractNativeLibs="true"
         android:fullBackupOnly="false"
         android:icon="@mipmap/launcher_icon"

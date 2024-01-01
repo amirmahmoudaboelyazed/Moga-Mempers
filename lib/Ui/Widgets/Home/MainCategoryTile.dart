@@ -44,41 +44,40 @@ class _MainCategoryTile extends State<MainCategoryTile> {
   Widget build(BuildContext context) {
     return InkWell(
         child: Container(
+            height: 200,
             decoration: BoxDecoration(
               border: Border.all(width: 2, color: GeneralColor.appColor),
               borderRadius: BorderRadius.circular(15.0),
             ),
             margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
-            child: Container(
-              padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Container(
-                    margin: const EdgeInsets.fromLTRB(0, 10, 0, 5),
-                    child: Center(
-                      child: Image.asset(
-                        mainCategory.img!,
-                        height: 75.0,
-                        width: 75.0,
-                        fit: BoxFit.fill,
-                      ),
+            padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Container(
+                  margin: const EdgeInsets.fromLTRB(0, 10, 0, 5),
+                  child: Center(
+                    child: Image.asset(
+                      mainCategory.img!,
+                      height: 75.0,
+                      width: 75.0,
+                      fit: BoxFit.fill,
                     ),
                   ),
-                  Container(
-                    margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
-                    child: Text(
-                      mainCategory.name!,
-                      textAlign: TextAlign.center,
-                      overflow: TextOverflow.visible,
-                      style: TextStyle(
-                          color: Colors.black,
-                          fontSize: FontSizeFile.xs_size,
-                          fontWeight: FontWeight.w700),
-                    ),
+                ),
+                Container(
+                  margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
+                  child: Text(
+                    mainCategory.name!,
+                    textAlign: TextAlign.center,
+                    overflow: TextOverflow.visible,
+                    style: TextStyle(
+                        color: Colors.black,
+                        fontSize: FontSizeFile.xs_size,
+                        fontWeight: FontWeight.w700),
                   ),
-                ],
-              ),
+                ),
+              ],
             )),
         onTap: () {
           onTap(mainCategory.name!);
