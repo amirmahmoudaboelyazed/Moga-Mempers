@@ -16,9 +16,13 @@ class Progress {
         print("Do something onDismiss");
       },
     );
-    pr?.setLoadingWidget(CircularProgressIndicator(
+    pr?.setLoadingWidget(
+        CircularProgressIndicator(
       valueColor: AlwaysStoppedAnimation(GeneralColor.appColor),
-    ));
+
+        )
+      // Image.asset("assets/images/moga_orange.png"),
+    );
     pr?.setMessage(Text(Translations.of(context)!.waitMoments));
     pr?.show();
   }

@@ -92,7 +92,13 @@ class _Providers extends State<Providers> {
       child: MediaQuery.removePadding(
         context: context,
         removeTop: true,
-        child: GridView(
+        child: ListView.builder(
+          physics: const NeverScrollableScrollPhysics(),
+          shrinkWrap: true,
+          itemCount: data!.length,
+          itemBuilder: (context, index) => ProviderTile(data[index], categoryID, categoryName)),
+        ),
+        /*child: GridView(
           physics: const NeverScrollableScrollPhysics(),
           shrinkWrap: true,
           // itemCount: data.length,
@@ -149,9 +155,9 @@ class _Providers extends State<Providers> {
           // itemBuilder: (context, index) => CategoryTile(data[index]),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2, childAspectRatio: aspectRatio),
-        ),
-      ),
+        ),*/
     );
+    // );
     // return MediaQuery.removePadding(
     //   context: context,
     //   removeTop: true,

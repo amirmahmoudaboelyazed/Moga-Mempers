@@ -1,17 +1,14 @@
-import 'dart:convert';
 import 'dart:io';
 
-import 'package:audioplayers/audioplayers.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:http/http.dart' as http;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:skycash/Datebase/TransactionsDio.dart';
 import 'package:skycash/Model/General/MainCategory.dart';
-import 'package:skycash/Ui/Utils/RoundedButton.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:http/http.dart' as http;
-import '../../../Model/Response/ServicesResponse/PaymentResponse.dart';
+
 import '../../../Repositry/ServicesRepositry.dart';
 import '../../../Utils/AppUrl.dart';
 import '../../../Utils/Colors/GeneralColor.dart';

@@ -74,6 +74,10 @@ class _PaymentDetails extends State<PaymentDetails> {
     String s1 = "";
     String s2 = "";
     printList.add("/header/" + serviceName);
+
+
+
+
     printList.add("${Translations.of(context)!.serviceCode} : ${serviceID}");
     // printList.add("/line/");
 
@@ -137,6 +141,7 @@ class _PaymentDetails extends State<PaymentDetails> {
 
         printList = [];
         printList.add("/header/" + serviceName);
+
         printList
             .add("${Translations.of(context)!.serviceCode} : ${serviceID}");
         // printList.add("/line/");
@@ -184,14 +189,14 @@ class _PaymentDetails extends State<PaymentDetails> {
         printList
             .add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
 
-        e.printBill!.QRCodeValue == null ||
-            e.printBill!.QRCodeValue!.isEmpty
-            ? null
-            : await Common.toQrImageData(
-            e.printBill!.QRCodeValue.toString())
-            .then((value) async {
-          printList.add("/base64Qr/" + value);
-        });
+        // e.printBill!.QRCodeValue == null ||
+        //     e.printBill!.QRCodeValue!.isEmpty
+        //     ? null
+        //     : await Common.toQrImageData(
+        //     e.printBill!.QRCodeValue.toString())
+        //     .then((value) async {
+        //   printList.add("/base64Qr/" + value);
+        // });
 
 
         printCardList.add(printList);

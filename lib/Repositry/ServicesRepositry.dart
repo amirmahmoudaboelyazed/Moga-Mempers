@@ -61,7 +61,7 @@ Future<http.Response> enquiryServicesApi(
       //
       // print("statusCode" + statusCode.toString());
       // print("res" + response.body.toString());
-
+      log("enquiryServicesApiRes" + response.body.toString());
       print(response.body);
       return response;
     });
@@ -89,7 +89,7 @@ Future<http.Response> payServicesApi(
       // print("body" + paymentBody.toJson().toString());
       //
       // print("statusCode" + statusCode.toString());
-     log("res" + response.body.toString());
+     log("payServicesApiRes" + response.body.toString());
 
       return response;
     });

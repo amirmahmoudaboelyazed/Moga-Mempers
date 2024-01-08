@@ -43,70 +43,68 @@ class _MainHeader extends State<MainHeader> {
         Image.asset(
           'assets/images/header3.jpg',
           width: screenWidth,
-          height: 165,
+          height: 185,
           fit: BoxFit.fill,
-        ),
-        Positioned.fill(
-          child: Container(
-            alignment: Alignment.centerRight,
-            margin: const EdgeInsets.fromLTRB(0, 0, 80, 75),
-            child: InkWell(
-                onTap: () {
-                  Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => NotificationsScreen()));
-                },
-                child: badges.Badge(
-                  position: BadgePosition.topStart(),
-                  showBadge: true,
-                  badgeContent: Text(
-                    "0",
-                    style: (TextStyle(color: Colors.white)),
-                  ),
-                  child: Image.asset(
-                    'assets/images/bell.png',
-                    width: 35,
-                    height: 35,
-                  ),
-                )
-
-                // Stack(
-                //   children: [
-                //     Image.asset(
-                //       'assets/images/bell.png',
-                //       width: 35,
-                //       height: 35,
-                //     ),
-                //     Positioned(
-                //       // draw a red marble
-                //       top: 0.0,
-                //       right: 0.0,
-                //       bottom: 0,
-                //       child: Container(
-                //         padding: EdgeInsets.all(3),
-                //         decoration: BoxDecoration(
-                //           color: Colors.red,
-                //
-                //           shape: BoxShape.circle,
-                //         ),
-                //         child: Center(
-                //           child: Text("0",
-                //               style: new TextStyle(
-                //                   color: Colors.white,
-                //                   fontSize: 12.0,
-                //                   fontWeight: FontWeight.w500)),
-                //         ),
-                //       ),
-                //     ),
-                //   ],
-                // ),
-                ),
-          ),
         ),
         Container(
           alignment: Alignment.centerRight,
-          margin: const EdgeInsets.fromLTRB(0, 25, 30, 0),
+          margin: const EdgeInsets.fromLTRB(0, 30, 80, 0),
+          child: InkWell(
+              onTap: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => NotificationsScreen()));
+              },
+              child: badges.Badge(
+                position: BadgePosition.topStart(),
+                showBadge: true,
+                badgeContent: Text(
+                  "0",
+                  style: (TextStyle(color: Colors.white)),
+                ),
+                child: Image.asset(
+                  'assets/images/bell.png',
+                  width: 35,
+                  height: 35,
+                ),
+              )
+
+              // Stack(
+              //   children: [
+              //     Image.asset(
+              //       'assets/images/bell.png',
+              //       width: 35,
+              //       height: 35,
+              //     ),
+              //     Positioned(
+              //       // draw a red marble
+              //       top: 0.0,
+              //       right: 0.0,
+              //       bottom: 0,
+              //       child: Container(
+              //         padding: EdgeInsets.all(3),
+              //         decoration: BoxDecoration(
+              //           color: Colors.red,
+              //
+              //           shape: BoxShape.circle,
+              //         ),
+              //         child: Center(
+              //           child: Text("0",
+              //               style: new TextStyle(
+              //                   color: Colors.white,
+              //                   fontSize: 12.0,
+              //                   fontWeight: FontWeight.w500)),
+              //         ),
+              //       ),
+              //     ),
+              //   ],
+              // ),
+              ),
+        ),
+        Container(
+          alignment: Alignment.centerRight,
+          margin: const EdgeInsets.fromLTRB(0, 30, 30, 0),
           child: InkWell(
             onTap: () {
               Progress.show(context);
@@ -120,7 +118,7 @@ class _MainHeader extends State<MainHeader> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(left: 8, right: 8, top: 60),
+          padding: const EdgeInsets.only(left: 8, right: 8, top: 80),
           child: BlocProvider(
             create: (_) => HomeCubit()..getBalance(context),
             child: BlocConsumer<HomeCubit, HomeState>(
@@ -163,6 +161,7 @@ class _MainHeader extends State<MainHeader> {
                               style: TextStyle(
                                 color: GeneralColor.white,
                                 fontSize: FontSizeFile.xxxs_size,
+                                  fontWeight: FontWeight.w700
                               ),
                             ),
                           ],
@@ -191,6 +190,7 @@ class _MainHeader extends State<MainHeader> {
                               style: TextStyle(
                                 color: GeneralColor.white,
                                 fontSize: FontSizeFile.xxxs_size,
+                                  fontWeight: FontWeight.w700
                               ),
                             ),
                           ],
@@ -219,6 +219,7 @@ class _MainHeader extends State<MainHeader> {
                               style: TextStyle(
                                 color: GeneralColor.white,
                                 fontSize: FontSizeFile.xxxs_size,
+                                  fontWeight: FontWeight.w700
                               ),
                             ),
                           ],
@@ -246,6 +247,7 @@ class _MainHeader extends State<MainHeader> {
                               style: TextStyle(
                                 color: GeneralColor.white,
                                 fontSize: FontSizeFile.xxxs_size,
+                                  fontWeight: FontWeight.w700
                               ),
                             ),
                           ],
