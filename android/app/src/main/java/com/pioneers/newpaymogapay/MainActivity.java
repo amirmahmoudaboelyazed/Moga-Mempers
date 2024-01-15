@@ -104,7 +104,7 @@ public class MainActivity extends FlutterActivity implements Operations {
 //                                map.put("statusCode", returnedStatusCode);
 //                                result.success(map);
                             } else if (call.method.contains("uninstall")) {
-                                String app_pkg_name = "com.pioneers.updateprintverifone";
+                                String app_pkg_name = "com.pioneers.updateprintmoga";
 
 
                                 Intent intent = new Intent(Intent.ACTION_UNINSTALL_PACKAGE);
