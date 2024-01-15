@@ -186,7 +186,7 @@ class HomeCubit extends Cubit<HomeState> {
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => MainHome(),
+          builder: (BuildContext context) => MainHome(false),
         ),
         (route) => false,
       );

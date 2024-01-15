@@ -47,7 +47,7 @@ class _Home extends State<Home> {
               margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
               child: AppBarCustom(
                 Translations.of(context)!.services,
-                () {
+                    () {
                   Navigator.pop(context);
                 },
               ),
@@ -106,9 +106,9 @@ class _Home extends State<Home> {
 
   setCategories(List<Category> data) {
     data = addFavItem(data);
-    double aspectRatio = 1.3;
+    double aspectRatio = 1.6;
     if (MediaQuery.of(context).size.height < 500) {
-      aspectRatio = 1.0;
+      aspectRatio = 1.3;
     }
     return Container(
       margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
@@ -130,39 +130,39 @@ class _Home extends State<Home> {
                     children: [
                       i % 2 == 0
                           ? Container(
-                              width: 10,
-                              height: 15,
-                            )
+                        width: 10,
+                        height: 10,
+                      )
                           : Container(
-                              width: 10,
-                              height: 15,
-                            ),
+                        width: 10,
+                        height: 10,
+                      ),
                       Expanded(child: CategoryTile(data[i])),
                       i % 2 == 1
                           ? Container(
-                              width: 10,
-                              height: 15,
-                            )
+                        width: 10,
+                        height: 10,
+                      )
                           : Container(
-                              width: 10,
-                              height: 15,
-                            )
+                        width: 10,
+                        height: 10,
+                      )
                     ],
                   ),
                   i % 2 == 1
                       ? i == data.length - 1
-                          ? SizedBox()
-                          : Transform.translate(
-                              offset: lan == "ar"
-                                  ? const Offset(15, 125)
-                                  : const Offset(-15, 125),
-                              child: CircleAvatar(
-                                backgroundImage: AssetImage(
-                                  "assets/images/moga_orange.png",
-                                ),
-                                radius: 15,
-                              ),
-                            )
+                      ? SizedBox()
+                      : Transform.translate(
+                    offset: lan == "ar"
+                        ? const Offset(15, 100)
+                        : const Offset(-15, 106),
+                    child: CircleAvatar(
+                      backgroundImage: AssetImage(
+                        "assets/images/moga_orange.png",
+                      ),
+                      radius: 15,
+                    ),
+                  )
                       : SizedBox(),
                 ],
               ),
@@ -178,7 +178,7 @@ class _Home extends State<Home> {
   List<Category> addFavItem(List<Category> data) {
     List<Category> newList = [];
     Category category = Category(-1, Translations.of(context)!.favourite, "",
-        "assets/images/star.png", -1);
+        "assets/images/favorite.png", -1);
     newList.add(category);
     for (int i = 0; i < data.length; i++) {
       newList.add(data[i]);

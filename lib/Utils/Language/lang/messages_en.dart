@@ -83,7 +83,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Error please try again"),
         "waitMoments":
             MessageLookupByLibrary.simpleMessage("Wait moments ...."),
-        "financialTransactions":
+    "servicesUpdate": MessageLookupByLibrary.simpleMessage("Please wait until system services update"),
+
+    "financialTransactions":
             MessageLookupByLibrary.simpleMessage("Financial transactions"),
         "generalFacilities":
             MessageLookupByLibrary.simpleMessage("General facilities"),

@@ -35,37 +35,37 @@ class _ServiceTile extends State<ServiceTile> {
   Widget build(BuildContext context) {
     return InkWell(
       child: Card(
+
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(15.0),
           ),
-          margin: const EdgeInsets.fromLTRB(5, 10, 5, 5),
+          margin: const EdgeInsets.all(5),
           child: Container(
-            padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
-            child: Stack(
+            height: 70,
+            padding: const EdgeInsets.symmetric(horizontal: 2),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Align(
-                  alignment: Alignment.topCenter,
-                  child: service.icon.isNotEmpty?
-                  Image.network(
-                    "https://${AppUrl.AppDomain}${service.icon}",
-                    height: 60,
-                    width: 60,
-                    fit: BoxFit.fill,
-                    errorBuilder: (context, error, stackTrace) {
-                      // print(error); //do something
-                      return  SizedBox(
-                        height: 60,
-                        width: 60,
-                      );
-                    },
+                service.icon.isNotEmpty?
+                Image.network(
+                  "https://${AppUrl.AppDomain}${service.icon}",
+                  height: 60,
+                  width: 60,
 
-                    // width: screenWidth.width,
-                  ): Image.asset("assets/images/app_logo.png")
+                  fit: BoxFit.fill,
+                  errorBuilder: (context, error, stackTrace) {
+                    // print(error); //do something
+                    return  SizedBox(
+                      height: 55,
+                      width: 55,
+                    );
+                  },
 
-                ),
+                  // width: screenWidth.width,
+                ): Image.asset("assets/images/app_logo.png"),
+
                 Container(
                   alignment: Alignment.center,
-                  margin: const EdgeInsets.fromLTRB(5, 70, 5, 0),
                   child: Text(
                     service.nameAr,
                     textAlign: TextAlign.center,
@@ -75,9 +75,20 @@ class _ServiceTile extends State<ServiceTile> {
                         fontWeight: FontWeight.w700),
                   ),
                 ),
+                Container(
+                  width: 40,
+                  height: 40,
+                  child: CircleAvatar(
+
+                    backgroundImage: AssetImage(
+                      "assets/images/moga_orange.png",
+                    ),
+                    radius: 15,
+                  ),),
               ],
             ),
-          )),
+          )
+      ),
       onTap: () {
         BlocProvider.of<ServicesCubit>(context).checkDirectPay(
             service.id.toString(),

@@ -40,7 +40,7 @@ class _Favourite extends State<Favourite> {
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(
               Translations.of(context)!.favourite,
-              () {
+                  () {
                 Navigator.pop(context);
               },
             ),
@@ -83,7 +83,13 @@ class _Favourite extends State<Favourite> {
       child: MediaQuery.removePadding(
         context: context,
         removeTop: true,
-        child: GridView(
+        child: ListView.builder(
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            itemCount: data!.length,
+            itemBuilder: (context, index) => FavouriteTile(data[index])),
+      ),
+      /* child: GridView(
           physics: const NeverScrollableScrollPhysics(),
           shrinkWrap: true,
           // itemCount: data.length,
@@ -138,8 +144,8 @@ class _Favourite extends State<Favourite> {
           // itemBuilder: (context, index) => CategoryTile(data[index]),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2, childAspectRatio: aspectRatio),
-        ),
-      ),
+        ),*/
+
     );
 
     //   Container(

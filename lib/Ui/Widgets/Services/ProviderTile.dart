@@ -34,6 +34,54 @@ class _ProviderTile extends State<ProviderTile> {
           ),
           margin: const EdgeInsets.fromLTRB(5, 10, 5, 5),
           child: Container(
+            height: 70,
+            padding: const EdgeInsets.symmetric(horizontal: 2),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                provider.icon.isNotEmpty?
+                Image.network(
+                  "https://${AppUrl.AppDomain}${provider.icon}",
+                  height: 60,
+                  width: 60,
+
+                  fit: BoxFit.fill,
+                  errorBuilder: (context, error, stackTrace) {
+                    // print(error); //do something
+                    return  SizedBox(
+                      height: 55,
+                      width: 55,
+                    );
+                  },
+
+                  // width: screenWidth.width,
+                ): Image.asset("assets/images/app_logo.png"),
+
+                Container(
+                  alignment: Alignment.center,
+                  child: Text(
+                    provider.nameAr,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        color: GeneralColor.appColor,
+                        fontSize: FontSizeFile.xxs_size,
+                        fontWeight: FontWeight.w700),
+                  ),
+                ),
+                Container(
+                  width: 40,
+                  height: 40,
+                  child: CircleAvatar(
+
+                    backgroundImage: AssetImage(
+                      "assets/images/moga_orange.png",
+                    ),
+                    radius: 15,
+                  ),),
+              ],
+            ),
+          )
+        /*child: Container(
             padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
             child: Stack(
               children: [
@@ -68,7 +116,8 @@ class _ProviderTile extends State<ProviderTile> {
                 ),
               ],
             ),
-          )),
+          )*/
+      ),
       onTap: () {
         print("https://${AppUrl.AppDomain}${provider.icon}");
         Navigator.push(

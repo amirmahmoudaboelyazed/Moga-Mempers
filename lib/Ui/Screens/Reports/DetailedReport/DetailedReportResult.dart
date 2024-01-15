@@ -348,7 +348,7 @@ class _DetailedReportResult extends State<DetailedReportResult> {
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => MainHome(),
+          builder: (BuildContext context) => MainHome(false),
         ),
             (route) => false,
       );

@@ -1,17 +1,16 @@
-import 'dart:convert';
 import 'dart:io';
 
-import 'package:audioplayers/audioplayers.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:http/http.dart' as http;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:skycash/Datebase/TransactionsDio.dart';
 import 'package:skycash/Model/General/MainCategory.dart';
-import 'package:skycash/Ui/Utils/RoundedButton.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:http/http.dart' as http;
-import '../../../Model/Response/ServicesResponse/PaymentResponse.dart';
+
+import '../../../Cubit/HomeCubit/HomeCubit.dart';
 import '../../../Repositry/ServicesRepositry.dart';
 import '../../../Utils/AppUrl.dart';
 import '../../../Utils/Colors/GeneralColor.dart';
@@ -20,6 +19,7 @@ import '../../../Utils/FontSizeFile.dart';
 import '../../../Utils/Language/translation_strings.dart';
 import '../../Utils/MainHeader.dart';
 import '../../Utils/Progress.dart';
+import '../../Utils/ServicesProgress.dart';
 import '../../Utils/UtilsFunctions.dart';
 import '../../Widgets/Home/MainCategoryTile.dart';
 import '../Authoriation/Login.dart';
@@ -27,12 +27,19 @@ import 'Offers/OfferResponse.dart';
 import 'Offers/OffersRepositry.dart';
 
 class MainHome extends StatefulWidget {
+  bool isUpdate = false;
+
+  MainHome(this.isUpdate);
+
   @override
-  _MainHome createState() => _MainHome();
+  _MainHome createState() => _MainHome(isUpdate);
 }
 
-class _MainHome extends State<MainHome> with WidgetsBindingObserver {
+class _MainHome extends State<MainHome> {
+  bool isUpdate = false;
   OffersResponse? offersResponse;
+
+  _MainHome(this.isUpdate);
 
   getOffersList() {
     getOffersApi().then((value) {
@@ -49,6 +56,13 @@ class _MainHome extends State<MainHome> with WidgetsBindingObserver {
       getOffersList();
       print(onError);
     });
+  }
+
+  updateServices(context) {
+    // Progress.show(context);
+    ServicesProgress.show(context);
+    BlocProvider.of<HomeCubit>(context).getServices(context);
+    isUpdate = false;
   }
 
   setPermissions() async {
@@ -81,22 +95,23 @@ class _MainHome extends State<MainHome> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addObserver(this);
+
     getAllTransactions();
     getOffersList();
     setPermissions();
   }
 
-  // @override
-  // void didChangeAppLifecycleState(AppLifecycleState state) {
-  //   print(state);
-  //   if (state == AppLifecycleState.inactive) {
-  //     Common.speak("7");
-  //   }
-  // }
 
   @override
   Widget build(BuildContext context) {
+    // Common.mainHomeContext == null ? Common.mainHomeContext = context : null;
+    Future.delayed(Duration(seconds: 1), () {
+      if (isUpdate) {
+        updateServices(context);
+      }
+    });
+
+
     double aspectRatio = 1.2;
     if (MediaQuery.of(context).size.height < 500) {
       aspectRatio = 1.0;
@@ -119,75 +134,75 @@ class _MainHome extends State<MainHome> with WidgetsBindingObserver {
 
                 offersResponse == null
                     ? Padding(
-                        padding: const EdgeInsets.only(bottom: 30),
-                        child: Center(
-                          child: CircularProgressIndicator(
-                            color: GeneralColor.appColor,
-                          ),
-                        ),
-                      )
+                  padding: const EdgeInsets.only(bottom: 30),
+                  child: Center(
+                    child: CircularProgressIndicator(
+                      color: GeneralColor.appColor,
+                    ),
+                  ),
+                )
                     : offersResponse!.data!.isEmpty
-                        ? SizedBox()
-                        : Padding(
-                            padding: const EdgeInsets.only(bottom: 20),
-                            child: Column(
-                              children: [
-                                CarouselSlider(
-                                  carouselController: controller,
-                                  options: CarouselOptions(
-                                      height: 120.0,
-                                      autoPlay: true,
-                                      aspectRatio: 16 / 9,
-                                      viewportFraction: 0.9,
-                                      initialPage: 0,
-                                      enableInfiniteScroll: true,
-                                      reverse: false,
-                                      autoPlayInterval: Duration(seconds: 4),
-                                      autoPlayAnimationDuration:
-                                          Duration(milliseconds: 4000),
-                                      autoPlayCurve: Curves.fastOutSlowIn,
-                                      enlargeCenterPage: true,
-                                      enlargeFactor: 0.3,
-                                      scrollDirection: Axis.horizontal,
-                                      onPageChanged: (val, _) {
-                                        setState(() {
-                                          _current = val;
-                                        });
-                                      }),
-                                  items: images.map((i) {
-                                    return Builder(
-                                      builder: (BuildContext context) {
-                                        return Container(
-                                            width: MediaQuery.of(context)
-                                                .size
-                                                .width,
-                                            child: _imageView(i));
-                                      },
-                                    );
-                                  }).toList(),
-                                ),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: images.map(
-                                    (image) {
-                                      int index = images.indexOf(image);
-                                      return Container(
-                                        width: _current == index ? 10.0 : 8.0,
-                                        height: _current == index ? 10.0 : 8.0,
-                                        margin: EdgeInsets.symmetric(
-                                            vertical: 10.0, horizontal: 2.0),
-                                        decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: _current == index
-                                                ? GeneralColor.appColor
-                                                : Color.fromRGBO(0, 0, 0, 0.3)),
-                                      );
-                                    },
-                                  ).toList(), // this was the part the I had to add
-                                ),
-                              ],
-                            ),
-                          ),
+                    ? SizedBox()
+                    : Padding(
+                  padding: const EdgeInsets.only(bottom: 20),
+                  child: Column(
+                    children: [
+                      CarouselSlider(
+                        carouselController: controller,
+                        options: CarouselOptions(
+                            height: 120.0,
+                            autoPlay: true,
+                            aspectRatio: 16 / 9,
+                            viewportFraction: 0.9,
+                            initialPage: 0,
+                            enableInfiniteScroll: true,
+                            reverse: false,
+                            autoPlayInterval: Duration(seconds: 4),
+                            autoPlayAnimationDuration:
+                            Duration(milliseconds: 4000),
+                            autoPlayCurve: Curves.fastOutSlowIn,
+                            enlargeCenterPage: true,
+                            enlargeFactor: 0.3,
+                            scrollDirection: Axis.horizontal,
+                            onPageChanged: (val, _) {
+                              setState(() {
+                                _current = val;
+                              });
+                            }),
+                        items: images.map((i) {
+                          return Builder(
+                            builder: (BuildContext context) {
+                              return Container(
+                                  width: MediaQuery.of(context)
+                                      .size
+                                      .width,
+                                  child: _imageView(i));
+                            },
+                          );
+                        }).toList(),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: images.map(
+                              (image) {
+                            int index = images.indexOf(image);
+                            return Container(
+                              width: _current == index ? 10.0 : 8.0,
+                              height: _current == index ? 10.0 : 8.0,
+                              margin: EdgeInsets.symmetric(
+                                  vertical: 10.0, horizontal: 2.0),
+                              decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: _current == index
+                                      ? GeneralColor.appColor
+                                      : Color.fromRGBO(0, 0, 0, 0.3)),
+                            );
+                          },
+                        ).toList(), // this was the part the I had to add
+                      ),
+                    ],
+                  ),
+                ),
 
                 Container(
                   margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
@@ -201,7 +216,9 @@ class _MainHome extends State<MainHome> with WidgetsBindingObserver {
                       itemBuilder: (context, index) =>
                           MainCategoryTile(data[index]),
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2, childAspectRatio: aspectRatio,mainAxisExtent: 175),
+                          crossAxisCount: 2,
+                          childAspectRatio: aspectRatio,
+                          mainAxisExtent: 175),
                     ),
                   ),
                 ),
@@ -260,8 +277,8 @@ class _MainHome extends State<MainHome> with WidgetsBindingObserver {
                         MaterialPageRoute<dynamic>(
                           builder: (BuildContext context) => Login(),
                         ),
-                        (route) =>
-                            false, //if you want to disable back feature set to false
+                            (route) =>
+                        false, //if you want to disable back feature set to false
                       );
                     }),
 
@@ -281,7 +298,8 @@ class _MainHome extends State<MainHome> with WidgetsBindingObserver {
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8.0,horizontal: 10),
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 8.0, horizontal: 10),
                           child: Text(
                             "جميع الحقوق محفوظة لشركة موجة لخدمات الدفع الالكترونى ",
                             style: TextStyle(
@@ -384,13 +402,13 @@ class _MainHome extends State<MainHome> with WidgetsBindingObserver {
           children: [
             Expanded(
                 child: Text(
-              "هل انت متأكد من المغادرة",
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  color: Colors.black,
-                  fontFamily: "Cairo",
-                  fontWeight: FontWeight.bold),
-            )),
+                  "هل انت متأكد من المغادرة",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: Colors.black,
+                      fontFamily: "Cairo",
+                      fontWeight: FontWeight.bold),
+                )),
           ],
         ),
         actions: <Widget>[
@@ -440,7 +458,7 @@ class _MainHome extends State<MainHome> with WidgetsBindingObserver {
     try {
       Common.speak("23");
       http.Response response =
-          await reversalCardEelectricityApi(PaymentBillInfo);
+      await reversalCardEelectricityApi(PaymentBillInfo);
       int statusCode = response.statusCode;
 
       if (statusCode == 200) {
@@ -454,7 +472,7 @@ class _MainHome extends State<MainHome> with WidgetsBindingObserver {
           MaterialPageRoute<dynamic>(
             builder: (BuildContext context) => Login(),
           ),
-          (route) => false,
+              (route) => false,
         );
       } else {
         insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed");

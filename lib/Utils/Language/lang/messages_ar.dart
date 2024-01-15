@@ -81,6 +81,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "leastWaitingTime":
             MessageLookupByLibrary.simpleMessage("أقل مدة انتظار"),
         "waitMoments": MessageLookupByLibrary.simpleMessage("أنتظر لحظات ...."),
+        "servicesUpdate": MessageLookupByLibrary.simpleMessage("برجاء الانتظار حتي يتم تحديث بيانات الخدمات"),
+
         "errorPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage("حدث خطأ حاول مرة اخري"),
         "airCharge": MessageLookupByLibrary.simpleMessage("شحن هوا"),

@@ -69,21 +69,25 @@ class _AppBarServices extends State<AppBarServices> {
               )
             ],
           ),
-          BlocProvider(
-            create: (_) =>
-                ServicesCubit()..isFavouriteService(serviceID, context),
-            child: BlocConsumer<ServicesCubit, ServicesState>(
-              listener: (context, state) {},
-              builder: (context, state) {
-                if (state is FavSuccessState) {
-                  return FavouriteSection(state.service!);
-                } else {
-                  return Container();
-                }
-              },
+          Container(
+            margin: const EdgeInsets.only(left: 10
+            ),
+            child: BlocProvider(
+              create: (_) =>
+              ServicesCubit()..isFavouriteService(serviceID, context),
+              child: BlocConsumer<ServicesCubit, ServicesState>(
+                listener: (context, state) {},
+                builder: (context, state) {
+                  if (state is FavSuccessState) {
+                    return FavouriteSection(state.service!);
+                  } else {
+                    return Container();
+                  }
+                },
+              ),
             ),
           ),
         ],
       ),
     );
-}}
+  }}

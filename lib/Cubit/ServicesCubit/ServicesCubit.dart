@@ -96,7 +96,17 @@ class ServicesCubit extends Cubit<ServicesState> {
                       enquiryBody.khalesElectricityCard,
                       enquiryBody.CardCount,
                       cardType)));
-        } else {
+        } else if(enquiryResponse.code == 888) {
+          UtilsFunctions.createToast("جاري تحديث قائمة الخدمات");
+          // ServicesProgress.show(context);
+          Navigator.pushAndRemoveUntil<dynamic>(
+            context,
+            MaterialPageRoute<dynamic>(
+              builder: (BuildContext context) => MainHome(true),
+            ),
+                (route) => false,
+          );
+        }else {
           if (enquiryResponse.message!.contains("رقم العميل غير صحيح")) {
             Common.speak("17");
           }
@@ -319,7 +329,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(),
+            builder: (BuildContext context) => MainHome(false),
           ),
           (route) => false,
         );
@@ -341,7 +351,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(),
+            builder: (BuildContext context) => MainHome(false),
           ),
           (route) => false,
         );

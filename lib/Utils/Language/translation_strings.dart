@@ -533,6 +533,12 @@ class Translations {
       name: 'waitMoments',
     );
   }
+  String get servicesUpdate {
+    return Intl.message(
+      'servicesUpdate',
+      name: 'servicesUpdate',
+    );
+  }
 
   String get financialTransactions {
     return Intl.message(

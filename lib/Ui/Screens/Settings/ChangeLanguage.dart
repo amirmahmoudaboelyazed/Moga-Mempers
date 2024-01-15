@@ -130,7 +130,7 @@ class _ChangeLanguage extends State<ChangeLanguage> {
                                 Navigator.pushAndRemoveUntil<dynamic>(
                                   context,
                                   MaterialPageRoute<dynamic>(
-                                    builder: (BuildContext context) => MainHome(),
+                                    builder: (BuildContext context) => MainHome(false),
                                   ),
                                       (route) => false,
                                 );

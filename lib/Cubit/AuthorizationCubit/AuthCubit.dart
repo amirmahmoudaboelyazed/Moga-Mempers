@@ -94,7 +94,7 @@ class AuthCubit extends Cubit<AuthState> {
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(),
+            builder: (BuildContext context) => MainHome(false),
           ),
           (route) => false,
         );

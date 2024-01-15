@@ -18,6 +18,7 @@ import '../../../Cubit/HomeCubit/HomeCubit.dart';
 import '../../../Repositry/SellersRepositry.dart';
 import '../../../Utils/Common.dart';
 import '../../Utils/UtilsFunctions.dart';
+import '../Home/MainHome.dart';
 import '../Settings/SettingsCategory.dart';
 import 'CreateNewAgentUnderAgent.dart';
 import 'FollowMachineResults.dart';
@@ -334,8 +335,17 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                       ),
                     ),
                     onTap: () {
-                      Progress.show(context);
-                      BlocProvider.of<HomeCubit>(context).getServices(context);
+                      Future.delayed(Duration.zero, () {
+                        Navigator.pushAndRemoveUntil<dynamic>(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => MainHome(true),
+                          ),
+                              (route) => true,
+                        );
+                      });
+                      // Progress.show(context);
+                      // BlocProvider.of<HomeCubit>(context).getServices(context);
                     },
                   ),
                   InkWell(

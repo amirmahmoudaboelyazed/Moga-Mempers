@@ -25,11 +25,59 @@ class _FavouriteTile extends State<FavouriteTile> {
   Widget build(BuildContext context) {
     return InkWell(
       child: Card(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15.0),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(15.0),
+        ),
+        margin: const EdgeInsets.fromLTRB(5, 10, 5, 5),
+        child: Container(
+          height: 70,
+          padding: const EdgeInsets.symmetric(horizontal: 2),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              service.icon.isNotEmpty?
+              Image.network(
+                "https://${AppUrl.AppDomain}${service.icon}",
+                height: 60,
+                width: 60,
+
+                fit: BoxFit.fill,
+                errorBuilder: (context, error, stackTrace) {
+                  // print(error); //do something
+                  return  SizedBox(
+                    height: 55,
+                    width: 55,
+                  );
+                },
+
+                // width: screenWidth.width,
+              ): Image.asset("assets/images/app_logo.png"),
+
+              Container(
+                alignment: Alignment.center,
+                child: Text(
+                  service.nameAr,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: GeneralColor.appColor,
+                      fontSize: FontSizeFile.xxs_size,
+                      fontWeight: FontWeight.w700),
+                ),
+              ),
+              Container(
+                width: 40,
+                height: 40,
+                child: CircleAvatar(
+
+                  backgroundImage: AssetImage(
+                    "assets/images/moga_orange.png",
+                  ),
+                  radius: 15,
+                ),),
+            ],
           ),
-          margin: const EdgeInsets.fromLTRB(5, 10, 5, 5),
-          child: Container(
+        ),
+        /* child: Container(
             padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
             child: Stack(
               children: [
@@ -67,7 +115,8 @@ class _FavouriteTile extends State<FavouriteTile> {
                 ),
               ],
             ),
-          )),
+          )*/
+      ),
       onTap: () {
         enquiry();
       },

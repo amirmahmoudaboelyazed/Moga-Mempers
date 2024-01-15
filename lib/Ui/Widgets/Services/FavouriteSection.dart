@@ -25,7 +25,7 @@ class _FavouriteSection extends State<FavouriteSection> {
   @override
   void initState() {
     if (service.isFavourite) {
-      color = Colors.yellow;
+      color = Colors.blue;
     }
     isFav = service.isFavourite;
     super.initState();
@@ -38,18 +38,23 @@ class _FavouriteSection extends State<FavouriteSection> {
         updateFav(!isFav);
         setState(() {
           isFav=!isFav;
-          if (color == Colors.yellow) {
+          if (color == Colors.blue) {
             color = Colors.grey;
           } else {
-            color = Colors.yellow;
+            color = Colors.blue;
           }
         });
       },
-      icon: Icon(
-        Icons.star,
+
+      icon: ImageIcon(
+        AssetImage("assets/images/like.png"),
         color: color,
         size: 33,
       ),
+      // icon: Icon(,
+      //   color: color,
+      //   size: 33,
+      // ),
     );
   }
 

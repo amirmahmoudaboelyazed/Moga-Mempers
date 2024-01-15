@@ -57,7 +57,7 @@ class _Services extends State<Services> {
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(
               providerName,
-              () {
+                  () {
                 Navigator.pop(context);
               },
             ),
@@ -67,7 +67,7 @@ class _Services extends State<Services> {
               physics: const ClampingScrollPhysics(),
               child: BlocProvider(
                 create: (_) =>
-                    ServicesCubit()..getLocalServices(providerID, context),
+                ServicesCubit()..getLocalServices(providerID, context),
                 child: BlocConsumer<ServicesCubit, ServicesState>(
                   listener: (context, state) {},
                   builder: (context, state) {
@@ -99,7 +99,15 @@ class _Services extends State<Services> {
       child: MediaQuery.removePadding(
         context: context,
         removeTop: true,
-        child: GridView(
+        child: ListView.builder(
+          physics: const NeverScrollableScrollPhysics(),
+          shrinkWrap: true,
+          itemCount: data!.length,
+          itemBuilder: (context, index) => ServiceTile(data[index], providerID, providerName,
+              categoryID, categoryName),
+        ),
+      ),
+      /*child: GridView(
           physics: const NeverScrollableScrollPhysics(),
           shrinkWrap: true,
           // itemCount: data.length,
@@ -155,8 +163,8 @@ class _Services extends State<Services> {
           // itemBuilder: (context, index) => CategoryTile(data[index]),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2, childAspectRatio: aspectRatio),
-        ),
-      ),
+        ),*/
+
     );
 
     // return  Container(

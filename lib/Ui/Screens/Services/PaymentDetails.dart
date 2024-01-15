@@ -74,6 +74,7 @@ class _PaymentDetails extends State<PaymentDetails> {
     String s1 = "";
     String s2 = "";
     printList.add("/header/" + serviceName);
+
     printList.add("${Translations.of(context)!.serviceCode} : ${serviceID}");
     // printList.add("/line/");
 
@@ -120,6 +121,7 @@ class _PaymentDetails extends State<PaymentDetails> {
     // printList.add("/line/");
     printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
 
+
     data.printBill!.QRCodeValue == null || data.printBill!.QRCodeValue!.isEmpty
         ? null
         : await Common.toQrImageData(data.printBill!.QRCodeValue.toString())
@@ -129,7 +131,7 @@ class _PaymentDetails extends State<PaymentDetails> {
 
 
     printCardList.add(printList);
-
+/////////////////////////////
     if (data.cardList != null || data.cardList!.isNotEmpty) {
       for (int i = 0; i < data.cardList!.length; i++) {
         var e = data.cardList![i];
@@ -137,6 +139,7 @@ class _PaymentDetails extends State<PaymentDetails> {
 
         printList = [];
         printList.add("/header/" + serviceName);
+
         printList
             .add("${Translations.of(context)!.serviceCode} : ${serviceID}");
         // printList.add("/line/");
@@ -1623,7 +1626,7 @@ class _PaymentDetails extends State<PaymentDetails> {
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => MainHome(),
+          builder: (BuildContext context) => MainHome(false),
         ),
         (route) => false,
       );
