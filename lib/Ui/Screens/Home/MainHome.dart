@@ -60,6 +60,7 @@ class _MainHome extends State<MainHome> {
 
   updateServices(context) {
     // Progress.show(context);
+    Common.speak("23");
     ServicesProgress.show(context);
     BlocProvider.of<HomeCubit>(context).getServices(context);
     isUpdate = false;
@@ -270,7 +271,7 @@ class _MainHome extends State<MainHome> {
                           ),
                         )),
                     onTap: () {
-                      Common.speak("22");
+                      Common.speak("20");
                       Common.logout();
                       Navigator.pushAndRemoveUntil<dynamic>(
                         context,
@@ -456,7 +457,7 @@ class _MainHome extends State<MainHome> {
 
   reversalCardEelectricity(PaymentBillInfo) async {
     try {
-      Common.speak("23");
+      Common.speak("20");
       http.Response response =
       await reversalCardEelectricityApi(PaymentBillInfo);
       int statusCode = response.statusCode;

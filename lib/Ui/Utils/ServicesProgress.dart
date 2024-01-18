@@ -10,7 +10,7 @@ class ServicesProgress {
       context,
       blur: 0,
       dialogTransitionType: DialogTransitionType.Shrink,
-      dismissable: true,
+      dismissable: false,
       message: const Text("Message"),
       onDismiss: () {
         print("Do something onDismiss");

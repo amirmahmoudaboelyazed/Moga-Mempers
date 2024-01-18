@@ -138,6 +138,7 @@ dependencies {
     implementation files('libs/khaless_water_IS_handheld-release.aar')  /// PAX Water
     implementation files('libs/khaless_water_SW_handheld-release.aar')  /// PAX Water
     implementation files('libs/khaless_water_UN_handheld-release.aar')  /// PAX Water
+    implementation files('libs/GTLIB-SUNMI-Moga-605.aar')  /// GT Sunmi Electricity
 //    implementation files('libs/eppclib-release.aar')  /// Sunmi Electricity
 //    implementation files('libs/efinance_gas.aar')  /// PAX Water
 //    implementation files('libs/PayLib-release-1.4.45-sources.jar')  /// PAX Water

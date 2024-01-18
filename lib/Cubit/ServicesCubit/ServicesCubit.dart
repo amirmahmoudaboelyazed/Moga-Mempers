@@ -75,7 +75,7 @@ class ServicesCubit extends Cubit<ServicesState> {
       int paymentType,
       String cardType) async {
     try {
-      Common.speak("19");
+      Common.speak("18");
       http.Response response = await enquiryServicesApi(version, enquiryBody);
       int statusCode = response.statusCode;
       Progress.dismiss();
@@ -108,7 +108,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           );
         }else {
           if (enquiryResponse.message!.contains("رقم العميل غير صحيح")) {
-            Common.speak("17");
+            Common.speak("16");
           }
           UtilsFunctions.createToast(enquiryResponse.message!);
         }
@@ -186,7 +186,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                   Progress.dismiss();
                   print(
                       "Enter writeElectricity Response **** ${paymentBody.paymentBillInfo} : WriteSuccess");
-                  Common.speak("21");
+                  Common.speak("19");
                   // AudioPlayer().play(AssetSource('images/successPay.mp3'));
 
                   Navigator.pushReplacement(
@@ -315,7 +315,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
   reversalCardEelectricity(context, PaymentBillInfo) async {
     try {
-      Common.speak("23");
+      Common.speak("20");
       http.Response response =
           await reversalCardEelectricityApi(PaymentBillInfo);
       int statusCode = response.statusCode;

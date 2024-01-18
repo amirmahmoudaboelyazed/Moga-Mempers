@@ -15,6 +15,7 @@ import 'package:skycash/Repositry/HomeRepositry.dart';
 import 'package:skycash/Ui/Screens/Authoriation/Login.dart';
 import 'package:skycash/Ui/Utils/Progress.dart';
 import 'package:skycash/Ui/Screens/Home/Home.dart';
+import 'package:skycash/Ui/Utils/ServicesProgress.dart';
 import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
 import 'package:skycash/Utils/Common.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
@@ -110,10 +111,10 @@ class HomeCubit extends Cubit<HomeState> {
       if (response.code == 200) {
         updateApp(context, response.data!);
       } else if (response.code == 401) {
-        Progress.dismiss();
+        ServicesProgress.dismiss();
         UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
       } else {
-        Progress.dismiss();
+        ServicesProgress.dismiss();
         Common.logout();
 
         Navigator.pushAndRemoveUntil<dynamic>(
@@ -181,7 +182,8 @@ class HomeCubit extends Cubit<HomeState> {
       await DataBaseRepositry.storeData(servicesData, context);
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString(Common.Version, servicesData.version!.api!);
-      Progress.dismiss();
+      ServicesProgress.dismiss();
+      Common.speak("22");
       UtilsFunctions.createToast(Translations.of(context)!.updateSuccess);
       Navigator.pushAndRemoveUntil<dynamic>(
         context,

@@ -1,7 +1,12 @@
 package com.pioneers.newpaymogapay;
 
 import static com.pioneers.newpaymogapay.ElectricityKhalesLibVeri.READ_ELEC_CARD_CMD;
+import static com.pioneers.newpaymogapay.ElectricityKhalesLibVeri.READ_GAS_CARD_CMD;
+import static com.pioneers.newpaymogapay.ElectricityKhalesLibVeri.READ_WATER_CARD_CMD;
 import static com.pioneers.newpaymogapay.ElectricityKhalesLibVeri.WRITE_ELEC_CARD_CMD;
+import static com.pioneers.newpaymogapay.ElectricityKhalesLibVeri.WRITE_GAS_CARD_CMD;
+import static com.pioneers.newpaymogapay.ElectricityKhalesLibVeri.WRITE_WATER_CARD_CMD;
+
 
 import android.app.Activity;
 import android.content.Intent;
@@ -68,17 +73,32 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                                 }
 
-//                                Map<String, Object> map = new HashMap<>();
-//                                map.put("statusCode", returnedStatusCode);
-//                                result.success(map);
+                            } else if (call.method.contains("readGas")) {
+                                handleElecLib = new HandleElecLib();
+                                if (call.method.contains("Verifone")) {
+                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_GAS_CARD_CMD, "");
+
+                                }
+
+                            } else if (call.method.contains("writeGas")) {
+                                ArrayList<String> list = (ArrayList<String>) call.arguments;
+                                String charge = list.get(0);
+                                String cardId = list.get(1);
+                                String cardData = list.get(2);
+                                Log.d("writeGas : ", charge + cardId + cardData);
+                                if (call.method.contains("Verifone")) {
+                                    CurrentData.getInstance().setUnifiedCardcharge(charge);
+                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_GAS_CARD_CMD, charge);
+
+
+                                }
                             } else if (call.method.contains("readWater")) {
 //                                Toast.makeText(MainActivity.this, "Test", Toast.LENGTH_SHORT).show();//call when press read
                                 handleElecLib = new HandleElecLib();
-                              /*  if (call.method.contains("Verifone")) {
-                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_ELEC_CARD_CMD, "");
+                                if (call.method.contains("Verifone")) {
+                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_WATER_CARD_CMD, "");
 
-                                } else*/
-                                if (call.method.contains("Ciontek")) {
+                                } else if (call.method.contains("Ciontek")) {
                                     waterKhalesLib.inquiryEFinanceWater();
 
                                 }
@@ -89,13 +109,12 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 String cardId = list.get(1);
                                 String cardData = list.get(2);
                                 Log.d("writeElectricity : ", charge + cardId + cardData);
-                                /*if (call.method.contains("Verifone")) {
+                               if (call.method.contains("Verifone")) {
                                     CurrentData.getInstance().setUnifiedCardcharge(charge);
-                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_ELEC_CARD_CMD, charge);
+                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_WATER_CARD_CMD, charge);
 
 
-                                } else */
-                                if (call.method.contains("Ciontek") ) {
+                                } else if (call.method.contains("Ciontek") ) {
                                     waterKhalesLib.writeWaterCharge(cardId, charge);
 
                                 }
@@ -104,7 +123,7 @@ public class MainActivity extends FlutterActivity implements Operations {
 //                                map.put("statusCode", returnedStatusCode);
 //                                result.success(map);
                             } else if (call.method.contains("uninstall")) {
-                                String app_pkg_name = "com.pioneers.updateprintmoga";
+                                String app_pkg_name = "com.updateprintmoga";
 
 
                                 Intent intent = new Intent(Intent.ACTION_UNINSTALL_PACKAGE);
@@ -171,7 +190,7 @@ public class MainActivity extends FlutterActivity implements Operations {
     }
 
     public static void startUpdatePrintApp(@NonNull Activity activity, String flagType, ArrayList<ArrayList<String>> list, String appName, String posType) {
-        Intent launchIntent = activity.getPackageManager().getLaunchIntentForPackage("com.pioneers.updateprintmoga");
+        Intent launchIntent = activity.getPackageManager().getLaunchIntentForPackage("com.updateprintmoga");
         Bundle bundle = new Bundle();
 //        list=new ArrayList<>();
 //        ArrayList list1=new ArrayList();

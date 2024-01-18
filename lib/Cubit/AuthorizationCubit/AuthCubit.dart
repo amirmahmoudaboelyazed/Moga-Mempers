@@ -66,7 +66,7 @@ class AuthCubit extends Cubit<AuthState> {
         if (response.message!.contains("اسم مستخدم او كلمه مرور خطأ")) {
           Common.speak("6");
         } else if (response.message!.contains("ليس لديك صلاحيات للدخول من هنا")) {
-          Common.speak("9");
+          Common.speak("21");
         }
       }
     } catch (e) {
