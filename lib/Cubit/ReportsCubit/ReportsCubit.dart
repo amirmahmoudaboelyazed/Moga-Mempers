@@ -86,6 +86,7 @@ class ReportsCubit extends Cubit<ReportsState> {
       print(response.body);
       Progress.dismiss();
       if (statusCode == 200) {
+        log("response.body: ${response.body} ");
         CreditMovementsReportResponse creditMovementsReportResponse =
             CreditMovementsReportResponse.fromJson(json.decode(response.body));
         if (creditMovementsReportResponse.code == 200) {

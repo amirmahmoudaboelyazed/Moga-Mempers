@@ -11,6 +11,7 @@ import '../../Utils/Colors/GeneralColor.dart';
 import '../../Utils/Common.dart';
 import '../../Utils/FontSizeFile.dart';
 import '../../Utils/Language/translation_strings.dart';
+import '../Screens/Home/MainHome.dart';
 import '../Screens/Home/notifications/notifications_screen.dart';
 
 class MainHeader extends StatefulWidget {
@@ -108,8 +109,17 @@ class _MainHeader extends State<MainHeader> {
           margin: const EdgeInsets.only(top:30,right: 30),
           child: InkWell(
             onTap: () {
-              ServicesProgress.show(context);
-              BlocProvider.of<HomeCubit>(context).getServices(context);
+              // ServicesProgress.show(context);
+              // BlocProvider.of<HomeCubit>(context).getServices(context);
+              Future.delayed(Duration.zero, () {
+                Navigator.pushAndRemoveUntil<dynamic>(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => MainHome(true),
+                  ),
+                      (route) => true,
+                );
+              });
             },
             child: Image.asset(
               'assets/images/update.png',
