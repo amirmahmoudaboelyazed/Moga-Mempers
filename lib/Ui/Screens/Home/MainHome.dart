@@ -27,7 +27,7 @@ import 'Offers/OfferResponse.dart';
 import 'Offers/OffersRepositry.dart';
 
 class MainHome extends StatefulWidget {
-  bool isUpdate = false;
+  bool isUpdate ;
 
   MainHome(this.isUpdate);
 
@@ -36,7 +36,7 @@ class MainHome extends StatefulWidget {
 }
 
 class _MainHome extends State<MainHome> {
-  bool isUpdate = false;
+  bool isUpdate ;
   OffersResponse? offersResponse;
 
   _MainHome(this.isUpdate);
@@ -60,7 +60,7 @@ class _MainHome extends State<MainHome> {
 
   updateServices(context) {
     // Progress.show(context);
-    Common.speak("23");
+    Common.speak("servcies_updating");
     ServicesProgress.show(context);
     BlocProvider.of<HomeCubit>(context).getServices(context);
     isUpdate = false;
@@ -128,7 +128,7 @@ class _MainHome extends State<MainHome> {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                MainHeader(),
+                MainHeader(isUpdate),
                 SizedBox(
                   height: 20,
                 ),
@@ -271,7 +271,7 @@ class _MainHome extends State<MainHome> {
                           ),
                         )),
                     onTap: () {
-                      Common.speak("20");
+                      Common.speak("thanks");
                       Common.logout();
                       Navigator.pushAndRemoveUntil<dynamic>(
                         context,
@@ -419,7 +419,7 @@ class _MainHome extends State<MainHome> {
           ),
           new TextButton(
             onPressed: () {
-              Common.speak("7").then((value) {
+              Common.speak("thanks").then((value) {
                 Future.delayed(Duration(seconds: 2), () {
                   Platform.isAndroid ? SystemNavigator.pop() : exit(0);
                 });
@@ -457,7 +457,7 @@ class _MainHome extends State<MainHome> {
 
   reversalCardEelectricity(PaymentBillInfo) async {
     try {
-      Common.speak("20");
+      Common.speak("retrieved_process");
       http.Response response =
       await reversalCardEelectricityApi(PaymentBillInfo);
       int statusCode = response.statusCode;

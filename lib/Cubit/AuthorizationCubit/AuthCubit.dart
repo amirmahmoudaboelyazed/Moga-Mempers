@@ -64,9 +64,9 @@ class AuthCubit extends Cubit<AuthState> {
         Progress.dismiss();
         UtilsFunctions.createToast(response.message!);
         if (response.message!.contains("اسم مستخدم او كلمه مرور خطأ")) {
-          Common.speak("6");
+          Common.speak("account_data_invalid");
         } else if (response.message!.contains("ليس لديك صلاحيات للدخول من هنا")) {
-          Common.speak("21");
+          Common.speak("no_access");
         }
       }
     } catch (e) {
@@ -89,7 +89,7 @@ class AuthCubit extends Cubit<AuthState> {
             Common.UserCode, accountInfoResponse.data!.userCode.toString());
         print(accountInfoResponse.data!.userCode.toString());
         Progress.dismiss();
-        Common.speak("5");
+        Common.speak("welcome");
 
         Navigator.pushAndRemoveUntil<dynamic>(
           context,

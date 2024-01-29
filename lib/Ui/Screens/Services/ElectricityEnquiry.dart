@@ -93,7 +93,7 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    Common.speak("4");
+    Common.speak("insert_card");
   }
 
   @override
@@ -220,10 +220,10 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
           UtilsFunctions.createToast(value["message"]);
 
           if (value["message"].toString().contains("الكارت غير موجود")) {
-            Common.speak("4");
+            Common.speak("insert_card");
           } else if (value["message"].toString().contains(
               "يوجد شحنة بالكارت , من فضلك ادخل الكارت بالعداد و أعد المحاولة")) {
-            Common.speak("3");
+            Common.speak("elc_card_has_charge");
           }
 
           break;

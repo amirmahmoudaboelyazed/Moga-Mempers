@@ -1,18 +1,17 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
-import 'package:provider/provider.dart';
+
 import '../../Model/Body/SellersBody/add_deposit_body.dart';
 import '../../Model/Body/SellersBody/get_deposit_reportes_respone.dart';
 import '../../Model/Body/SellersBody/get_deposits_body.dart';
 import '../../Model/Response/AuthorizationResponse/AttachmentsResponse.dart';
-import '../../Provider/ProviderAccount.dart';
 import '../../Repositry/AuthorizationRepositry.dart';
 import '../../Repositry/SellersRepositry.dart';
 import '../../Ui/Screens/Authoriation/Login.dart';
-import '../../Ui/Screens/Home/Home.dart';
 import '../../Ui/Screens/Home/MainHome.dart';
 import '../../Ui/Screens/SellersServices/followDepositResult.dart';
 import '../../Ui/Utils/Progress.dart';
@@ -50,7 +49,7 @@ class DepositCubit extends Cubit<DepositState> {
       // print("res" + body.toString());
 
       AttachmentsResponse attachmentsResponse =
-      AttachmentsResponse.fromJson(json.decode(body));
+          AttachmentsResponse.fromJson(json.decode(body));
       if (attachmentsResponse.code == 200) {
         print(attachmentsResponse.data);
         addDepositBody.attachmentId = attachmentsResponse.data![0].toString();
@@ -83,7 +82,7 @@ class DepositCubit extends Cubit<DepositState> {
             MaterialPageRoute<dynamic>(
               builder: (BuildContext context) => MainHome(false),
             ),
-                (route) => false,
+            (route) => false,
           );
         } else {
           UtilsFunctions.createToast(res["Message"]);
@@ -142,7 +141,7 @@ class DepositCubit extends Cubit<DepositState> {
       Progress.dismiss();
       if (statusCode == 200) {
         GetDepositResponse getDepositResponse =
-        GetDepositResponse.fromJson(json.decode(response.body));
+            GetDepositResponse.fromJson(json.decode(response.body));
         if (getDepositResponse.code == 200) {
           Navigator.push(
               context,

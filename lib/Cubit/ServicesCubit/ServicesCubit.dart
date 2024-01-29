@@ -75,7 +75,7 @@ class ServicesCubit extends Cubit<ServicesState> {
       int paymentType,
       String cardType) async {
     try {
-      Common.speak("18");
+      Common.speak("inquiring");
       http.Response response = await enquiryServicesApi(version, enquiryBody);
       int statusCode = response.statusCode;
       Progress.dismiss();
@@ -108,7 +108,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           );
         }else {
           if (enquiryResponse.message!.contains("رقم العميل غير صحيح")) {
-            Common.speak("16");
+            Common.speak("invalid_number");
           }
           UtilsFunctions.createToast(enquiryResponse.message!);
         }
@@ -186,7 +186,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                   Progress.dismiss();
                   print(
                       "Enter writeElectricity Response **** ${paymentBody.paymentBillInfo} : WriteSuccess");
-                  Common.speak("19");
+                  Common.speak("payment_success");
                   // AudioPlayer().play(AssetSource('images/successPay.mp3'));
 
                   Navigator.pushReplacement(
@@ -229,7 +229,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           // Progress.dismiss();
           UtilsFunctions.createToast(paymentResponse.message!);
           if (paymentResponse.message == "رصيد غير كافى") {
-            Common.speak("2");
+            Common.speak("not_enough_balance");
           }
           insertIntoTransactionsDB(paymentBody.paymentBillInfo, "PayFailed");
           // UtilsFunctions.createToast(
@@ -280,7 +280,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           PaymentResponse paymentResponse =
               PaymentResponse.fromJson(json.decode(response.body));
           if (paymentResponse.code == 200) {
-            Common.speak("19");
+            Common.speak("payment_success");
             Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(
@@ -289,7 +289,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           } else {
             UtilsFunctions.createToast(paymentResponse.message!);
             if (paymentResponse.message == "رصيد غير كافى") {
-              Common.speak("2");
+              Common.speak("not_enough_balance");
             }
           }
         } else if (statusCode == 401) {
@@ -316,7 +316,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
   reversalCardEelectricity(context, PaymentBillInfo) async {
     try {
-      Common.speak("20");
+      Common.speak("retrieved_process");
       http.Response response =
           await reversalCardEelectricityApi(PaymentBillInfo);
       int statusCode = response.statusCode;

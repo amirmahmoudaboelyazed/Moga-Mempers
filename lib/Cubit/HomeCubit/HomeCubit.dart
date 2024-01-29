@@ -183,7 +183,7 @@ class HomeCubit extends Cubit<HomeState> {
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString(Common.Version, servicesData.version!.api!);
       ServicesProgress.dismiss();
-      Common.speak("22");
+      Common.speak("services_updated");
       UtilsFunctions.createToast(Translations.of(context)!.updateSuccess);
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
@@ -233,7 +233,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   /////////////// Balance //////////////////////
 
-  getBalance(BuildContext context) async {
+  getBalance(BuildContext context,bool isUpdate) async {
     try {
       emit(BalanceLoadingState());
       http.Response response = await getBalanceApi();
@@ -241,11 +241,14 @@ class HomeCubit extends Cubit<HomeState> {
       if (statusCode == 200) {
         c3.BalanceResponse balanceResponse =
             c3.BalanceResponse.fromJson(json.decode(response.body));
-        Future.delayed(Duration(seconds: 3), () {
-          balanceResponse.data!.serviceCredit! < 500 ?
+        if(!isUpdate){
+          Future.delayed(Duration(milliseconds: 3500), () {
+            balanceResponse.data!.serviceCredit! < 500 ?
 
-          Common.speak("1") : null;
-        });
+            Common.speak("low_balance") : null;
+          });
+        }
+
 
 
         emit(BalanceSuccessState(balanceResponse));

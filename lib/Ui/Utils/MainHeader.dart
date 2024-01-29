@@ -15,11 +15,17 @@ import '../Screens/Home/MainHome.dart';
 import '../Screens/Home/notifications/notifications_screen.dart';
 
 class MainHeader extends StatefulWidget {
+  bool isUpdate ;
+  MainHeader(this.isUpdate);
+
   @override
-  _MainHeader createState() => _MainHeader();
+  _MainHeader createState() => _MainHeader(isUpdate);
 }
 
 class _MainHeader extends State<MainHeader> {
+  bool isUpdate ;
+  _MainHeader(this.isUpdate);
+
   @override
   void initState() {
     // TODO: implement initState
@@ -45,12 +51,12 @@ class _MainHeader extends State<MainHeader> {
         Image.asset(
           'assets/images/header3.jpg',
           width: screenWidth,
-          height: 155,
+          height: 165,
           fit: BoxFit.fill,
         ),
         Container(
           alignment: Alignment.centerRight,
-          margin: const EdgeInsets.only(top:30,right: 80),
+          margin: const EdgeInsets.only(top:35,right: 80),
           child: InkWell(
               onTap: () {
                 Navigator.push(
@@ -106,7 +112,7 @@ class _MainHeader extends State<MainHeader> {
         ),
         Container(
           alignment: Alignment.centerRight,
-          margin: const EdgeInsets.only(top:30,right: 30),
+          margin: const EdgeInsets.only(top:35,right: 25),
           child: InkWell(
             onTap: () {
               // ServicesProgress.show(context);
@@ -129,9 +135,9 @@ class _MainHeader extends State<MainHeader> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(left: 8, right: 8, top: 80),
+          padding: const EdgeInsets.only(left: 8, right: 8, top: 90),
           child: BlocProvider(
-            create: (_) => HomeCubit()..getBalance(context),
+            create: (_) => HomeCubit()..getBalance(context,isUpdate),
             child: BlocConsumer<HomeCubit, HomeState>(
               listener: (context, state) {},
               builder: (context, state) {
@@ -143,7 +149,7 @@ class _MainHeader extends State<MainHeader> {
 
                   return InkWell(
                     onTap: () {
-                      BlocProvider.of<HomeCubit>(context).getBalance(context);
+                      BlocProvider.of<HomeCubit>(context).getBalance(context,isUpdate);
                     },
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -269,7 +275,7 @@ class _MainHeader extends State<MainHeader> {
                 } else {
                   return InkWell(
                     onTap: () {
-                      BlocProvider.of<HomeCubit>(context).getBalance(context);
+                      BlocProvider.of<HomeCubit>(context).getBalance(context,isUpdate);
                     },
                     child: SizedBox(
                       child: Icon(

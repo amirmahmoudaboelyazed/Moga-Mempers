@@ -132,8 +132,14 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 startActivityForResult(intent, 10);
                             } else if (call.method.contains("getSerial")) {
                                 String brand = Build.BRAND;
-                                String serial = Build.SERIAL;
+                                String serial = "";
                                 String fullSerial = "";
+
+                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                        serial = Build.getSerial();
+                                    }else {
+                                        serial= Build.SERIAL;
+                                    }
                                 if (brand.equals("Verifone")) {
                                     fullSerial = serial;
 
