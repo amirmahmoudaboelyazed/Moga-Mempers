@@ -10,13 +10,21 @@ import static com.pioneers.newpaymogapay.ElectricityKhalesLibVeri.WRITE_WATER_CA
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+
+import static android.Manifest.permission.READ_PHONE_STATE;
+import static android.Manifest.permission.RECORD_AUDIO;
+import static android.Manifest.permission.WRITE_EXTERNAL_STORAGE;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -26,7 +34,9 @@ import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.plugin.common.MethodChannel;
 
-public class MainActivity extends FlutterActivity implements Operations {
+public class MainActivity extends FlutterActivity implements Operations, PermissionUtil.PermissionsCallBack {
+    private static final String TAG = "MogaMainActivity";
+    static  int REQUEST_PHONE_STATE = 1;
     HandleElecLib handleElecLib;
     int returnedStatusCode = 0;
     MethodChannel.Result result;
@@ -54,7 +64,6 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                                 } else if (call.method.contains("Ciontek") ||call.method.contains("SUNMI")) {
                                     electricityKhalesLib.inquiryEFinanceElectricity();
-
                                 }
 
                             } else if (call.method.contains("writeElectricity")) {
@@ -63,21 +72,18 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 String cardId = list.get(1);
                                 String cardData = list.get(2);
                                 Log.d("writeElectricity : ", charge + cardId + cardData);
+
                                 if (call.method.contains("Verifone")) {
                                     CurrentData.getInstance().setUnifiedCardcharge(charge);
                                     electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_ELEC_CARD_CMD, charge);
-
-
                                 } else if (call.method.contains("Ciontek")||call.method.contains("SUNMI")) {
                                     electricityKhalesLib.writeElectricityCharge(cardId, charge);
-
                                 }
 
                             } else if (call.method.contains("readGas")) {
                                 handleElecLib = new HandleElecLib();
                                 if (call.method.contains("Verifone")) {
                                     electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_GAS_CARD_CMD, "");
-
                                 }
 
                             } else if (call.method.contains("writeGas")) {
@@ -136,10 +142,16 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 String fullSerial = "";
 
                                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                                        serial = Build.getSerial();
-                                    }else {
-                                        serial= Build.SERIAL;
+                                        if (checkPermission()) {
+                                            serial = getInfo();
+                                        } else {
+                                            RequestPhoneStatePermission();
+                                        }
                                     }
+//                                        serial = Build.getSerial();
+//                                    }else {
+//                                        serial= Build.SERIAL;
+//                                    }
                                 if (brand.equals("Verifone")) {
                                     fullSerial = serial;
 
@@ -302,5 +314,66 @@ public class MainActivity extends FlutterActivity implements Operations {
                 Log.d("TAG", "onActivityResult: failed to (un)install");
             }
         }
+    }
+
+    public boolean checkPermission()
+    {
+        Log.i(TAG, "Checking permission.");
+        int result = ContextCompat.checkSelfPermission(getApplicationContext(), READ_PHONE_STATE);
+
+        return result == PackageManager.PERMISSION_GRANTED ;
+
+
+
+
+
+        // Check if the  permission is already available.
+//        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE) == (int)Permission.Granted)
+//        {
+//            granted=false;
+//        }
+
+    }
+
+    private void RequestPhoneStatePermission()
+    {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            if (PermissionUtil.checkAndRequestPermissions(this,
+                    READ_PHONE_STATE)) {
+                Log.i("Permission: ", "Permissions are granted. Good to go!");
+            }
+
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        PermissionUtil.onRequestPermissionsResult(this, requestCode, permissions, grantResults, this);
+    }
+    private String getInfo() {
+        String serial;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+        {
+            serial = Build.getSerial();
+        }
+        else
+        {
+            serial = Build.SERIAL;
+        }
+
+        Log.i(TAG, "serial = " + serial);
+        return serial;
+    }
+
+    @Override
+    public void permissionsGranted() {
+        Toast.makeText(this, "تم السماح للاذن ", Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    public void permissionsDenied() {
+        Toast.makeText(this, "يجب السماح بالاذن للتطبيق للمتابعة", Toast.LENGTH_SHORT).show();
+
     }
 }

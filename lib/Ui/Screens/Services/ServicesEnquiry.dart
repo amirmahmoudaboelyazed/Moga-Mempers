@@ -4,9 +4,6 @@ import 'package:platform_device_id/platform_device_id.dart';
 import 'package:skycash/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:skycash/Datebase/Entity/Parameter.dart';
 import 'package:skycash/Model/Body/ServicesBody/EnquiryBody.dart';
-import 'package:skycash/Ui/Screens/Home/Home.dart';
-import 'package:skycash/Ui/Screens/Services/Services.dart';
-import 'package:skycash/Ui/Utils/AppBarCustom.dart';
 import 'package:skycash/Ui/Utils/AppBarServices.dart';
 import 'package:skycash/Ui/Utils/NetworkErrorFullPage.dart';
 import 'package:skycash/Ui/Utils/Progress.dart';
@@ -16,7 +13,6 @@ import 'package:skycash/Ui/Widgets/Services/ParameterTile.dart';
 import 'package:skycash/Utils/Colors/GeneralColor.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
 
-import '../../../Utils/Common.dart';
 import '../../../Utils/FontSizeFile.dart';
 
 class ServicesEnquiry extends StatefulWidget {
@@ -343,8 +339,6 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
       print(element.id);
       print(element.value);
     });
-
-
 
     Progress.show(context);
     BlocProvider.of<ServicesCubit>(context).enquiryServices(

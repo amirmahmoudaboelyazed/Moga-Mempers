@@ -1436,27 +1436,37 @@ class _PaymentDetails extends State<PaymentDetails> {
           value: "${data.printBill!.userCode}",
           isSeperator: false);
       list.add(detailsPayModel);
+
       detailsPayModel = DetailsPayModel(
           key: Translations.of(context)!.centerName,
           value: "${data.printBill!.fullName}",
           isSeperator: false);
-
       list.add(detailsPayModel);
+
       detailsPayModel = DetailsPayModel(
           key: Translations.of(context)!.date,
           value: data.date.toString(),
           isSeperator: false);
       list.add(detailsPayModel);
+
       detailsPayModel = DetailsPayModel(
           key: Translations.of(context)!.time,
           value: data.time.toString(),
           isSeperator: false);
       list.add(detailsPayModel);
+
       detailsPayModel = DetailsPayModel(
           key: Translations.of(context)!.operNumber,
           value: data.transactionNumber.toString(),
           isSeperator: false);
       list.add(detailsPayModel);
+
+      detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.refNumber,
+          value: data.refTransactionNumber.toString(),
+          isSeperator: false);
+      list.add(detailsPayModel);
+
       detailsPayModel =
           DetailsPayModel(key: "--", value: "", isSeperator: true);
       list.add(detailsPayModel);

@@ -107,10 +107,14 @@ class ServicesCubit extends Cubit<ServicesState> {
                 (route) => false,
           );
         }else {
-          if (enquiryResponse.message!.contains("رقم العميل غير صحيح")) {
-            Common.speak("invalid_number");
+          if (enquiryResponse.message!.contains("رقم العميل غير صحيح")|| enquiryResponse.message!.contains("Bill account is not available")) {
+            UtilsFunctions.createToast("الرقم غير صحيح");
+          }else{
+            UtilsFunctions.createToast(enquiryResponse.message!);
           }
-          UtilsFunctions.createToast(enquiryResponse.message!);
+
+          Common.speak("invalid_number");
+
         }
       } else if (statusCode == 401) {
         Common.logout();
