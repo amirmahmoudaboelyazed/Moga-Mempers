@@ -373,7 +373,7 @@ class _CreditMovementsReportDetails
           child: Container(
             color: GeneralColor.white,
             child: Padding(
-              padding: const EdgeInsets.all(5.0),
+              padding: const EdgeInsets.symmetric(vertical: 5.0,horizontal: 15),
               child: Container(
                 color: Colors.white,
                 child: Column(

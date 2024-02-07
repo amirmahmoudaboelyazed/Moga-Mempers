@@ -1,27 +1,24 @@
 import 'dart:io';
 import 'dart:typed_data';
-
+import 'dart:ui' as ui;
 import 'package:bluetooth_thermal_printer/bluetooth_thermal_printer.dart';
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:esc_pos_utils/esc_pos_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:image/image.dart' as im;
 import 'package:permission_handler/permission_handler.dart';
-import 'package:skycash/Utils/Common.dart';
-import 'dart:ui' as ui;
+import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:esc_pos_utils/esc_pos_utils.dart';
-import 'package:screenshot/screenshot.dart';
-import 'package:image/image.dart' as im;
+import 'package:skycash/Utils/Common.dart';
 import '../../../Model/General/DetailsPayModel.dart';
 import '../../../Model/Response/ServicesResponse/PaymentResponse.dart';
 import '../../../Utils/Colors/GeneralColor.dart';
 import '../../../Utils/FontSizeFile.dart';
 import '../../../Utils/Language/translation_strings.dart';
 import '../../Utils/AppBarCustom.dart';
-import '../../Utils/UtilsFunctions.dart';
 import '../../Widgets/Services/DetailsPrintTile.dart';
-import '../Home/Home.dart';
 import '../Home/MainHome.dart';
 
 class PaymentDetails extends StatefulWidget {
