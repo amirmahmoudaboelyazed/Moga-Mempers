@@ -193,7 +193,6 @@ class _PaymentDetails extends State<PaymentDetails> {
           printList.add("/base64Qr/" + value);
         });
 
-
         printCardList.add(printList);
      }
     } else {}
