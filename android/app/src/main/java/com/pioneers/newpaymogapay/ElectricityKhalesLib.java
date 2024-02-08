@@ -84,6 +84,7 @@ public class ElectricityKhalesLib {
 
 
                         }
+                        Log.e( "errInquiryElectricity: ",err );
                         handleMagneticCardError("readCardDataUnified: "+err);
                         return;
                     }

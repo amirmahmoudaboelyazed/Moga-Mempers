@@ -435,7 +435,7 @@ class _PaymentDetails extends State<PaymentDetails> {
         child: Screenshot(
           controller: screenshotController,
           child: Padding(
-            padding: const EdgeInsets.all(5.0),
+            padding: const EdgeInsets.symmetric(vertical: 5.0,horizontal: 15),
             child: Container(
               color: Colors.white,
               child: Column(

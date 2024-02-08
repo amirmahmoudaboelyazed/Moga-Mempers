@@ -1,32 +1,26 @@
 import 'dart:convert';
-import 'dart:developer';
 
-import 'package:audioplayers/audioplayers.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:platform_device_id/platform_device_id.dart';
+import 'package:http/http.dart' as http;
 import 'package:skycash/Datebase/DatebaseRepositry.dart';
 import 'package:skycash/Datebase/Entity/Parameter.dart';
 import 'package:skycash/Datebase/Entity/Provider.dart';
 import 'package:skycash/Datebase/Entity/Service.dart';
 import 'package:skycash/Model/Body/ServicesBody/EnquiryBody.dart';
 import 'package:skycash/Model/Body/ServicesBody/PaymentBody.dart';
+import 'package:skycash/Model/Response/ServicesResponse/EnquiryResponse.dart';
 import 'package:skycash/Model/Response/ServicesResponse/PaymentResponse.dart';
+import 'package:skycash/Repositry/ServicesRepositry.dart';
+import 'package:skycash/Ui/Screens/Authoriation/Login.dart';
+import 'package:skycash/Ui/Screens/Services/PaymentDetails.dart';
 import 'package:skycash/Ui/Screens/Services/ServicesEnquiry.dart';
 import 'package:skycash/Ui/Screens/Services/ServicesPayment.dart';
-import 'package:skycash/Ui/Screens/Services/PaymentDetails.dart';
-import 'package:skycash/Model/Response/ServicesResponse/EnquiryResponse.dart';
-
 import 'package:skycash/Ui/Utils/Progress.dart';
 import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
 import 'package:skycash/Utils/Common.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-
-import 'package:skycash/Repositry/ServicesRepositry.dart';
-import 'package:skycash/Ui/Screens/Authoriation/Login.dart';
-import 'package:http/http.dart' as http;
 
 import '../../Datebase/TransactionsDio.dart';
 import '../../Ui/Screens/Home/MainHome.dart';
@@ -107,15 +101,20 @@ class ServicesCubit extends Cubit<ServicesState> {
                 (route) => false,
           );
         }else {
-          if (enquiryResponse.message!.contains("رقم العميل غير صحيح")|| enquiryResponse.message!.contains("Bill account is not available")) {
-            UtilsFunctions.createToast("الرقم غير صحيح");
-          }else{
-            UtilsFunctions.createToast(enquiryResponse.message!);
+
+            if (enquiryResponse.message!.contains("رقم العميل غير صحيح")
+                || enquiryResponse.message!.contains("Bill account is not available")
+                ) {
+              UtilsFunctions.createToast("الرقم غير صحيح");
+            }else{
+              UtilsFunctions.createToast(enquiryResponse.message!);
+            }
+
+            Common.speak("invalid_number");
           }
 
-          Common.speak("invalid_number");
 
-        }
+
       } else if (statusCode == 401) {
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(
@@ -225,7 +224,8 @@ class ServicesCubit extends Cubit<ServicesState> {
               print(onError);
             });*/
           }
-        } else {
+        }
+        else {
           Progress.dismiss();
           print(
               "Enter Pay Response failed 1**** ${paymentBody.paymentBillInfo} : PayFailed");
@@ -239,7 +239,8 @@ class ServicesCubit extends Cubit<ServicesState> {
           // UtilsFunctions.createToast(
           //     "${paymentBody.paymentBillInfo} : PayFailed");
         }
-      } else if (statusCode == 401) {
+      }
+      else if (statusCode == 401) {
         Progress.dismiss();
         print("Enter Pay Response **** statusCode == 401");
 
@@ -258,7 +259,8 @@ class ServicesCubit extends Cubit<ServicesState> {
           ),
           (route) => false,
         );
-      } else {
+      }
+      else {
         Progress.dismiss();
         // insertIntoTransactionsDB(paymentBody.paymentBillInfo, "PayFailed");
         // UtilsFunctions.createToast(
@@ -292,9 +294,21 @@ class ServicesCubit extends Cubit<ServicesState> {
                         serviceID, serviceName, "", paymentResponse.data!)));
           } else {
             UtilsFunctions.createToast(paymentResponse.message!);
-            if (paymentResponse.message == "رصيد غير كافى") {
-              Common.speak("not_enough_balance");
+            if(paymentResponse.message!.contains("Invalid Bill Type Code")){
+              Common.speak("service_not_available_now");
+            }else if(paymentResponse.message!.contains("يجب أن تكون القيمة بين")
+                || paymentResponse.message!.contains("Payment Amount validation Error")){
+              Common.speak("pay_amount_not_avail");
+            }else if(paymentResponse.message!.contains("غير مسموح بعملية الدفع")){
+              Common.speak("payment_not_avail_1min");
+            } else if (paymentResponse.message!.contains("Bill account is not available")) {
+              Common.speak("invalid_number");
+            } else{
+              if (paymentResponse.message == "رصيد غير كافى") {
+                Common.speak("not_enough_balance");
+              }
             }
+
           }
         } else if (statusCode == 401) {
           Common.logout();

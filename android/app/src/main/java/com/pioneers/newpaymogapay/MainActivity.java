@@ -143,10 +143,13 @@ public class MainActivity extends FlutterActivity implements Operations, Permiss
 
                                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                                         if (checkPermission()) {
-                                            serial = getInfo();
+                                                serial = Build.getSerial();
+
                                         } else {
                                             RequestPhoneStatePermission();
                                         }
+                                    } else {
+                                        serial = Build.SERIAL;
                                     }
 //                                        serial = Build.getSerial();
 //                                    }else {

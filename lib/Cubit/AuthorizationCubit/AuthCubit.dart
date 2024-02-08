@@ -67,12 +67,17 @@ class AuthCubit extends Cubit<AuthState> {
           Common.speak("account_data_invalid");
         } else if (response.message!.contains("ليس لديك صلاحيات للدخول من هنا")) {
           Common.speak("no_access");
+        // }else if (response.message!.contains("حدث خطأ حاول مرة اخري")) {
+        //   Common.speak("internet_connection_not_avail");
+        }else if (response.message!.contains("جهاز غير مسجل")) {
+          Common.speak("device_not_registered");
         }
       }
     } catch (e) {
       Progress.dismiss();
       // UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+      Common.speak("internet_connection_not_avail");
     }
   }
 

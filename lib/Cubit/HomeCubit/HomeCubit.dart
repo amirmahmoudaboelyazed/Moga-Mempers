@@ -249,8 +249,6 @@ class HomeCubit extends Cubit<HomeState> {
           });
         }
 
-
-
         emit(BalanceSuccessState(balanceResponse));
       } else if (statusCode == 401) {
         Common.logout();

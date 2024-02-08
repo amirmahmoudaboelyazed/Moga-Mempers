@@ -17,6 +17,7 @@ import 'package:skycash/Ui/Utils/RoundedButton.dart';
 import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
 import 'package:skycash/Ui/Widgets/Services/DetailsPayTile.dart';
 import 'package:skycash/Utils/Colors/GeneralColor.dart';
+import 'package:skycash/Utils/Common.dart';
 import 'package:skycash/Utils/FontSizeFile.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
 import 'package:skycash/Model/Response/ServicesResponse/PaymentResponse.dart'
@@ -300,6 +301,14 @@ class _ServicesPayment extends State<ServicesPayment> {
                               _showDialogConfirmUpdate(context2, value.data!,newValueController.text);
                             } else {
                               UtilsFunctions.createToast(value.message!);
+                             if(value.message!.contains("يجب أن تكون القيمة بين")
+                            || value.message!.contains("Payment Amount validation Error")) {
+                               Common.speak("pay_amount_not_avail");
+                             }
+                            // else{
+                            //    UtilsFunctions.createToast(value.message!);
+                            //  }
+
                             }
                           }).catchError((onError) {
                             print(onError);
