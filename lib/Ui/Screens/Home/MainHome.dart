@@ -227,6 +227,55 @@ class _MainHome extends State<MainHome> {
                   height: 10,
                 ),
 
+
+                InkWell(
+                    child: Container(
+                        width: MediaQuery.of(context).size.width/2 +10,
+                        decoration: BoxDecoration(
+                          color:  Colors.green,
+                          border: Border.all(
+                              width: 2, color: Colors.green),
+                          borderRadius: BorderRadius.circular(15.0),
+                        ),
+                        margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10,vertical: 5),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Container(
+                                  margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
+                                  child: Text(
+                                    Translations.of(context)!.updateApp,
+                                    textAlign: TextAlign.center,
+                                    overflow: TextOverflow.visible,
+                                    style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: FontSizeFile.xs_size,
+                                        fontWeight: FontWeight.w700),
+                                  ),
+                                ),
+                              ),
+                              Container(
+                                margin: const EdgeInsets.symmetric(horizontal: 10),
+                                child: Center(
+                                  child: Image.asset(
+                                    "assets/images/update.png",
+                                    height: 40.0,
+                                    width: 40.0,
+                                    fit: BoxFit.fill,
+                                    // color: Colors.red,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        )),
+                    onTap: () async {
+                      // Common.speak("thanks");
+                      // await Common.platform.invokeMethod('Update' + type, printCardList);
+                    }),
                 InkWell(
                     child: Container(
                         width: MediaQuery.of(context).size.width - 30,
@@ -263,7 +312,7 @@ class _MainHome extends State<MainHome> {
                                     height: 30.0,
                                     width: 30.0,
                                     fit: BoxFit.fill,
-                                    color: Colors.red,
+                                    // color: Colors.red,
                                   ),
                                 ),
                               ),
@@ -278,8 +327,8 @@ class _MainHome extends State<MainHome> {
                         MaterialPageRoute<dynamic>(
                           builder: (BuildContext context) => Login(),
                         ),
-                            (route) =>
-                        false, //if you want to disable back feature set to false
+                        (route) =>
+                            false, //if you want to disable back feature set to false
                       );
                     }),
 

@@ -106,6 +106,13 @@ class Translations {
       name: 'createAcc',
     );
   }
+  String get updateApp {
+    return Intl.message(
+      'updateApp',
+      name: 'updateApp',
+    );
+  }
+
 
   String get updateServices {
     return Intl.message(

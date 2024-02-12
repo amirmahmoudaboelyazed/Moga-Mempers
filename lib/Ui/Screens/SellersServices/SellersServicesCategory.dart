@@ -341,13 +341,14 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                           MaterialPageRoute(
                             builder: (context) => MainHome(true),
                           ),
-                              (route) => true,
+                          (route) => true,
                         );
                       });
                       // Progress.show(context);
                       // BlocProvider.of<HomeCubit>(context).getServices(context);
                     },
                   ),
+
                   InkWell(
                     child: Card(
                       shape: RoundedRectangleBorder(

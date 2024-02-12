@@ -26,6 +26,7 @@ import static android.Manifest.permission.READ_PHONE_STATE;
 import static android.Manifest.permission.RECORD_AUDIO;
 import static android.Manifest.permission.WRITE_EXTERNAL_STORAGE;
 
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -34,7 +35,7 @@ import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.plugin.common.MethodChannel;
 
-public class MainActivity extends FlutterActivity implements Operations, PermissionUtil.PermissionsCallBack {
+public class MainActivity extends FlutterActivity implements Operations{
     private static final String TAG = "MogaMainActivity";
     static  int REQUEST_PHONE_STATE = 1;
     HandleElecLib handleElecLib;
@@ -44,7 +45,8 @@ public class MainActivity extends FlutterActivity implements Operations, Permiss
     ElectricityKhalesLib electricityKhalesLib;
     WaterKhalesLib waterKhalesLib;
     ElectricityKhalesLibVeri electricityKhalesLibVeri;
-
+    private static final int PERMISSION_REQUEST_READ_PHONE_STATE = 100;
+    private String serial = "";
     @Override
     public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
         super.configureFlutterEngine(flutterEngine);
@@ -138,37 +140,45 @@ public class MainActivity extends FlutterActivity implements Operations, Permiss
                                 startActivityForResult(intent, 10);
                             } else if (call.method.contains("getSerial")) {
                                 String brand = Build.BRAND;
-                                String serial = "";
+//                                String serial = "";
                                 String fullSerial = "";
 
-                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                                        if (checkPermission()) {
-                                                serial = Build.getSerial();
+                                if (ContextCompat.checkSelfPermission(this, READ_PHONE_STATE)
+                                        != PackageManager.PERMISSION_GRANTED) {
+                                    // Permission not granted, request it
+                                    ActivityCompat.requestPermissions(this,
+                                            new String[]{READ_PHONE_STATE},
+                                            PERMISSION_REQUEST_READ_PHONE_STATE);
+                                } else {
+                                    // Permission already granted, retrieve serial number
+                                    serial=  getDeviceSerialNumber();
+                                }
+//                                if (brand.equals("Verifone")) {
+//                                    fullSerial = serial;
+//
+//                                } else if (brand.equals("Ciontek")) {
+//                                    fullSerial = serial;
+//
+//                                }
 
-                                        } else {
-                                            RequestPhoneStatePermission();
-                                        }
-                                    } else {
-                                        serial = Build.SERIAL;
-                                    }
-//                                        serial = Build.getSerial();
-//                                    }else {
-//                                        serial= Build.SERIAL;
-//                                    }
-                                if (brand.equals("Verifone")) {
-                                    fullSerial = serial;
+                                 if (brand.equals("MobiWire")) {
+                                     try {
+                                         Class<?> c = Class.forName("android.os.SystemProperties");
+                                         Method get = c.getMethod("get", String.class);
 
-                                } else if (brand.equals("MobiWire")) {
-                                    fullSerial = "mobe" + serial;
+                                         serial = (String) get.invoke(c, "gsm.serial");
 
-                                } else if (brand.equals("Ciontek")) {
-                                    fullSerial = serial;
+                                     } catch (Exception e) {
+                                         e.printStackTrace();
+                                         serial = null;
+                                     }
+                                    fullSerial = "mob" + serial;
 
-                                }else{
+                                } else{
                                     fullSerial = serial;
                                 }
                                 result.success(fullSerial);
-                                System.out.println(serial);
+                                System.out.println(fullSerial);
                                 System.out.println(brand);
 
                             } else {
@@ -319,64 +329,37 @@ public class MainActivity extends FlutterActivity implements Operations, Permiss
         }
     }
 
-    public boolean checkPermission()
-    {
-        Log.i(TAG, "Checking permission.");
-        int result = ContextCompat.checkSelfPermission(getApplicationContext(), READ_PHONE_STATE);
-
-        return result == PackageManager.PERMISSION_GRANTED ;
 
 
 
-
-
-        // Check if the  permission is already available.
-//        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE) == (int)Permission.Granted)
-//        {
-//            granted=false;
-//        }
-
-    }
-
-    private void RequestPhoneStatePermission()
-    {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            if (PermissionUtil.checkAndRequestPermissions(this,
-                    READ_PHONE_STATE)) {
-                Log.i("Permission: ", "Permissions are granted. Good to go!");
-            }
-
-        }
-    }
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        PermissionUtil.onRequestPermissionsResult(this, requestCode, permissions, grantResults, this);
-    }
-    private String getInfo() {
-        String serial;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-        {
-            serial = Build.getSerial();
+        if (requestCode == PERMISSION_REQUEST_READ_PHONE_STATE) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                // Permission granted, retrieve serial number
+                serial=getDeviceSerialNumber();
+            } else {
+                // Permission denied, handle it accordingly
+                Toast.makeText(this, "لم يتم السماح للتطبيق بقراءه سيريال الجهاز", Toast.LENGTH_SHORT).show();
+            }
         }
-        else
-        {
-            serial = Build.SERIAL;
+    }
+    private String getDeviceSerialNumber() {
+        String serialNumber="";
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            // For Android 8.0 (API level 26) and above
+             serialNumber = Build.getSerial();
+            Log.e("Device serial number: " ,serialNumber );
+        } else {
+            // For Android versions prior to 8.0
+             serialNumber = Build.SERIAL;
+            Log.e("Device serial number: " ,serialNumber );
+
         }
-
-        Log.i(TAG, "serial = " + serial);
-        return serial;
+        return serialNumber;
     }
 
-    @Override
-    public void permissionsGranted() {
-        Toast.makeText(this, "تم السماح للاذن ", Toast.LENGTH_SHORT).show();
-    }
 
-    @Override
-    public void permissionsDenied() {
-        Toast.makeText(this, "يجب السماح بالاذن للتطبيق للمتابعة", Toast.LENGTH_SHORT).show();
-
-    }
 }

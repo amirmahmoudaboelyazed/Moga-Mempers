@@ -50,6 +50,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "orderNumber2": MessageLookupByLibrary.simpleMessage("رقم الامر"),
         "phoneNum": MessageLookupByLibrary.simpleMessage("رقم التليفون"),
         "updateServices": MessageLookupByLibrary.simpleMessage("تحديث الخدمات"),
+        "updateApp": MessageLookupByLibrary.simpleMessage("تحديث التطبيق"),
         "enterCode":
             MessageLookupByLibrary.simpleMessage("قم بأدخال الكود المرسل"),
         "resendCode":
