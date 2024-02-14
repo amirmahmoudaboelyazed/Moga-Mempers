@@ -35,9 +35,9 @@ import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.plugin.common.MethodChannel;
 
-public class MainActivity extends FlutterActivity implements Operations{
+public class MainActivity extends FlutterActivity implements Operations {
     private static final String TAG = "MogaMainActivity";
-    static  int REQUEST_PHONE_STATE = 1;
+    static int REQUEST_PHONE_STATE = 1;
     HandleElecLib handleElecLib;
     int returnedStatusCode = 0;
     MethodChannel.Result result;
@@ -47,6 +47,7 @@ public class MainActivity extends FlutterActivity implements Operations{
     ElectricityKhalesLibVeri electricityKhalesLibVeri;
     private static final int PERMISSION_REQUEST_READ_PHONE_STATE = 100;
     private String serial = "";
+
     @Override
     public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
         super.configureFlutterEngine(flutterEngine);
@@ -64,7 +65,7 @@ public class MainActivity extends FlutterActivity implements Operations{
                                 if (call.method.contains("Verifone")) {
                                     electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_ELEC_CARD_CMD, "");
 
-                                } else if (call.method.contains("Ciontek") ||call.method.contains("SUNMI")) {
+                                } else if (call.method.contains("Ciontek") || call.method.contains("SUNMI")) {
                                     electricityKhalesLib.inquiryEFinanceElectricity();
                                 }
 
@@ -78,7 +79,7 @@ public class MainActivity extends FlutterActivity implements Operations{
                                 if (call.method.contains("Verifone")) {
                                     CurrentData.getInstance().setUnifiedCardcharge(charge);
                                     electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_ELEC_CARD_CMD, charge);
-                                } else if (call.method.contains("Ciontek")||call.method.contains("SUNMI")) {
+                                } else if (call.method.contains("Ciontek") || call.method.contains("SUNMI")) {
                                     electricityKhalesLib.writeElectricityCharge(cardId, charge);
                                 }
 
@@ -117,12 +118,12 @@ public class MainActivity extends FlutterActivity implements Operations{
                                 String cardId = list.get(1);
                                 String cardData = list.get(2);
                                 Log.d("writeElectricity : ", charge + cardId + cardData);
-                               if (call.method.contains("Verifone")) {
+                                if (call.method.contains("Verifone")) {
                                     CurrentData.getInstance().setUnifiedCardcharge(charge);
                                     electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_WATER_CARD_CMD, charge);
 
 
-                                } else if (call.method.contains("Ciontek") ) {
+                                } else if (call.method.contains("Ciontek")) {
                                     waterKhalesLib.writeWaterCharge(cardId, charge);
 
                                 }
@@ -143,16 +144,51 @@ public class MainActivity extends FlutterActivity implements Operations{
 //                                String serial = "";
                                 String fullSerial = "";
 
-                                if (ContextCompat.checkSelfPermission(this, READ_PHONE_STATE)
-                                        != PackageManager.PERMISSION_GRANTED) {
-                                    // Permission not granted, request it
-                                    ActivityCompat.requestPermissions(this,
-                                            new String[]{READ_PHONE_STATE},
-                                            PERMISSION_REQUEST_READ_PHONE_STATE);
-                                } else {
-                                    // Permission already granted, retrieve serial number
-                                    serial=  getDeviceSerialNumber();
+                                if (brand.equals("SUNMI")){
+                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                        // For Android 8.0 (API level 26) and above
+                                        if (ContextCompat.checkSelfPermission(this, READ_PHONE_STATE)
+                                                != PackageManager.PERMISSION_GRANTED) {
+                                            // Permission not granted, request it
+                                            ActivityCompat.requestPermissions(this,
+                                                    new String[]{READ_PHONE_STATE},
+                                                    PERMISSION_REQUEST_READ_PHONE_STATE);
+                                        } else {
+                                            // Permission already granted, retrieve serial number
+                                            serial = Build.getSerial();
+                                            Log.e("Device serial number: ", serial);
+                                        }
+
+                                    } else {
+                                        // For Android versions prior to 8.0
+                                        serial = Build.SERIAL;
+                                        Log.e("Device serial number: ", serial);
+
+                                    }
+
                                 }
+                                else {
+                                    if (brand.equals("MobiWire")) {
+                                        try {
+                                            Class<?> c = Class.forName("android.os.SystemProperties");
+                                            Method get = c.getMethod("get", String.class);
+
+                                            serial = (String) get.invoke(c, "gsm.serial");
+
+                                        } catch (Exception e) {
+                                            e.printStackTrace();
+                                            serial = null;
+                                        }
+                                        fullSerial = "mob" + serial;
+
+                                    }
+                                    else {
+                                        serial = Build.SERIAL;
+                                        fullSerial = serial;
+                                    }
+
+                                }
+
 //                                if (brand.equals("Verifone")) {
 //                                    fullSerial = serial;
 //
@@ -161,22 +197,8 @@ public class MainActivity extends FlutterActivity implements Operations{
 //
 //                                }
 
-                                 if (brand.equals("MobiWire")) {
-                                     try {
-                                         Class<?> c = Class.forName("android.os.SystemProperties");
-                                         Method get = c.getMethod("get", String.class);
+                                Log.e("Device serial number: ", serial);
 
-                                         serial = (String) get.invoke(c, "gsm.serial");
-
-                                     } catch (Exception e) {
-                                         e.printStackTrace();
-                                         serial = null;
-                                     }
-                                    fullSerial = "mob" + serial;
-
-                                } else{
-                                    fullSerial = serial;
-                                }
                                 result.success(fullSerial);
                                 System.out.println(fullSerial);
                                 System.out.println(brand);
@@ -192,7 +214,7 @@ public class MainActivity extends FlutterActivity implements Operations{
                                         type = "mobiWire";
                                         startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
 
-                                    }else if (call.method.contains("SUNMI")) {
+                                    } else if (call.method.contains("SUNMI")) {
                                         type = "sunmi";
                                         startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
 
@@ -204,11 +226,34 @@ public class MainActivity extends FlutterActivity implements Operations{
                                         type = "Ciontek";
                                         startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
 
-                                    }else {
+                                    } else {
 
                                         Toast.makeText(MainActivity.this, "غير متاح الطباعة ", Toast.LENGTH_SHORT).show();
 
                                     }
+
+                                } else if (call.method.contains("update")) {
+                                    Toast.makeText(MainActivity.this, "جاري التحديث ", Toast.LENGTH_SHORT).show();
+                                    String type = "";
+                                    if (call.method.contains("MobiWire")) {
+                                        type = "mobiWire";
+                                        startUpdatePrintApp(MainActivity.this, "update", (ArrayList<ArrayList<String>>) call.arguments, "MogaNewPay", type);
+                                    } else if (call.method.contains("Verifone")){
+                                        startUpdatePrintApp(MainActivity.this, "update", (ArrayList<ArrayList<String>>) call.arguments, "MogaNewPay", type);
+                                    }else if (call.method.contains("SUNMI")) {
+                                        type = "sunmi";
+                                        startUpdatePrintApp(MainActivity.this, "update", (ArrayList<ArrayList<String>>) call.arguments, "MogaNewPay", type);
+
+                                    } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
+                                        type = "pax";
+                                        startUpdatePrintApp(MainActivity.this, "update", (ArrayList<ArrayList<String>>) call.arguments, "MogaNewPay", type);
+
+                                    } else if (call.method.contains("Ciontek")) {
+                                        type = "Ciontek";
+                                        startUpdatePrintApp(MainActivity.this, "update", (ArrayList<ArrayList<String>>) call.arguments, "MogaNewPay", type);
+
+                                    }
+
 
                                 } else {
 
@@ -230,7 +275,7 @@ public class MainActivity extends FlutterActivity implements Operations{
 //        list.add(list1);
         bundle.putSerializable("ListDataCards", list);
         if (launchIntent != null) {
-            bundle.putString("Domain", "");
+            bundle.putString("Domain", "https://drive.google.com/drive/u/0/folders/1LWQJquhhJUAnMZEpBCEsX26P56C7RASa");
             bundle.putString("FlagType", flagType);
 
             bundle.putString("AppName", appName);
@@ -330,32 +375,30 @@ public class MainActivity extends FlutterActivity implements Operations{
     }
 
 
-
-
-
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == PERMISSION_REQUEST_READ_PHONE_STATE) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 // Permission granted, retrieve serial number
-                serial=getDeviceSerialNumber();
+                serial = getDeviceSerialNumber();
             } else {
                 // Permission denied, handle it accordingly
                 Toast.makeText(this, "لم يتم السماح للتطبيق بقراءه سيريال الجهاز", Toast.LENGTH_SHORT).show();
             }
         }
     }
+
     private String getDeviceSerialNumber() {
-        String serialNumber="";
+        String serialNumber = "";
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             // For Android 8.0 (API level 26) and above
-             serialNumber = Build.getSerial();
-            Log.e("Device serial number: " ,serialNumber );
+            serialNumber = Build.getSerial();
+            Log.e("Device serial number: ", serialNumber);
         } else {
             // For Android versions prior to 8.0
-             serialNumber = Build.SERIAL;
-            Log.e("Device serial number: " ,serialNumber );
+            serialNumber = Build.SERIAL;
+            Log.e("Device serial number: ", serialNumber);
 
         }
         return serialNumber;

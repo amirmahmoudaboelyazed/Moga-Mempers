@@ -4,7 +4,6 @@ import 'dart:ui';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -29,7 +28,7 @@ class Common {
   static const String PrinterType = 'printerType';
   static const String Version = 'version';
   static const String OldMessage = 'OldMessage';
-  static const String version = 'V1222024';
+  static const String version = 'V14022024';
   static const platform = MethodChannel('pioneers.flutter.dev/print');
 
   static Future requestHeader() async {

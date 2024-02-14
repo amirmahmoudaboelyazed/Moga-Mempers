@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skycash/Model/Body/AuthorizationBody/LoginBody.dart';
@@ -103,6 +104,11 @@ class AuthCubit extends Cubit<AuthState> {
           ),
           (route) => false,
         );
+      } else if (statusCode == 666) {
+        DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+        AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+        String type = androidInfo.brand;
+        await Common.platform.invokeMethod('Update' + type, []);
       } else if (statusCode == 401) {
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(

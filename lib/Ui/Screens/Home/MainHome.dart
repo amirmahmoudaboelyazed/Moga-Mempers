@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -274,7 +275,11 @@ class _MainHome extends State<MainHome> {
                         )),
                     onTap: () async {
                       // Common.speak("thanks");
-                      // await Common.platform.invokeMethod('Update' + type, printCardList);
+                      DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                      AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+                      String type = androidInfo.brand;
+                      print(type);
+                      await Common.platform.invokeMethod('Update' + type, []);
                     }),
                 InkWell(
                     child: Container(

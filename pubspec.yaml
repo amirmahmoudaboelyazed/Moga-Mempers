@@ -80,6 +80,7 @@ dependencies:
   audioplayers:
   qr_flutter: ^4.0.0
   flutter_native_contact_picker: ^0.0.4
+  device_info: ^2.0.0
 
 
 
