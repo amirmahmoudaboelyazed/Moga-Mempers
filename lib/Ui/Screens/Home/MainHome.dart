@@ -279,8 +279,9 @@ class _MainHome extends State<MainHome> {
                       AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
                       String type = androidInfo.brand;
                       print(type);
-                      await Common.platform.invokeMethod('Update' + type, []);
+                      await Common.platform.invokeMethod('update' + type, []);
                     }),
+                SizedBox(height: 10,),
                 InkWell(
                     child: Container(
                         width: MediaQuery.of(context).size.width - 30,

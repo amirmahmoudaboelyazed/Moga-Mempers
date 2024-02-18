@@ -446,8 +446,8 @@ class _Login extends State<Login> {
       AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
       String type = androidInfo.brand;
       var androidDeviceInfo = await deviceInfo.androidInfo;
-      // String? deviceId = await PlatformDeviceId.getDeviceId;
-      String? deviceId = await androidDeviceInfo.serialNumber;
+      String? deviceId = await PlatformDeviceId.getDeviceId;
+      // String? deviceId = await androidDeviceInfo.serialNumber;
       setState(() {
         if(type.contains("MobiWire")){
           deviceID="MP3$deviceId";

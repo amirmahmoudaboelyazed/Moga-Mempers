@@ -236,21 +236,21 @@ public class MainActivity extends FlutterActivity implements Operations {
                                     Toast.makeText(MainActivity.this, "جاري التحديث ", Toast.LENGTH_SHORT).show();
                                     String type = "";
                                     if (call.method.contains("MobiWire")) {
-                                        type = "mobiWire";
-                                        startUpdatePrintApp(MainActivity.this, "update", (ArrayList<ArrayList<String>>) call.arguments, "MogaNewPay", type);
+                                        type = "MobiWire";
+                                        startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
                                     } else if (call.method.contains("Verifone")){
-                                        startUpdatePrintApp(MainActivity.this, "update", (ArrayList<ArrayList<String>>) call.arguments, "MogaNewPay", type);
+                                        startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
                                     }else if (call.method.contains("SUNMI")) {
-                                        type = "sunmi";
-                                        startUpdatePrintApp(MainActivity.this, "update", (ArrayList<ArrayList<String>>) call.arguments, "MogaNewPay", type);
+                                        type = "Sunmi";
+                                        startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
 
                                     } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
-                                        type = "pax";
-                                        startUpdatePrintApp(MainActivity.this, "update", (ArrayList<ArrayList<String>>) call.arguments, "MogaNewPay", type);
+                                        type = "Pax";
+                                        startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
 
                                     } else if (call.method.contains("Ciontek")) {
                                         type = "Ciontek";
-                                        startUpdatePrintApp(MainActivity.this, "update", (ArrayList<ArrayList<String>>) call.arguments, "MogaNewPay", type);
+                                        startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
 
                                     }
 
@@ -275,7 +275,7 @@ public class MainActivity extends FlutterActivity implements Operations {
 //        list.add(list1);
         bundle.putSerializable("ListDataCards", list);
         if (launchIntent != null) {
-            bundle.putString("Domain", "https://drive.google.com/drive/u/0/folders/1LWQJquhhJUAnMZEpBCEsX26P56C7RASa");
+            bundle.putString("Domain", "https://newpay.mogapay.org");
             bundle.putString("FlagType", flagType);
 
             bundle.putString("AppName", appName);
