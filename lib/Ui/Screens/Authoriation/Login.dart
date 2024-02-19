@@ -446,42 +446,48 @@ class _Login extends State<Login> {
       AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
       String type = androidInfo.brand;
       var androidDeviceInfo = await deviceInfo.androidInfo;
-      String? deviceId = await PlatformDeviceId.getDeviceId;
-      // String? deviceId = await androidDeviceInfo.serialNumber;
-      setState(() {
-        if(type.contains("MobiWire")){
-          deviceID="MP3$deviceId";
-        }else{
-          deviceID = deviceId!;
-        }
 
-        print("deviceId: $deviceId");
-      });
+      if(type.contains("SUNMI")){
+        await Common.platform.invokeMethod('getSerial').then((value) {
+          setState(() async {
+            if (value == "unknown") {
+              var deviceInfo = DeviceInfoPlugin();
+              if (Platform.isIOS) {
+                // import 'dart:io'
+                var iosDeviceInfo = await deviceInfo.iosInfo;
+                setState(() {
+                  deviceID = iosDeviceInfo.identifierForVendor.toString();
+                });
+              } else if (Platform.isAndroid) {
+                String? deviceId = await PlatformDeviceId.getDeviceId;
+                setState(() {
+                  deviceID = deviceId!;
+                  print(deviceId);
+                });
+              }
+            } else {
+              deviceID = value.toString();
+            }
+          });
+        }).catchError((onError) {});
+      }
+      else{
+        String? deviceId = await PlatformDeviceId.getDeviceId;
+        setState(() {
+          if(type.contains("MobiWire")){
+            deviceID="MP3$deviceId";
+          }else{
+            deviceID = deviceId!;
+          }
+
+          print("deviceId: $deviceId");
+        });
+      }
+
+
     }
-    // await Common.platform.invokeMethod('getSerial').then((value) {
-    //   setState(() async {
-    //     if (value == "unknown") {
-    //       var deviceInfo = DeviceInfoPlugin();
-    //       if (Platform.isIOS) {
-    //         // import 'dart:io'
-    //         var iosDeviceInfo = await deviceInfo.iosInfo;
-    //         setState(() {
-    //           deviceID = iosDeviceInfo.identifierForVendor.toString();
-    //         });
-    //       } else if (Platform.isAndroid) {
-    //         String? deviceId = await PlatformDeviceId.getDeviceId;
-    //         setState(() {
-    //           deviceID = deviceId!;
-    //           print(deviceId);
-    //         });
-    //       }
-    //     } else {
-    //       deviceID = value.toString();
-    //     }
-    //   });
-    // }).catchError((onError) {});
-    //
-    //    _getId();
+
+
   }
 
   getUserPassword() async {
