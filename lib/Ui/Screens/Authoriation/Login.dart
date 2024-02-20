@@ -449,6 +449,7 @@ class _Login extends State<Login> {
       var androidDeviceInfo = await deviceInfo.androidInfo;
 
       if(type.contains("SUNMI")||type.contains("Verifone")){
+
         await Common.platform.invokeMethod('getSerial').then((value) {
           setState(() async {
             if (value == "unknown") {
