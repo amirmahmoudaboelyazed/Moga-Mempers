@@ -445,9 +445,10 @@ class _Login extends State<Login> {
       DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
       AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
       String type = androidInfo.brand;
+      String? deviceId;
       var androidDeviceInfo = await deviceInfo.androidInfo;
 
-      if(type.contains("SUNMI")){
+      if(type.contains("SUNMI")||type.contains("Verifone")){
         await Common.platform.invokeMethod('getSerial').then((value) {
           setState(() async {
             if (value == "unknown") {
@@ -470,16 +471,20 @@ class _Login extends State<Login> {
             }
           });
         }).catchError((onError) {});
+      // }else if(type.contains("Verifone")){
+      //   deviceId = androidDeviceInfo.serialNumber;
+      //   setState(() {
+      //       deviceID = deviceId!;
+      //     });
       }
       else{
-        String? deviceId = await PlatformDeviceId.getDeviceId;
+         deviceId = await PlatformDeviceId.getDeviceId;
         setState(() {
           if(type.contains("MobiWire")){
             deviceID="MP3$deviceId";
           }else{
             deviceID = deviceId!;
           }
-
           print("deviceId: $deviceId");
         });
       }
