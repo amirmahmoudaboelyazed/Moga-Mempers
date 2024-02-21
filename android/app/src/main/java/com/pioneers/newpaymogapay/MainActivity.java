@@ -164,7 +164,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                                         Log.e("Device serial number: ", serial);
 
                                     }
-
+                                    fullSerial = serial;
                                 }
                                 else {
                                     if (brand.equals("MobiWire")) {
@@ -196,7 +196,7 @@ public class MainActivity extends FlutterActivity implements Operations {
 //
 //                                }
 
-                                Log.e("Device serial number: ", serial);
+                                Log.e("Device serial number: ", fullSerial);
 
                                 result.success(fullSerial);
                                 System.out.println(fullSerial);
