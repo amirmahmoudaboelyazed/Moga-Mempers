@@ -143,7 +143,6 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 String brand = Build.BRAND;
 //                                String serial = "";
                                 String fullSerial = "";
-
                                 if (brand.equals("SUNMI")){
                                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                                         // For Android 8.0 (API level 26) and above
