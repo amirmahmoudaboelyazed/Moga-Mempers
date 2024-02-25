@@ -385,7 +385,7 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                         padding: const EdgeInsets.all(15),
                         child: Center(
                           child: Text(
-                            "ازاله التطبيق الوسيط",
+                            "ازالة التطبيق الوسيط",
                             style: TextStyle(
                                 color: GeneralColor.black,
                                 fontWeight: FontWeight.w700,
@@ -398,6 +398,29 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                       await Common.platform.invokeMethod('uninstall', []);
                     },
                   ),
+                  /*InkWell(
+                    child: Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15.0),
+                      ),
+                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                      child: Container(
+                        padding: const EdgeInsets.all(15),
+                        child: Center(
+                          child: Text(
+                            "تحديث تطبيق الطباعة",
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.s_size),
+                          ),
+                        ),
+                      ),
+                    ),
+                    onTap: () async {
+                      await Common.platform.invokeMethod('SelfUpdatePrinter', []);
+                    },
+                  ),*/
                   SizedBox(
                     height: 100,
                   )

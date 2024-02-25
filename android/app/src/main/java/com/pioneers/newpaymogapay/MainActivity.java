@@ -167,7 +167,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                                     fullSerial = serial;
                                 }
                                 else {
-                                    if (brand.equals("MobiWire")) {
+                                    if (brand.equals("MobiWire")||brand.equals("Ciontek")) {
                                         try {
                                             Class<?> c = Class.forName("android.os.SystemProperties");
                                             Method get = c.getMethod("get", String.class);
@@ -178,13 +178,12 @@ public class MainActivity extends FlutterActivity implements Operations {
                                             e.printStackTrace();
                                             serial = null;
                                         }
-                                        fullSerial = "mob" + serial;
 
                                     }
                                     else {
                                         serial = Build.SERIAL;
-                                        fullSerial = serial;
                                     }
+                                    fullSerial =  serial;
 
                                 }
 
@@ -207,18 +206,18 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 if (call.method.contains("print")) {
                                     String type = "";
                                     if (call.method.contains("Verifone")) {
-                                        type = "";
+                                        type = "Verifone";
                                         startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
                                     } else if (call.method.contains("MobiWire")) {
-                                        type = "mobiWire";
+                                        type = "MobiWire";
                                         startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
 
                                     } else if (call.method.contains("SUNMI")) {
-                                        type = "sunmi";
+                                        type = "Sunmi";
                                         startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
 
                                     } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
-                                        type = "pax";
+                                        type = "Pax";
                                         startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
 
                                     } else if (call.method.contains("Ciontek")) {
@@ -238,6 +237,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                                         type = "MobiWire";
                                         startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
                                     } else if (call.method.contains("Verifone")){
+                                        type = "Verifone";
                                         startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
                                     }else if (call.method.contains("SUNMI")) {
                                         type = "Sunmi";
@@ -250,11 +250,32 @@ public class MainActivity extends FlutterActivity implements Operations {
                                     } else if (call.method.contains("Ciontek")) {
                                         type = "Ciontek";
                                         startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
-
                                     }
 
+                                } else if (call.method.contains("SelfUpdatePrinter")){
 
-                                } else {
+                                    Toast.makeText(MainActivity.this, "جاري تنزيل  تطبيق الطباعة ", Toast.LENGTH_SHORT).show();
+                                    String type = "";
+                                    if (call.method.contains("MobiWire")) {
+                                        type = "MobiWire";
+                                        startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
+                                    } else if (call.method.contains("Verifone")){
+                                        type = "Verifone";
+                                        startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
+                                    }else if (call.method.contains("SUNMI")) {
+                                        type = "Sunmi";
+                                        startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
+
+                                    } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
+                                        type = "Pax";
+                                        startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
+
+                                    } else if (call.method.contains("Ciontek")) {
+                                        type = "Ciontek";
+                                        startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
+
+                                    }
+                                } else{
 
                                     result.notImplemented();
                                 }
