@@ -463,12 +463,15 @@ class _Login extends State<Login> {
                 String? deviceId = await PlatformDeviceId.getDeviceId;
                 setState(() {
                   deviceID = deviceId!;
-                  print(deviceId);
+
                 });
               }
             } else {
-              deviceID = value.toString();
+              setState(() {
+                deviceID = value.toString();
+              });
             }
+            print("deviceId: $deviceID");
           });
         }).catchError((onError) {});
       // }else if(type.contains("Verifone")){

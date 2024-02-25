@@ -25,9 +25,6 @@ import 'Utils/MyHttpOverrides.dart';
 
 Future<void> main() async {
 
-
-
-
   HttpOverrides.global = MyHttpOverrides();
 
   WidgetsFlutterBinding.ensureInitialized();

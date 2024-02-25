@@ -155,48 +155,32 @@ public class MainActivity extends FlutterActivity implements Operations {
                                         } else {
                                             // Permission already granted, retrieve serial number
                                             serial = Build.getSerial();
-                                            Log.e("Device serial number: ", serial);
                                         }
 
                                     } else {
                                         // For Android versions prior to 8.0
                                         serial = Build.SERIAL;
-                                        Log.e("Device serial number: ", serial);
-
                                     }
-                                    fullSerial = serial;
                                 }
                                 else {
                                     if (brand.equals("MobiWire")||brand.equals("Ciontek")) {
                                         try {
                                             Class<?> c = Class.forName("android.os.SystemProperties");
                                             Method get = c.getMethod("get", String.class);
-
                                             serial = (String) get.invoke(c, "gsm.serial");
 
                                         } catch (Exception e) {
                                             e.printStackTrace();
                                             serial = null;
                                         }
-
                                     }
                                     else {
                                         serial = Build.SERIAL;
                                     }
-                                    fullSerial =  serial;
-
                                 }
 
-//                                if (brand.equals("Verifone")) {
-//                                    fullSerial = serial;
-//
-//                                } else if (brand.equals("Ciontek")) {
-//                                    fullSerial = serial;
-//
-//                                }
-
+                                fullSerial = serial;
                                 Log.e("Device serial number: ", fullSerial);
-
                                 result.success(fullSerial);
                                 System.out.println(fullSerial);
                                 System.out.println(brand);
