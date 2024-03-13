@@ -1,4 +1,4 @@
-package com.pioneers.newpaymogapay;
+package com.mogapayment;
 import android.util.Log;
 
 //import com.efinance.eppclib.cardHandlers.WPrePaidCard;

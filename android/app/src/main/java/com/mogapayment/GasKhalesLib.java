@@ -1,4 +1,4 @@
-//package com.pioneers.newpaymogapay;
+//package com.mogapayment;
 //
 //import android.content.Context;
 //import android.util.Log;

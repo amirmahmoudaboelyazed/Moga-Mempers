@@ -1,4 +1,4 @@
-package com.pioneers.newpaymogapay;
+package com.mogapayment;
 
 public class CurrentData {
     static int WATER_LIB_Status;

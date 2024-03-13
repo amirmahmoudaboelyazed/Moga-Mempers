@@ -1,9 +1,9 @@
-package com.pioneers.newpaymogapay;
+package com.mogapayment;
 
 import android.app.Application;
 import android.content.Context;
 
-import com.pioneers.newpaymogapay.Test.InitBindService;
+import com.mogapayment.Test.InitBindService;
 
 public
 class BasicClass extends Application {

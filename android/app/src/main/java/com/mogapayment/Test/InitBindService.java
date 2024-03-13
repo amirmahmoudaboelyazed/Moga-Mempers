@@ -1,4 +1,4 @@
-package com.pioneers.newpaymogapay.Test;
+package com.mogapayment.Test;
 
 import android.content.ComponentName;
 import android.content.Context;

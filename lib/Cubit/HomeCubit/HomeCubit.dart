@@ -197,6 +197,73 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
+
+  updateServiceData(BuildContext context, Data data, String serviceId) async {
+    bool isDeleted = await removeOneService(context);
+    if (isDeleted) {
+      updateOneService(context,data, serviceId);
+    } else {
+      errorMessage(context);
+    }
+  }
+
+  Future<bool> removeOneService(BuildContext context) async {
+    try {
+      bool deleteParameters =
+      await DataBaseRepositry.removeParametersFromDateBase();
+      if (deleteParameters) {
+        bool deleteProviders =
+        await DataBaseRepositry.removeProvidersFromDateBase();
+        if (deleteProviders) {
+          bool deleteServices =
+          await DataBaseRepositry.removeServicesFromDateBase();
+          if (deleteServices) {
+            bool deleteCategories =
+            await DataBaseRepositry.removeCategoriesFromDateBase();
+            if (deleteCategories) {
+              return true;
+            } else {
+              errorMessage(context);
+              return false;
+            }
+          } else {
+            errorMessage(context);
+            return false;
+          }
+        } else {
+          errorMessage(context);
+          return false;
+        }
+      } else {
+        errorMessage(context);
+        return false;
+      }
+    } catch (e) {
+      errorMessage(context);
+      return false;
+    }
+  }
+
+  updateOneService(BuildContext context,Data data, String serviceId) async {
+    try {
+      await DataBaseRepositry.storeData(data, context);
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      prefs.setString(Common.Version, data.version!.api!);
+      ServicesProgress.dismiss();
+      Common.speak("services_updated");
+      UtilsFunctions.createToast(Translations.of(context)!.updateSuccess);
+      Navigator.pushAndRemoveUntil<dynamic>(
+        context,
+        MaterialPageRoute<dynamic>(
+          builder: (BuildContext context) => MainHome(false),
+        ),
+            (route) => false,
+      );
+    } catch (e) {
+      errorMessage(context);
+    }
+  }
+
   errorMessage(BuildContext context) {
     Progress.dismiss();
     UtilsFunctions.createToast(Translations.of(context)!.errUpdate);

@@ -41,6 +41,34 @@ Future<ServicesListResponse> getServicesListApi() async {
   }
 }
 
+Future<ServicesListResponse> getServicesApi(String serviceId) async {
+  try {
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(
+          scheme: "https",
+          host: AppUrl.AppDomain,
+          path: "api/Services/GetPartialServiceList/ServiceId/$serviceId"),
+
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+
+      print("statusCode" + statusCode.toString());
+      print("res" + response.body.toString());
+
+      ServicesListResponse servicesListResponse =
+          ServicesListResponse.fromJson(json.decode(response.body));
+
+      return servicesListResponse;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
 Future<http.Response> enquiryServicesApi(
     String version, EnquiryBody enquiryBody) async {
   try {

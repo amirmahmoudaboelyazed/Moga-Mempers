@@ -1,4 +1,4 @@
-package com.pioneers.newpaymogapay;
+package com.mogapayment;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -8,7 +8,7 @@ import android.os.Messenger;
 import android.os.RemoteException;
 import android.util.Log;
 
-import com.pioneers.newpaymogapay.Test.InitBindService;
+import com.mogapayment.Test.InitBindService;
 
 
 import java.lang.ref.WeakReference;

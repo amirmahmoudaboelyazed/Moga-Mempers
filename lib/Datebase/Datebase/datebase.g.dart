@@ -378,6 +378,12 @@ class _$ServiceDao extends ServiceDao {
   Future<void> insertService(Service service) async {
     await _serviceInsertionAdapter.insert(service, OnConflictStrategy.abort);
   }
+
+  @override
+  Future<void> deleteOneService(String serviceID) async{
+    await _queryAdapter.queryNoReturn('DELETE FROM Service WHERE id = ?1',
+        arguments: [serviceID]);
+  }
 }
 
 class _$ParameterDao extends ParameterDao {
@@ -444,5 +450,11 @@ class _$ParameterDao extends ParameterDao {
   Future<void> insertParameter(Parameter parameter) async {
     await _parameterInsertionAdapter.insert(
         parameter, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> deleteParametersForOneService(String serviceID)async {
+    await _queryAdapter.queryNoReturn('DELETE FROM Parameter WHERE id = ?1',
+        arguments: [serviceID]);
   }
 }

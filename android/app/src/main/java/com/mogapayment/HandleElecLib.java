@@ -1,4 +1,4 @@
-package com.pioneers.newpaymogapay;
+package com.mogapayment;
 
 public class HandleElecLib {
     int statusCode=0;

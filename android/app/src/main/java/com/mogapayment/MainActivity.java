@@ -1,11 +1,11 @@
-package com.pioneers.newpaymogapay;
+package com.mogapayment;
 
-import static com.pioneers.newpaymogapay.ElectricityKhalesLibVeri.READ_ELEC_CARD_CMD;
-import static com.pioneers.newpaymogapay.ElectricityKhalesLibVeri.READ_GAS_CARD_CMD;
-import static com.pioneers.newpaymogapay.ElectricityKhalesLibVeri.READ_WATER_CARD_CMD;
-import static com.pioneers.newpaymogapay.ElectricityKhalesLibVeri.WRITE_ELEC_CARD_CMD;
-import static com.pioneers.newpaymogapay.ElectricityKhalesLibVeri.WRITE_GAS_CARD_CMD;
-import static com.pioneers.newpaymogapay.ElectricityKhalesLibVeri.WRITE_WATER_CARD_CMD;
+import static com.mogapayment.ElectricityKhalesLibVeri.READ_ELEC_CARD_CMD;
+import static com.mogapayment.ElectricityKhalesLibVeri.READ_GAS_CARD_CMD;
+import static com.mogapayment.ElectricityKhalesLibVeri.READ_WATER_CARD_CMD;
+import static com.mogapayment.ElectricityKhalesLibVeri.WRITE_ELEC_CARD_CMD;
+import static com.mogapayment.ElectricityKhalesLibVeri.WRITE_GAS_CARD_CMD;
+import static com.mogapayment.ElectricityKhalesLibVeri.WRITE_WATER_CARD_CMD;
 
 
 import android.app.Activity;

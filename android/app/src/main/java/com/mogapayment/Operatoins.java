@@ -1,4 +1,4 @@
-package com.pioneers.newpaymogapay;
+package com.mogapayment;
 
 interface Operations {
     void afterReadSuccessEleCard(String cardID, String cardData,String companyId);
