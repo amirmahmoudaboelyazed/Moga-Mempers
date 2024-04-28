@@ -127,7 +127,7 @@ Future<http.Response> payServicesApi(
 }
 
 Future<CalculateFessResponse> CalculateFeesApi(
-    String Amount,String ServiceId) async {
+    String Amount,String ServiceId,String PaymentBillInfo) async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
   print(ServiceId);
@@ -139,6 +139,7 @@ Future<CalculateFessResponse> CalculateFeesApi(
       body: jsonEncode(<String, String>{
         'Amount': Amount,
         'ServiceId': ServiceId,
+        'PaymentBillInfo': PaymentBillInfo,
       }),
       headers: header,
     )

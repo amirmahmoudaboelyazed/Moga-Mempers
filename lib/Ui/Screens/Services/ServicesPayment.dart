@@ -29,6 +29,7 @@ import '../../../Repositry/ServicesRepositry.dart';
 
 class ServicesPayment extends StatefulWidget {
   String serviceID;
+
   String serviceName;
   Data data;
   List<c1.Fields> fields;
@@ -64,7 +65,7 @@ class _ServicesPayment extends State<ServicesPayment> {
   int paymentType;
   String CardCount;
 
-  _ServicesPayment(this.serviceID, this.serviceName, this.data, this.fields,
+  _ServicesPayment(this.serviceID,  this.serviceName, this.data, this.fields,
       this.currentServiceProviderId, this.paymentType, this.CardCount);
 
   @override
@@ -267,6 +268,8 @@ class _ServicesPayment extends State<ServicesPayment> {
     TextEditingController newValueController = TextEditingController();
 
     double screenWidth = MediaQuery.of(context).size.width;
+    String paymentBillInfo=data.paymentBillInfo.toString();
+    print("paymentBillInfo: $paymentBillInfo");
     showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -294,7 +297,7 @@ class _ServicesPayment extends State<ServicesPayment> {
                         () {
                           Navigator.pop(context);
                           Progress.show(context2);
-                          CalculateFeesApi(newValueController.text, serviceID)
+                          CalculateFeesApi(newValueController.text, serviceID,paymentBillInfo)
                               .then((value) {
                             Progress.dismiss();
                             if (value.code == 200) {

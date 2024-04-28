@@ -28,7 +28,7 @@ class Common {
   static const String PrinterType = 'printerType';
   static const String Version = 'version';
   static const String OldMessage = 'OldMessage';
-  static const String version = 'V26032024';
+  static const String version = 'VTest2 28042024';
   static const platform = MethodChannel('pioneers.flutter.dev/print');
 
   static Future requestHeader() async {

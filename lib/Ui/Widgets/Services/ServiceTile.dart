@@ -49,8 +49,8 @@ class _ServiceTile extends State<ServiceTile> {
                 service.icon.isNotEmpty?
                 Image.network(
                   "https://${AppUrl.AppDomain}${service.icon}",
-                  height: 60,
-                  width: 60,
+                  height: 55,
+                  width: 55,
 
                   fit: BoxFit.fill,
                   errorBuilder: (context, error, stackTrace) {
@@ -76,8 +76,8 @@ class _ServiceTile extends State<ServiceTile> {
                   ),
                 ),
                 Container(
-                  width: 40,
-                  height: 40,
+                  width: 35,
+                  height: 35,
                   child: CircleAvatar(
 
                     backgroundImage: AssetImage(
