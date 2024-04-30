@@ -268,7 +268,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "errUpdate": MessageLookupByLibrary.simpleMessage("خطأ في تحميل الخدمات حاول مرة أخري"),
         "updateSuccess": MessageLookupByLibrary.simpleMessage("تم تحديث التطبيق بنجاح"),
         "successProcess": MessageLookupByLibrary.simpleMessage("عملية ناجحة"),
-        "operTime": MessageLookupByLibrary.simpleMessage("وقت العملبة"),
+        "operTime": MessageLookupByLibrary.simpleMessage("وقت العملية"),
         "operDate": MessageLookupByLibrary.simpleMessage("تاريخ العملية"),
         "serviceCode": MessageLookupByLibrary.simpleMessage("كود الخدمة"),
         "accNumber": MessageLookupByLibrary.simpleMessage("رقم الحساب"),

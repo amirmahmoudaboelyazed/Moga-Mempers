@@ -202,6 +202,7 @@ class Item {
 /// Sort : 1
 /// ControleType : 1
 /// ServiceId : 1
+/// Key : "key1"
 
 Parameters parametersFromJson(String str) => Parameters.fromJson(json.decode(str));
 String parametersToJson(Parameters data) => json.encode(data.toJson());
@@ -213,7 +214,8 @@ class Parameters {
     int? maxLength,
     int? sort,
     int? controleType,
-    int? serviceId,}){
+    int? serviceId,
+    String? key,}){
     _id = id;
     _nameAr = nameAr;
     _minLength = minLength;
@@ -221,6 +223,7 @@ class Parameters {
     _sort = sort;
     _controleType = controleType;
     _serviceId = serviceId;
+    _key = key;
   }
 
   Parameters.fromJson(dynamic json) {
@@ -231,6 +234,7 @@ class Parameters {
     _sort = json['Sort'];
     _controleType = json['ControleType'];
     _serviceId = json['ServiceId'];
+    _key = json['Key'];
   }
   int? _id;
   String? _nameAr;
@@ -239,6 +243,7 @@ class Parameters {
   int? _sort;
   int? _controleType;
   int? _serviceId;
+  String? _key;
   Parameters copyWith({  int? id,
     String? nameAr,
     int? minLength,
@@ -246,6 +251,7 @@ class Parameters {
     int? sort,
     int? controleType,
     int? serviceId,
+    String? key,
   }) => Parameters(  id: id ?? _id,
     nameAr: nameAr ?? _nameAr,
     minLength: minLength ?? _minLength,
@@ -253,6 +259,7 @@ class Parameters {
     sort: sort ?? _sort,
     controleType: controleType ?? _controleType,
     serviceId: serviceId ?? _serviceId,
+    key: key ?? _key,
   );
   int? get id => _id;
   String? get nameAr => _nameAr;
@@ -261,6 +268,7 @@ class Parameters {
   int? get sort => _sort;
   int? get controleType => _controleType;
   int? get serviceId => _serviceId;
+  String? get key => _key;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -271,6 +279,7 @@ class Parameters {
     map['Sort'] = _sort;
     map['ControleType'] = _controleType;
     map['ServiceId'] = _serviceId;
+    map['Key'] = _key;
     return map;
   }
 

@@ -242,12 +242,14 @@ class _ServicesPayment extends State<ServicesPayment> {
   validate(String amount) {
     List<Fields> listNewFiled = [];
     for (int i = 0; i < fields.length; i++) {
-      listNewFiled.add(Fields(id: fields[i].id, value: fields[i].value));
+      // listNewFiled.add(Fields(id: fields[i].id, value: fields[i].value));
+      listNewFiled.add( Fields(key: fields[i].key, value: fields[i].value));
     }
     PaymentBody paymentBody = PaymentBody(
         amount: double.parse(amount),
         serviceId: serviceID,
-        currentServiceProviderId: currentServiceProviderId,
+        // currentServiceProviderId: currentServiceProviderId,
+        currentServiceProviderId: 0,
         fields: listNewFiled,
         paymentBillInfo: data.paymentBillInfo,
         khalesElectricityCard: widget.khalesElectricityCard,

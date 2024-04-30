@@ -92,7 +92,7 @@ class _$AppDatabase extends AppDatabase {
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `Service` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `icon` TEXT NOT NULL, `sort` INTEGER NOT NULL, `providerId` INTEGER NOT NULL, `currentServiceProviderId` INTEGER NOT NULL, `descriptionAr` TEXT NOT NULL, `poweredByAr` TEXT NOT NULL, `priceValue` REAL NOT NULL, `priceMinValue` REAL NOT NULL, `priceMaxValue` REAL NOT NULL, `paymentType` INTEGER NOT NULL, `isFavourite` INTEGER NOT NULL,`ExceptionCase` INTEGER NOT NULL, PRIMARY KEY (`id`))');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `Parameter` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `minLength` INTEGER NOT NULL, `maxLength` INTEGER NOT NULL, `controleType` INTEGER NOT NULL, `serviceId` INTEGER NOT NULL, PRIMARY KEY (`id`))');
+            'CREATE TABLE IF NOT EXISTS `Parameter` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `minLength` INTEGER NOT NULL, `maxLength` INTEGER NOT NULL, `controleType` INTEGER NOT NULL, `serviceId` INTEGER NOT NULL, `Key` TEXT NOT NULL, PRIMARY KEY (`id`))');
 
         await callback?.onCreate?.call(database, version);
       },
@@ -380,7 +380,7 @@ class _$ServiceDao extends ServiceDao {
   }
 
   @override
-  Future<void> deleteOneService(String serviceID) async{
+  Future<void> deleteOneService(String serviceID) async {
     await _queryAdapter.queryNoReturn('DELETE FROM Service WHERE id = ?1',
         arguments: [serviceID]);
   }
@@ -398,7 +398,8 @@ class _$ParameterDao extends ParameterDao {
                   'minLength': item.minLength,
                   'maxLength': item.maxLength,
                   'controleType': item.controleType,
-                  'serviceId': item.serviceId
+                  'serviceId': item.serviceId,
+                  'Key': item.key,
                 });
 
   final sqflite.DatabaseExecutor database;
@@ -419,7 +420,8 @@ class _$ParameterDao extends ParameterDao {
             row['minLength'] as int,
             row['maxLength'] as int,
             row['controleType'] as int,
-            row['serviceId'] as int),
+            row['serviceId'] as int,
+            row['Key'] as String),
         arguments: [serviceID]);
   }
 
@@ -427,12 +429,14 @@ class _$ParameterDao extends ParameterDao {
   Future<List<Parameter>> getAllParameters() async {
     return _queryAdapter.queryList('SELECT * FROM Parameter',
         mapper: (Map<String, Object?> row) => Parameter(
-            row['id'] as int,
-            row['nameAr'] as String,
-            row['minLength'] as int,
-            row['maxLength'] as int,
-            row['controleType'] as int,
-            row['serviceId'] as int));
+              row['id'] as int,
+              row['nameAr'] as String,
+              row['minLength'] as int,
+              row['maxLength'] as int,
+              row['controleType'] as int,
+              row['serviceId'] as int,
+              row['Key'] as String,
+            ));
   }
 
   @override
@@ -453,7 +457,7 @@ class _$ParameterDao extends ParameterDao {
   }
 
   @override
-  Future<void> deleteParametersForOneService(String serviceID)async {
+  Future<void> deleteParametersForOneService(String serviceID) async {
     await _queryAdapter.queryNoReturn('DELETE FROM Parameter WHERE id = ?1',
         arguments: [serviceID]);
   }

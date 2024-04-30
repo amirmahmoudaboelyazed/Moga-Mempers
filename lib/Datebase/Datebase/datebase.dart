@@ -12,6 +12,7 @@ import 'package:skycash/Datebase/Entity/Provider.dart';
 import 'package:skycash/Datebase/Entity/Service.dart';
 
 part 'datebase.g.dart';
+
 @Database(version: 1, entities: [Category, Provider, Service, Parameter])
 abstract class AppDatabase extends FloorDatabase {
   CategoryDao get categoryDao;
@@ -21,4 +22,10 @@ abstract class AppDatabase extends FloorDatabase {
   ServiceDao get serviceDao;
 
   ParameterDao get parameterDao;
+
+
+
 }
+
+
+

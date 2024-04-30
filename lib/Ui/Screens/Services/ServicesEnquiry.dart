@@ -314,7 +314,8 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
         break;
       } else {
         Fields fields =
-            Fields(id: list[i].id, value: _controllers!.elementAt(i).text);
+            // Fields(id: list[i].id, value: _controllers!.elementAt(i).text);
+            Fields(key: list[i].key, value: _controllers!.elementAt(i).text);
         listFields.add(fields);
       }
     }
@@ -328,7 +329,8 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
     EnquiryBody enquiryBody = EnquiryBody(
         fields: listFields,
         MachineSerial: deviceId ?? "0000",
-        currentServiceProviderId: int.parse(currentProviderID),
+        // currentServiceProviderId: int.parse(currentProviderID),
+        currentServiceProviderId: 0,
         serviceId: serviceID,
         inqueryAmount: inquryAmount,
         khalesElectricityCard:
@@ -336,7 +338,8 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
         CardCount: paymentType == 4 ? dropDownMenuCountValue : "1");
 
     enquiryBody.fields.forEach((element) {
-      print(element.id);
+      // print(element.id);
+      print(element.key);
       print(element.value);
     });
 

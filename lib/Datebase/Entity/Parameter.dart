@@ -8,6 +8,7 @@ class Parameter {
   @ColumnInfo(name: 'nameAr')
   final String nameAr;
 
+
   @ColumnInfo(name: "minLength")
   final int minLength;
 
@@ -20,6 +21,9 @@ class Parameter {
   @ColumnInfo(name: "serviceId")
   final int serviceId;
 
+  @ColumnInfo(name: 'Key')
+  final String key;
+
   Parameter(this.id, this.nameAr, this.minLength, this.maxLength,
-      this.controleType, this.serviceId);
+      this.controleType, this.serviceId, this.key);
 }

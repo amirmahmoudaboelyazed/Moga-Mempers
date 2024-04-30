@@ -49,21 +49,25 @@ class EnquiryBody {
 }
 
 class Fields {
-  int id;
+  // int id;
+  String key;
   String value;
 
   Fields({
-    required this.id,
+    // required this.id,
+    required this.key,
     required this.value,
   });
 
   factory Fields.fromJson(Map<String, dynamic> json) => Fields(
-    id: json["Id"],
+    // id: json["Id"],
+    key: json["Key"],
     value: json["Value"],
   );
 
   Map<String, dynamic> toJson() => {
-    "Id": id,
+    // "Id": id,
+    "Key": key,
     "Value": value,
   };
 }
