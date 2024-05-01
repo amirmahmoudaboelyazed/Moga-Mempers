@@ -93,19 +93,19 @@ class DataBaseRepositry {
           item.serviceConfig!.ExceptionCase ?? 0,
           item.serviceVersion ?? 0,
         );
-        print("serviceVersion: ${item.serviceVersion}");
+        // print("serviceVersion: ${item.serviceVersion}");
         try {
           list.add(service);
         } catch (ex) {
-          print("storeServicesEx: ${ex.toString()}");
+          // print("storeServicesEx: ${ex.toString()}");
         }
         try {
-          await servicesDao.insertService(service);
+          // await servicesDao.insertService(service);
         } catch (ex) {
-          print("storeServicesEx1: ${ex.toString()}");
+          // print("storeServicesEx1: ${ex.toString()}");
         }
       } catch (e) {
-        print("storeServices: ${e.toString()}");
+        // print("storeServices: ${e.toString()}");
       }
     }
   }
@@ -133,19 +133,19 @@ class DataBaseRepositry {
             item.controleType ?? 0,
             item.serviceId ?? 0,
             item.key ?? "");
-        print("item.key: ${item.key}");
+        // print("item.key: ${item.key}");
         try {
           list.add(parameter);
         } catch (ex) {
-          print("ParametersEx: ${ex.toString()}");
+          // print("ParametersEx: ${ex.toString()}");
         }
         try {
           await parametersDao.insertParameter(parameter);
         } catch (ex) {
-          print("ParametersEx1: ${ex.toString()}");
+          // print("ParametersEx1: ${ex.toString()}");
         }
       } catch (e) {
-        print("ParametersEx2: ${e.toString()}");
+        // print("ParametersEx2: ${e.toString()}");
       }
     }
     UtilsFunctions.createToast("Done");
@@ -268,7 +268,7 @@ class DataBaseRepositry {
     try {
       await servicesDao.deleteOneService(serviceID);
     } catch (e) {
-      print("deleteOneService: ${e.toString()}");
+      // print("deleteOneService: ${e.toString()}");
     }
     Service? service = await servicesDao.isFavService(serviceID);
     if (service == null) {
@@ -302,10 +302,10 @@ class DataBaseRepositry {
       try {
         await parameterDao.deleteParametersForOneService(serviceID);
       } catch (e) {
-        print("deleteParametersForOneService: ${e.toString()}");
+        // print("deleteParametersForOneService: ${e.toString()}");
       }
       List<Parameter> list = await parameterDao.getParameters(serviceID);
-      print("Parameterslist: ${list.toString()}");
+      // print("Parameterslist: ${list.toString()}");
 
       if (list.isEmpty) {
         return true;
@@ -313,7 +313,7 @@ class DataBaseRepositry {
         return false;
       }
     } catch (e) {
-      print("deleteParametersForOneService1: ${e.toString()}");
+      // print("deleteParametersForOneService1: ${e.toString()}");
       return false;
     }
   }

@@ -246,7 +246,7 @@ class HomeCubit extends Cubit<HomeState> {
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString(Common.Version, servicesData.version!.api!);
       ServicesProgress.dismiss();
-      Common.speak("services_updated");
+      Common.speak("update_done");
       UtilsFunctions.createToast(Translations.of(context)!.updateSuccess);
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
@@ -262,20 +262,39 @@ class HomeCubit extends Cubit<HomeState> {
   }
   updateOneService(BuildContext context,Data data) async {
     try {
-      print("updateOneServiceData: ${data.toString()}");
+      // print("updateOneServiceData: ${data.toString()}");
       await DataBaseRepositry.storePartialData(data, context);
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString(Common.Version, data.version!.api!);
       ServicesProgress.dismiss();
-      Common.speak("services_updated");
+      Future.delayed(Duration(milliseconds: 2400), () {
+        Common.speak("service_has_been_updated");
+      });
+
       UtilsFunctions.createToast(Translations.of(context)!.updateSuccess);
-      Navigator.pushAndRemoveUntil<dynamic>(
+      /*Navigator.pushAndRemoveUntil<dynamic>(
+        context,
+        MaterialPageRoute<dynamic>(
+          builder: (BuildContext context) => MainHome(false,""),
+        ),
+            (route) => false,
+      );*/
+      Future.delayed(Duration(milliseconds: 1000), () {
+        Navigator.push<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Home(),
+          ),
+
+        );
+      });
+      /*Navigator.push<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
           builder: (BuildContext context) => Home(),
         ),
-            (route) => false,
-      );
+
+      );*/
     } catch (e) {
       ServicesProgress.dismiss();
       print("updateOneService: ${e.toString()}");
@@ -328,12 +347,21 @@ class HomeCubit extends Cubit<HomeState> {
       if (statusCode == 200) {
         c3.BalanceResponse balanceResponse =
             c3.BalanceResponse.fromJson(json.decode(response.body));
-        if(!isUpdate){
-          Future.delayed(Duration(milliseconds: 3500), () {
-            balanceResponse.data!.serviceCredit! < 500 ?
+        if(balanceResponse.data!.serviceCredit! < 500){
+          if(!isUpdate){
+            Future.delayed(Duration(milliseconds: 1500), () {
 
-            Common.speak("low_balance") : null;
-          });
+              Common.speak("low_balance") ;
+            });
+
+        }else {
+            Future.delayed(Duration(milliseconds: 5500), () {
+
+              Common.speak("low_balance") ;
+            });
+
+          }
+
         }
 
         emit(BalanceSuccessState(balanceResponse));

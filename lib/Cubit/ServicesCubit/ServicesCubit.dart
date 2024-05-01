@@ -96,7 +96,10 @@ class ServicesCubit extends Cubit<ServicesState> {
         } else if (enquiryResponse.code == 888) {
           UtilsFunctions.createToast("جاري تحديث بيانات الخدمة");
           // ServicesProgress.show(context);
-          Common.speak("servcies_updating");
+          Future.delayed(Duration(milliseconds: 1200), () {
+            Common.speak("service_is_being_updated");
+          });
+
           ServicesProgress.show(context);
           BlocProvider.of<HomeCubit>(context).getPartialServices(context,serviceID);
           // Navigator.pushAndRemoveUntil<dynamic>(

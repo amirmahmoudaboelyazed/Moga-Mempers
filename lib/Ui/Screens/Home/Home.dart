@@ -4,6 +4,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:skycash/Cubit/HomeCubit/HomeCubit.dart';
 import 'package:skycash/Datebase/Entity/Category.dart';
+import 'package:skycash/Ui/Screens/Home/MainHome.dart';
 import 'package:skycash/Ui/Screens/Home/Menu.dart';
 import 'package:skycash/Ui/Utils/NetworkErrorFullPage.dart';
 import 'package:skycash/Ui/Utils/ProgressWidget.dart';
@@ -48,8 +49,15 @@ class _Home extends State<Home> {
               child: AppBarCustom(
                 Translations.of(context)!.services,
                     () {
-                  Navigator.pop(context);
-                },
+                  // Navigator.pop(context);
+                      Navigator.push<dynamic>(
+                        context,
+                        MaterialPageRoute<dynamic>(
+                          builder: (BuildContext context) => MainHome(false, ""),
+                        ),
+
+                      );
+                    },
               ),
             ),
             Expanded(
