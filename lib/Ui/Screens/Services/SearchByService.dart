@@ -336,7 +336,8 @@ class EmployeeDataSource extends DataGridSource {
                           "",
                           e.paymentType,
                           context,
-                          e.ExceptionCase);
+                          e.ExceptionCase,
+                          e.ServiceVersion);
                     },
                     child: Row(
                       children: [
@@ -362,7 +363,8 @@ class EmployeeDataSource extends DataGridSource {
                           "",
                           e.paymentType,
                           context,
-                          e.ExceptionCase);
+                          e.ExceptionCase,
+                          e.ServiceVersion);
                     },
                     child: Row(
                       children: [

@@ -80,7 +80,7 @@ class DepositCubit extends Cubit<DepositState> {
           Navigator.pushAndRemoveUntil<dynamic>(
             context,
             MaterialPageRoute<dynamic>(
-              builder: (BuildContext context) => MainHome(false),
+              builder: (BuildContext context) => MainHome(false,""),
             ),
             (route) => false,
           );

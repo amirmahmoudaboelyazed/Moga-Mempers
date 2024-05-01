@@ -90,7 +90,7 @@ class _$AppDatabase extends AppDatabase {
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `Provider` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `descriptionAr` TEXT NOT NULL, `icon` TEXT NOT NULL, `sort` INTEGER NOT NULL, `categoryId` INTEGER NOT NULL, PRIMARY KEY (`id`))');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `Service` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `icon` TEXT NOT NULL, `sort` INTEGER NOT NULL, `providerId` INTEGER NOT NULL, `currentServiceProviderId` INTEGER NOT NULL, `descriptionAr` TEXT NOT NULL, `poweredByAr` TEXT NOT NULL, `priceValue` REAL NOT NULL, `priceMinValue` REAL NOT NULL, `priceMaxValue` REAL NOT NULL, `paymentType` INTEGER NOT NULL, `isFavourite` INTEGER NOT NULL,`ExceptionCase` INTEGER NOT NULL, PRIMARY KEY (`id`))');
+            'CREATE TABLE IF NOT EXISTS `Service` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `icon` TEXT NOT NULL, `sort` INTEGER NOT NULL, `providerId` INTEGER NOT NULL, `currentServiceProviderId` INTEGER NOT NULL, `descriptionAr` TEXT NOT NULL, `poweredByAr` TEXT NOT NULL, `priceValue` REAL NOT NULL, `priceMinValue` REAL NOT NULL, `priceMaxValue` REAL NOT NULL, `paymentType` INTEGER NOT NULL, `isFavourite` INTEGER NOT NULL,`ExceptionCase` INTEGER NOT NULL,`ServiceVersion` INTEGER NOT NULL, PRIMARY KEY (`id`))');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `Parameter` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `minLength` INTEGER NOT NULL, `maxLength` INTEGER NOT NULL, `controleType` INTEGER NOT NULL, `serviceId` INTEGER NOT NULL, `Key` TEXT NOT NULL, PRIMARY KEY (`id`))');
 
@@ -258,6 +258,7 @@ class _$ServiceDao extends ServiceDao {
                   'paymentType': item.paymentType,
                   'isFavourite': item.isFavourite ? 1 : 0,
                   'ExceptionCase': item.ExceptionCase,
+                  'ServiceVersion': item.ServiceVersion,
                 });
 
   final sqflite.DatabaseExecutor database;
@@ -287,6 +288,7 @@ class _$ServiceDao extends ServiceDao {
                   row['paymentType'] as int,
                   (row['isFavourite'] as int) != 0,
                   row['ExceptionCase'] as int,
+                  row['ServiceVersion'] as int,
                 ),
             arguments: [providerID]);
   }
@@ -309,6 +311,7 @@ class _$ServiceDao extends ServiceDao {
               row['paymentType'] as int,
               (row['isFavourite'] as int) != 0,
               row['ExceptionCase'] as int,
+              row['ServiceVersion'] as int,
             ));
   }
 
@@ -336,6 +339,7 @@ class _$ServiceDao extends ServiceDao {
               row['paymentType'] as int,
               (row['isFavourite'] as int) != 0,
               row['ExceptionCase'] as int,
+              row['ServiceVersion'] as int,
             ));
   }
 
@@ -357,6 +361,7 @@ class _$ServiceDao extends ServiceDao {
               row['paymentType'] as int,
               (row['isFavourite'] as int) != 0,
               row['ExceptionCase'] as int,
+              row['ServiceVersion'] as int,
             ),
         arguments: [serviceID]);
   }
@@ -458,7 +463,7 @@ class _$ParameterDao extends ParameterDao {
 
   @override
   Future<void> deleteParametersForOneService(String serviceID) async {
-    await _queryAdapter.queryNoReturn('DELETE FROM Parameter WHERE id = ?1',
+    await _queryAdapter.queryNoReturn('DELETE FROM Parameter WHERE serviceId = ?1',
         arguments: [serviceID]);
   }
 }

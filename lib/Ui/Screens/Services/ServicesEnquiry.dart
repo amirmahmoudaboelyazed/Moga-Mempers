@@ -26,31 +26,36 @@ class ServicesEnquiry extends StatefulWidget {
   int paymentType;
   String phone;
   int indexValue;
+  int serviceVersion;
 
   ServicesEnquiry(
-      this.serviceID,
-      this.serviceName,
-      this.currentProviderID,
-      this.providerID,
-      this.providerName,
-      this.categoryID,
-      this.categoryName,
-      this.paymentType,
-      this.phone,
-      this.indexValue);
+    this.serviceID,
+    this.serviceName,
+    this.currentProviderID,
+    this.providerID,
+    this.providerName,
+    this.categoryID,
+    this.categoryName,
+    this.paymentType,
+    this.phone,
+    this.indexValue,
+    this.serviceVersion,
+  );
 
   @override
   _ServicesEnquiry createState() => _ServicesEnquiry(
-      serviceID,
-      serviceName,
-      currentProviderID,
-      providerID,
-      providerName,
-      categoryID,
-      categoryName,
-      paymentType,
-      phone,
-      indexValue);
+        serviceID,
+        serviceName,
+        currentProviderID,
+        providerID,
+        providerName,
+        categoryID,
+        categoryName,
+        paymentType,
+        phone,
+        indexValue,
+        serviceVersion,
+      );
 }
 
 class _ServicesEnquiry extends State<ServicesEnquiry> {
@@ -69,18 +74,21 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
   String phone;
   int indexValue;
   TextEditingController amountController = TextEditingController();
+  int serviceVersion;
 
   _ServicesEnquiry(
-      this.serviceID,
-      this.serviceName,
-      this.currentProviderID,
-      this.providerID,
-      this.providerName,
-      this.categoryID,
-      this.categoryName,
-      this.paymentType,
-      this.phone,
-      this.indexValue);
+    this.serviceID,
+    this.serviceName,
+    this.currentProviderID,
+    this.providerID,
+    this.providerName,
+    this.categoryID,
+    this.categoryName,
+    this.paymentType,
+    this.phone,
+    this.indexValue,
+    this.serviceVersion,
+  );
 
   @override
   void initState() {
@@ -305,7 +313,6 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
   }
 
   validate(List<Parameter> list) async {
-
     String? deviceId = await PlatformDeviceId.getDeviceId;
     List<Fields> listFields = [];
     for (int i = 0; i < list.length; i++) {
@@ -331,11 +338,12 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
         MachineSerial: deviceId ?? "0000",
         // currentServiceProviderId: int.parse(currentProviderID),
         currentServiceProviderId: 0,
-        serviceId: serviceID,
         inqueryAmount: inquryAmount,
-        khalesElectricityCard:
-            KhalesElectricityCard(billingAcct: "", cardData: "", COMPANY_IDENTIFIER: ''),
-        CardCount: paymentType == 4 ? dropDownMenuCountValue : "1");
+        serviceId: serviceID,
+        khalesElectricityCard: KhalesElectricityCard(
+            billingAcct: "", cardData: "", COMPANY_IDENTIFIER: ''),
+        CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
+        serviceVersion: serviceVersion);
 
     enquiryBody.fields.forEach((element) {
       // print(element.id);
@@ -345,6 +353,6 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
 
     Progress.show(context);
     BlocProvider.of<ServicesCubit>(context).enquiryServices(
-        context, "V1", enquiryBody, serviceID, serviceName, paymentType,"");
+        context, "V1", enquiryBody, serviceID, serviceName, paymentType, "");
   }
 }

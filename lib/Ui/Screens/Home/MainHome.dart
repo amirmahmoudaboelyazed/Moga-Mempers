@@ -29,18 +29,19 @@ import 'Offers/OffersRepositry.dart';
 
 class MainHome extends StatefulWidget {
   bool isUpdate ;
-
-  MainHome(this.isUpdate);
+  String serviceID;
+  MainHome(this.isUpdate, this.serviceID);
 
   @override
-  _MainHome createState() => _MainHome(isUpdate);
+  _MainHome createState() => _MainHome(isUpdate,serviceID);
 }
 
 class _MainHome extends State<MainHome> {
   bool isUpdate ;
+  String serviceID;
   OffersResponse? offersResponse;
 
-  _MainHome(this.isUpdate);
+  _MainHome(this.isUpdate,this.serviceID);
 
   getOffersList() {
     getOffersApi().then((value) {
@@ -64,6 +65,14 @@ class _MainHome extends State<MainHome> {
     Common.speak("servcies_updating");
     ServicesProgress.show(context);
     BlocProvider.of<HomeCubit>(context).getServices(context);
+    isUpdate = false;
+  }
+
+  updateOneService(context,serviceID) {
+    // Progress.show(context);
+    Common.speak("servcies_updating");
+    ServicesProgress.show(context);
+    BlocProvider.of<HomeCubit>(context).getPartialServices(context,serviceID);
     isUpdate = false;
   }
 
@@ -110,6 +119,8 @@ class _MainHome extends State<MainHome> {
     Future.delayed(Duration(seconds: 1), () {
       if (isUpdate) {
         updateServices(context);
+      }else if(isUpdate&& serviceID.isNotEmpty){
+        updateOneService(context, serviceID);
       }
     });
 

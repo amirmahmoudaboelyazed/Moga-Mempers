@@ -19,6 +19,15 @@ class DataBaseRepositry {
     }
   }
 
+  static storePartialData(Data data, BuildContext context) async {
+    try {
+      await storeServices(data.item!.services!);
+      await storeParameters(data.item!.parameters!);
+    } catch (e) {
+      print("EXPartialData : $e");
+    }
+  }
+
   ///////////////// insert //////////////////////////
 
   static storeCategories(List<Categories> categories) async {
@@ -68,24 +77,35 @@ class DataBaseRepositry {
       try {
         Services item = services.elementAt(i);
         Service service = Service(
-            item.id ?? 0,
-            item.nameAr ?? "",
-            item.icon ?? "",
-            item.sort ?? 0,
-            item.providerId ?? 0,
-            item.currentServiceProviderId ?? 0,
-            item.serviceConfig!.descriptionAr ?? "",
-            item.serviceConfig!.poweredByAr ?? "",
-            item.serviceConfig!.priceValue ?? 0,
-            item.serviceConfig!.priceMinValue ?? 0,
-            item.serviceConfig!.priceMaxValue ?? 0,
-            item.serviceConfig!.paymentType ?? 0,
-            item.isFav ?? false,
-            item.serviceConfig!.ExceptionCase ?? 0);
-        list.add(service);
-        await servicesDao.insertService(service);
+          item.id ?? 0,
+          item.nameAr ?? "",
+          item.icon ?? "",
+          item.sort ?? 0,
+          item.providerId ?? 0,
+          item.currentServiceProviderId ?? 0,
+          item.serviceConfig!.descriptionAr ?? "",
+          item.serviceConfig!.poweredByAr ?? "",
+          item.serviceConfig!.priceValue ?? 0,
+          item.serviceConfig!.priceMinValue ?? 0,
+          item.serviceConfig!.priceMaxValue ?? 0,
+          item.serviceConfig!.paymentType ?? 0,
+          item.isFav ?? false,
+          item.serviceConfig!.ExceptionCase ?? 0,
+          item.serviceVersion ?? 0,
+        );
+        print("serviceVersion: ${item.serviceVersion}");
+        try {
+          list.add(service);
+        } catch (ex) {
+          print("storeServicesEx: ${ex.toString()}");
+        }
+        try {
+          await servicesDao.insertService(service);
+        } catch (ex) {
+          print("storeServicesEx1: ${ex.toString()}");
+        }
       } catch (e) {
-        print(e.toString());
+        print("storeServices: ${e.toString()}");
       }
     }
   }
@@ -243,11 +263,13 @@ class DataBaseRepositry {
   }
 
   static Future<bool> removeOneServiceFromDateBase(String serviceID) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await $FloorAppDatabase.databaseBuilder('app_database.db').build();
     final servicesDao = database.serviceDao;
-
-    await servicesDao.deleteOneService(serviceID);
+    try {
+      await servicesDao.deleteOneService(serviceID);
+    } catch (e) {
+      print("deleteOneService: ${e.toString()}");
+    }
     Service? service = await servicesDao.isFavService(serviceID);
     if (service == null) {
       return true;
@@ -266,6 +288,32 @@ class DataBaseRepositry {
     if (list.isEmpty) {
       return true;
     } else {
+      return false;
+    }
+  }
+
+
+  static Future<bool> removeParametersForOneServiceFromDateBase(
+      String serviceID) async {
+    try {
+      final database =
+          await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+      final parameterDao = database.parameterDao;
+      try {
+        await parameterDao.deleteParametersForOneService(serviceID);
+      } catch (e) {
+        print("deleteParametersForOneService: ${e.toString()}");
+      }
+      List<Parameter> list = await parameterDao.getParameters(serviceID);
+      print("Parameterslist: ${list.toString()}");
+
+      if (list.isEmpty) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      print("deleteParametersForOneService1: ${e.toString()}");
       return false;
     }
   }

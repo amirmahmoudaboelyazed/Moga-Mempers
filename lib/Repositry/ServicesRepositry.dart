@@ -41,7 +41,8 @@ Future<ServicesListResponse> getServicesListApi() async {
   }
 }
 
-Future<ServicesListResponse> getServicesApi(String serviceId) async {
+
+Future<ServicesListResponse> getPartialServicesListApi(String serviceId) async {
   try {
     var header = await Common.requestHeaderWithToken();
     return http
@@ -56,8 +57,8 @@ Future<ServicesListResponse> getServicesApi(String serviceId) async {
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
 
-      print("statusCode" + statusCode.toString());
-      print("res" + response.body.toString());
+      print("statusCode: " + statusCode.toString());
+      print("resPartial: " + response.body.toString());
 
       ServicesListResponse servicesListResponse =
           ServicesListResponse.fromJson(json.decode(response.body));

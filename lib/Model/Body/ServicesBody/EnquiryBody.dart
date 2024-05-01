@@ -16,6 +16,7 @@ class EnquiryBody {
   String CardCount;
   dynamic serviceId;
   KhalesElectricityCard khalesElectricityCard;
+  int serviceVersion;
 
   EnquiryBody({
     required this.fields,
@@ -25,6 +26,7 @@ class EnquiryBody {
     required this.CardCount,
     required this.serviceId,
     required this.khalesElectricityCard,
+    required this.serviceVersion,
   });
 
   factory EnquiryBody.fromJson(Map<String, dynamic> json) => EnquiryBody(
@@ -35,6 +37,7 @@ class EnquiryBody {
     CardCount: json["CardCount"],
     serviceId: json["ServiceId"],
     khalesElectricityCard: KhalesElectricityCard.fromJson(json["KhalesElectricityCard"]),
+    serviceVersion: json["ServiceVersion"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -45,6 +48,7 @@ class EnquiryBody {
     "CardCount": CardCount,
     "ServiceId": serviceId,
     "KhalesElectricityCard": khalesElectricityCard.toJson(),
+    "ServiceVersion": serviceVersion,
   };
 }
 

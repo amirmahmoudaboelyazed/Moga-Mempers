@@ -100,7 +100,7 @@ class AuthCubit extends Cubit<AuthState> {
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(false),
+            builder: (BuildContext context) => MainHome(false,""),
           ),
           (route) => false,
         );
@@ -187,6 +187,7 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
+
   checkDatebase(BuildContext context, c1.Data loginData) async {
     var response = await DataBaseRepositry.getCategories();
 
@@ -207,6 +208,8 @@ class AuthCubit extends Cubit<AuthState> {
       errorMessage(context);
     }
   }
+
+
 
   Future<bool> removeAllData(BuildContext context) async {
     try {
@@ -244,6 +247,8 @@ class AuthCubit extends Cubit<AuthState> {
       return false;
     }
   }
+
+
 
   updateServices(
       BuildContext context, c1.Data loginData, c2.Data servicesData) async {

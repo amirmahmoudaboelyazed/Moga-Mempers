@@ -130,6 +130,33 @@ class HomeCubit extends Cubit<HomeState> {
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
+  getPartialServices(BuildContext context, String serviceID) async {
+    try {
+      var response = await getPartialServicesListApi(serviceID);
+      if (response.code == 200) {
+        updateServiceApp(context,response.data!,serviceID);
+      } else if (response.code == 401) {
+        ServicesProgress.dismiss();
+        UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
+      } else {
+        ServicesProgress.dismiss();
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+              (route) => false,
+        );
+      }
+    } catch (e) {
+      print("PartialServicesEx: ${e.toString()}");
+      UtilsFunctions.createToast(e.toString());
+
+      Progress.dismiss();
+      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+    }
+  }
 
   updateApp(BuildContext context, Data data) async {
     bool isDeleted = await removeAllData(context);
@@ -139,7 +166,14 @@ class HomeCubit extends Cubit<HomeState> {
       errorMessage(context);
     }
   }
-
+  updateServiceApp(BuildContext context, Data data, String serviceId) async {
+    bool isDeleted = await removeOneServiceData(context,serviceId);
+    if (isDeleted) {
+      updateOneService(context,data);
+    } else {
+      errorMessage(context);
+    }
+  }
   Future<bool> removeAllData(BuildContext context) async {
     try {
       bool deleteParameters =
@@ -177,6 +211,35 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
+  Future<bool> removeOneServiceData(BuildContext context,String serviceId) async {
+    try {
+      bool deleteParameters=false;
+      try{
+        deleteParameters = await DataBaseRepositry.removeParametersForOneServiceFromDateBase(serviceId);
+      }catch(e){
+        print("deleteParameters: ${e.toString()}");
+      }
+      print("deleteParameters1: $deleteParameters");
+      if (deleteParameters) {
+        bool deleteService = await DataBaseRepositry.removeOneServiceFromDateBase(serviceId);
+        print("deleteService: $deleteService");
+        if (deleteService) {
+          return true;
+        } else {
+          errorMessage(context);
+          return false;
+        }
+      } else {
+        errorMessage(context);
+        return false;
+      }
+    } catch (e) {
+      print("deleteParameters2: ${e.toString()}");
+      errorMessage(context);
+      return false;
+    }
+  }
+
   updateServices(BuildContext context, Data servicesData) async {
     try {
       await DataBaseRepositry.storeData(servicesData, context);
@@ -188,65 +251,19 @@ class HomeCubit extends Cubit<HomeState> {
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => MainHome(false),
+          builder: (BuildContext context) => MainHome(false,""),
         ),
         (route) => false,
       );
     } catch (e) {
+      ServicesProgress.dismiss();
       errorMessage(context);
     }
   }
-
-
-  updateServiceData(BuildContext context, Data data, String serviceId) async {
-    bool isDeleted = await removeOneService(context);
-    if (isDeleted) {
-      updateOneService(context,data, serviceId);
-    } else {
-      errorMessage(context);
-    }
-  }
-
-  Future<bool> removeOneService(BuildContext context) async {
+  updateOneService(BuildContext context,Data data) async {
     try {
-      bool deleteParameters =
-      await DataBaseRepositry.removeParametersFromDateBase();
-      if (deleteParameters) {
-        bool deleteProviders =
-        await DataBaseRepositry.removeProvidersFromDateBase();
-        if (deleteProviders) {
-          bool deleteServices =
-          await DataBaseRepositry.removeServicesFromDateBase();
-          if (deleteServices) {
-            bool deleteCategories =
-            await DataBaseRepositry.removeCategoriesFromDateBase();
-            if (deleteCategories) {
-              return true;
-            } else {
-              errorMessage(context);
-              return false;
-            }
-          } else {
-            errorMessage(context);
-            return false;
-          }
-        } else {
-          errorMessage(context);
-          return false;
-        }
-      } else {
-        errorMessage(context);
-        return false;
-      }
-    } catch (e) {
-      errorMessage(context);
-      return false;
-    }
-  }
-
-  updateOneService(BuildContext context,Data data, String serviceId) async {
-    try {
-      await DataBaseRepositry.storeData(data, context);
+      print("updateOneServiceData: ${data.toString()}");
+      await DataBaseRepositry.storePartialData(data, context);
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString(Common.Version, data.version!.api!);
       ServicesProgress.dismiss();
@@ -255,17 +272,20 @@ class HomeCubit extends Cubit<HomeState> {
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => MainHome(false),
+          builder: (BuildContext context) => Home(),
         ),
             (route) => false,
       );
     } catch (e) {
+      ServicesProgress.dismiss();
+      print("updateOneService: ${e.toString()}");
       errorMessage(context);
     }
   }
 
+
   errorMessage(BuildContext context) {
-    Progress.dismiss();
+    ServicesProgress.dismiss();
     UtilsFunctions.createToast(Translations.of(context)!.errUpdate);
   }
 

@@ -38,6 +38,7 @@ class ServicesPayment extends StatefulWidget {
   en.KhalesElectricityCard khalesElectricityCard;
   String CardCount;
   String cardType;
+  int serviceVersion;
 
   ServicesPayment(
       this.serviceID,
@@ -48,11 +49,13 @@ class ServicesPayment extends StatefulWidget {
       this.paymentType,
       this.khalesElectricityCard,
       this.CardCount,
-      this.cardType);
+      this.cardType,
+      this.serviceVersion,
+      );
 
   @override
   _ServicesPayment createState() => _ServicesPayment(serviceID, serviceName,
-      data, fields, currentServiceProviderId, paymentType, CardCount);
+      data, fields, currentServiceProviderId, paymentType, CardCount,serviceVersion);
 }
 
 class _ServicesPayment extends State<ServicesPayment> {
@@ -64,9 +67,10 @@ class _ServicesPayment extends State<ServicesPayment> {
   int? currentServiceProviderId;
   int paymentType;
   String CardCount;
+  int serviceVersion;
 
   _ServicesPayment(this.serviceID,  this.serviceName, this.data, this.fields,
-      this.currentServiceProviderId, this.paymentType, this.CardCount);
+      this.currentServiceProviderId, this.paymentType, this.CardCount, this.serviceVersion);
 
   @override
   Widget build(BuildContext context) {
@@ -254,7 +258,9 @@ class _ServicesPayment extends State<ServicesPayment> {
         paymentBillInfo: data.paymentBillInfo,
         khalesElectricityCard: widget.khalesElectricityCard,
         inqueryAmount: "0",
-        CardCount: CardCount);
+        CardCount: CardCount,
+        serviceVersion: serviceVersion
+    );
 
     // Navigator.push(
     //     context,

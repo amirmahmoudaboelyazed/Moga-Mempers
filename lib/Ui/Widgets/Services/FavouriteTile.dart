@@ -35,24 +35,24 @@ class _FavouriteTile extends State<FavouriteTile> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              service.icon.isNotEmpty?
-              Image.network(
-                "https://${AppUrl.AppDomain}${service.icon}",
-                height: 60,
-                width: 60,
+              service.icon.isNotEmpty
+                  ? Image.network(
+                      "https://${AppUrl.AppDomain}${service.icon}",
+                      height: 60,
+                      width: 60,
 
-                fit: BoxFit.fill,
-                errorBuilder: (context, error, stackTrace) {
-                  // print(error); //do something
-                  return  SizedBox(
-                    height: 55,
-                    width: 55,
-                  );
-                },
+                      fit: BoxFit.fill,
+                      errorBuilder: (context, error, stackTrace) {
+                        // print(error); //do something
+                        return SizedBox(
+                          height: 55,
+                          width: 55,
+                        );
+                      },
 
-                // width: screenWidth.width,
-              ): Image.asset("assets/images/app_logo.png"),
-
+                      // width: screenWidth.width,
+                    )
+                  : Image.asset("assets/images/app_logo.png"),
               Container(
                 alignment: Alignment.center,
                 child: Text(
@@ -68,12 +68,12 @@ class _FavouriteTile extends State<FavouriteTile> {
                 width: 40,
                 height: 40,
                 child: CircleAvatar(
-
                   backgroundImage: AssetImage(
                     "assets/images/moga_orange.png",
                   ),
                   radius: 15,
-                ),),
+                ),
+              ),
             ],
           ),
         ),
@@ -134,6 +134,7 @@ class _FavouriteTile extends State<FavouriteTile> {
         "",
         service.paymentType,
         context,
-        service.ExceptionCase);
+        service.ExceptionCase,
+        service.ServiceVersion);
   }
 }

@@ -4,6 +4,7 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
+import 'package:skycash/Cubit/HomeCubit/HomeCubit.dart';
 import 'package:skycash/Datebase/DatebaseRepositry.dart';
 import 'package:skycash/Datebase/Entity/Parameter.dart';
 import 'package:skycash/Datebase/Entity/Provider.dart';
@@ -18,6 +19,7 @@ import 'package:skycash/Ui/Screens/Services/PaymentDetails.dart';
 import 'package:skycash/Ui/Screens/Services/ServicesEnquiry.dart';
 import 'package:skycash/Ui/Screens/Services/ServicesPayment.dart';
 import 'package:skycash/Ui/Utils/Progress.dart';
+import 'package:skycash/Ui/Utils/ServicesProgress.dart';
 import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
 import 'package:skycash/Utils/Common.dart';
 import 'package:skycash/Utils/Language/translation_strings.dart';
@@ -89,32 +91,32 @@ class ServicesCubit extends Cubit<ServicesState> {
                       paymentType,
                       enquiryBody.khalesElectricityCard,
                       enquiryBody.CardCount,
-                      cardType)));
-        } else if(enquiryResponse.code == 888) {
-          UtilsFunctions.createToast("جاري تحديث قائمة الخدمات");
+                      cardType,
+                      enquiryBody.serviceVersion)));
+        } else if (enquiryResponse.code == 888) {
+          UtilsFunctions.createToast("جاري تحديث بيانات الخدمة");
           // ServicesProgress.show(context);
-          Navigator.pushAndRemoveUntil<dynamic>(
-            context,
-            MaterialPageRoute<dynamic>(
-              builder: (BuildContext context) => MainHome(true),
-            ),
-                (route) => false,
-          );
-        }else {
-
-            if (enquiryResponse.message!.contains("رقم العميل غير صحيح")
-                || enquiryResponse.message!.contains("Bill account is not available")
-                ) {
-              UtilsFunctions.createToast("الرقم غير صحيح");
-            }else{
-              UtilsFunctions.createToast(enquiryResponse.message!);
-            }
-
-            Common.speak("invalid_number");
+          Common.speak("servcies_updating");
+          ServicesProgress.show(context);
+          BlocProvider.of<HomeCubit>(context).getPartialServices(context,serviceID);
+          // Navigator.pushAndRemoveUntil<dynamic>(
+          //   context,
+          //   MaterialPageRoute<dynamic>(
+          //     builder: (BuildContext context) => MainHome(true, serviceID),
+          //   ),
+          //   (route) => false,
+          // );
+        } else {
+          if (enquiryResponse.message!.contains("رقم العميل غير صحيح") ||
+              enquiryResponse.message!
+                  .contains("Bill account is not available")) {
+            UtilsFunctions.createToast("الرقم غير صحيح");
+          } else {
+            UtilsFunctions.createToast(enquiryResponse.message!);
           }
 
-
-
+          Common.speak("invalid_number");
+        }
       } else if (statusCode == 401) {
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(
@@ -224,8 +226,7 @@ class ServicesCubit extends Cubit<ServicesState> {
               print(onError);
             });*/
           }
-        }
-        else {
+        } else {
           Progress.dismiss();
           print(
               "Enter Pay Response failed 1**** ${paymentBody.paymentBillInfo} : PayFailed");
@@ -239,8 +240,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           // UtilsFunctions.createToast(
           //     "${paymentBody.paymentBillInfo} : PayFailed");
         }
-      }
-      else if (statusCode == 401) {
+      } else if (statusCode == 401) {
         Progress.dismiss();
         print("Enter Pay Response **** statusCode == 401");
 
@@ -259,8 +259,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           ),
           (route) => false,
         );
-      }
-      else {
+      } else {
         Progress.dismiss();
         // insertIntoTransactionsDB(paymentBody.paymentBillInfo, "PayFailed");
         // UtilsFunctions.createToast(
@@ -272,7 +271,6 @@ class ServicesCubit extends Cubit<ServicesState> {
         // Progress.dismiss();
       }
     } else {
-
       try {
         Progress.show(context);
         http.Response response = await payServicesApi(version, paymentBody);
@@ -294,21 +292,24 @@ class ServicesCubit extends Cubit<ServicesState> {
                         serviceID, serviceName, "", paymentResponse.data!)));
           } else {
             UtilsFunctions.createToast(paymentResponse.message!);
-            if(paymentResponse.message!.contains("Invalid Bill Type Code")){
+            if (paymentResponse.message!.contains("Invalid Bill Type Code")) {
               Common.speak("service_not_available_now");
-            }else if(paymentResponse.message!.contains("يجب أن تكون القيمة بين")
-                || paymentResponse.message!.contains("Payment Amount validation Error")){
+            } else if (paymentResponse.message!
+                    .contains("يجب أن تكون القيمة بين") ||
+                paymentResponse.message!
+                    .contains("Payment Amount validation Error")) {
               Common.speak("pay_amount_not_avail");
-            }else if(paymentResponse.message!.contains("غير مسموح بعملية الدفع")){
+            } else if (paymentResponse.message!
+                .contains("غير مسموح بعملية الدفع")) {
               Common.speak("payment_not_avail_1min");
-            } else if (paymentResponse.message!.contains("Bill account is not available")) {
+            } else if (paymentResponse.message!
+                .contains("Bill account is not available")) {
               Common.speak("invalid_number");
-            } else{
+            } else {
               if (paymentResponse.message == "رصيد غير كافى") {
                 Common.speak("not_enough_balance");
               }
             }
-
           }
         } else if (statusCode == 401) {
           Common.logout();
@@ -348,7 +349,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(false),
+            builder: (BuildContext context) => MainHome(false, ""),
           ),
           (route) => false,
         );
@@ -370,7 +371,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(false),
+            builder: (BuildContext context) => MainHome(false, ""),
           ),
           (route) => false,
         );
@@ -385,16 +386,18 @@ class ServicesCubit extends Cubit<ServicesState> {
   }
 
   checkDirectPay(
-      String serviceID,
-      String serviceName,
-      String currentProviderID,
-      String providerID,
-      String providerName,
-      String categoryID,
-      String categoryName,
-      int paymentType,
-      BuildContext context,
-      int exceptionCase) async {
+    String serviceID,
+    String serviceName,
+    String currentProviderID,
+    String providerID,
+    String providerName,
+    String categoryID,
+    String categoryName,
+    int paymentType,
+    BuildContext context,
+    int exceptionCase,
+    int serviceVersion,
+  ) async {
     try {
       print("paymentType : ${paymentType}");
       print("exceptionCase : ${exceptionCase}");
@@ -414,7 +417,8 @@ class ServicesCubit extends Cubit<ServicesState> {
                     categoryName,
                     paymentType,
                     "",
-                    -1)));
+                    -1,
+                    serviceVersion)));
       } else {
         if (paymentType == 5) {
           if (exceptionCase == 2) {
@@ -433,7 +437,8 @@ class ServicesCubit extends Cubit<ServicesState> {
                         paymentType,
                         "",
                         5,
-                        "Water")));
+                        "Water",
+                        serviceVersion)));
           } else if (exceptionCase == 3 || exceptionCase == 4) {
             Navigator.push(
                 context,
@@ -449,7 +454,8 @@ class ServicesCubit extends Cubit<ServicesState> {
                         paymentType,
                         "",
                         5,
-                        "Gas")));
+                        "Gas",
+                        serviceVersion)));
           } else {
             Navigator.push(
                 context,
@@ -465,7 +471,8 @@ class ServicesCubit extends Cubit<ServicesState> {
                         paymentType,
                         "",
                         5,
-                        "Electricity")));
+                        "Electricity",
+                        serviceVersion)));
           }
         } else {
           Navigator.push(
@@ -481,7 +488,8 @@ class ServicesCubit extends Cubit<ServicesState> {
                       categoryName,
                       paymentType,
                       "",
-                      -1)));
+                      -1,
+                      serviceVersion)));
           // String? deviceId = await PlatformDeviceId.getDeviceId;
           // EnquiryBody enquiryBody = EnquiryBody(
           //   fields: [],
@@ -523,19 +531,19 @@ class ServicesCubit extends Cubit<ServicesState> {
     }
   }
 
-  // getContacts() async {
-  //   // try {
-  //   //   emit(LoadState());
-  //   //   if (await FlutterContacts.requestPermission()) {
-  //   //     List<Contact> contacts = await FlutterContacts.getContacts(
-  //   //         withProperties: true, withPhoto: true);
-  //   //     print(contacts);
-  //   //     emit(ContactsSuccessState(contacts));
-  //   //   } else {
-  //   //     emit(ErrorState("Take permission"));
-  //   //   }
-  //   // } catch (ex) {
-  //   //   emit(ErrorState(ex.toString()));
-  //   // }
-  // }
+// getContacts() async {
+//   // try {
+//   //   emit(LoadState());
+//   //   if (await FlutterContacts.requestPermission()) {
+//   //     List<Contact> contacts = await FlutterContacts.getContacts(
+//   //         withProperties: true, withPhoto: true);
+//   //     print(contacts);
+//   //     emit(ContactsSuccessState(contacts));
+//   //   } else {
+//   //     emit(ErrorState("Take permission"));
+//   //   }
+//   // } catch (ex) {
+//   //   emit(ErrorState(ex.toString()));
+//   // }
+// }
 }

@@ -32,6 +32,7 @@ class ElectricityEnquiry extends StatefulWidget {
   String phone;
   int indexValue;
   String cardType;
+  int serviceVersion;
 
   ElectricityEnquiry(
       this.serviceID,
@@ -44,7 +45,8 @@ class ElectricityEnquiry extends StatefulWidget {
       this.paymentType,
       this.phone,
       this.indexValue,
-      this.cardType);
+      this.cardType,
+      this.serviceVersion,);
 
   @override
   _ElectricityEnquiry createState() => _ElectricityEnquiry(
@@ -57,7 +59,8 @@ class ElectricityEnquiry extends StatefulWidget {
       categoryName,
       paymentType,
       phone,
-      indexValue);
+      indexValue,
+      serviceVersion,);
 }
 
 class _ElectricityEnquiry extends State<ElectricityEnquiry> {
@@ -77,6 +80,7 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
   String cardData = "";
   String companyId = "";
   bool isRead = false;
+  int serviceVersion;
 
   _ElectricityEnquiry(
       this.serviceID,
@@ -88,7 +92,8 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
       this.categoryName,
       this.paymentType,
       this.phone,
-      this.indexValue);
+      this.indexValue,
+      this.serviceVersion,);
   @override
   void initState() {
     // TODO: implement initState
@@ -166,7 +171,8 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
                                             billingAcct: cardId,
                                             cardData: cardData,
                                             COMPANY_IDENTIFIER: companyId),
-                                    CardCount: '1');
+                                    CardCount: '1',
+                                serviceVersion: serviceVersion);
 
                                 Progress.show(context);
                                 BlocProvider.of<ServicesCubit>(context)

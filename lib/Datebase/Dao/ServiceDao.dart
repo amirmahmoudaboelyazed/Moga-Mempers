@@ -31,5 +31,4 @@ abstract class ServiceDao {
   @Query("UPDATE Service SET isFavourite=:newValue WHERE id = :serviceID")
   Future<void> updateServices(bool newValue , String serviceID);
 
-
 }

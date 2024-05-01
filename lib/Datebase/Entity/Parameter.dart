@@ -8,7 +8,6 @@ class Parameter {
   @ColumnInfo(name: 'nameAr')
   final String nameAr;
 
-
   @ColumnInfo(name: "minLength")
   final int minLength;
 

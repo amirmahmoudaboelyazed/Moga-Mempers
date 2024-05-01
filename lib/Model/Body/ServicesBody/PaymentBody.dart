@@ -19,6 +19,7 @@ class PaymentBody {
   dynamic paymentBillInfo;
   dynamic amount;
   dynamic CardCount;
+  int serviceVersion;
 
   PaymentBody({
     required this.fields,
@@ -29,6 +30,7 @@ class PaymentBody {
     required this.paymentBillInfo,
     required this.amount,
     required this.CardCount,
+    required this.serviceVersion,
   });
 
   factory PaymentBody.fromJson(Map<String, dynamic> json) => PaymentBody(
@@ -40,6 +42,7 @@ class PaymentBody {
     paymentBillInfo: json["PaymentBillInfo"],
     amount: json["Amount"],
     CardCount: json["CardCount"],
+    serviceVersion: json["ServiceVersion"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -51,6 +54,7 @@ class PaymentBody {
     "PaymentBillInfo": paymentBillInfo,
     "Amount": amount,
     "CardCount": CardCount,
+    "ServiceVersion": serviceVersion,
   };
 }
 

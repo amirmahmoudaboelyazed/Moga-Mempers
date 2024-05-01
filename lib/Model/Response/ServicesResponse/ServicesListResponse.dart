@@ -304,7 +304,8 @@ class Services {
     int? providerId,
     int? currentServiceProviderId,
     bool? isFav,
-    ServiceConfig? serviceConfig,}){
+    ServiceConfig? serviceConfig,
+    int? serviceVersion,}){
     _id = id;
     _nameAr = nameAr;
     _icon = icon;
@@ -312,8 +313,8 @@ class Services {
     _providerId = providerId;
     _currentServiceProviderId = currentServiceProviderId;
     _isFav =isFav;
-
     _serviceConfig = serviceConfig;
+    _serviceVersion = serviceVersion;
   }
 
   Services.fromJson(dynamic json) {
@@ -325,6 +326,7 @@ class Services {
     _currentServiceProviderId = json['CurrentServiceProviderId'];
     _isFav =json['isFav'];
     _serviceConfig = json['ServiceConfig'] != null ? ServiceConfig.fromJson(json['ServiceConfig']) : null;
+    _serviceVersion = json['ServiceVersion'];
   }
   int? _id;
   String? _nameAr;
@@ -334,6 +336,7 @@ class Services {
   int? _currentServiceProviderId;
   bool? _isFav;
   ServiceConfig? _serviceConfig;
+  int? _serviceVersion;
   Services copyWith({  int? id,
     String? nameAr,
     String? icon,
@@ -342,6 +345,7 @@ class Services {
     int? currentServiceProviderId,
     bool? isFav,
     ServiceConfig? serviceConfig,
+    int? serviceVersion,
   }) => Services(  id: id ?? _id,
     nameAr: nameAr ?? _nameAr,
     icon: icon ?? _icon,
@@ -350,6 +354,7 @@ class Services {
     currentServiceProviderId: currentServiceProviderId ?? _currentServiceProviderId,
     isFav :isFav??_isFav,
     serviceConfig: serviceConfig ?? _serviceConfig,
+    serviceVersion: serviceVersion ?? _serviceVersion,
   );
   int? get id => _id;
   String? get nameAr => _nameAr;
@@ -359,6 +364,7 @@ class Services {
   int? get currentServiceProviderId => _currentServiceProviderId;
   bool? get isFav => _isFav;
   ServiceConfig? get serviceConfig => _serviceConfig;
+  int? get serviceVersion => _serviceVersion;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -372,6 +378,7 @@ class Services {
     if (_serviceConfig != null) {
       map['ServiceConfig'] = _serviceConfig?.toJson();
     }
+    map['ServiceVersion'] = _serviceVersion;
     return map;
   }
 

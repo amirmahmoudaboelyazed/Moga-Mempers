@@ -291,7 +291,6 @@ class MessageLookup extends MessageLookupByLibrary {
         "serviceCredit": MessageLookupByLibrary.simpleMessage("رصيد الخدمات"),
         "cashCredit": MessageLookupByLibrary.simpleMessage("رصيد الكاش"),
         "update": MessageLookupByLibrary.simpleMessage("تعديل"),
-
         "pending": MessageLookupByLibrary.simpleMessage("قيد التنفيذ"),
         "discountedCredit": MessageLookupByLibrary.simpleMessage("رصيد مخفض"),
         "processesNumber": MessageLookupByLibrary.simpleMessage("عدد العمليات"),

@@ -43,6 +43,9 @@ class Service {
   @ColumnInfo(name: "ExceptionCase")
   final int ExceptionCase;
 
+  @ColumnInfo(name: "ServiceVersion")
+  final int ServiceVersion;
+
   Service(
       this.id,
       this.nameAr,
@@ -57,6 +60,7 @@ class Service {
       this.priceMaxValue,
       this.paymentType,
       this.isFavourite,
-      this.ExceptionCase
+      this.ExceptionCase,
+      this.ServiceVersion
       );
 }

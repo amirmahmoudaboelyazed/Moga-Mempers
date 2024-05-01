@@ -339,7 +339,7 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                         Navigator.pushAndRemoveUntil<dynamic>(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => MainHome(true),
+                            builder: (context) => MainHome(true,""),
                           ),
                           (route) => true,
                         );

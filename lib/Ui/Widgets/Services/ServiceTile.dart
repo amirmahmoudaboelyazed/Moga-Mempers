@@ -95,7 +95,7 @@ class _ServiceTile extends State<ServiceTile> {
             service.nameAr,
             service.currentServiceProviderId.toString(),
             providerID,providerName,categoryID,categoryName,service.paymentType,
-            context,service.ExceptionCase);
+            context,service.ExceptionCase,service.ServiceVersion);
         // Navigator.push(
         //     context,
         //     MaterialPageRoute(

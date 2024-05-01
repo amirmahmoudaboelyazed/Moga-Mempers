@@ -18,6 +18,6 @@ abstract class ParameterDao {
   @Query('DELETE FROM Parameter')
   Future<void> deleteAllParameters();
 
-  @Query('DELETE FROM Parameter WHERE id = :serviceID')
+  @Query('DELETE FROM Parameter WHERE serviceId = :serviceID')
   Future<void> deleteParametersForOneService(String serviceID);
 }

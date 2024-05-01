@@ -121,7 +121,7 @@ class _MainHeader extends State<MainHeader> {
                 Navigator.pushAndRemoveUntil<dynamic>(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => MainHome(true),
+                    builder: (context) => MainHome(true,""),
                   ),
                       (route) => true,
                 );
