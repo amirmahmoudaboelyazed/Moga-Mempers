@@ -97,12 +97,14 @@ class DataBaseRepositry {
         try {
           list.add(service);
         } catch (ex) {
-          // print("storeServicesEx: ${ex.toString()}");
+          print("storeServicesEx: ${ex.toString()}");
+          continue;
         }
         try {
-          // await servicesDao.insertService(service);
+          await servicesDao.insertService(service);
         } catch (ex) {
-          // print("storeServicesEx1: ${ex.toString()}");
+          print("storeServicesEx1: ${ex.toString()}");
+          continue;
         }
       } catch (e) {
         // print("storeServices: ${e.toString()}");
@@ -133,16 +135,18 @@ class DataBaseRepositry {
             item.controleType ?? 0,
             item.serviceId ?? 0,
             item.key ?? "");
-        // print("item.key: ${item.key}");
+        print("item.key: ${item.key}");
         try {
           list.add(parameter);
         } catch (ex) {
-          // print("ParametersEx: ${ex.toString()}");
+          print("ParametersEx: ${ex.toString()}");
+          continue;
         }
         try {
           await parametersDao.insertParameter(parameter);
         } catch (ex) {
-          // print("ParametersEx1: ${ex.toString()}");
+          print("ParametersEx1: ${ex.toString()}");
+          continue;
         }
       } catch (e) {
         // print("ParametersEx2: ${e.toString()}");

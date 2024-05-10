@@ -161,6 +161,7 @@ class HomeCubit extends Cubit<HomeState> {
   updateApp(BuildContext context, Data data) async {
     bool isDeleted = await removeAllData(context);
     if (isDeleted) {
+      // print("Data Parameter: ${data.item.parameters.toString()}")
       updateServices(context, data);
     } else {
       errorMessage(context);
