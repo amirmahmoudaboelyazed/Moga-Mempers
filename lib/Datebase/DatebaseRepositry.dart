@@ -135,7 +135,7 @@ class DataBaseRepositry {
             item.controleType ?? 0,
             item.serviceId ?? 0,
             item.key ?? "");
-        print("item.key: ${item.key}");
+        // print("item.key: ${item.key}");
         try {
           list.add(parameter);
         } catch (ex) {
