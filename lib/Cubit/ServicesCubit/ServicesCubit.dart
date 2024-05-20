@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
 import 'package:skycash/Cubit/HomeCubit/HomeCubit.dart';
+import 'package:skycash/Cubit/ReportsCubit/ReportsCubit.dart';
 import 'package:skycash/Datebase/DatebaseRepositry.dart';
 import 'package:skycash/Datebase/Entity/Parameter.dart';
 import 'package:skycash/Datebase/Entity/Provider.dart';
 import 'package:skycash/Datebase/Entity/Service.dart';
+import 'package:skycash/Model/Body/ReportsBody/PrintBody.dart';
 import 'package:skycash/Model/Body/ServicesBody/EnquiryBody.dart';
 import 'package:skycash/Model/Body/ServicesBody/PaymentBody.dart';
 import 'package:skycash/Model/Response/ServicesResponse/EnquiryResponse.dart';
@@ -79,6 +81,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         EnquiryResponse enquiryResponse =
             EnquiryResponse.fromJson(json.decode(response.body));
         if (enquiryResponse.code == 200) {
+          print("enquiryBody: ${enquiryBody.toString()}");
           Navigator.pushReplacement(
               context,
               MaterialPageRoute(
@@ -243,7 +246,8 @@ class ServicesCubit extends Cubit<ServicesState> {
           // UtilsFunctions.createToast(
           //     "${paymentBody.paymentBillInfo} : PayFailed");
         }
-      } else if (statusCode == 401) {
+      }
+      else if (statusCode == 401) {
         Progress.dismiss();
         print("Enter Pay Response **** statusCode == 401");
 
@@ -262,7 +266,8 @@ class ServicesCubit extends Cubit<ServicesState> {
           ),
           (route) => false,
         );
-      } else {
+      }
+      else {
         Progress.dismiss();
         // insertIntoTransactionsDB(paymentBody.paymentBillInfo, "PayFailed");
         // UtilsFunctions.createToast(
@@ -273,9 +278,17 @@ class ServicesCubit extends Cubit<ServicesState> {
 
         // Progress.dismiss();
       }
-    } else {
+    }
+    else {
       try {
+       /* Progress.show(context);
+        PrintBody body = PrintBody(transactionNumber: 50767597);
         Progress.show(context);
+        BlocProvider.of<ReportsCubit>(context).PrintMogaResit(
+          context,
+          "V1",
+          body,
+        );*/
         http.Response response = await payServicesApi(version, paymentBody);
         print(paymentBody);
         int statusCode = response.statusCode;
@@ -293,6 +306,15 @@ class ServicesCubit extends Cubit<ServicesState> {
                 MaterialPageRoute(
                     builder: (context) => PaymentDetails(
                         serviceID, serviceName, "", paymentResponse.data!)));
+          }
+          else if(paymentResponse.code == 500){
+            PrintBody body = PrintBody(transactionNumber: paymentBody.paymentBillInfo);
+            Progress.show(context);
+            BlocProvider.of<ReportsCubit>(context).PrintMogaResit(
+              context,
+              "V1",
+              body,
+            );
           } else {
             UtilsFunctions.createToast(paymentResponse.message!);
             if (paymentResponse.message!.contains("Invalid Bill Type Code")) {
@@ -314,7 +336,8 @@ class ServicesCubit extends Cubit<ServicesState> {
               }
             }
           }
-        } else if (statusCode == 401) {
+        }
+        else if (statusCode == 401) {
           Common.logout();
           Navigator.pushAndRemoveUntil<dynamic>(
             context,
@@ -323,12 +346,20 @@ class ServicesCubit extends Cubit<ServicesState> {
             ),
             (route) => false,
           );
-        } else {
-          var parsed = json.decode(response.body);
-          UtilsFunctions.createToast(parsed["Message"]);
+        }
+        else {
+          PrintBody body = PrintBody(transactionNumber: paymentBody.paymentBillInfo);
+          Progress.show(context);
+          BlocProvider.of<ReportsCubit>(context).PrintMogaResit(
+            context,
+            "V1",
+            body,
+          );
+          // var parsed = json.decode(response.body);
+          // UtilsFunctions.createToast(parsed["Message"]);
         }
       } catch (e) {
-        print("e" + e.toString());
+        print("payServicesE: " + e.toString());
         Progress.dismiss();
         UtilsFunctions.createToast(
             Translations.of(context)!.errorPleaseTryAgain);

@@ -78,6 +78,26 @@ Future<http.Response> printApi(
   }
 }
 
+Future<http.Response> printMogaResit(String version, PrintBody body) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/V1/Transactions/PrintMogaResit";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
 Future<http.Response> getPendingBillsApi() async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();

@@ -154,6 +154,44 @@ class ReportsCubit extends Cubit<ReportsState> {
     }
   }
 
+  PrintMogaResit(BuildContext context, String version, PrintBody body) async {
+    try {
+      http.Response response = await printMogaResit(version, body);
+      int statusCode = response.statusCode;
+      Progress.dismiss();
+      log(response.body);
+      if (statusCode == 200) {
+        PrintResponse printResponse =
+            PrintResponse.fromJson(json.decode(response.body));
+        if (printResponse.code == 200) {
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) =>
+                      CreditMovementsReportDetails(printResponse.data!)));
+        } else {
+          print("PrintMogaResit: ${printResponse.message}");
+          UtilsFunctions.createToast(printResponse.message!);
+        }
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
+      } else {
+        UtilsFunctions.createToast(statusCode.toString());
+      }
+    } catch (e) {
+      print("PrintMogaResitE: " + e.toString());
+      Progress.dismiss();
+      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+    }
+  }
+
   getPendingBills(BuildContext context) async {
     try {
       emit(PendingBillsLoadState());
