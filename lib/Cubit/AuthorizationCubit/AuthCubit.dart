@@ -3,26 +3,26 @@ import 'dart:convert';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:skycash/Model/Body/AuthorizationBody/LoginBody.dart';
-import 'package:skycash/Model/Response/AuthorizationResponse/LoginResponse.dart'
+import 'package:mogapayment/Model/Body/AuthorizationBody/LoginBody.dart';
+import 'package:mogapayment/Model/Response/AuthorizationResponse/LoginResponse.dart'
     as c1;
-import 'package:skycash/Model/Response/ServicesResponse/ServicesListResponse.dart'
+import 'package:mogapayment/Model/Response/ServicesResponse/ServicesListResponse.dart'
     as c2;
-import 'package:skycash/Model/Response/AuthorizationResponse/AddressResponse.dart'
+import 'package:mogapayment/Model/Response/AuthorizationResponse/AddressResponse.dart'
     as c3;
-import 'package:skycash/Model/Response/HomeResponse/AccountInfoResponse.dart'
+import 'package:mogapayment/Model/Response/HomeResponse/AccountInfoResponse.dart'
     as c4;
-import 'package:skycash/Repositry/AuthorizationRepositry.dart';
-import 'package:skycash/Repositry/ServicesRepositry.dart';
-import 'package:skycash/Ui/Screens/Authoriation/Login.dart';
-import 'package:skycash/Datebase/DatebaseRepositry.dart';
+import 'package:mogapayment/Repositry/AuthorizationRepositry.dart';
+import 'package:mogapayment/Repositry/ServicesRepositry.dart';
+import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
+import 'package:mogapayment/Datebase/DatebaseRepositry.dart';
 import 'package:http/http.dart' as http;
 
-import 'package:skycash/Ui/Screens/Home/Home.dart';
-import 'package:skycash/Ui/Utils/Progress.dart';
-import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
-import 'package:skycash/Utils/Common.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:mogapayment/Ui/Screens/Home/Home.dart';
+import 'package:mogapayment/Ui/Utils/Progress.dart';
+import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
+import 'package:mogapayment/Utils/Common.dart';
+import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Model/Body/AuthorizationBody/CreateNewAccountBody.dart';

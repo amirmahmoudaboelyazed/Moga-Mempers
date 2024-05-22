@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:skycash/Datebase/Datebase/datebase.dart';
-import 'package:skycash/Datebase/Entity/Category.dart';
-import 'package:skycash/Datebase/Entity/Parameter.dart';
-import 'package:skycash/Datebase/Entity/Provider.dart';
-import 'package:skycash/Datebase/Entity/Service.dart';
-import 'package:skycash/Model/Response/ServicesResponse/ServicesListResponse.dart';
-import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
+import 'package:mogapayment/Datebase/Datebase/datebase.dart';
+import 'package:mogapayment/Datebase/Entity/Category.dart';
+import 'package:mogapayment/Datebase/Entity/Parameter.dart';
+import 'package:mogapayment/Datebase/Entity/Provider.dart';
+import 'package:mogapayment/Datebase/Entity/Service.dart';
+import 'package:mogapayment/Model/Response/ServicesResponse/ServicesListResponse.dart';
+import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 
 class DataBaseRepositry {
   static storeData(Data data, BuildContext context) async {

@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:skycash/Ui/Screens/Authoriation/Login.dart';
-import 'package:skycash/Ui/Screens/Home/Home.dart';
-import 'package:skycash/Ui/Screens/Reports/BillsReports/BillsReports.dart';
-import 'package:skycash/Ui/Screens/Reports/CreditMovementsReport/CreditMovementsReport.dart';
-import 'package:skycash/Ui/Screens/Reports/ReportsCategory.dart';
-import 'package:skycash/Ui/Screens/SellersServices/SellersServicesCategory.dart';
-import 'package:skycash/Ui/Screens/Settings/SettingsCategory.dart';
-import 'package:skycash/Ui/Screens/Home/PersonalProfile.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/Common.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
+import 'package:mogapayment/Ui/Screens/Home/Home.dart';
+import 'package:mogapayment/Ui/Screens/Reports/BillsReports/BillsReports.dart';
+import 'package:mogapayment/Ui/Screens/Reports/CreditMovementsReport/CreditMovementsReport.dart';
+import 'package:mogapayment/Ui/Screens/Reports/ReportsCategory.dart';
+import 'package:mogapayment/Ui/Screens/SellersServices/SellersServicesCategory.dart';
+import 'package:mogapayment/Ui/Screens/Settings/SettingsCategory.dart';
+import 'package:mogapayment/Ui/Screens/Home/PersonalProfile.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/Common.dart';
+import 'package:mogapayment/Utils/FontSizeFile.dart';
+import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 class Menu extends StatefulWidget {
   @override

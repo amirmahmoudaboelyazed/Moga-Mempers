@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:skycash/Ui/Utils/Progress.dart';
-import 'package:skycash/Ui/Utils/RoundedButton.dart';
-import 'package:skycash/Model/Body/ReportsBody/DetailedReportBody.dart';
+import 'package:mogapayment/Ui/Utils/Progress.dart';
+import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
+import 'package:mogapayment/Model/Body/ReportsBody/DetailedReportBody.dart';
 
 import '../../../../Cubit/ReportsCubit/ReportsCubit.dart';
 import '../../../../Utils/Colors/GeneralColor.dart';

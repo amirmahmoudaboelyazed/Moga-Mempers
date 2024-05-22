@@ -1,5 +1,5 @@
 import 'package:floor/floor.dart';
-import 'package:skycash/Datebase/Entity/Parameter.dart';
+import 'package:mogapayment/Datebase/Entity/Parameter.dart';
 
 @dao
 abstract class ParameterDao {

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:skycash/Provider/ProviderAccount.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:mogapayment/Provider/ProviderAccount.dart';
+import 'package:mogapayment/Utils/FontSizeFile.dart';
+import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 import '../../../Model/Response/AuthorizationResponse/AddressResponse.dart';
 import '../../../Utils/Colors/GeneralColor.dart';

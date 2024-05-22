@@ -7,8 +7,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:skycash/Model/Response/ReportsResponse/DailyCredit/DailyCreditResponse.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
+import 'package:mogapayment/Model/Response/ReportsResponse/DailyCredit/DailyCreditResponse.dart';
+import 'package:mogapayment/Utils/FontSizeFile.dart';
 
 import '../../../Model/Body/ReportsBody/DailyCreditBody.dart';
 import '../../../Model/General/GeneralDataModel.dart';

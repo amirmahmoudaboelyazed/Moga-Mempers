@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:skycash/Ui/Screens/Reports/Tickets/TicketDetails.dart';
-import 'package:skycash/Ui/Utils/RoundedButton.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:mogapayment/Ui/Screens/Reports/Tickets/TicketDetails.dart';
+import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/FontSizeFile.dart';
+import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 import '../../../../Model/Response/Tickets/all_tickets_report.dart';
 

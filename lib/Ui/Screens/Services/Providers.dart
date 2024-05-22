@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:skycash/Cubit/ServicesCubit/ServicesCubit.dart';
-import 'package:skycash/Datebase/Entity/Provider.dart';
-import 'package:skycash/Ui/Screens/Home/Home.dart';
-import 'package:skycash/Ui/Utils/AppBarCustom.dart';
-import 'package:skycash/Ui/Utils/NetworkErrorFullPage.dart';
-import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Ui/Widgets/Services/ProviderTile.dart';
+import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
+import 'package:mogapayment/Datebase/Entity/Provider.dart';
+import 'package:mogapayment/Ui/Screens/Home/Home.dart';
+import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
+import 'package:mogapayment/Ui/Utils/NetworkErrorFullPage.dart';
+import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Ui/Widgets/Services/ProviderTile.dart';
 
 import '../../../Utils/Common.dart';
 

@@ -1,11 +1,10 @@
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_native_contact_picker/flutter_native_contact_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:skycash/Datebase/Entity/Parameter.dart';
-import 'package:skycash/Ui/Screens/Services/Contacts.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
+import 'package:mogapayment/Datebase/Entity/Parameter.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/FontSizeFile.dart';
 
 class ParameterTile extends StatefulWidget {
   Parameter parameter;
@@ -65,6 +64,8 @@ class _ParameterTile extends State<ParameterTile> {
   int max = 0;
   final FlutterContactPicker _contactPicker = new FlutterContactPicker();
   Contact? _contact;
+
+   late String toDate ;
   _ParameterTile(
       this.parameter,
       this.controller,
@@ -80,6 +81,18 @@ class _ParameterTile extends State<ParameterTile> {
 
   @override
   void initState() {
+    DateTime now = DateTime.now();
+    String month = now.month.toString();
+    if (month.length == 1) {
+      month = "0$month";
+    }
+    String day = now.day.toString();
+    if (day.length == 1) {
+      day = "0$day";
+    }
+    toDate = "${now.year}$month$day";
+    print("serviceID: ${serviceID}");
+    print("controleType: ${parameter.controleType}");
     if (parameter.controleType == 0 || parameter.controleType == 3) {
       textInputType = TextInputType.number;
     } else {
@@ -145,6 +158,68 @@ class _ParameterTile extends State<ParameterTile> {
               ],
             ),
           ),
+          parameter.controleType == 4?
+          Container(
+            height: 50,
+            decoration: BoxDecoration(
+              color: GeneralColor.white,
+              borderRadius: BorderRadius.circular(10.0),
+              shape: BoxShape.rectangle,
+              border: Border.all(
+                  width: 2,
+                  color: (max == parameter.maxLength) ||
+                      (max == parameter.minLength)
+                      ? Colors.green
+                      : GeneralColor.appColor),
+            ),
+            child:Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+
+                Expanded(
+                  child: TextField(
+                    onChanged: (v) {
+                      setState(() {
+                        max = v.length;
+                      });
+                    },
+                    maxLength: parameter.maxLength,
+                    // inputFormatters: <TextInputFormatter>[
+                    //   FilteringTextInputFormatter.allow(RegExp("[0-9]")),
+                    // ],
+                    style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.bold,
+                        fontSize: FontSizeFile.l_size),
+                    textAlign: TextAlign.center,
+                    controller: controller,
+                    keyboardType: textInputType,
+                    readOnly: true,
+                    decoration: const InputDecoration(
+                      counterText: "",
+                      border: InputBorder.none,
+                    ),
+                  ),
+                ),
+                Container(
+                  margin: EdgeInsetsDirectional.only(end: 15),
+                  child: InkWell(
+
+                    child: Image.asset(
+                      'assets/images/calendar.png',
+                      width: 20,
+                      height: 20,
+                    ),
+                    onTap: () {
+                      _selectedDateTo(context);
+                    },
+                  ),
+                )
+              ],
+            ),
+          )
+
+          :
           Container(
             height: 50,
             decoration: BoxDecoration(
@@ -158,7 +233,7 @@ class _ParameterTile extends State<ParameterTile> {
                       ? Colors.green
                       : GeneralColor.appColor),
             ),
-            child: Center(
+            child:Center(
               child: TextField(
                 onChanged: (v) {
                   setState(() {
@@ -186,5 +261,45 @@ class _ParameterTile extends State<ParameterTile> {
         ],
       ),
     );
+  }
+
+  _selectedDateTo(BuildContext context) async {
+    showDatePicker(
+        context: context,
+        initialDate: DateTime.now(),
+        firstDate: DateTime(2019, 1),
+        lastDate: DateTime(2050, 1),
+        builder: (context, picker) {
+          return Theme(
+            //TODO: change colors
+            data: ThemeData.light().copyWith(
+              colorScheme: ColorScheme.light(
+                primary: GeneralColor.appColor,
+                // onPrimary: Colors.white,
+                surface: GeneralColor.appColor,
+                // onSurface: Colors.black,
+              ),
+              // dialogBackgroundColor: Colors.white,
+            ),
+            child: picker!,
+          );
+        }).then((pickedDate) {
+      if (pickedDate != null) {
+        setState(() {
+          String month = pickedDate.month.toString();
+          if (month.length == 1) {
+            month = "0" + month;
+          }
+          String day = pickedDate.day.toString();
+          if (day.length == 1) {
+            day = "0" + day;
+          }
+
+           toDate = pickedDate.year.toString()  + month +  day;
+          controller.text=toDate;
+        });
+      }
+      //do whatever you want
+    });
   }
 }

@@ -1,10 +1,10 @@
-import 'package:skycash/Ui/Utils/ProgressWidget.dart';
-import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:mogapayment/Ui/Utils/ProgressWidget.dart';
+import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/FontSizeFile.dart';
+import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:flutter/material.dart';
-import 'package:skycash/Model/Response/ReportsResponse/PendingBillsResponse.dart';
+import 'package:mogapayment/Model/Response/ReportsResponse/PendingBillsResponse.dart';
 
 class PendingBillTile extends StatefulWidget {
   Data data;

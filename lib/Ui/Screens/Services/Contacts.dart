@@ -1,7 +1,7 @@
-import 'package:skycash/Ui/Screens/Services/ServicesEnquiry.dart';
+import 'package:mogapayment/Ui/Screens/Services/ServicesEnquiry.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:skycash/Ui/Widgets/Services/ContactsSection.dart';
+import 'package:mogapayment/Ui/Widgets/Services/ContactsSection.dart';
 
 import '../../../Cubit/ServicesCubit/ServicesCubit.dart';
 import '../../../Utils/Colors/GeneralColor.dart';

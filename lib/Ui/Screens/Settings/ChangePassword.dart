@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:skycash/Model/Body/SettingBody/ChangePasswordBody.dart';
-import 'package:skycash/Ui/Screens/SellersServices/SellersServicesCategory.dart';
-import 'package:skycash/Ui/Screens/Settings/SettingsCategory.dart';
-import 'package:skycash/Ui/Utils/AppBarCustom.dart';
-import 'package:skycash/Ui/Utils/GeneralInputField.dart';
-import 'package:skycash/Ui/Utils/RoundedButton.dart';
-import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:mogapayment/Model/Body/SettingBody/ChangePasswordBody.dart';
+import 'package:mogapayment/Ui/Screens/SellersServices/SellersServicesCategory.dart';
+import 'package:mogapayment/Ui/Screens/Settings/SettingsCategory.dart';
+import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
+import 'package:mogapayment/Ui/Utils/GeneralInputField.dart';
+import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
+import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 import '../../../Cubit/SettingsCubit/setting_cubit.dart';
 import '../../Utils/Progress.dart';

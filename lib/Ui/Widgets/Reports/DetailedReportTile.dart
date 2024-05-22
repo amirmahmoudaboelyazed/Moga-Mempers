@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 
 import '../../../Model/Response/ReportsResponse/DetailedReportResponse.dart';
 import '../../../Utils/FontSizeFile.dart';

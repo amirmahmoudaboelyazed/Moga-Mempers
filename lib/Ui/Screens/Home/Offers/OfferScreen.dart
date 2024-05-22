@@ -1,6 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
-import 'package:skycash/Ui/Screens/Home/Offers/OfferResponse.dart';
+import 'package:mogapayment/Ui/Screens/Home/Offers/OfferResponse.dart';
 import '../../../../Utils/AppUrl.dart';
 import '../../../../Utils/Colors/GeneralColor.dart';
 import '../../../../Utils/FontSizeFile.dart';

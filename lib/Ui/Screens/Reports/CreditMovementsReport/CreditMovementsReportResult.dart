@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:skycash/Model/Response/ReportsResponse/CreditMovementsReportResponse.dart';
-import 'package:skycash/Ui/Screens/Reports/CreditMovementsReport/CreditMovementsReport.dart';
-import 'package:skycash/Ui/Utils/RoundedButton.dart';
-import 'package:skycash/Ui/Widgets/Reports/CreditMovementsReportsTile.dart';
-import 'package:skycash/Ui/Utils/AppBarCustom.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:mogapayment/Model/Response/ReportsResponse/CreditMovementsReportResponse.dart';
+import 'package:mogapayment/Ui/Screens/Reports/CreditMovementsReport/CreditMovementsReport.dart';
+import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
+import 'package:mogapayment/Ui/Widgets/Reports/CreditMovementsReportsTile.dart';
+import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 import '../../../../Cubit/ReportsCubit/ReportsCubit.dart';
 import '../../../../Model/Body/ReportsBody/PrintBody.dart';

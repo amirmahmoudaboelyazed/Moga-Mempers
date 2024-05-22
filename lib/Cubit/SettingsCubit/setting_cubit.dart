@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:meta/meta.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:skycash/Repositry/SettingsRepositry.dart';
+import 'package:mogapayment/Repositry/SettingsRepositry.dart';
 import '../../Model/Body/SettingBody/ChangePasswordBody.dart';
 import '../../Model/Response/SettingResponse/ChangePasswordResponse.dart';
 import '../../Ui/Screens/Authoriation/Login.dart';

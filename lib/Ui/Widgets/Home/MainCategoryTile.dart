@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:skycash/Ui/Screens/Home/Home.dart';
+import 'package:mogapayment/Ui/Screens/Home/Home.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../Model/General/MainCategory.dart';

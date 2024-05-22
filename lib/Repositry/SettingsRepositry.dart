@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:skycash/Model/Body/SettingBody/ChangePasswordBody.dart';
+import 'package:mogapayment/Model/Body/SettingBody/ChangePasswordBody.dart';
 
 import '../Utils/AppUrl.dart';
 import '../Utils/Common.dart';

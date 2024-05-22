@@ -2,25 +2,25 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:skycash/Cubit/ServicesCubit/ServicesCubit.dart';
-import 'package:skycash/Model/Body/ServicesBody/EnquiryBody.dart' as en;
-import 'package:skycash/Model/Body/ServicesBody/PaymentBody.dart';
-import 'package:skycash/Model/General/DetailsPayModel.dart';
-import 'package:skycash/Model/Response/ServicesResponse/EnquiryResponse.dart';
-import 'package:skycash/Model/Body/ServicesBody/EnquiryBody.dart' as c1;
-import 'package:skycash/Ui/Screens/Home/Home.dart';
-import 'package:skycash/Ui/Screens/Services/PaymentDetails.dart';
-import 'package:skycash/Ui/Utils/AppBarCustom.dart';
-import 'package:skycash/Ui/Utils/GeneralInputField.dart';
-import 'package:skycash/Ui/Utils/Progress.dart';
-import 'package:skycash/Ui/Utils/RoundedButton.dart';
-import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
-import 'package:skycash/Ui/Widgets/Services/DetailsPayTile.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/Common.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
-import 'package:skycash/Model/Response/ServicesResponse/PaymentResponse.dart'
+import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
+import 'package:mogapayment/Model/Body/ServicesBody/EnquiryBody.dart' as en;
+import 'package:mogapayment/Model/Body/ServicesBody/PaymentBody.dart';
+import 'package:mogapayment/Model/General/DetailsPayModel.dart';
+import 'package:mogapayment/Model/Response/ServicesResponse/EnquiryResponse.dart';
+import 'package:mogapayment/Model/Body/ServicesBody/EnquiryBody.dart' as c1;
+import 'package:mogapayment/Ui/Screens/Home/Home.dart';
+import 'package:mogapayment/Ui/Screens/Services/PaymentDetails.dart';
+import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
+import 'package:mogapayment/Ui/Utils/GeneralInputField.dart';
+import 'package:mogapayment/Ui/Utils/Progress.dart';
+import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
+import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
+import 'package:mogapayment/Ui/Widgets/Services/DetailsPayTile.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/Common.dart';
+import 'package:mogapayment/Utils/FontSizeFile.dart';
+import 'package:mogapayment/Utils/Language/translation_strings.dart';
+import 'package:mogapayment/Model/Response/ServicesResponse/PaymentResponse.dart'
     as c2;
 import '../../../Model/Response/ServicesResponse/CalculateFessResponse.dart'
     as CF;

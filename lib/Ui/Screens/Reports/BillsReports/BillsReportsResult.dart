@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:skycash/Model/Response/ReportsResponse/BillsReportsResponse.dart';
-import 'package:skycash/Ui/Screens/Reports/BillsReports/BillsReports.dart';
-import 'package:skycash/Ui/Widgets/Reports/BillsReportsTile.dart';
-import 'package:skycash/Ui/Utils/AppBarCustom.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:mogapayment/Model/Response/ReportsResponse/BillsReportsResponse.dart';
+import 'package:mogapayment/Ui/Screens/Reports/BillsReports/BillsReports.dart';
+import 'package:mogapayment/Ui/Widgets/Reports/BillsReportsTile.dart';
+import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 class BillsReportsResult extends StatefulWidget {
   List<Data> data;

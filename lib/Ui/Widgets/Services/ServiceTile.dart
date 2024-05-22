@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:skycash/Cubit/ServicesCubit/ServicesCubit.dart';
-import 'package:skycash/Datebase/Entity/Category.dart';
-import 'package:skycash/Ui/Screens/Services/ServicesEnquiry.dart';
-import 'package:skycash/Datebase/Entity/Service.dart';
-import 'package:skycash/Model/Response/ServicesResponse/ServicesListResponse.dart';
-import 'package:skycash/Utils/AppUrl.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
+import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
+import 'package:mogapayment/Datebase/Entity/Category.dart';
+import 'package:mogapayment/Ui/Screens/Services/ServicesEnquiry.dart';
+import 'package:mogapayment/Datebase/Entity/Service.dart';
+import 'package:mogapayment/Model/Response/ServicesResponse/ServicesListResponse.dart';
+import 'package:mogapayment/Utils/AppUrl.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/FontSizeFile.dart';
 
 class ServiceTile extends StatefulWidget {
   Service service;

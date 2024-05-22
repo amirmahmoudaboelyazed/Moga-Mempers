@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:skycash/Cubit/HomeCubit/HomeCubit.dart';
-import 'package:skycash/Ui/Screens/Home/Home.dart';
-import 'package:skycash/Ui/Widgets/Home/AccountInfoSection.dart';
-import 'package:skycash/Ui/Utils/AppBarCustom.dart';
-import 'package:skycash/Ui/Utils/NetworkErrorFullPage.dart';
-import 'package:skycash/Ui/Utils/ProgressWidget.dart';
-import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:mogapayment/Cubit/HomeCubit/HomeCubit.dart';
+import 'package:mogapayment/Ui/Screens/Home/Home.dart';
+import 'package:mogapayment/Ui/Widgets/Home/AccountInfoSection.dart';
+import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
+import 'package:mogapayment/Ui/Utils/NetworkErrorFullPage.dart';
+import 'package:mogapayment/Ui/Utils/ProgressWidget.dart';
+import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 class PersonalProfile extends StatefulWidget {
   @override

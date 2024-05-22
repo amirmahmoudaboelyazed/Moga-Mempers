@@ -1,4 +1,4 @@
-import 'package:skycash/Model/Response/ServicesResponse/EnquiryResponse.dart';
+import 'package:mogapayment/Model/Response/ServicesResponse/EnquiryResponse.dart';
 
 class PaymentResponse {
   Data? data;

@@ -4,7 +4,7 @@
 
 import 'dart:convert';
 
-import 'package:skycash/Model/Body/ServicesBody/EnquiryBody.dart';
+import 'package:mogapayment/Model/Body/ServicesBody/EnquiryBody.dart';
 
 PaymentBody paymentBodyFromJson(String str) => PaymentBody.fromJson(json.decode(str));
 

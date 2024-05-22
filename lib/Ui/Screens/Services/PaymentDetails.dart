@@ -11,7 +11,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:skycash/Utils/Common.dart';
+import 'package:mogapayment/Utils/Common.dart';
 import '../../../Model/General/DetailsPayModel.dart';
 import '../../../Model/Response/ServicesResponse/PaymentResponse.dart';
 import '../../../Utils/Colors/GeneralColor.dart';

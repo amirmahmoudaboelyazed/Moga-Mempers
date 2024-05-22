@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:skycash/Ui/Widgets/Services/FavouriteSection.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Ui/Widgets/Services/FavouriteSection.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 
 import '../../Cubit/ServicesCubit/ServicesCubit.dart';
 import '../../Utils/FontSizeFile.dart';

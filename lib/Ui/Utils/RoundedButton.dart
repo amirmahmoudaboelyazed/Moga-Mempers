@@ -1,7 +1,7 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
+import 'package:mogapayment/Utils/FontSizeFile.dart';
 
 class RoundedButton extends StatelessWidget {
   final String text;

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:skycash/Datebase/Entity/Category.dart';
-import 'package:skycash/Datebase/Entity/Provider.dart';
-import 'package:skycash/Ui/Screens/Services/Services.dart';
-import 'package:skycash/Utils/AppUrl.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
+import 'package:mogapayment/Datebase/Entity/Category.dart';
+import 'package:mogapayment/Datebase/Entity/Provider.dart';
+import 'package:mogapayment/Ui/Screens/Services/Services.dart';
+import 'package:mogapayment/Utils/AppUrl.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/FontSizeFile.dart';
 
 class ProviderTile extends StatefulWidget {
   Provider provider;

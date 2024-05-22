@@ -1,15 +1,15 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'package:http/http.dart' as http;
-import 'package:skycash/Model/Body/AuthorizationBody/LoginBody.dart';
-import 'package:skycash/Model/Body/ServicesBody/EnquiryBody.dart';
-import 'package:skycash/Model/Body/ServicesBody/PaymentBody.dart';
-import 'package:skycash/Model/Response/AuthorizationResponse/LoginResponse.dart';
-import 'package:skycash/Model/Response/ServicesResponse/EnquiryResponse.dart';
-import 'package:skycash/Model/Response/ServicesResponse/PaymentResponse.dart';
-import 'package:skycash/Model/Response/ServicesResponse/ServicesListResponse.dart';
-import 'package:skycash/Utils/AppUrl.dart';
-import 'package:skycash/Utils/Common.dart';
+import 'package:mogapayment/Model/Body/AuthorizationBody/LoginBody.dart';
+import 'package:mogapayment/Model/Body/ServicesBody/EnquiryBody.dart';
+import 'package:mogapayment/Model/Body/ServicesBody/PaymentBody.dart';
+import 'package:mogapayment/Model/Response/AuthorizationResponse/LoginResponse.dart';
+import 'package:mogapayment/Model/Response/ServicesResponse/EnquiryResponse.dart';
+import 'package:mogapayment/Model/Response/ServicesResponse/PaymentResponse.dart';
+import 'package:mogapayment/Model/Response/ServicesResponse/ServicesListResponse.dart';
+import 'package:mogapayment/Utils/AppUrl.dart';
+import 'package:mogapayment/Utils/Common.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../Model/Response/ServicesResponse/CalculateFessResponse.dart';

@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:skycash/Ui/Screens/Home/Home.dart';
-import 'package:skycash/Ui/Screens/Home/MainHome.dart';
-import 'package:skycash/Ui/Screens/Reports/BillsReports/BillsReports.dart';
-import 'package:skycash/Ui/Screens/Reports/CreditMovementsReport/CreditMovementsReport.dart';
-import 'package:skycash/Ui/Screens/Reports/ViewReceipts.dart';
-import 'package:skycash/Ui/Screens/Reports/DailyCredit/DailyCredits.dart';
-import 'package:skycash/Ui/Screens/Reports/ReturnedReports/ReturnedReports.dart';
-import 'package:skycash/Ui/Screens/Reports/Search/Search.dart';
-import 'package:skycash/Ui/Screens/Reports/CollectedCommission.dart';
-import 'package:skycash/Ui/Screens/Reports/PendingBills.dart';
-import 'package:skycash/Ui/Screens/Reports/Tickets/Tickets.dart';
-import 'package:skycash/Ui/Screens/Reports/DetailedReport/DetailedReport.dart';
-import 'package:skycash/Ui/Utils/AppBarCustom.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:mogapayment/Ui/Screens/Home/Home.dart';
+import 'package:mogapayment/Ui/Screens/Home/MainHome.dart';
+import 'package:mogapayment/Ui/Screens/Reports/BillsReports/BillsReports.dart';
+import 'package:mogapayment/Ui/Screens/Reports/CreditMovementsReport/CreditMovementsReport.dart';
+import 'package:mogapayment/Ui/Screens/Reports/ViewReceipts.dart';
+import 'package:mogapayment/Ui/Screens/Reports/DailyCredit/DailyCredits.dart';
+import 'package:mogapayment/Ui/Screens/Reports/ReturnedReports/ReturnedReports.dart';
+import 'package:mogapayment/Ui/Screens/Reports/Search/Search.dart';
+import 'package:mogapayment/Ui/Screens/Reports/CollectedCommission.dart';
+import 'package:mogapayment/Ui/Screens/Reports/PendingBills.dart';
+import 'package:mogapayment/Ui/Screens/Reports/Tickets/Tickets.dart';
+import 'package:mogapayment/Ui/Screens/Reports/DetailedReport/DetailedReport.dart';
+import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/FontSizeFile.dart';
+import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 import '../SellersServices/TermBalance/ResellerRequestedCreditReport.dart';
 

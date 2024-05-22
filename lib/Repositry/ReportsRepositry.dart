@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:skycash/Model/Body/ReportsBody/BillsReportsBody.dart';
-import 'package:skycash/Model/Body/ReportsBody/CreditMovementsReportBody.dart';
-import 'package:skycash/Model/Body/ReportsBody/PrintBody.dart';
-import 'package:skycash/Utils/AppUrl.dart';
-import 'package:skycash/Utils/Common.dart';
+import 'package:mogapayment/Model/Body/ReportsBody/BillsReportsBody.dart';
+import 'package:mogapayment/Model/Body/ReportsBody/CreditMovementsReportBody.dart';
+import 'package:mogapayment/Model/Body/ReportsBody/PrintBody.dart';
+import 'package:mogapayment/Utils/AppUrl.dart';
+import 'package:mogapayment/Utils/Common.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../Model/Body/ReportsBody/DailyCreditBody.dart';

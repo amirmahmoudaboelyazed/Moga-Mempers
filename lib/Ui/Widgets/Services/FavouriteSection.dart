@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:skycash/Cubit/HomeCubit/HomeCubit.dart';
-import 'package:skycash/Ui/Utils/Progress.dart';
+import 'package:mogapayment/Cubit/HomeCubit/HomeCubit.dart';
+import 'package:mogapayment/Ui/Utils/Progress.dart';
 
 import '../../../Datebase/Entity/Service.dart';
 

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:skycash/Utils/AppUrl.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
+import 'package:mogapayment/Utils/AppUrl.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/FontSizeFile.dart';
 
 import '../../../Cubit/ServicesCubit/ServicesCubit.dart';
 import '../../../Datebase/Entity/Service.dart';

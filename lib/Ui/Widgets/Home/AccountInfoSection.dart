@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:skycash/Model/Response/HomeResponse/AccountInfoResponse.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/Common.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:mogapayment/Model/Response/HomeResponse/AccountInfoResponse.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/Common.dart';
+import 'package:mogapayment/Utils/FontSizeFile.dart';
+import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 class AccountInfoSection extends StatefulWidget {
   Data data;

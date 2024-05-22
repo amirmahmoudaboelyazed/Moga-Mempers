@@ -1,5 +1,5 @@
 import 'package:floor/floor.dart';
-import 'package:skycash/Datebase/Entity/Category.dart';
+import 'package:mogapayment/Datebase/Entity/Category.dart';
 
 @dao
 abstract class CategoryDao {

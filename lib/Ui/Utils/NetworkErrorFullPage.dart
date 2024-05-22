@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/FontSizeFile.dart';
 
 import '../../Utils/Language/translation_strings.dart';
 

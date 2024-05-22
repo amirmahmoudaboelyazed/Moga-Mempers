@@ -1,15 +1,15 @@
 import 'dart:async';
 
 import 'package:floor/floor.dart';
-import 'package:skycash/Datebase/Dao/CategoryDao.dart';
-import 'package:skycash/Datebase/Dao/ParameterDao.dart';
-import 'package:skycash/Datebase/Dao/ProviderDao.dart';
-import 'package:skycash/Datebase/Dao/ServiceDao.dart';
+import 'package:mogapayment/Datebase/Dao/CategoryDao.dart';
+import 'package:mogapayment/Datebase/Dao/ParameterDao.dart';
+import 'package:mogapayment/Datebase/Dao/ProviderDao.dart';
+import 'package:mogapayment/Datebase/Dao/ServiceDao.dart';
 import 'package:sqflite/sqflite.dart' as sqflite;
-import 'package:skycash/Datebase/Entity/Category.dart';
-import 'package:skycash/Datebase/Entity/Parameter.dart';
-import 'package:skycash/Datebase/Entity/Provider.dart';
-import 'package:skycash/Datebase/Entity/Service.dart';
+import 'package:mogapayment/Datebase/Entity/Category.dart';
+import 'package:mogapayment/Datebase/Entity/Parameter.dart';
+import 'package:mogapayment/Datebase/Entity/Provider.dart';
+import 'package:mogapayment/Datebase/Entity/Service.dart';
 
 part 'datebase.g.dart';
 

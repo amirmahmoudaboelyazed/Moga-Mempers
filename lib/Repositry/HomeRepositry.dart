@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:skycash/Utils/AppUrl.dart';
-import 'package:skycash/Utils/Common.dart';
+import 'package:mogapayment/Utils/AppUrl.dart';
+import 'package:mogapayment/Utils/Common.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:skycash/Model/Response/HomeResponse/AppInfoResponse.dart';
+import 'package:mogapayment/Model/Response/HomeResponse/AppInfoResponse.dart';
 
 import '../Model/Response/HomeResponse/NotificationsResponse.dart';
 

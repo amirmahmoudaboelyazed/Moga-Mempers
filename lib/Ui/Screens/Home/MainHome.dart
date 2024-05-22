@@ -7,8 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
 import 'package:permission_handler/permission_handler.dart';
-import 'package:skycash/Datebase/TransactionsDio.dart';
-import 'package:skycash/Model/General/MainCategory.dart';
+import 'package:mogapayment/Datebase/TransactionsDio.dart';
+import 'package:mogapayment/Model/General/MainCategory.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../../Cubit/HomeCubit/HomeCubit.dart';

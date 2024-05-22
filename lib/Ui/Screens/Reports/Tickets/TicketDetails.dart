@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart';
-import 'package:skycash/Ui/Utils/RoundedButton.dart';
-import 'package:skycash/Ui/Utils/RoundedInputField.dart';
+import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
+import 'package:mogapayment/Ui/Utils/RoundedInputField.dart';
 
 import '../../../../Model/General/DetailsPayModel.dart';
 import '../../../../Model/Response/Tickets/all_tickets_report.dart';

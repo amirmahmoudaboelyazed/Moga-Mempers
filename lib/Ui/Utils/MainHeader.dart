@@ -2,9 +2,9 @@ import 'package:badges/badges.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:skycash/Ui/Utils/Progress.dart';
+import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:badges/badges.dart' as badges;
-import 'package:skycash/Ui/Utils/ServicesProgress.dart';
+import 'package:mogapayment/Ui/Utils/ServicesProgress.dart';
 
 import '../../Cubit/HomeCubit/HomeCubit.dart';
 import '../../Utils/Colors/GeneralColor.dart';

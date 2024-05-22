@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:skycash/Ui/Utils/AppBarCustom.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 import '../../../../Model/Response/Tickets/all_tickets_report.dart';
 import 'TicketTile.dart';

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:skycash/Ui/Screens/Authoriation/Login.dart';
-import 'package:skycash/Ui/Screens/Home/Home.dart';
-import 'package:skycash/Ui/Screens/Settings/ChangeLanguage.dart';
-import 'package:skycash/Ui/Screens/Settings/ChangePassword.dart';
-import 'package:skycash/Ui/Screens/Settings/PrinterSettings.dart';
-import 'package:skycash/Ui/Utils/AppBarCustom.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/Common.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
+import 'package:mogapayment/Ui/Screens/Home/Home.dart';
+import 'package:mogapayment/Ui/Screens/Settings/ChangeLanguage.dart';
+import 'package:mogapayment/Ui/Screens/Settings/ChangePassword.dart';
+import 'package:mogapayment/Ui/Screens/Settings/PrinterSettings.dart';
+import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/Common.dart';
+import 'package:mogapayment/Utils/FontSizeFile.dart';
+import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsCategory extends StatefulWidget {

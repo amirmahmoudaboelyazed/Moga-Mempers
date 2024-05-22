@@ -1,5 +1,5 @@
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:ndialog/ndialog.dart';
 class ServicesProgress {

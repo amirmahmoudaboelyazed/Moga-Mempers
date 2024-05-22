@@ -1,24 +1,24 @@
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:skycash/Cubit/AuthorizationCubit/AuthCubit.dart';
-import 'package:skycash/Model/Body/AuthorizationBody/LoginBody.dart';
-import 'package:skycash/Model/Response/HomeResponse/AppInfoResponse.dart';
+import 'package:mogapayment/Cubit/AuthorizationCubit/AuthCubit.dart';
+import 'package:mogapayment/Model/Body/AuthorizationBody/LoginBody.dart';
+import 'package:mogapayment/Model/Response/HomeResponse/AppInfoResponse.dart';
 import 'dart:io';
-import 'package:skycash/Ui/Utils/Progress.dart';
-import 'package:skycash/Ui/Utils/RoundedButton.dart';
-import 'package:skycash/Ui/Utils/RoundedInputField.dart';
-import 'package:skycash/Ui/Utils/RoundedPasswordField.dart';
-import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/FontSizeFile.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:mogapayment/Ui/Utils/Progress.dart';
+import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
+import 'package:mogapayment/Ui/Utils/RoundedInputField.dart';
+import 'package:mogapayment/Ui/Utils/RoundedPasswordField.dart';
+import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/FontSizeFile.dart';
+import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:platform_device_id/platform_device_id.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:skycash/Cubit/HomeCubit/HomeCubit.dart';
+import 'package:mogapayment/Cubit/HomeCubit/HomeCubit.dart';
 
 import '../../../Utils/Common.dart';
 import '../SellersServices/TechnicalSupport.dart';

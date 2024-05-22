@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
-import 'package:skycash/Model/Body/AuthorizationBody/LoginBody.dart';
-import 'package:skycash/Model/Response/AuthorizationResponse/LoginResponse.dart';
-import 'package:skycash/Utils/AppUrl.dart';
-import 'package:skycash/Utils/Common.dart';
+import 'package:mogapayment/Model/Body/AuthorizationBody/LoginBody.dart';
+import 'package:mogapayment/Model/Response/AuthorizationResponse/LoginResponse.dart';
+import 'package:mogapayment/Utils/AppUrl.dart';
+import 'package:mogapayment/Utils/Common.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../Model/Body/AuthorizationBody/CreateNewAccountBody.dart';

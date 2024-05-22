@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_device_id/platform_device_id.dart';
-import 'package:skycash/Cubit/ServicesCubit/ServicesCubit.dart';
-import 'package:skycash/Datebase/Entity/Parameter.dart';
-import 'package:skycash/Model/Body/ServicesBody/EnquiryBody.dart';
-import 'package:skycash/Ui/Utils/AppBarServices.dart';
-import 'package:skycash/Ui/Utils/NetworkErrorFullPage.dart';
-import 'package:skycash/Ui/Utils/Progress.dart';
-import 'package:skycash/Ui/Utils/RoundedButton.dart';
-import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
-import 'package:skycash/Ui/Widgets/Services/ParameterTile.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
+import 'package:mogapayment/Datebase/Entity/Parameter.dart';
+import 'package:mogapayment/Model/Body/ServicesBody/EnquiryBody.dart';
+import 'package:mogapayment/Ui/Utils/AppBarServices.dart';
+import 'package:mogapayment/Ui/Utils/NetworkErrorFullPage.dart';
+import 'package:mogapayment/Ui/Utils/Progress.dart';
+import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
+import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
+import 'package:mogapayment/Ui/Widgets/Services/ParameterTile.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 import '../../../Utils/FontSizeFile.dart';
 
@@ -40,6 +41,7 @@ class ServicesEnquiry extends StatefulWidget {
     this.phone,
     this.indexValue,
     this.serviceVersion,
+
   );
 
   @override
@@ -67,6 +69,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
   String categoryID;
   String categoryName;
   List<TextEditingController>? _controllers = [];
+  List<TextInputControl>? _calenderControllers = [];
   List countList = [];
   String dropDownMenuCountValue = '1';
 
@@ -75,6 +78,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
   int indexValue;
   TextEditingController amountController = TextEditingController();
   int serviceVersion;
+
 
   _ServicesEnquiry(
     this.serviceID,
@@ -347,8 +351,8 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
 
     enquiryBody.fields.forEach((element) {
       // print(element.id);
-      print(element.key);
-      print(element.value);
+      print("element.key: ${element.key}");
+      print("element.value: ${element.value}");
     });
 
     Progress.show(context);

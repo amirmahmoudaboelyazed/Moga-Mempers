@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:skycash/Cubit/ReportsCubit/ReportsCubit.dart';
-import 'package:skycash/Model/Response/ReportsResponse/PendingBillsResponse.dart';
-import 'package:skycash/Ui/Screens/Reports/ReportsCategory.dart';
-import 'package:skycash/Ui/Widgets/Reports/PendingReportTile.dart';
-import 'package:skycash/Ui/Utils/AppBarCustom.dart';
-import 'package:skycash/Ui/Utils/NetworkErrorFullPage.dart';
-import 'package:skycash/Ui/Utils/ProgressWidget.dart';
-import 'package:skycash/Ui/Utils/UtilsFunctions.dart';
-import 'package:skycash/Utils/Colors/GeneralColor.dart';
-import 'package:skycash/Utils/Language/translation_strings.dart';
+import 'package:mogapayment/Cubit/ReportsCubit/ReportsCubit.dart';
+import 'package:mogapayment/Model/Response/ReportsResponse/PendingBillsResponse.dart';
+import 'package:mogapayment/Ui/Screens/Reports/ReportsCategory.dart';
+import 'package:mogapayment/Ui/Widgets/Reports/PendingReportTile.dart';
+import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
+import 'package:mogapayment/Ui/Utils/NetworkErrorFullPage.dart';
+import 'package:mogapayment/Ui/Utils/ProgressWidget.dart';
+import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 class PendingBills extends StatefulWidget {
   @override
