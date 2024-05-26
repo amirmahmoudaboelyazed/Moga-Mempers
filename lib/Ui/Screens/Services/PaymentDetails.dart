@@ -115,16 +115,16 @@ class _PaymentDetails extends State<PaymentDetails> {
         ? null
         : printList.add(data.printBill!.descriptionAr!);
 
-    // printList.add("/line/");
+    printList.add("/line/");
     printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
 
 
-    data.printBill!.QRCodeValue == null || data.printBill!.QRCodeValue!.isEmpty
+    /* data.printBill!.QRCodeValue == null || data.printBill!.QRCodeValue!.isEmpty
         ? null
         : await Common.toQrImageData(data.printBill!.QRCodeValue.toString())
         .then((value) async {
       printList.add("/base64Qr/" + value);
-    });
+    });*/
 
 
     printCardList.add(printList);
@@ -180,18 +180,19 @@ class _PaymentDetails extends State<PaymentDetails> {
         data.printBill!.descriptionAr!.isEmpty
             ? null
             : printList.add(data.printBill!.descriptionAr!);
-        // printList.add("/line/");
-        printList
-            .add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
 
-        e.printBill!.QRCodeValue == null ||
+
+        printList.add("/line/");
+        printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
+
+        /*  e.printBill!.QRCodeValue == null ||
             e.printBill!.QRCodeValue!.isEmpty
             ? null
             : await Common.toQrImageData(
             e.printBill!.QRCodeValue.toString())
             .then((value) async {
           printList.add("/base64Qr/" + value);
-        });
+        });*/
 
         printCardList.add(printList);
      }
@@ -268,14 +269,14 @@ class _PaymentDetails extends State<PaymentDetails> {
 
     printList.add("/line/");
     printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
-    data.printBill!.QRCodeValue == null ||
-        data.printBill!.QRCodeValue!.isEmpty
+
+    /* data.printBill!.QRCodeValue == null ||  data.printBill!.QRCodeValue!.isEmpty
         ? null
         : await Common.toQrImageData(
         data.printBill!.QRCodeValue.toString())
         .then((value) async {
       printList.add("/base64Qr/" + value);
-    });
+    });*/
     printCardList.add(printList);
 
     await Common.platform.invokeMethod('print' + type, printCardList);
@@ -1469,6 +1470,7 @@ class _PaymentDetails extends State<PaymentDetails> {
     }
 
     double total = data.amount! + data.serviceCost!;
+    String number = total.toStringAsFixed(2);
     if (!isCard) {
       if (data.printBill!.printServiceDetailes!.isNotEmpty) {
         for (int i = 0; i < data.printBill!.printServiceDetailes!.length; i++) {

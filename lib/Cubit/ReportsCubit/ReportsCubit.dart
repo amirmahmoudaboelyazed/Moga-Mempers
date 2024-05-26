@@ -183,9 +183,11 @@ class ReportsCubit extends Cubit<ReportsState> {
           (route) => false,
         );
       } else {
+
         UtilsFunctions.createToast(statusCode.toString());
       }
     } catch (e) {
+      Progress.dismiss();
       print("PrintMogaResitE: " + e.toString());
       Progress.dismiss();
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);

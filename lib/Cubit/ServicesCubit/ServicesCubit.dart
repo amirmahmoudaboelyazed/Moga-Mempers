@@ -281,14 +281,13 @@ class ServicesCubit extends Cubit<ServicesState> {
     }
     else {
       try {
-       /* Progress.show(context);
-        PrintBody body = PrintBody(transactionNumber: 50767597);
         Progress.show(context);
-        BlocProvider.of<ReportsCubit>(context).PrintMogaResit(
-          context,
-          "V1",
-          body,
-        );*/
+        // PrintBody body = PrintBody(transactionNumber: "G2M80wkYIZg27EwzLwkW+Q==");
+        // BlocProvider.of<ReportsCubit>(context).PrintMogaResit(
+        //   context,
+        //   "V1",
+        //   body,
+        // );
         http.Response response = await payServicesApi(version, paymentBody);
         print(paymentBody);
         int statusCode = response.statusCode;
@@ -347,16 +346,19 @@ class ServicesCubit extends Cubit<ServicesState> {
             (route) => false,
           );
         }
-        else {
-          PrintBody body = PrintBody(transactionNumber: paymentBody.paymentBillInfo);
+        else if (statusCode == 500) {
+          PrintBody body =
+          PrintBody(transactionNumber: paymentBody.paymentBillInfo);
           Progress.show(context);
           BlocProvider.of<ReportsCubit>(context).PrintMogaResit(
             context,
             "V1",
             body,
           );
-          // var parsed = json.decode(response.body);
-          // UtilsFunctions.createToast(parsed["Message"]);
+        }
+        else {
+          var parsed = json.decode(response.body);
+          UtilsFunctions.createToast(parsed["Message"]);
         }
       } catch (e) {
         print("payServicesE: " + e.toString());

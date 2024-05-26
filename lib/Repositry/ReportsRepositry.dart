@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'package:http/http.dart' as http;
 import 'package:mogapayment/Model/Body/ReportsBody/BillsReportsBody.dart';
 import 'package:mogapayment/Model/Body/ReportsBody/CreditMovementsReportBody.dart';
@@ -91,6 +92,7 @@ Future<http.Response> printMogaResit(String version, PrintBody body) async {
       headers: header,
     )
         .then((http.Response response) async {
+      log("PrintMogaResitBody: ${response.body.toString()}");
       return response;
     });
   } catch (e) {
