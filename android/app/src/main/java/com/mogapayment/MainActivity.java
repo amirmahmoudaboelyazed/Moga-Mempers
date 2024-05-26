@@ -279,7 +279,7 @@ public class MainActivity extends FlutterActivity implements Operations {
 //        list.add(list1);
         bundle.putSerializable("ListDataCards", list);
         if (launchIntent != null) {
-            bundle.putString("Domain", "https://newpay.mogapay.org");
+            bundle.putString("Domain", "https://mogapayment.com");
             bundle.putString("FlagType", flagType);
 
             bundle.putString("AppName", appName);
