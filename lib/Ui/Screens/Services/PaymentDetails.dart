@@ -99,10 +99,10 @@ class _PaymentDetails extends State<PaymentDetails> {
         printList.add("${element.key!} : ${element.value!}");
       }
     }
-    data.refTransactionNumber!.isEmpty
-        ? null
-        : printList.add(
-        "${Translations.of(context)!.refNumber} : ${data.refTransactionNumber}");
+    // data.refTransactionNumber!.isEmpty
+    //     ? null
+    //     : printList.add(
+    //     "${Translations.of(context)!.refNumber} : ${data.refTransactionNumber}");
 
     // printList.add("/line/");
     printList.add("/center/" + "عمليه دفع ناجحه");
@@ -446,16 +446,7 @@ class _PaymentDetails extends State<PaymentDetails> {
                     width: 120,
                     height: 40,
                   ),
-                  // SizedBox(
-                  //   height: 25,
-                  //   child: Text(
-                  //     "سكاي كاش للدفع الالكتروني",
-                  //     style: TextStyle(
-                  //         fontSize: 12,
-                  //         fontWeight: FontWeight.bold,
-                  //         color: GeneralColor.black),
-                  //   ),
-                  // ),
+
                   SizedBox(
                     height: 25,
                     child: Text(

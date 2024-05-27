@@ -383,16 +383,7 @@ class _CreditMovementsReportDetails
                       width: 120,
                       height: 40,
                     ),
-                    // SizedBox(
-                    //   height: 25,
-                    //   child: Text(
-                    //     "سكاي كاش للدفع الالكتروني",
-                    //     style: TextStyle(
-                    //         fontSize: 12,
-                    //         fontWeight: FontWeight.bold,
-                    //         color: GeneralColor.black),
-                    //   ),
-                    // ),
+
                     SizedBox(
                       height: 25,
                       child: Text(

@@ -1,3 +1,7 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mogapayment/Cubit/ReportsCubit/ReportsCubit.dart';
+import 'package:mogapayment/Model/Body/ReportsBody/PrintBody.dart';
+import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/ProgressWidget.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
@@ -167,6 +171,40 @@ class _PendingBillTile extends State<PendingBillTile> {
                 itemCount: data.printServiceDetailes!.length,
                 itemBuilder: (context, index) =>
                     itemTile(data.printServiceDetailes![index]),
+              ),
+            ),
+
+            Container(
+              margin: const EdgeInsets.fromLTRB(5, 10, 5, 0),
+              child: Container(
+                height: 40,
+                width: screenWidth/2 ,
+                decoration: BoxDecoration(
+                  color: GeneralColor.appColor,
+                  borderRadius: BorderRadius.circular(10.0),
+                ),
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: () {
+                      Progress.show(context);
+                      PrintBody body = PrintBody(transactionNumber: data.printWebTransactionId);
+                      BlocProvider.of<ReportsCubit>(context).PrintMogaResit(
+                        context,
+                        "V1",
+                        body,
+                      );
+                    },
+                    child: Center(
+                      child: Text(Translations.of(context)!.print,
+                          style: TextStyle(
+                            color: GeneralColor.white,
+                            fontSize: FontSizeFile.xs_size,
+                            fontWeight: FontWeight.w700,
+                          )),
+                    ),
+                  ),
+                ),
               ),
             ),
           ],
