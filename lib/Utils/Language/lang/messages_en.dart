@@ -286,7 +286,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "sellersServices":
             MessageLookupByLibrary.simpleMessage("Sellers services"),
         "pendingBills": MessageLookupByLibrary.simpleMessage("Pending bills"),
-        "email": MessageLookupByLibrary.simpleMessage("Email"),
+    "printByBillNumber": MessageLookupByLibrary.simpleMessage("Print By Bill Number"),
+
+    "email": MessageLookupByLibrary.simpleMessage("Email"),
         "userCode": MessageLookupByLibrary.simpleMessage("User code"),
         "serviceCredit":
             MessageLookupByLibrary.simpleMessage("Services credit"),

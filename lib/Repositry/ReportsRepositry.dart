@@ -58,6 +58,27 @@ Future<http.Response> getCreditMovementsReportApi(
   }
 }
 
+Future<http.Response> getBillsByIdReportApi(PrintBody body) async {
+  try {
+
+    var url = "api/V1/Reports/GetByOperationNumberReport";
+
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
 Future<http.Response> printApi(
     String version, PrintBody body) async {
   try {

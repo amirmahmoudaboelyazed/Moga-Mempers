@@ -26,6 +26,22 @@ class PendingBillsErrorState extends ReportsState {
   const PendingBillsErrorState(this.message);
 }
 
+////////// BillsByID  ////////////
+
+class BillsByIDLoadState extends ReportsState {}
+
+class BillsByIDSuccessState extends ReportsState {
+  final BillsByIdReportResponse billsByIDResponse;
+
+  const BillsByIDSuccessState(this.billsByIDResponse);
+}
+
+class BillsByIDErrorState extends ReportsState {
+  final String message;
+
+  const BillsByIDErrorState(this.message);
+}
+
 ////////// Daily credit ////////////
 
 class DailyCreditLoadState extends ReportsState {}

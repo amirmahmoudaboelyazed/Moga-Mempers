@@ -1,22 +1,23 @@
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:mogapayment/Model/Body/ReportsBody/BillsReportsBody.dart';
 import 'package:mogapayment/Model/Body/ReportsBody/CreditMovementsReportBody.dart';
 import 'package:mogapayment/Model/Body/ReportsBody/PrintBody.dart';
+import 'package:mogapayment/Model/Response/ReportsResponse/BillsByIdReportResponse.dart';
 import 'package:mogapayment/Model/Response/ReportsResponse/BillsReportsResponse.dart';
 import 'package:mogapayment/Model/Response/ReportsResponse/CreditMovementsReportResponse.dart';
-import 'package:mogapayment/Model/Response/ReportsResponse/PrintResponse.dart';
 import 'package:mogapayment/Model/Response/ReportsResponse/PendingBillsResponse.dart';
+import 'package:mogapayment/Model/Response/ReportsResponse/PrintResponse.dart';
+import 'package:mogapayment/Repositry/ReportsRepositry.dart';
 import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
 import 'package:mogapayment/Ui/Screens/Reports/BillsReports/BillsReportsResult.dart';
-import 'package:mogapayment/Ui/Screens/Reports/CreditMovementsReport/CreditMovmentReportDetails.dart';
 import 'package:mogapayment/Ui/Screens/Reports/CreditMovementsReport/CreditMovementsReportResult.dart';
+import 'package:mogapayment/Ui/Screens/Reports/CreditMovementsReport/CreditMovmentReportDetails.dart';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
-import 'package:mogapayment/Repositry/ReportsRepositry.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Common.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
@@ -94,7 +95,7 @@ class ReportsCubit extends Cubit<ReportsState> {
               context,
               MaterialPageRoute(
                   builder: (context) => CreditMovementsReportResult(
-                      creditMovementsReportResponse.data!,body.userCode)));
+                      creditMovementsReportResponse.data!, body.userCode)));
         } else {
           UtilsFunctions.createToast(creditMovementsReportResponse.message!);
         }
@@ -112,6 +113,41 @@ class ReportsCubit extends Cubit<ReportsState> {
       }
     } catch (e) {
       print("e" + e.toString());
+      Progress.dismiss();
+      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+    }
+  }
+
+  getBillsByID(BuildContext context, PrintBody body) async {
+    try {
+      http.Response response = await getBillsByIdReportApi(body);
+      int statusCode = response.statusCode;
+      print(response.body);
+      print("statusCode: $statusCode");
+      Progress.dismiss();
+      if (statusCode == 200) {
+        log("response.body: ${response.body} ");
+        BillsByIdReportResponse billsByIdReportResponse =
+            BillsByIdReportResponse.fromJson(json.decode(response.body));
+        if (billsByIdReportResponse.code == 200) {
+          emit(BillsByIDSuccessState(billsByIdReportResponse));
+        } else {
+          UtilsFunctions.createToast(billsByIdReportResponse.message!);
+        }
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
+      } else {
+        UtilsFunctions.createToast(response.body.toString());
+      }
+    } catch (e) {
+      print("getBillsByIDEX: " + e.toString());
       Progress.dismiss();
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
@@ -183,7 +219,6 @@ class ReportsCubit extends Cubit<ReportsState> {
           (route) => false,
         );
       } else {
-
         UtilsFunctions.createToast(statusCode.toString());
       }
     } catch (e) {
@@ -295,8 +330,8 @@ class ReportsCubit extends Cubit<ReportsState> {
       Progress.dismiss();
       if (statusCode == 200) {
         ResellerRequestedCreditReportResponse requestedCreditReportResponse =
-        ResellerRequestedCreditReportResponse.fromJson(
-            json.decode(response.body));
+            ResellerRequestedCreditReportResponse.fromJson(
+                json.decode(response.body));
         if (requestedCreditReportResponse.code == 200) {
           Navigator.push(
               context,
@@ -328,9 +363,9 @@ class ReportsCubit extends Cubit<ReportsState> {
       Progress.dismiss();
       if (statusCode == 200) {
         RequestedCreditMovementsDetialesResponse
-        requestedCreditMovementsDetialesResponse =
-        RequestedCreditMovementsDetialesResponse.fromJson(
-            json.decode(response.body));
+            requestedCreditMovementsDetialesResponse =
+            RequestedCreditMovementsDetialesResponse.fromJson(
+                json.decode(response.body));
         if (requestedCreditMovementsDetialesResponse.code == 200) {
           Navigator.push(
               context,
@@ -363,8 +398,8 @@ class ReportsCubit extends Cubit<ReportsState> {
       Progress.dismiss();
       if (statusCode == 200) {
         GetMandoubRequestedCreditResponse requestedCreditResponse =
-        GetMandoubRequestedCreditResponse.fromJson(
-            json.decode(response.body));
+            GetMandoubRequestedCreditResponse.fromJson(
+                json.decode(response.body));
         if (requestedCreditResponse.code == 200) {
           Navigator.push(
               context,
@@ -387,5 +422,4 @@ class ReportsCubit extends Cubit<ReportsState> {
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
-
 }

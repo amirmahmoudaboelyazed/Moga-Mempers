@@ -4,6 +4,7 @@ import 'dart:convert';
 /// Message : "عمليه ناجحه"
 
 CreditMovementsReportResponse creditMovementsReportResponseFromJson(String str) => CreditMovementsReportResponse.fromJson(json.decode(str));
+
 String creditMovementsReportResponseToJson(CreditMovementsReportResponse data) => json.encode(data.toJson());
 class CreditMovementsReportResponse {
   CreditMovementsReportResponse({

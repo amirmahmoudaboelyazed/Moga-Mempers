@@ -1583,6 +1583,13 @@ class Translations {
     );
   }
 
+  String get printByBillNumber {
+    return Intl.message(
+      'printByBillNumber',
+      name: 'printByBillNumber',
+    );
+  }
+
   String get email {
     return Intl.message(
       'email',

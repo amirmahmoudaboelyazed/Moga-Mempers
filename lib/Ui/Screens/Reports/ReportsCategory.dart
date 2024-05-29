@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mogapayment/Ui/Screens/Home/Home.dart';
 import 'package:mogapayment/Ui/Screens/Home/MainHome.dart';
+import 'package:mogapayment/Ui/Screens/Reports/BillsByID/BillsByID.dart';
 import 'package:mogapayment/Ui/Screens/Reports/BillsReports/BillsReports.dart';
 import 'package:mogapayment/Ui/Screens/Reports/CreditMovementsReport/CreditMovementsReport.dart';
 import 'package:mogapayment/Ui/Screens/Reports/ViewReceipts.dart';
@@ -127,6 +128,33 @@ class _ReportsCategory extends State<ReportsCategory> {
                           context,
                           MaterialPageRoute(
                               builder: (context) => PendingBills()));
+                    },
+                  ),
+
+                  InkWell(
+                    child: Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15.0),
+                      ),
+                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                      child: Container(
+                        padding: const EdgeInsets.all(15),
+                        child: Center(
+                          child: Text(
+                            Translations.of(context)!.printByBillNumber,
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.s_size),
+                          ),
+                        ),
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => BillsByID()));
                     },
                   ),
                   InkWell(

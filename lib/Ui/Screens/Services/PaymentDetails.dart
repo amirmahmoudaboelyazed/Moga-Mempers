@@ -72,7 +72,7 @@ class _PaymentDetails extends State<PaymentDetails> {
     String s2 = "";
     printList.add("/header/" + serviceName);
 
-    printList.add("${Translations.of(context)!.serviceCode} : ${serviceID}");
+    // printList.add("${Translations.of(context)!.serviceCode} : ${serviceID}");
     // printList.add("/line/");
 
     for (var element in list) {
@@ -94,7 +94,7 @@ class _PaymentDetails extends State<PaymentDetails> {
         // printList.add("/line/");
       } else if (element.isSeperator == true && element.key == "--") {
         printList.add("/line/");
-      } else if (element.isSeperator == true) {
+      } else if (element.key! == "رقم الحساب" || element.key! == "اسم المركز") {
       } else {
         printList.add("${element.key!} : ${element.value!}");
       }
@@ -117,6 +117,7 @@ class _PaymentDetails extends State<PaymentDetails> {
 
     printList.add("/line/");
     printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
+    printList.add( "عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
 
 
     /* data.printBill!.QRCodeValue == null || data.printBill!.QRCodeValue!.isEmpty
@@ -137,8 +138,7 @@ class _PaymentDetails extends State<PaymentDetails> {
         printList = [];
         printList.add("/header/" + serviceName);
 
-        printList
-            .add("${Translations.of(context)!.serviceCode} : ${serviceID}");
+        // printList.add("${Translations.of(context)!.serviceCode} : ${serviceID}");
         // printList.add("/line/");
 
         for (var element in list) {
@@ -160,7 +160,7 @@ class _PaymentDetails extends State<PaymentDetails> {
             // printList.add("/line/");
           } else if (element.isSeperator == true && element.key == "--" ) {
             printList.add("/line/");
-          } else if (element.isSeperator == true) {
+          } else if (element.key! == "رقم الحساب" || element.key! == "اسم المركز") {
             // printList.add("/line/");
           } else {
             printList.add("${element.key!} : ${element.value!}");
@@ -183,6 +183,8 @@ class _PaymentDetails extends State<PaymentDetails> {
 
 
         printList.add("/line/");
+        printList.add( "عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
+
         printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
 
         /*  e.printBill!.QRCodeValue == null ||
@@ -218,7 +220,7 @@ class _PaymentDetails extends State<PaymentDetails> {
     printList.add(data.printBill!.refNumber.toString());
     printList.add(
         "${Translations.of(context)!.operNumber} : ${data.printBill!.transactionId}");
-    printList.add("${"رقم التاجر"} : ${data.printBill!.userCode}");
+    // printList.add("${"رقم التاجر"} : ${data.printBill!.userCode}");
     printList.add(
       "${"التوقيت"} : ${data.date!} ${data.time!}",
     );
@@ -268,6 +270,8 @@ class _PaymentDetails extends State<PaymentDetails> {
         : null;
 
     printList.add("/line/");
+    printList.add( "عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
+
     printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
 
     /* data.printBill!.QRCodeValue == null ||  data.printBill!.QRCodeValue!.isEmpty

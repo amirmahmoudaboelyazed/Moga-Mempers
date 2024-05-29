@@ -286,6 +286,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "printerSettings": MessageLookupByLibrary.simpleMessage("اعدادات الطابعة"),
         "sellersServices": MessageLookupByLibrary.simpleMessage("خدمات التجار"),
         "pendingBills": MessageLookupByLibrary.simpleMessage("عمليات تحت الشك"),
+        "printByBillNumber": MessageLookupByLibrary.simpleMessage("طباعة برقم العملية"),
         "email": MessageLookupByLibrary.simpleMessage("الايميل"),
         "userCode": MessageLookupByLibrary.simpleMessage("كود المستخدم"),
         "serviceCredit": MessageLookupByLibrary.simpleMessage("رصيد الخدمات"),
