@@ -182,8 +182,6 @@ class _PaymentDetails extends State<PaymentDetails> {
         data.printBill!.descriptionAr!.isEmpty
             ? null
             : printList.add(data.printBill!.descriptionAr!);
-
-
         printList.add("/line/");
         printList.add( "/Network/" +"عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
 

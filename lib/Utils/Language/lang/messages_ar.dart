@@ -273,7 +273,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "serviceCode": MessageLookupByLibrary.simpleMessage("كود الخدمة"),
         "accNumber": MessageLookupByLibrary.simpleMessage("رقم الحساب"),
         "operNumber": MessageLookupByLibrary.simpleMessage("رقم العملية"),
-        "refNumber": MessageLookupByLibrary.simpleMessage("الرقم المرجعي"),
+        "refNumber": MessageLookupByLibrary.simpleMessage("المرجعي"),
         "acceptedNumber": MessageLookupByLibrary.simpleMessage("رقم الموافقة"),
         "transactionsReports": MessageLookupByLibrary.simpleMessage("تقارير العمليات"),
         "billsReports": MessageLookupByLibrary.simpleMessage("تقارير الفواتير"),

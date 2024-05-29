@@ -99,12 +99,10 @@ android {
 
 }
 
-
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar', '*.so'])
     implementation fileTree(dir: "$buildDir/native-libs", include: 'native-libs.jar')
     implementation files('libs/core-3.3.0.jar')
-
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.cardview:cardview:1.0.0'
 //    implementation files('libs/CYKH_Moga_CS10_V2.3.2.aar')  /// A26
