@@ -162,10 +162,9 @@ class _PaymentDetails extends State<PaymentDetails> {
             // printList.add("/line/");
           } else if (element.isSeperator == true && element.key == "--" ) {
             printList.add("/line/");
-          } else if (element.key! == "اسم المركز") {
-            // printList.add("/line/");
+          } else if ( element.key! == "اسم المركز") {
           }else if ( element.isSeperator == true) {
-          } else {
+          }  else {
             printList.add("${element.key!} : ${element.value!}");
           }
         }
