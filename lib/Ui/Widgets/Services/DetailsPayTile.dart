@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 class DetailsPayTile extends StatefulWidget {
   DetailsPayModel detailsPayModel;
 
+
   DetailsPayTile(this.detailsPayModel);
 
   @override

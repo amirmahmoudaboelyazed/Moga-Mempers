@@ -276,7 +276,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "refNumber": MessageLookupByLibrary.simpleMessage("المرجعي"),
         "acceptedNumber": MessageLookupByLibrary.simpleMessage("رقم الموافقة"),
         "transactionsReports": MessageLookupByLibrary.simpleMessage("تقارير العمليات"),
+        "transactionsReportsArchived": MessageLookupByLibrary.simpleMessage("تقارير العمليات المأرشفة"),
         "billsReports": MessageLookupByLibrary.simpleMessage("تقارير الفواتير"),
+        "billsReportsArchived": MessageLookupByLibrary.simpleMessage("تقارير الفواتير المأرشفة"),
         "choosePrinter":
         MessageLookupByLibrary.simpleMessage("قم باختيار نوع الطابعة ؟"),
         "bluetoothPrinter":

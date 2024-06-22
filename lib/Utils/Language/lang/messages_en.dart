@@ -274,8 +274,11 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Accepted number"),
         "transactionsReports":
             MessageLookupByLibrary.simpleMessage("Transactions reports"),
+    "transactionsReportsArchived": MessageLookupByLibrary.simpleMessage("تقارير العمليات المأرشفة"),
         "billsReports": MessageLookupByLibrary.simpleMessage("Bills reports"),
-        "choosePrinter": MessageLookupByLibrary.simpleMessage("Choose printer"),
+    "billsReportsArchived": MessageLookupByLibrary.simpleMessage("تقارير الفواتير المأرشفة"),
+
+    "choosePrinter": MessageLookupByLibrary.simpleMessage("Choose printer"),
         "bluetoothPrinter":
             MessageLookupByLibrary.simpleMessage("Bluetooth printer"),
         "mobiwirePrinter":

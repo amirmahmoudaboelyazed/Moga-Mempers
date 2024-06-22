@@ -618,7 +618,8 @@ class _CreditMovementsReportDetails
     }
 
     double total = data.amount! + data.serviceCost!;
-
+    String inString = total.toStringAsFixed(2); // '2.35'
+    double inDoubleTotal = double.parse(inString);
     DetailsPayModel detailsPayModel =
         DetailsPayModel(key: "", value: "", isSeperator: true);
     list.add(detailsPayModel);
@@ -640,7 +641,7 @@ class _CreditMovementsReportDetails
     // list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.totalAmount,
-        value: total.toString(),
+        value: inString,
         isSeperator: false);
     list.add(detailsPayModel);
     detailsPayModel =
@@ -656,6 +657,18 @@ class _CreditMovementsReportDetails
       detailsPayModel = DetailsPayModel(
           key: Translations.of(context)!.operNumber,
           value: data.transactionId.toString(),
+          isSeperator: false);
+      list.add(detailsPayModel);
+
+      detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.operTime,
+          value: "${data.time}" ,
+          isSeperator: false);
+      list.add(detailsPayModel);
+
+    detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.operDate,
+          value: "${data.date}" ,
           isSeperator: false);
       list.add(detailsPayModel);
     }

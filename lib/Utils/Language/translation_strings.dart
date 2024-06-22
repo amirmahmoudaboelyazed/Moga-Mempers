@@ -1534,6 +1534,20 @@ class Translations {
     );
   }
 
+  String get transactionsReportsArchived {
+    return Intl.message(
+      'transactionsReportsArchived',
+      name: 'transactionsReportsArchived',
+    );
+  }
+
+  String get billsReportsArchived {
+    return Intl.message(
+      'billsReportsArchived',
+      name: 'billsReportsArchived',
+    );
+  }
+
   String get choosePrinter {
     return Intl.message(
       'choosePrinter',

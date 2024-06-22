@@ -34,6 +34,29 @@ Future<http.Response> getBillsReportsApi(
   }
 }
 
+Future<http.Response> getArchivedBillsReportsApi(
+    String version, BillsReportsBody billsReportsBody) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/V1/Archive/Reports/GetBills";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(billsReportsBody),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
 Future<http.Response> getCreditMovementsReportApi(
     String version, CreditMovementsReportBody body) async {
   try {
@@ -41,6 +64,30 @@ Future<http.Response> getCreditMovementsReportApi(
     String version=   prefs.getString(Common.Version)??"V1";
     print(version);
     var url = "api/V1/Reports/GetCreditMovementsReport";
+
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> getArchivedCreditMovementsReportApi(
+    String version, CreditMovementsReportBody body) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version = prefs.getString(Common.Version) ?? "V1";
+    print(version);
+    var url = "api/V1/Archive/Reports/GetCreditMovementsReport";
 
     var header = await Common.requestHeaderWithToken();
     return http
@@ -79,8 +126,7 @@ Future<http.Response> getBillsByIdReportApi(PrintBody body) async {
   }
 }
 
-Future<http.Response> printApi(
-    String version, PrintBody body) async {
+Future<http.Response> reportDetailsApi(String version, PrintBody body) async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version=   prefs.getString(Common.Version)??"V1";
@@ -100,11 +146,54 @@ Future<http.Response> printApi(
   }
 }
 
+Future<http.Response> archivedReportDetailsApi(String version, PrintBody body) async {
+  try {
+    var url = "api/V1/Transactions/Archive/Print";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      log("archivedReportDetails: ${response.body.toString()}");
+      return response;
+    });
+  } catch (e) {
+    log("archivedReportDetailsEx: ${e.toString()}");
+    throw Exception("Error while fetching data");
+  }
+}
+
+
 Future<http.Response> printMogaResit(String version, PrintBody body) async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version = prefs.getString(Common.Version) ?? "V1";
     var url = "api/V1/Transactions/PrintMogaResit";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      log("PrintMogaResitBody: ${response.body.toString()}");
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+
+Future<http.Response> archivedPrintMogaResitApi(String version, PrintBody body) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/V1/Transactions/Archive/PrintMogaResit";
     var header = await Common.requestHeaderWithToken();
     return http
         .post(

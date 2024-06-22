@@ -369,10 +369,11 @@ class _CreditMovementsReportsTile extends State<CreditMovementsReportsTile> {
   _getDetails() {
     PrintBody body = PrintBody(transactionNumber: data.transactionId!);
     Progress.show(context);
-    BlocProvider.of<ReportsCubit>(context).printReport(
+    BlocProvider.of<ReportsCubit>(context).reportDetails(
       context,
       "V1",
       body,
+
     );
   }
 }

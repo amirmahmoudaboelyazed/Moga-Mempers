@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mogapayment/Ui/Screens/Home/Home.dart';
 import 'package:mogapayment/Ui/Screens/Home/MainHome.dart';
+import 'package:mogapayment/Ui/Screens/Reports/ArchivedBillsReports/ArchicedBillsReports.dart';
+import 'package:mogapayment/Ui/Screens/Reports/ArchivedCreditMovementsReport/ArchivedCreditMovementsReport.dart';
 import 'package:mogapayment/Ui/Screens/Reports/BillsByID/BillsByID.dart';
 import 'package:mogapayment/Ui/Screens/Reports/BillsReports/BillsReports.dart';
 import 'package:mogapayment/Ui/Screens/Reports/CreditMovementsReport/CreditMovementsReport.dart';
@@ -78,6 +80,35 @@ class _ReportsCategory extends State<ReportsCategory> {
                                   )));
                     },
                   ),
+
+                  InkWell(
+                    child: Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15.0),
+                      ),
+                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                      child: Container(
+                        padding: const EdgeInsets.all(15),
+                        child: Center(
+                          child: Text(
+                            Translations.of(context)!.transactionsReportsArchived,
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.s_size),
+                          ),
+                        ),
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => ArchivedCreditMovementsReport(
+                                    userCode: '',
+                                  )));
+                    },
+                  ),
                   InkWell(
                     child: Card(
                       shape: RoundedRectangleBorder(
@@ -102,6 +133,33 @@ class _ReportsCategory extends State<ReportsCategory> {
                           context,
                           MaterialPageRoute(
                               builder: (context) => BillsReports()));
+                    },
+                  ),
+
+                  InkWell(
+                    child: Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15.0),
+                      ),
+                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                      child: Container(
+                        padding: const EdgeInsets.all(15),
+                        child: Center(
+                          child: Text(
+                            Translations.of(context)!.billsReportsArchived,
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.s_size),
+                          ),
+                        ),
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => ArchicedBillsReports()));
                     },
                   ),
                   InkWell(

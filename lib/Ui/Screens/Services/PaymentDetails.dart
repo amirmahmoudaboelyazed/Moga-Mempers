@@ -198,7 +198,8 @@ class _PaymentDetails extends State<PaymentDetails> {
 
         printCardList.add(printList);
      }
-    } else {}
+    }
+    else {}
 
     await Common.platform.invokeMethod('print' + type, printCardList);
   }
