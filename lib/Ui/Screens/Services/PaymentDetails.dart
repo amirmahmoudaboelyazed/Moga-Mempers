@@ -217,10 +217,9 @@ class _PaymentDetails extends State<PaymentDetails> {
 
     printList.add("/header/" + serviceName);
     printList.add("/line/");
-    printList.add("${"رقم المرجعي"} :");
-    printList.add(data.printBill!.refNumber.toString());
-    printList.add(
-        "${Translations.of(context)!.operNumber} : ${data.printBill!.transactionId}");
+    printList.add("${Translations.of(context)!.refNumber} : ${data.printBill!.refNumber.toString()}");
+    // printList.add(data.printBill!.refNumber.toString());
+    printList.add("${Translations.of(context)!.operNumber} : ${data.printBill!.transactionId}");
     printList.add("${"رقم التاجر"} : ${data.printBill!.userCode}");
     printList.add(
       "${"التوقيت"} : ${data.date!} ${data.time!}",
