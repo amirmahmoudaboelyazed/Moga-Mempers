@@ -250,7 +250,7 @@ class _PaymentDetails extends State<PaymentDetails> {
     printList.add("${"مصاريف الخدمة"} : ${data.serviceCost!}");
     printList.add("${"صافي الشحن"} : ${data.amount!}");
     printList.add("${"المبلغ الكلي"} : ${data.amount! + data.serviceCost!}");
-    printList.add("/line/");
+   /* printList.add("/line/");
     if (data.printBill!.descriptionAr!.length <= 25) {
       printList.add("/center/" + data.printBill!.descriptionAr!);
     } else {
@@ -267,8 +267,12 @@ class _PaymentDetails extends State<PaymentDetails> {
     }
     s1.isEmpty
         ? printList.add("/center/" + data.printBill!.descriptionAr!)
-        : null;
+        : null;*/
 
+    if(data.printBill!.descriptionAr!.isNotEmpty){
+      printList.add("/line/");
+      printList.add("/center/" + data.printBill!.descriptionAr!);
+    }
     printList.add("/line/");
     printList.add( "/Network/" +"عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
 
