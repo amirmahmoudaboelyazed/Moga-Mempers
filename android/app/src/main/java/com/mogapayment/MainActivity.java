@@ -69,7 +69,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                                     electricityKhalesLib.inquiryEFinanceElectricity();
                                 }
 
-                            } else if (call.method.contains("writeElectricity")) {
+                            }
+                            else if (call.method.contains("writeElectricity")) {
                                 ArrayList<String> list = (ArrayList<String>) call.arguments;
                                 String charge = list.get(0);
                                 String cardId = list.get(1);
@@ -83,13 +84,15 @@ public class MainActivity extends FlutterActivity implements Operations {
                                     electricityKhalesLib.writeElectricityCharge(cardId, charge);
                                 }
 
-                            } else if (call.method.contains("readGas")) {
+                            }
+                            else if (call.method.contains("readGas")) {
                                 handleElecLib = new HandleElecLib();
                                 if (call.method.contains("Verifone")) {
                                     electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_GAS_CARD_CMD, "");
                                 }
 
-                            } else if (call.method.contains("writeGas")) {
+                            }
+                            else if (call.method.contains("writeGas")) {
                                 ArrayList<String> list = (ArrayList<String>) call.arguments;
                                 String charge = list.get(0);
                                 String cardId = list.get(1);
@@ -101,7 +104,8 @@ public class MainActivity extends FlutterActivity implements Operations {
 
 
                                 }
-                            } else if (call.method.contains("readWater")) {
+                            }
+                            else if (call.method.contains("readWater")) {
 //                                Toast.makeText(MainActivity.this, "Test", Toast.LENGTH_SHORT).show();//call when press read
                                 handleElecLib = new HandleElecLib();
                                 if (call.method.contains("Verifone")) {
@@ -112,7 +116,8 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                                 }
 
-                            } else if (call.method.contains("writeWater")) {
+                            }
+                            else if (call.method.contains("writeWater")) {
                                 ArrayList<String> list = (ArrayList<String>) call.arguments;
                                 String charge = list.get(0);
                                 String cardId = list.get(1);
@@ -131,7 +136,8 @@ public class MainActivity extends FlutterActivity implements Operations {
 //                                Map<String, Object> map = new HashMap<>();
 //                                map.put("statusCode", returnedStatusCode);
 //                                result.success(map);
-                            } else if (call.method.contains("uninstall")) {
+                            }
+                            else if (call.method.contains("uninstall")) {
                                 String app_pkg_name = "com.updateprintmoga";
 
 
@@ -139,7 +145,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 intent.setData(Uri.parse("package:" + app_pkg_name));
                                 intent.putExtra(Intent.EXTRA_RETURN_RESULT, true);
                                 startActivityForResult(intent, 10);
-                            } else if (call.method.contains("getSerial")) {
+                            }
+                            else if (call.method.contains("getSerial")) {
                                 String brand = Build.BRAND;
 //                                String serial = "";
                                 String fullSerial = "";
@@ -185,7 +192,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 System.out.println(fullSerial);
                                 System.out.println(brand);
 
-                            } else {
+                            }
+                            else {
                                 // This method is invoked on the main thread.
                                 if (call.method.contains("print")) {
                                     String type = "";
@@ -214,7 +222,8 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                                     }
 
-                                } else if (call.method.contains("update")) {
+                                }
+                                else if (call.method.contains("update")) {
                                     Toast.makeText(MainActivity.this, "جاري التحديث ", Toast.LENGTH_SHORT).show();
                                     String type = "";
                                     if (call.method.contains("MobiWire")) {

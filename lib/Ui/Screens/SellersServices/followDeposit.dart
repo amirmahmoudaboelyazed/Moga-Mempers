@@ -304,7 +304,7 @@ class _FollowDeposit extends State<FollowDeposit> {
     showDatePicker(
         context: context,
         initialDate: DateTime.now(),
-        firstDate: DateTime(2019, 1),
+         firstDate: DateTime(2000, 1),
         lastDate: DateTime(2050, 1),
         builder: (context, picker) {
           return Theme(
@@ -342,7 +342,7 @@ class _FollowDeposit extends State<FollowDeposit> {
     showDatePicker(
         context: context,
         initialDate: DateTime.now(),
-        firstDate: DateTime(2019, 1),
+         firstDate: DateTime(2000, 1),
         lastDate: DateTime(2050, 1),
         builder: (context, picker) {
           return Theme(
