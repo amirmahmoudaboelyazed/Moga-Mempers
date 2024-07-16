@@ -65,7 +65,7 @@ class _BillsByID extends State<BillsByID> {
                           Container(
                             width: size.width,
                             child: Text(
-                              Translations.of(context)!.operNumber,
+                              Translations.of(context)!.operationSearchID,
                               style: TextStyle(
                                 color: Colors.black,
                                 fontSize: FontSizeFile.l_size,

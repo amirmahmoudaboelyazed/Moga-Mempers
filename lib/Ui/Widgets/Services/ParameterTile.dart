@@ -93,7 +93,7 @@ class _ParameterTile extends State<ParameterTile> {
     toDate = "${now.year}$month$day";
     print("serviceID: ${serviceID}");
     print("controleType: ${parameter.controleType}");
-    if (parameter.controleType == 0 || parameter.controleType == 3) {
+    if (parameter.controleType == 0 || parameter.controleType == 3|| parameter.controleType == 5) {
       textInputType = TextInputType.number;
     } else {
       textInputType = TextInputType.text;
@@ -184,6 +184,7 @@ class _ParameterTile extends State<ParameterTile> {
                       });
                     },
                     maxLength: parameter.maxLength,
+
                     // inputFormatters: <TextInputFormatter>[
                     //   FilteringTextInputFormatter.allow(RegExp("[0-9]")),
                     // ],

@@ -48,11 +48,13 @@ class _CreditMovementsReportResult extends State<CreditMovementsReportResult> {
   }
 
   searchByTransactionId(String transactionId) {
-
     setState(() {
+      // if(transactionId.isNotEmpty){
+      //   searchedOperationList = operationIDList.where((item) => "${item.transactionId}".contains(transactionId)||"${item.phoneNumber}".contains(transactionId)).toList() ;
+      // }
       transactionId.isNotEmpty
-          ? searchedOperationList = operationIDList
-          .where((item) => "${item.transactionId}".contains(transactionId)).toList() : searchedOperationList = operationIDList;
+          ? searchedOperationList = operationIDList.where((item) => "${item.transactionId}".contains(transactionId)
+          || "${item.phoneNumber}".contains(transactionId)).toList() : searchedOperationList = operationIDList;
 
     });
   }
@@ -83,7 +85,9 @@ class _CreditMovementsReportResult extends State<CreditMovementsReportResult> {
             child: TextField(
                 onChanged: (v) {
                   print(v);
-                  searchByTransactionId(v);
+                  Future.delayed(Duration(milliseconds:1500), () {
+                    searchByTransactionId(v);
+                  });
                 },
                 controller: transactionIdController,
                 keyboardType: TextInputType.number,

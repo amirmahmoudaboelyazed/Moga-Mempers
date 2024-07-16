@@ -1184,6 +1184,13 @@ class Translations {
     );
   }
 
+  String get operationSearchID {
+    return Intl.message(
+      'operationSearchID',
+      name: 'operationSearchID',
+    );
+  }
+
   String get chargeCode {
     return Intl.message(
       'chargeCode',

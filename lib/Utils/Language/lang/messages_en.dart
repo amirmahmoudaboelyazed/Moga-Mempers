@@ -208,7 +208,9 @@ class MessageLookup extends MessageLookupByLibrary {
             "Not found credits for clients"),
         "sendDoctor": MessageLookupByLibrary.simpleMessage("Send doctor"),
         "operationID": MessageLookupByLibrary.simpleMessage("Operation ID"),
-        "chargeCode": MessageLookupByLibrary.simpleMessage("Charge code"),
+    "operationSearchID": MessageLookupByLibrary.simpleMessage("رقم العملية/رقم العميل"),
+
+    "chargeCode": MessageLookupByLibrary.simpleMessage("Charge code"),
         "serial": MessageLookupByLibrary.simpleMessage("Serial"),
         "cardValue": MessageLookupByLibrary.simpleMessage("Card value"),
         "callUs": MessageLookupByLibrary.simpleMessage("Call us"),
