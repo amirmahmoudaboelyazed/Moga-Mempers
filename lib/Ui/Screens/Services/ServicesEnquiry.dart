@@ -335,8 +335,6 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
           Fields(key: list[i].key, value: _controllers!.elementAt(i).text);
           listFields.add(fields);
 
-
-
           }
       }
       String inquryAmount = "0";
