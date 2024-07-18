@@ -304,6 +304,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
               child: RoundedButton(
                 Translations.of(context)!.enquiry,
                 () {
+                  print("EnquiryOnTap");
                   validate(list);
                 },
                 GeneralColor.appColor,
@@ -319,50 +320,81 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
   validate(List<Parameter> list) async {
     String? deviceId = await PlatformDeviceId.getDeviceId;
     List<Fields> listFields = [];
-    for (int i = 0; i < list.length; i++) {
-      print("Parameter Min Length ${list[i].minLength}");
-      if (_controllers!.elementAt(i).text.isEmpty) {
-        UtilsFunctions.createToast(Translations.of(context)!.fillAllData);
-        break;
-      } else if (_controllers!.elementAt(i).text.length<list[i].minLength) {
-        UtilsFunctions.createToast("رقم العميل غير صحيح");
-        break;
-      }  else {
-        Fields fields =
-            // Fields(id: list[i].id, value: _controllers!.elementAt(i).text);
-            Fields(key: list[i].key, value: _controllers!.elementAt(i).text);
-        listFields.add(fields);
+    if (paymentType != 4) {
+      for (int i = 0; i < list.length; i++) {
+        print("Parameter Min Length ${list[i].minLength}");
+        if (_controllers!.elementAt(i).text.isEmpty|| dropDownMenuCountValue.isEmpty) {
+          UtilsFunctions.createToast(Translations.of(context)!.fillAllData);
+          break;
+        } else if (_controllers!.elementAt(i).text.length<list[i].minLength) {
+          UtilsFunctions.createToast("رقم العميل غير صحيح");
+          break;
+        }  else {
+          Fields fields =
+          // Fields(id: list[i].id, value: _controllers!.elementAt(i).text);
+          Fields(key: list[i].key, value: _controllers!.elementAt(i).text);
+          listFields.add(fields);
 
-        String inquryAmount = "0";
-        if (paymentType == 3) {
-          inquryAmount = amountController.text;
-        } else {
-          inquryAmount = "0";
-        }
 
-        EnquiryBody enquiryBody = EnquiryBody(
-            fields: listFields,
-            MachineSerial: deviceId ?? "0000",
-            // currentServiceProviderId: int.parse(currentProviderID),
-            currentServiceProviderId: 0,
-            inqueryAmount: inquryAmount,
-            serviceId: serviceID,
-            khalesElectricityCard: KhalesElectricityCard(
-                billingAcct: "", cardData: "", COMPANY_IDENTIFIER: ''),
-            CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
-            serviceVersion: serviceVersion);
 
-        enquiryBody.fields.forEach((element) {
-          // print(element.id);
-          print("element.key: ${element.key}");
-          print("element.value: ${element.value}");
-        });
-
-        Progress.show(context);
-        BlocProvider.of<ServicesCubit>(context).enquiryServices(
-            context, "V1", enquiryBody, serviceID, serviceName, paymentType, "");
+          }
       }
+      String inquryAmount = "0";
+      if (paymentType == 3) {
+        inquryAmount = amountController.text;
+      } else {
+        inquryAmount = "0";
+      }
+      EnquiryBody enquiryBody = EnquiryBody(
+          fields: listFields,
+          MachineSerial: deviceId ?? "0000",
+          // currentServiceProviderId: int.parse(currentProviderID),
+          currentServiceProviderId: 0,
+          inqueryAmount: inquryAmount,
+          serviceId: serviceID,
+          khalesElectricityCard: KhalesElectricityCard(
+              billingAcct: "", cardData: "", COMPANY_IDENTIFIER: ''),
+          CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
+          serviceVersion: serviceVersion);
+
+      enquiryBody.fields.forEach((element) {
+        // print(element.id);
+        print("element.key: ${element.key}");
+        print("element.value: ${element.value}");
+      });
+
+      Progress.show(context);
+      BlocProvider.of<ServicesCubit>(context).enquiryServices(
+          context, "V1", enquiryBody, serviceID, serviceName, paymentType, "");
+
+    } else {
+      String inquryAmount = "0";
+
+      EnquiryBody enquiryBody = EnquiryBody(
+          fields: listFields,
+          MachineSerial: deviceId ?? "0000",
+          // currentServiceProviderId: int.parse(currentProviderID),
+          currentServiceProviderId: 0,
+          inqueryAmount: inquryAmount,
+          serviceId: serviceID,
+          khalesElectricityCard: KhalesElectricityCard(
+              billingAcct: "", cardData: "", COMPANY_IDENTIFIER: ''),
+          CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
+          serviceVersion: serviceVersion);
+
+      enquiryBody.fields.forEach((element) {
+        // print(element.id);
+        print("element.key: ${element.key}");
+        print("element.value: ${element.value}");
+      });
+
+      Progress.show(context);
+      BlocProvider.of<ServicesCubit>(context).enquiryServices(
+          context, "V1", enquiryBody, serviceID, serviceName, paymentType, "");
+
     }
 
+
   }
+
 }

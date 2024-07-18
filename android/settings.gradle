@@ -3,7 +3,7 @@ include ':classes'
 //include ':app', ':CYKH_Moga_CS10_V2.3.2'
 include ':app', ':eppclib-release'
 
-// Sunmi Last Version 22
+// Sunmi Last Version 23
 
 def localPropertiesFile = new File(rootProject.projectDir, "local.properties")
 def properties = new Properties()
