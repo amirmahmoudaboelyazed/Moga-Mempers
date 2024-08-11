@@ -1,10 +1,11 @@
+import 'dart:io';
+
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Cubit/AuthorizationCubit/AuthCubit.dart';
 import 'package:mogapayment/Model/Body/AuthorizationBody/LoginBody.dart';
 import 'package:mogapayment/Model/Response/HomeResponse/AppInfoResponse.dart';
-import 'dart:io';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
 import 'package:mogapayment/Ui/Utils/RoundedInputField.dart';
@@ -17,12 +18,8 @@ import 'package:platform_device_id/platform_device_id.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mogapayment/Cubit/HomeCubit/HomeCubit.dart';
-
 import '../../../Utils/Common.dart';
 import '../SellersServices/TechnicalSupport.dart';
-import 'CreateNewAccount.dart';
 
 class Login extends StatefulWidget {
   @override
@@ -154,11 +151,12 @@ class _Login extends State<Login> {
                           //       ),
                           //     ),
                           //     onTap: () {
-                          //       Navigator.push(
-                          //           context,
-                          //           MaterialPageRoute(
-                          //               builder: (context) =>
-                          //                   CreateNewAccount()));
+                          //       launch("tel:*868*2*01061944612*10\\#" );
+                          //       // Navigator.push(
+                          //       //     context,
+                          //       //     MaterialPageRoute(
+                          //       //         builder: (context) =>
+                          //       //             CreateNewAccount()));
                           //     }),
                         ],
                       ),
@@ -349,7 +347,7 @@ class _Login extends State<Login> {
                               height: 40,
                             ),
                             onTap: () {
-                              launch("tel:${data.callNumber!}");
+                              launchUrl("tel:${data.callNumber!}" as Uri);
                             },
                           ),
                           Container(

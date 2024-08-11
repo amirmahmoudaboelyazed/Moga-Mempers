@@ -3,27 +3,23 @@
 //import android.content.Context;
 //import android.util.Log;
 //
-//import com.efinance.eppclibwater.cardHandlers.WPrePaidCard;
-//import com.electrometer.gas.Electrometer_implementation.CardProperties;
-//import com.electrometer.gas.Electrometer_implementation.ElectrometerGas;
-//import com.electrometer.gas.Electrometer_implementation.SewedyElectrometerModel;
-//import com.electrometer.gas.pax_handheld.PaxElectrometerGas;
-//import com.sunmi.pay.hardware.aidlv2.readcard.ReadCardOptV2;
+//import com.electrometer.gas_verifonex990.Electrometer_implementation.CardProperties;
+//import com.electrometer.gas_verifonex990.Electrometer_implementation.ElectrometerVerifoneGas;
+//import com.electrometer.gas_verifonex990.Electrometer_implementation.SewedyElectrometerModel;
 //
 //
 //public class GasKhalesLib {
 //    private String companyId;
 //    private String cardData;
-//    private Context context;
+//    private Context GasDamenContext;
 //    private boolean session = false;
-//    ReadCardOptV2 readCardOptV2;
+////    ReadCardOptV2 readCardOptV2;
 //    private String cardId;
 //    private int responseCodeResult;
-//    private final Operations operation;
-//    PaxElectrometerGas paxElectrometerGas;
-//
-//    public GasKhalesLib(Operations c) {
-//        this.operation = (Operations) c;
+//    // gas intialization
+//    private ElectrometerVerifoneGas electrometerGas;
+//    public GasKhalesLib(Context context) {
+//        this.GasDamenContext =  context;
 //
 //    }
 //
@@ -43,7 +39,7 @@
 //        readCardOptV2 = SunmiP2Application.GetSunmiApplicationInstance(context).readCardOptV2;
 //        ElectrometerGas electrometerGas = ElectrometerGas.getInstance(context, readCardOptV2);
 //        SewedyElectrometerModel sewedyElectrometerModel = electrometerGas.readCardData();
-//        if (sewedyElectrometerModel.getStatusCode() == 000) {
+//        if (sewedyElectrometerModel.getStatusCode() == 0) {
 //            CardProperties cardProperties = sewedyElectrometerModel.getCardProperties();
 //            cardId = cardProperties.getCardId();
 //            companyId = cardProperties.getCompanyIdentifier();
@@ -59,6 +55,7 @@
 //
 //    }
 //
+//
 //    private void handleMagneticCardError(String message) {
 //        Log.e("Efinance", "handleGasCardError: " + message);
 //        operation.afterReadFailEleCard(message);
@@ -67,7 +64,7 @@
 //
 //    public void writeGasCharge(String returnedCardId, String charge) {
 //
-//        SewedyElectrometerModel sewedyElectrometerModel = ElectrometerGas.getInstance(context, readCardOptV2).writeData("", "");
+//        SewedyElectrometerModel sewedyElectrometerModel = ElectrometerGas.getInstance(context, readCardOptV2).writeData(charge, returnedCardId);
 //
 //
 //        int iRet = sewedyElectrometerModel.getStatusCode();

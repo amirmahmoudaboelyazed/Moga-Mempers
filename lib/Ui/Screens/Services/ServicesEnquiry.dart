@@ -355,11 +355,11 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
           CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
           serviceVersion: serviceVersion);
 
-      enquiryBody.fields.forEach((element) {
-        // print(element.id);
-        print("element.key: ${element.key}");
-        print("element.value: ${element.value}");
-      });
+      // enquiryBody.fields.forEach((element) {
+      //   // print(element.id);
+      //   print("element.key: ${element.key}");
+      //   print("element.value: ${element.value}");
+      // });
 
       Progress.show(context);
       BlocProvider.of<ServicesCubit>(context).enquiryServices(
@@ -380,11 +380,11 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
           CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
           serviceVersion: serviceVersion);
 
-      enquiryBody.fields.forEach((element) {
-        // print(element.id);
-        print("element.key: ${element.key}");
-        print("element.value: ${element.value}");
-      });
+      // enquiryBody.fields.forEach((element) {
+      //   // print(element.id);
+      //   print("element.key: ${element.key}");
+      //   print("element.value: ${element.value}");
+      // });
 
       Progress.show(context);
       BlocProvider.of<ServicesCubit>(context).enquiryServices(
