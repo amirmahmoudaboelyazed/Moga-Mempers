@@ -23,7 +23,7 @@ public class GasDamenLibOperations {
     }
 
     private void initVariables() {
-
+        electrometerGas = ElectrometerVerifoneGas.getInstance(GasDamenContext);
         cardId = "";
         companyId = "";
         cardData = "";
@@ -35,7 +35,7 @@ public class GasDamenLibOperations {
      */
     public void inquiryDamenGas() {
         initVariables();
-        electrometerGas = ElectrometerVerifoneGas.getInstance(GasDamenContext);
+
         SewedyElectrometerModel sewedyElectrometerModel = electrometerGas.readCardData();
         if (sewedyElectrometerModel.getStatusCode() == 0) {
             CardProperties cardProperties = sewedyElectrometerModel.getCardProperties();
@@ -61,8 +61,7 @@ public class GasDamenLibOperations {
     public void writeGasCharge(String returnedCardId, String charge) {
 
 
-        SewedyElectrometerModel sewedyElectrometerModel;
-        sewedyElectrometerModel = electrometerGas.writeData(charge, returnedCardId);
+        SewedyElectrometerModel sewedyElectrometerModel = electrometerGas.writeData(charge, returnedCardId);
 
         int iRet = sewedyElectrometerModel.getStatusCode();
 

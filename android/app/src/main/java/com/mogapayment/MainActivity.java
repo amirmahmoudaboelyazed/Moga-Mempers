@@ -2,10 +2,8 @@ package com.mogapayment;
 
 import static android.Manifest.permission.READ_PHONE_STATE;
 import static com.mogapayment.ElectricityKhalesLibVeri.READ_ELEC_CARD_CMD;
-import static com.mogapayment.ElectricityKhalesLibVeri.READ_GAS_CARD_CMD;
 import static com.mogapayment.ElectricityKhalesLibVeri.READ_WATER_CARD_CMD;
 import static com.mogapayment.ElectricityKhalesLibVeri.WRITE_ELEC_CARD_CMD;
-import static com.mogapayment.ElectricityKhalesLibVeri.WRITE_GAS_CARD_CMD;
 import static com.mogapayment.ElectricityKhalesLibVeri.WRITE_WATER_CARD_CMD;
 
 import android.app.Activity;
@@ -30,10 +28,6 @@ import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.plugin.common.MethodChannel;
 
-import com.electrometer.gas_verifonex990.Electrometer_implementation.CardProperties;
-import com.electrometer.gas_verifonex990.Electrometer_implementation.ElectrometerVerifoneGas;
-import com.electrometer.gas_verifonex990.Electrometer_implementation.SewedyElectrometerModel;
-
 public class MainActivity extends FlutterActivity implements Operations {
     private static final String TAG = "MogaMainActivity";
     static int REQUEST_PHONE_STATE = 1;
@@ -42,21 +36,22 @@ public class MainActivity extends FlutterActivity implements Operations {
     MethodChannel.Result result;
     private static final String CHANNEL = "pioneers.flutter.dev/print";
     ElectricityKhalesLib electricityKhalesLib;
-    WaterKhalesLib waterKhalesLib;
+    //    WaterKhalesLib waterKhalesLib;
     ElectricityKhalesLibVeri electricityKhalesLibVeri;
     private static final int PERMISSION_REQUEST_READ_PHONE_STATE = 100;
     private String serial = "";
 
     // gas intialization
-    private ElectrometerVerifoneGas electrometerGas;
+    GasDamenLibOperations gasDamenLibOperations;
 
     @Override
     public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
         super.configureFlutterEngine(flutterEngine);
         electricityKhalesLib = new ElectricityKhalesLib(this);
-        waterKhalesLib = new WaterKhalesLib(this);
+//        waterKhalesLib = new WaterKhalesLib(this);
         electricityKhalesLibVeri = new ElectricityKhalesLibVeri(this);
-        electrometerGas = ElectrometerVerifoneGas.getInstance(this);
+        gasDamenLibOperations = new GasDamenLibOperations(this);
+
 
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), CHANNEL)
                 .setMethodCallHandler(
@@ -90,7 +85,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 handleElecLib = new HandleElecLib();
                                 if (call.method.contains("Verifone")) {
 //                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_GAS_CARD_CMD, "");
-                                    electrometerGas.readCardData();
+                                    gasDamenLibOperations.inquiryDamenGas();
 
                                 }
 
@@ -103,7 +98,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 if (call.method.contains("Verifone")) {
 //                                    CurrentData.getInstance().setUnifiedCardcharge(charge);
 //                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_GAS_CARD_CMD, charge);
-                                    electrometerGas.writeData(charge,cardId);
+                                    gasDamenLibOperations.writeGasCharge(cardId, charge);
                                 }
                             } else if (call.method.contains("readWater")) {
 //                                Toast.makeText(MainActivity.this, "Test", Toast.LENGTH_SHORT).show();//call when press read
@@ -112,7 +107,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                                     electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_WATER_CARD_CMD, "");
 
                                 } else if (call.method.contains("Ciontek")) {
-                                    waterKhalesLib.inquiryEFinanceWater();
+//                                    waterKhalesLib.inquiryEFinanceWater();
 
                                 }
 
@@ -127,7 +122,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                                     electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_WATER_CARD_CMD, charge);
 
                                 } else if (call.method.contains("Ciontek")) {
-                                    waterKhalesLib.writeWaterCharge(cardId, charge);
+//                                    waterKhalesLib.writeWaterCharge(cardId, charge);
 
                                 }
 
@@ -142,7 +137,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 intent.setData(Uri.parse("package:" + app_pkg_name));
                                 intent.putExtra(Intent.EXTRA_RETURN_RESULT, true);
                                 startActivityForResult(intent, 10);
-                            } else if (call.method.contains("getSerial")) {
+                            }
+                            else if (call.method.contains("getSerial")) {
                                 String brand = Build.BRAND;
 //                                String serial = "";
                                 String fullSerial = "";
@@ -186,7 +182,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 System.out.println(fullSerial);
                                 System.out.println(brand);
 
-                            } else {
+                            }
+                            else {
                                 // This method is invoked on the main thread.
                                 if (call.method.contains("print")) {
                                     String type = "";
