@@ -475,7 +475,8 @@ class ServicesCubit extends Cubit<ServicesState> {
                         5,
                         "Water",
                         serviceVersion)));
-          } else if (exceptionCase == 3 || exceptionCase == 4) {
+          }
+          else if (exceptionCase == 3 || exceptionCase == 4) {
             Navigator.push(
                 context,
                 MaterialPageRoute(

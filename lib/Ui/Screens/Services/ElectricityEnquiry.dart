@@ -159,6 +159,7 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
                               () async {
                                 String? deviceId =
                                     await PlatformDeviceId.getDeviceId;
+
                                 EnquiryBody enquiryBody = EnquiryBody(
                                     fields: [],
                                     MachineSerial: deviceId ?? "0000",
@@ -201,12 +202,14 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String type = androidInfo.brand;
+    print('read${widget.cardType}' + type);
     await Common.platform
         .invokeMethod('read${widget.cardType}' + type)
         .then((value) {
       setState(() {
         isRead = false;
       });
+      print("PosType $type");
       print(value["statusCode"]);
       print(value["cardId"]);
       print(value["cardData"]);

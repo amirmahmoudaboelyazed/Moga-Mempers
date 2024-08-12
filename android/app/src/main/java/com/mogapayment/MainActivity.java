@@ -84,6 +84,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                             } else if (call.method.contains("readGas")) {
                                 handleElecLib = new HandleElecLib();
                                 if (call.method.contains("Verifone")) {
+                                    Log.e( "ReadGasVerifone: ","Verifone" );
 //                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_GAS_CARD_CMD, "");
                                     gasDamenLibOperations.inquiryDamenGas();
 
@@ -234,7 +235,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                                         startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
                                     }
 
-                                } else if (call.method.contains("SelfUpdatePrinter")) {
+                                }
+                                else if (call.method.contains("SelfUpdatePrinter")) {
 
                                     Toast.makeText(MainActivity.this, "جاري تنزيل  تطبيق الطباعة ", Toast.LENGTH_SHORT).show();
                                     String type = "";
