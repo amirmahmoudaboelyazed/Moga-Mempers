@@ -15,7 +15,7 @@ class EnquiryBody {
   String MachineSerial;
   String CardCount;
   dynamic serviceId;
-  KhalesElectricityCard khalesElectricityCard;
+  // KhalesElectricityCard khalesElectricityCard;
   int serviceVersion;
 
   EnquiryBody({
@@ -25,7 +25,7 @@ class EnquiryBody {
     required this.MachineSerial,
     required this.CardCount,
     required this.serviceId,
-    required this.khalesElectricityCard,
+    // required this.khalesElectricityCard,
     required this.serviceVersion,
   });
 
@@ -36,7 +36,7 @@ class EnquiryBody {
     MachineSerial: json["MachineSerial"],
     CardCount: json["CardCount"],
     serviceId: json["ServiceId"],
-    khalesElectricityCard: KhalesElectricityCard.fromJson(json["KhalesElectricityCard"]),
+    // khalesElectricityCard: KhalesElectricityCard.fromJson(json["KhalesElectricityCard"]),
     serviceVersion: json["ServiceVersion"],
   );
 
@@ -47,7 +47,7 @@ class EnquiryBody {
     "MachineSerial": MachineSerial,
     "CardCount": CardCount,
     "ServiceId": serviceId,
-    "KhalesElectricityCard": khalesElectricityCard.toJson(),
+    // "KhalesElectricityCard": khalesElectricityCard.toJson(),
     "ServiceVersion": serviceVersion,
   };
 }
@@ -76,7 +76,7 @@ class Fields {
   };
 }
 
-class KhalesElectricityCard {
+/*class KhalesElectricityCard {
   String billingAcct;
   String cardData;
   String COMPANY_IDENTIFIER;
@@ -98,4 +98,6 @@ class KhalesElectricityCard {
     "CARD_DATA": cardData,
     "COMPANY_IDENTIFIER": COMPANY_IDENTIFIER,
   };
-}
+}*/
+
+

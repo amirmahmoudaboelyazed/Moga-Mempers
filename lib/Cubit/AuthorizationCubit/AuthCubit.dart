@@ -258,7 +258,7 @@ class AuthCubit extends Cubit<AuthState> {
       prefs.setString(Common.Version, servicesData.version!.api!);
       saveUserData(context, loginData);
     } catch (e) {
-      print("EE : " + e.toString());
+      print("updateServicesException : " + e.toString());
       errorMessage(context);
     }
   }

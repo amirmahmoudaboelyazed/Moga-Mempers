@@ -15,7 +15,7 @@ class PaymentBody {
   dynamic currentServiceProviderId;
   dynamic inqueryAmount;
   dynamic serviceId;
-  KhalesElectricityCard khalesElectricityCard;
+  // KhalesElectricityCard khalesElectricityCard;
   dynamic paymentBillInfo;
   dynamic amount;
   dynamic CardCount;
@@ -26,7 +26,7 @@ class PaymentBody {
     required this.currentServiceProviderId,
      this.inqueryAmount,
     required this.serviceId,
-    required this.khalesElectricityCard,
+    // required this.khalesElectricityCard,
     required this.paymentBillInfo,
     required this.amount,
     required this.CardCount,
@@ -38,7 +38,7 @@ class PaymentBody {
     currentServiceProviderId: json["CurrentServiceProviderId"],
     inqueryAmount: json["InqueryAmount"],
     serviceId: json["ServiceId"],
-    khalesElectricityCard: KhalesElectricityCard.fromJson(json["KhalesElectricityCard"]),
+    // khalesElectricityCard: KhalesElectricityCard.fromJson(json["KhalesElectricityCard"]),
     paymentBillInfo: json["PaymentBillInfo"],
     amount: json["Amount"],
     CardCount: json["CardCount"],
@@ -50,7 +50,7 @@ class PaymentBody {
     "CurrentServiceProviderId": currentServiceProviderId,
     "InqueryAmount": inqueryAmount,
     "ServiceId": serviceId,
-    "KhalesElectricityCard": khalesElectricityCard.toJson(),
+    // "KhalesElectricityCard": khalesElectricityCard.toJson(),
     "PaymentBillInfo": paymentBillInfo,
     "Amount": amount,
     "CardCount": CardCount,

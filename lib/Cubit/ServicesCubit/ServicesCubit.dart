@@ -10,6 +10,10 @@ import 'package:mogapayment/Datebase/DatebaseRepositry.dart';
 import 'package:mogapayment/Datebase/Entity/Parameter.dart';
 import 'package:mogapayment/Datebase/Entity/Provider.dart';
 import 'package:mogapayment/Datebase/Entity/Service.dart';
+import 'package:mogapayment/Model/Body/DamenBody/DamenEnquiryBody.dart';
+import 'package:mogapayment/Model/Body/DamenBody/DamenPaymentBody.dart';
+import 'package:mogapayment/Model/Body/KhalesBody/KhalesEnquiryBody.dart';
+import 'package:mogapayment/Model/Body/KhalesBody/KhalesPaymentBody.dart';
 import 'package:mogapayment/Model/Body/ReportsBody/PrintBody.dart';
 import 'package:mogapayment/Model/Body/ServicesBody/EnquiryBody.dart';
 import 'package:mogapayment/Model/Body/ServicesBody/PaymentBody.dart';
@@ -17,6 +21,9 @@ import 'package:mogapayment/Model/Response/ServicesResponse/EnquiryResponse.dart
 import 'package:mogapayment/Model/Response/ServicesResponse/PaymentResponse.dart';
 import 'package:mogapayment/Repositry/ServicesRepositry.dart';
 import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
+import 'package:mogapayment/Ui/Screens/Services/DamenServices/DamenServicesEnquiry.dart';
+import 'package:mogapayment/Ui/Screens/Services/DamenServices/DamenServicesPayment.dart';
+import 'package:mogapayment/Ui/Screens/Services/KhalesServices/KhalesServicesPayment.dart';
 import 'package:mogapayment/Ui/Screens/Services/PaymentDetails.dart';
 import 'package:mogapayment/Ui/Screens/Services/ServicesEnquiry.dart';
 import 'package:mogapayment/Ui/Screens/Services/ServicesPayment.dart';
@@ -28,7 +35,7 @@ import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 import '../../Datebase/TransactionsDio.dart';
 import '../../Ui/Screens/Home/MainHome.dart';
-import '../../Ui/Screens/Services/ElectricityEnquiry.dart';
+import '../../Ui/Screens/Services/KhalesServices/KhalesServicesEnquiry.dart';
 
 part 'ServicesState.dart';
 
@@ -64,6 +71,7 @@ class ServicesCubit extends Cubit<ServicesState> {
     }
   }
 
+  /// general Services Enquiry and Payment
   enquiryServices(
       BuildContext context,
       String version,
@@ -92,26 +100,19 @@ class ServicesCubit extends Cubit<ServicesState> {
                       enquiryBody.fields,
                       enquiryBody.currentServiceProviderId,
                       paymentType,
-                      enquiryBody.khalesElectricityCard,
+                      // enquiryBody.khalesElectricityCard,
                       enquiryBody.CardCount,
                       cardType,
                       enquiryBody.serviceVersion)));
         } else if (enquiryResponse.code == 888) {
           UtilsFunctions.createToast("جاري تحديث بيانات الخدمة");
-          // ServicesProgress.show(context);
           Future.delayed(Duration(milliseconds: 1200), () {
             Common.speak("service_is_being_updated");
           });
 
           ServicesProgress.show(context);
-          BlocProvider.of<HomeCubit>(context).getPartialServices(context,serviceID);
-          // Navigator.pushAndRemoveUntil<dynamic>(
-          //   context,
-          //   MaterialPageRoute<dynamic>(
-          //     builder: (BuildContext context) => MainHome(true, serviceID),
-          //   ),
-          //   (route) => false,
-          // );
+          BlocProvider.of<HomeCubit>(context)
+              .getPartialServices(context, serviceID);
         } else {
           if (enquiryResponse.message!.contains("رقم العميل غير صحيح") ||
               enquiryResponse.message!
@@ -147,7 +148,7 @@ class ServicesCubit extends Cubit<ServicesState> {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String type = androidInfo.brand;
-    if (paymentBody.khalesElectricityCard.billingAcct.isNotEmpty) {
+    /*if (paymentBody.khalesElectricityCard.billingAcct.isNotEmpty) {
       insertIntoTransactionsDB(paymentBody.paymentBillInfo, "Pending");
       Progress.show(context);
       // UtilsFunctions.createToast("${paymentBody.paymentBillInfo} : Pending");
@@ -227,10 +228,12 @@ class ServicesCubit extends Cubit<ServicesState> {
 
                   break;
               }
-            }); /*.catchError((onError) {
+            }); */
+    /*.catchError((onError) {
               Progress.dismiss();
               print(onError);
             });*/
+    /*
           }
         } else {
           Progress.dismiss();
@@ -279,93 +282,524 @@ class ServicesCubit extends Cubit<ServicesState> {
         // Progress.dismiss();
       }
     }
-    else {
-      try {
-        Progress.show(context);
-        // PrintBody body = PrintBody(transactionNumber: "G2M80wkYIZg27EwzLwkW+Q==");
-        // BlocProvider.of<ReportsCubit>(context).PrintMogaResit(
-        //   context,
-        //   "V1",
-        //   body,
-        // );
-        http.Response response = await payServicesApi(version, paymentBody);
-        print(paymentBody);
-        int statusCode = response.statusCode;
-        print(statusCode);
-        print(response.body);
-        Progress.dismiss();
-        if (statusCode == 200) {
-          print("Enter");
-          PaymentResponse paymentResponse =
-              PaymentResponse.fromJson(json.decode(response.body));
-          if (paymentResponse.code == 200) {
-            Common.speak("payment_success");
-            Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => PaymentDetails(
-                        serviceID, serviceName, "", paymentResponse.data!)));
-          }
-          else if(paymentResponse.code == 500){
-            PrintBody body = PrintBody(transactionNumber: paymentBody.paymentBillInfo);
-            Progress.show(context);
-            BlocProvider.of<ReportsCubit>(context).PrintMogaResit(
+    else {*/
+    try {
+      Progress.show(context);
+      http.Response response = await payServicesApi(version, paymentBody);
+      print(paymentBody);
+      int statusCode = response.statusCode;
+      print(statusCode);
+      print(response.body);
+      Progress.dismiss();
+      if (statusCode == 200) {
+        print("Enter");
+        PaymentResponse paymentResponse =
+            PaymentResponse.fromJson(json.decode(response.body));
+        if (paymentResponse.code == 200) {
+          Common.speak("payment_success");
+          Navigator.pushReplacement(
               context,
-              "V1",
-              body,
-            );
-          } else {
-            UtilsFunctions.createToast(paymentResponse.message!);
-            if (paymentResponse.message!.contains("Invalid Bill Type Code")) {
-              Common.speak("service_not_available_now");
-            } else if (paymentResponse.message!
-                    .contains("يجب أن تكون القيمة بين") ||
-                paymentResponse.message!
-                    .contains("Payment Amount validation Error")) {
-              Common.speak("pay_amount_not_avail");
-            } else if (paymentResponse.message!
-                .contains("غير مسموح بعملية الدفع")) {
-              Common.speak("payment_not_avail_1min");
-            } else if (paymentResponse.message!
-                .contains("Bill account is not available")) {
-              Common.speak("invalid_number");
-            } else {
-              if (paymentResponse.message == "رصيد غير كافى") {
-                Common.speak("not_enough_balance");
-              }
-            }
-          }
-        }
-        else if (statusCode == 401) {
-          Common.logout();
-          Navigator.pushAndRemoveUntil<dynamic>(
-            context,
-            MaterialPageRoute<dynamic>(
-              builder: (BuildContext context) => Login(),
-            ),
-            (route) => false,
-          );
-        }
-        else if (statusCode == 500) {
+              MaterialPageRoute(
+                  builder: (context) => PaymentDetails(
+                      serviceID, serviceName, "", paymentResponse.data!)));
+        } else if (paymentResponse.code == 500) {
           PrintBody body =
-          PrintBody(transactionNumber: paymentBody.paymentBillInfo);
+              PrintBody(transactionNumber: paymentBody.paymentBillInfo);
           Progress.show(context);
           BlocProvider.of<ReportsCubit>(context).PrintMogaResit(
             context,
             "V1",
             body,
           );
+        } else {
+          UtilsFunctions.createToast(paymentResponse.message!);
+          if (paymentResponse.message!.contains("Invalid Bill Type Code")) {
+            Common.speak("service_not_available_now");
+          } else if (paymentResponse.message!
+                  .contains("يجب أن تكون القيمة بين") ||
+              paymentResponse.message!
+                  .contains("Payment Amount validation Error")) {
+            Common.speak("pay_amount_not_avail");
+          } else if (paymentResponse.message!
+              .contains("غير مسموح بعملية الدفع")) {
+            Common.speak("payment_not_avail_1min");
+          } else if (paymentResponse.message!
+              .contains("Bill account is not available")) {
+            Common.speak("invalid_number");
+          } else {
+            if (paymentResponse.message == "رصيد غير كافى") {
+              Common.speak("not_enough_balance");
+            }
+          }
         }
-        else {
-          var parsed = json.decode(response.body);
-          UtilsFunctions.createToast(parsed["Message"]);
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
+      } else if (statusCode == 500) {
+        PrintBody body =
+            PrintBody(transactionNumber: paymentBody.paymentBillInfo);
+        Progress.show(context);
+        BlocProvider.of<ReportsCubit>(context).PrintMogaResit(
+          context,
+          "V1",
+          body,
+        );
+      } else {
+        var parsed = json.decode(response.body);
+        UtilsFunctions.createToast(parsed["Message"]);
+      }
+    } catch (e) {
+      print("payServicesE: " + e.toString());
+      Progress.dismiss();
+      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+    }
+  }
+
+  // }
+
+  /// Khales Services Enquiry and Payment
+  enquiryKhalesServices(
+      BuildContext context,
+      String version,
+      KhalesEnquiryBody khalesEnquiryBody,
+      String serviceID,
+      String serviceName,
+      int paymentType,
+      String cardType) async {
+    try {
+      Common.speak("inquiring");
+      http.Response response =
+          await enquiryKhalesServicesApi(version, khalesEnquiryBody);
+      int statusCode = response.statusCode;
+      Progress.dismiss();
+      if (statusCode == 200) {
+        EnquiryResponse enquiryResponse =
+            EnquiryResponse.fromJson(json.decode(response.body));
+        if (enquiryResponse.code == 200) {
+          print("enquiryBody: ${khalesEnquiryBody.toString()}");
+          Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => KhalesServicesPayment(
+                      serviceID,
+                      serviceName,
+                      enquiryResponse.data!,
+                      khalesEnquiryBody.currentServiceProviderId,
+                      paymentType,
+                      khalesEnquiryBody.khalesCard,
+                      khalesEnquiryBody.CardCount,
+                      cardType,
+                      khalesEnquiryBody.serviceVersion)));
+        } else if (enquiryResponse.code == 888) {
+          UtilsFunctions.createToast("جاري تحديث بيانات الخدمة");
+          Future.delayed(Duration(milliseconds: 1200), () {
+            Common.speak("service_is_being_updated");
+          });
+
+          ServicesProgress.show(context);
+          BlocProvider.of<HomeCubit>(context)
+              .getPartialServices(context, serviceID);
+        } else {
+          if (enquiryResponse.message!.contains("رقم العميل غير صحيح") ||
+              enquiryResponse.message!
+                  .contains("Bill account is not available")) {
+            UtilsFunctions.createToast("الرقم غير صحيح");
+          } else {
+            UtilsFunctions.createToast(enquiryResponse.message!);
+          }
+
+          Common.speak("invalid_number");
         }
-      } catch (e) {
-        print("payServicesE: " + e.toString());
-        Progress.dismiss();
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
+      } else {
         UtilsFunctions.createToast(
             Translations.of(context)!.errorPleaseTryAgain);
       }
+    } catch (e) {
+      UtilsFunctions.createToast(e.toString());
+      Progress.dismiss();
+    }
+  }
+
+  payKhalesServices(
+      BuildContext context,
+      String version,
+      KhalesPaymentBody khalesPaymentBody,
+      String serviceID,
+      String serviceName,
+      String cardType) async {
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    String type = androidInfo.brand;
+    if (khalesPaymentBody.khalesCard.billingAcct.isNotEmpty) {
+      insertIntoTransactionsDB(khalesPaymentBody.paymentBillInfo, "Pending");
+      Progress.show(context);
+      // UtilsFunctions.createToast("${paymentBody.paymentBillInfo} : Pending");
+      http.Response response =
+          await payKhalesServicesApi(version, khalesPaymentBody);
+      print("Enter Pay Response${response.body.toString()}");
+      int statusCode = response.statusCode;
+      // Progress.dismiss();
+      PaymentResponse paymentResponse =
+          PaymentResponse.fromJson(json.decode(response.body));
+      print(paymentResponse.message);
+      if (statusCode == 200) {
+        print("Enter Pay Response **** statusCode == 200");
+
+        if (paymentResponse.code == 200) {
+          print("Enter Pay Response **** paymentResponse.code == 200");
+
+          insertIntoTransactionsDB(
+              khalesPaymentBody.paymentBillInfo, "PaySuccess");
+          // UtilsFunctions.createToast("${paymentBody.paymentBillInfo } : PaySuccess");
+          print(
+              "Enter Pay Response **** ${khalesPaymentBody.paymentBillInfo} : PaySuccess");
+
+          if (paymentResponse.data!.khalesCardData == null ||
+              paymentResponse.data!.khalesCardData!.isEmpty) {
+            // UtilsFunctions.createToast("لا يوجد شحنة");
+            print("Enter Pay Response **** لا يوجد شحنة");
+
+            reversalCardEelectricity(
+                context, khalesPaymentBody.paymentBillInfo);
+          } else {
+            print("Enter khalesCardData length" +
+                "${paymentResponse.data!.khalesCardData!.length}");
+            print("Enter khalesCardData[0]" +
+                "${paymentResponse.data!.khalesCardData![0]}");
+            await Common.platform.invokeMethod('write${cardType}' + type, [
+              paymentResponse.data!.khalesCardData![0],
+              khalesPaymentBody.khalesCard.billingAcct,
+              khalesPaymentBody.khalesCard.cardData
+            ]).then((value) {
+              print("Enter writeElectricity Response **** statusCode" +
+                  "${value["statusCode"]}");
+
+              switch (value["statusCode"]) {
+                case 100:
+                  insertIntoTransactionsDB(
+                      khalesPaymentBody.paymentBillInfo, "WriteSuccess");
+                  // UtilsFunctions.createToast("WriteSuccess");
+                  // UtilsFunctions.createToast("تمت العملية بنجاح");
+                  Progress.dismiss();
+                  print(
+                      "Enter writeElectricity Response **** ${khalesPaymentBody.paymentBillInfo} : WriteSuccess");
+                  Common.speak("payment_success");
+                  // AudioPlayer().play(AssetSource('images/successPay.mp3'));
+
+                  Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => PaymentDetails(
+                              serviceID,
+                              serviceName,
+                              khalesPaymentBody.khalesCard.billingAcct,
+                              paymentResponse.data!)));
+                  break;
+
+                default:
+                  //call cancel method
+                  insertIntoTransactionsDB(
+                      khalesPaymentBody.paymentBillInfo, "WriteFailed");
+                  Progress.dismiss();
+                  // UtilsFunctions.createToast(
+                  //     "${paymentBody.paymentBillInfo} : WriteFailed");
+                  print(
+                      "Enter writeElectricity Response **** ${khalesPaymentBody.paymentBillInfo} : WriteFailed");
+
+                  UtilsFunctions.createToast(
+                      "حدث خطأ اثناء كتابة الشحنة ,  جاري الغاء الشحنة");
+                  reversalCardEelectricity(
+                      context, khalesPaymentBody.paymentBillInfo);
+
+                  break;
+              }
+            }); /*.catchError((onError) {
+              Progress.dismiss();
+              print(onError);
+            });*/
+          }
+        } else {
+          Progress.dismiss();
+          print(
+              "Enter Pay Response failed 1**** ${khalesPaymentBody.paymentBillInfo} : PayFailed");
+          print("Enter Pay Response failed 1**** paymentResponse.message!");
+          // Progress.dismiss();
+          UtilsFunctions.createToast(paymentResponse.message!);
+          if (paymentResponse.message == "رصيد غير كافى") {
+            Common.speak("not_enough_balance");
+          }
+          insertIntoTransactionsDB(
+              khalesPaymentBody.paymentBillInfo, "PayFailed");
+          // UtilsFunctions.createToast(
+          //     "${paymentBody.paymentBillInfo} : PayFailed");
+        }
+      } else if (statusCode == 401) {
+        Progress.dismiss();
+        print("Enter Pay Response **** statusCode == 401");
+
+        // Progress.dismiss();
+        // Progress.dismiss();
+        insertIntoTransactionsDB(
+            khalesPaymentBody.paymentBillInfo, "PayFailed");
+        print(
+            "Enter Pay Response failed 2 **** ${khalesPaymentBody.paymentBillInfo} : PayFailed");
+        // UtilsFunctions.createToast(
+        //     "${paymentBody.paymentBillInfo} : PayFailed");
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
+      } else {
+        Progress.dismiss();
+        // insertIntoTransactionsDB(paymentBody.paymentBillInfo, "PayFailed");
+        // UtilsFunctions.createToast(
+        //     "${paymentBody.paymentBillInfo} : PayFailed");
+        // UtilsFunctions.createToast(paymentResponse.message!);
+        print(
+            "Enter Pay Response failed 3 **** ${khalesPaymentBody.paymentBillInfo} : PayFailed");
+
+        // Progress.dismiss();
+      }
+    } else {
+      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+    }
+  }
+
+  /// Damen Services Enquiry and Payment
+  enquiryDamenServices(
+      BuildContext context,
+      String version,
+      DamenEnquiryBody damenEnquiryBody,
+      String serviceID,
+      String serviceName,
+      int paymentType,
+      String cardType) async {
+    try {
+      Common.speak("inquiring");
+      http.Response response =
+          await enquiryDamenServicesApi(version, damenEnquiryBody);
+      int statusCode = response.statusCode;
+      Progress.dismiss();
+      if (statusCode == 200) {
+        EnquiryResponse enquiryResponse =
+            EnquiryResponse.fromJson(json.decode(response.body));
+        if (enquiryResponse.code == 200) {
+          print("enquiryBody: ${damenEnquiryBody.toString()}");
+          Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => DamenServicesPayment(
+                      serviceID,
+                      serviceName,
+                      enquiryResponse.data!,
+                      damenEnquiryBody.currentServiceProviderId,
+                      paymentType,
+                      damenEnquiryBody.damenCard,
+                      damenEnquiryBody.CardCount,
+                      cardType,
+                      damenEnquiryBody.serviceVersion)));
+        } else if (enquiryResponse.code == 888) {
+          UtilsFunctions.createToast("جاري تحديث بيانات الخدمة");
+          Future.delayed(Duration(milliseconds: 1200), () {
+            Common.speak("service_is_being_updated");
+          });
+
+          ServicesProgress.show(context);
+          BlocProvider.of<HomeCubit>(context)
+              .getPartialServices(context, serviceID);
+        } else {
+          if (enquiryResponse.message!.contains("رقم العميل غير صحيح") ||
+              enquiryResponse.message!
+                  .contains("Bill account is not available")) {
+            UtilsFunctions.createToast("الرقم غير صحيح");
+          } else {
+            UtilsFunctions.createToast(enquiryResponse.message!);
+          }
+
+          Common.speak("invalid_number");
+        }
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
+      } else {
+        UtilsFunctions.createToast(
+            Translations.of(context)!.errorPleaseTryAgain);
+      }
+    } catch (e) {
+      UtilsFunctions.createToast(e.toString());
+      Progress.dismiss();
+    }
+  }
+
+  payDamenServices(
+      BuildContext context,
+      String version,
+      DamenPaymentBody damenPaymentBody,
+      String serviceID,
+      String serviceName,
+      String cardType) async {
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    String type = androidInfo.brand;
+    if (damenPaymentBody.damenCard.gasData.CARD_ID.isNotEmpty) {
+      insertIntoTransactionsDB(damenPaymentBody.paymentBillInfo, "Pending");
+      Progress.show(context);
+      // UtilsFunctions.createToast("${paymentBody.paymentBillInfo} : Pending");
+      http.Response response =
+          await payDamenServicesApi(version, damenPaymentBody);
+      print("Enter Pay Response${response.body.toString()}");
+      int statusCode = response.statusCode;
+      // Progress.dismiss();
+      PaymentResponse paymentResponse =
+          PaymentResponse.fromJson(json.decode(response.body));
+      print(paymentResponse.message);
+      if (statusCode == 200) {
+        print("Enter Pay Response **** statusCode == 200");
+
+        if (paymentResponse.code == 200) {
+          print("Enter Pay Response **** paymentResponse.code == 200");
+
+          insertIntoTransactionsDB(
+              damenPaymentBody.paymentBillInfo, "PaySuccess");
+          // UtilsFunctions.createToast("${paymentBody.paymentBillInfo } : PaySuccess");
+          print(
+              "Enter Pay Response **** ${damenPaymentBody.paymentBillInfo} : PaySuccess");
+
+          if (paymentResponse.data!.khalesCardData == null ||
+              paymentResponse.data!.khalesCardData!.isEmpty) {
+            // UtilsFunctions.createToast("لا يوجد شحنة");
+            print("Enter Pay Response **** لا يوجد شحنة");
+
+            reversalCardEelectricity(context, damenPaymentBody.paymentBillInfo);
+          } else {
+            print("Enter khalesCardData length" +
+                "${paymentResponse.data!.khalesCardData!.length}");
+            print("Enter khalesCardData[0]" +
+                "${paymentResponse.data!.khalesCardData![0]}");
+            await Common.platform.invokeMethod('write${cardType}' + type, [
+              paymentResponse.data!.khalesCardData![0],
+              damenPaymentBody.damenCard.gasData.CARD_ID,
+              damenPaymentBody.damenCard..gasData.CARD_BUFFER
+            ]).then((value) {
+              print("Enter writeElectricity Response **** statusCode" +
+                  "${value["statusCode"]}");
+
+              switch (value["statusCode"]) {
+                case 100:
+                  insertIntoTransactionsDB(
+                      damenPaymentBody.paymentBillInfo, "WriteSuccess");
+                  // UtilsFunctions.createToast("WriteSuccess");
+                  // UtilsFunctions.createToast("تمت العملية بنجاح");
+                  Progress.dismiss();
+                  print(
+                      "Enter writeElectricity Response **** ${damenPaymentBody.paymentBillInfo} : WriteSuccess");
+                  Common.speak("payment_success");
+                  // AudioPlayer().play(AssetSource('images/successPay.mp3'));
+
+                  Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => PaymentDetails(
+                              serviceID,
+                              serviceName,
+                              damenPaymentBody.damenCard.gasData.CARD_ID,
+                              paymentResponse.data!)));
+                  break;
+
+                default:
+                  //call cancel method
+                  insertIntoTransactionsDB(
+                      damenPaymentBody.paymentBillInfo, "WriteFailed");
+                  Progress.dismiss();
+                  // UtilsFunctions.createToast(
+                  //     "${paymentBody.paymentBillInfo} : WriteFailed");
+                  print(
+                      "Enter writeElectricity Response **** ${damenPaymentBody.paymentBillInfo} : WriteFailed");
+
+                  UtilsFunctions.createToast(
+                      "حدث خطأ اثناء كتابة الشحنة ,  جاري الغاء الشحنة");
+                  reversalCardEelectricity(
+                      context, damenPaymentBody.paymentBillInfo);
+
+                  break;
+              }
+            }); /*.catchError((onError) {
+              Progress.dismiss();
+              print(onError);
+            });*/
+          }
+        } else {
+          Progress.dismiss();
+          print(
+              "Enter Pay Response failed 1**** ${damenPaymentBody.paymentBillInfo} : PayFailed");
+          print("Enter Pay Response failed 1**** paymentResponse.message!");
+          // Progress.dismiss();
+          UtilsFunctions.createToast(paymentResponse.message!);
+          if (paymentResponse.message == "رصيد غير كافى") {
+            Common.speak("not_enough_balance");
+          }
+          insertIntoTransactionsDB(
+              damenPaymentBody.paymentBillInfo, "PayFailed");
+          // UtilsFunctions.createToast(
+          //     "${paymentBody.paymentBillInfo} : PayFailed");
+        }
+      } else if (statusCode == 401) {
+        Progress.dismiss();
+        print("Enter Pay Response **** statusCode == 401");
+
+        // Progress.dismiss();
+        // Progress.dismiss();
+        insertIntoTransactionsDB(damenPaymentBody.paymentBillInfo, "PayFailed");
+        print(
+            "Enter Pay Response failed 2 **** ${damenPaymentBody.paymentBillInfo} : PayFailed");
+        // UtilsFunctions.createToast(
+        //     "${paymentBody.paymentBillInfo} : PayFailed");
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
+      } else {
+        Progress.dismiss();
+        // insertIntoTransactionsDB(paymentBody.paymentBillInfo, "PayFailed");
+        // UtilsFunctions.createToast(
+        //     "${paymentBody.paymentBillInfo} : PayFailed");
+        // UtilsFunctions.createToast(paymentResponse.message!);
+        print(
+            "Enter Pay Response failed 3 **** ${damenPaymentBody.paymentBillInfo} : PayFailed");
+
+        // Progress.dismiss();
+      }
+    } else {
+      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
 
@@ -437,8 +871,10 @@ class ServicesCubit extends Cubit<ServicesState> {
     try {
       print("paymentType : ${paymentType}");
       print("exceptionCase : ${exceptionCase}");
+      print("currentProviderID : ${currentProviderID}");
 
       var response = await DataBaseRepositry.getParameters(serviceID);
+      print("checkDirectPayResponse: $response");
       if (response.isNotEmpty) {
         Navigator.push(
             context,
@@ -456,60 +892,131 @@ class ServicesCubit extends Cubit<ServicesState> {
                     -1,
                     serviceVersion)));
       } else {
+        print("ElseEmpty");
         if (paymentType == 5) {
-          if (exceptionCase == 2) {
-//CardWater
-            Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => ElectricityEnquiry(
-                        serviceID,
-                        serviceName,
-                        currentProviderID,
-                        providerID,
-                        providerName,
-                        categoryID,
-                        categoryName,
-                        paymentType,
-                        "",
-                        5,
-                        "Water",
-                        serviceVersion)));
-          }
-          else if (exceptionCase == 3 || exceptionCase == 4) {
-            Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => ElectricityEnquiry(
-                        serviceID,
-                        serviceName,
-                        currentProviderID,
-                        providerID,
-                        providerName,
-                        categoryID,
-                        categoryName,
-                        paymentType,
-                        "",
-                        5,
-                        "Gas",
-                        serviceVersion)));
-          } else {
-            Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => ElectricityEnquiry(
-                        serviceID,
-                        serviceName,
-                        currentProviderID,
-                        providerID,
-                        providerName,
-                        categoryID,
-                        categoryName,
-                        paymentType,
-                        "",
-                        5,
-                        "Electricity",
-                        serviceVersion)));
+          print("paymentType 5");
+          if (currentProviderID == "8") {
+            print("currentProviderID 8");
+            //CardWater
+            if (exceptionCase == 2) {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => KhalesServicesEnquiry(
+                          serviceID,
+                          serviceName,
+                          currentProviderID,
+                          providerID,
+                          providerName,
+                          categoryID,
+                          categoryName,
+                          paymentType,
+                          "",
+                          5,
+                          "Water",
+                          serviceVersion)));
+            }
+            //CardGas
+            else if (exceptionCase == 3 ||
+                exceptionCase == 4 ||
+                exceptionCase == 5) {
+              print("CardGas Damen");
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => KhalesServicesEnquiry(
+                          serviceID,
+                          serviceName,
+                          currentProviderID,
+                          providerID,
+                          providerName,
+                          categoryID,
+                          categoryName,
+                          paymentType,
+                          "",
+                          5,
+                          "Gas",
+                          serviceVersion)));
+            }
+            //CardElectricity
+            else {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => KhalesServicesEnquiry(
+                          serviceID,
+                          serviceName,
+                          currentProviderID,
+                          providerID,
+                          providerName,
+                          categoryID,
+                          categoryName,
+                          paymentType,
+                          "",
+                          5,
+                          "Electricity",
+                          serviceVersion)));
+            }
+          } else if (currentProviderID == "10" || currentProviderID == "11") {
+            if (exceptionCase == 2) {
+              //CardWater
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => DamenServicesEnquiry(
+                          serviceID,
+                          serviceName,
+                          currentProviderID,
+                          providerID,
+                          providerName,
+                          categoryID,
+                          categoryName,
+                          paymentType,
+                          "",
+                          5,
+                          "Water",
+                          serviceVersion)));
+            }
+            //CardGas
+            else if (exceptionCase == 3 ||
+                exceptionCase == 4 ||
+                exceptionCase == 5) {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => DamenServicesEnquiry(
+                          serviceID,
+                          serviceName,
+                          currentProviderID,
+                          providerID,
+                          providerName,
+                          categoryID,
+                          categoryName,
+                          paymentType,
+                          "",
+                          5,
+                          "Gas",
+                          serviceVersion)));
+            }
+            //CardElectricity
+            else {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => DamenServicesEnquiry(
+                          serviceID,
+                          serviceName,
+                          currentProviderID,
+                          providerID,
+                          providerName,
+                          categoryID,
+                          categoryName,
+                          paymentType,
+                          "",
+                          5,
+                          "Electricity",
+                          serviceVersion)));
+            }
           }
         } else {
           Navigator.push(

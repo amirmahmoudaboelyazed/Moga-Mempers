@@ -1,26 +1,19 @@
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:platform_device_id/platform_device_id.dart';
 import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
-import 'package:mogapayment/Datebase/Entity/Parameter.dart';
-import 'package:mogapayment/Model/Body/ServicesBody/EnquiryBody.dart';
-import 'package:mogapayment/Ui/Screens/Home/Home.dart';
-import 'package:mogapayment/Ui/Screens/Services/Services.dart';
-import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
+import 'package:mogapayment/Model/Body/KhalesBody/KhalesEnquiryBody.dart';
 import 'package:mogapayment/Ui/Utils/AppBarServices.dart';
-import 'package:mogapayment/Ui/Utils/NetworkErrorFullPage.dart';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
-import 'package:mogapayment/Ui/Widgets/Services/ParameterTile.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
+import 'package:platform_device_id/platform_device_id.dart';
 
-import '../../../Utils/Common.dart';
-import '../../../Utils/FontSizeFile.dart';
+import '../../../../Utils/Common.dart';
 
-class ElectricityEnquiry extends StatefulWidget {
+class KhalesServicesEnquiry extends StatefulWidget {
   String serviceID;
   String serviceName;
   String currentProviderID;
@@ -34,7 +27,7 @@ class ElectricityEnquiry extends StatefulWidget {
   String cardType;
   int serviceVersion;
 
-  ElectricityEnquiry(
+  KhalesServicesEnquiry(
       this.serviceID,
       this.serviceName,
       this.currentProviderID,
@@ -49,7 +42,7 @@ class ElectricityEnquiry extends StatefulWidget {
       this.serviceVersion,);
 
   @override
-  _ElectricityEnquiry createState() => _ElectricityEnquiry(
+  _KhalesServicesEnquiry createState() => _KhalesServicesEnquiry(
       serviceID,
       serviceName,
       currentProviderID,
@@ -63,7 +56,7 @@ class ElectricityEnquiry extends StatefulWidget {
       serviceVersion,);
 }
 
-class _ElectricityEnquiry extends State<ElectricityEnquiry> {
+class _KhalesServicesEnquiry extends State<KhalesServicesEnquiry> {
   String serviceID;
   String serviceName;
   String currentProviderID;
@@ -82,7 +75,7 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
   bool isRead = false;
   int serviceVersion;
 
-  _ElectricityEnquiry(
+  _KhalesServicesEnquiry(
       this.serviceID,
       this.serviceName,
       this.currentProviderID,
@@ -103,6 +96,7 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
 
   @override
   Widget build(BuildContext context) {
+    print("inside Khales Services");
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     return Scaffold(
@@ -160,27 +154,25 @@ class _ElectricityEnquiry extends State<ElectricityEnquiry> {
                                 String? deviceId =
                                     await PlatformDeviceId.getDeviceId;
 
-                                EnquiryBody enquiryBody = EnquiryBody(
-                                    fields: [],
-                                    MachineSerial: deviceId ?? "0000",
-                                    currentServiceProviderId:
-                                        int.parse(currentProviderID),
-                                    serviceId: serviceID,
+                                KhalesEnquiryBody enquiryBody = KhalesEnquiryBody(
+                                    currentServiceProviderId: int.parse(currentProviderID),
                                     inqueryAmount: "0",
-                                    khalesElectricityCard:
-                                        KhalesElectricityCard(
+                                    MachineSerial: deviceId ?? "0000",
+                                    CardCount: '1',
+                                    serviceId: serviceID,
+                                    khalesCard: KhalesCard(
                                             billingAcct: cardId,
                                             cardData: cardData,
                                             COMPANY_IDENTIFIER: companyId),
-                                    CardCount: '1',
+
                                 serviceVersion: serviceVersion);
 
                                 Progress.show(context);
                                 BlocProvider.of<ServicesCubit>(context)
-                                    .enquiryServices(
+                                    .enquiryKhalesServices(
                                         context,
                                         "V1",
-                                        enquiryBody,
+                                        enquiryBody ,
                                         serviceID,
                                         serviceName,
                                         paymentType,

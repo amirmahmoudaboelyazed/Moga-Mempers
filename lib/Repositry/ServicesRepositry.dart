@@ -2,6 +2,10 @@ import 'dart:convert';
 import 'dart:developer';
 import 'package:http/http.dart' as http;
 import 'package:mogapayment/Model/Body/AuthorizationBody/LoginBody.dart';
+import 'package:mogapayment/Model/Body/DamenBody/DamenEnquiryBody.dart';
+import 'package:mogapayment/Model/Body/DamenBody/DamenPaymentBody.dart';
+import 'package:mogapayment/Model/Body/KhalesBody/KhalesEnquiryBody.dart';
+import 'package:mogapayment/Model/Body/KhalesBody/KhalesPaymentBody.dart';
 import 'package:mogapayment/Model/Body/ServicesBody/EnquiryBody.dart';
 import 'package:mogapayment/Model/Body/ServicesBody/PaymentBody.dart';
 import 'package:mogapayment/Model/Response/AuthorizationResponse/LoginResponse.dart';
@@ -70,6 +74,7 @@ Future<ServicesListResponse> getPartialServicesListApi(String serviceId) async {
   }
 }
 
+/// general Services Enquiry and Payment
 Future<http.Response> enquiryServicesApi(
     String version, EnquiryBody enquiryBody) async {
   try {
@@ -126,6 +131,125 @@ Future<http.Response> payServicesApi(
     throw Exception("Error while fetching data");
   }
 }
+
+/// Khales Services Enquiry and Payment
+Future<http.Response> enquiryKhalesServicesApi(
+    String version, KhalesEnquiryBody enquiryBody) async {
+  try {
+    print(enquiryBody.currentServiceProviderId);
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/V1/Transactions/Inquiry";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(enquiryBody),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      // print("body" + enquiryBody.toJson().toString());
+      //
+      // print("statusCode" + statusCode.toString());
+      // print("res" + response.body.toString());
+
+      print(response.body);
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> payKhalesServicesApi(
+    String version, KhalesPaymentBody paymentBody) async {
+  try {
+    print(paymentBody);
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/V1/Transactions/Payment";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(paymentBody),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      // print("body" + paymentBody.toJson().toString());
+      //
+      // print("statusCode" + statusCode.toString());
+      log("payServicesApi" + response.body.toString());
+
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+
+
+/// Damen Services Enquiry and Payment
+Future<http.Response> enquiryDamenServicesApi(
+    String version, DamenEnquiryBody enquiryBody) async {
+  try {
+    // print(enquiryBody.currentServiceProviderId);
+    // SharedPreferences prefs = await SharedPreferences.getInstance();
+    // String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/V1/Transactions/Inquiry";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(enquiryBody),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      // print("body" + enquiryBody.toJson().toString());
+      //
+      // print("statusCode" + statusCode.toString());
+      // print("res" + response.body.toString());
+
+      print(response.body);
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> payDamenServicesApi(
+    String version, DamenPaymentBody paymentBody) async {
+  try {
+    // print(paymentBody);
+    // SharedPreferences prefs = await SharedPreferences.getInstance();
+    // String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/V1/Transactions/Payment";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(paymentBody),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      // print("body" + paymentBody.toJson().toString());
+      //
+      // print("statusCode" + statusCode.toString());
+      log("payServicesApi" + response.body.toString());
+
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
 
 Future<CalculateFessResponse> CalculateFeesApi(
     String Amount,String ServiceId,String PaymentBillInfo) async {

@@ -350,8 +350,8 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
           currentServiceProviderId: 0,
           inqueryAmount: inquryAmount,
           serviceId: serviceID,
-          khalesElectricityCard: KhalesElectricityCard(
-              billingAcct: "", cardData: "", COMPANY_IDENTIFIER: ''),
+          // khalesElectricityCard: KhalesElectricityCard(
+          //     billingAcct: "", cardData: "", COMPANY_IDENTIFIER: ''),
           CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
           serviceVersion: serviceVersion);
 
@@ -375,8 +375,8 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
           currentServiceProviderId: 0,
           inqueryAmount: inquryAmount,
           serviceId: serviceID,
-          khalesElectricityCard: KhalesElectricityCard(
-              billingAcct: "", cardData: "", COMPANY_IDENTIFIER: ''),
+          // khalesElectricityCard: KhalesElectricityCard(
+          //     billingAcct: "", cardData: "", COMPANY_IDENTIFIER: ''),
           CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
           serviceVersion: serviceVersion);
 

@@ -35,7 +35,7 @@ class ServicesPayment extends StatefulWidget {
   List<c1.Fields> fields;
   int? currentServiceProviderId;
   int paymentType;
-  en.KhalesElectricityCard khalesElectricityCard;
+  // en.KhalesElectricityCard khalesElectricityCard;
   String CardCount;
   String cardType;
   int serviceVersion;
@@ -47,7 +47,7 @@ class ServicesPayment extends StatefulWidget {
       this.fields,
       this.currentServiceProviderId,
       this.paymentType,
-      this.khalesElectricityCard,
+      // this.khalesElectricityCard,
       this.CardCount,
       this.cardType,
       this.serviceVersion,
@@ -256,7 +256,7 @@ class _ServicesPayment extends State<ServicesPayment> {
         currentServiceProviderId: 0,
         fields: listNewFiled,
         paymentBillInfo: data.paymentBillInfo,
-        khalesElectricityCard: widget.khalesElectricityCard,
+        // khalesElectricityCard: widget.khalesElectricityCard,
         inqueryAmount: "0",
         CardCount: CardCount,
         serviceVersion: serviceVersion
