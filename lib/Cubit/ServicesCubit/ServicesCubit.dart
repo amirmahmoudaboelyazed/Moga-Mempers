@@ -869,12 +869,12 @@ class ServicesCubit extends Cubit<ServicesState> {
     int serviceVersion,
   ) async {
     try {
-      print("paymentType : ${paymentType}");
-      print("exceptionCase : ${exceptionCase}");
-      print("currentProviderID : ${currentProviderID}");
+      // print("paymentType : ${paymentType}");
+      // print("exceptionCase : ${exceptionCase}");
+      // print("currentProviderID : ${currentProviderID}");
 
       var response = await DataBaseRepositry.getParameters(serviceID);
-      print("checkDirectPayResponse: $response");
+      // print("checkDirectPayResponse: $response");
       if (response.isNotEmpty) {
         Navigator.push(
             context,
@@ -892,11 +892,11 @@ class ServicesCubit extends Cubit<ServicesState> {
                     -1,
                     serviceVersion)));
       } else {
-        print("ElseEmpty");
+        // print("ElseEmpty");
         if (paymentType == 5) {
           print("paymentType 5");
           if (currentProviderID == "8") {
-            print("currentProviderID 8");
+            // print("currentProviderID 8");
             //CardWater
             if (exceptionCase == 2) {
               Navigator.push(
@@ -920,7 +920,7 @@ class ServicesCubit extends Cubit<ServicesState> {
             else if (exceptionCase == 3 ||
                 exceptionCase == 4 ||
                 exceptionCase == 5) {
-              print("CardGas Damen");
+              // print("CardGas Damen");
               Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -1057,7 +1057,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
   isFavouriteService(String serviceID, BuildContext context) async {
     try {
-      print("Service id" + serviceID);
+      // print("Service id: " + serviceID);
       Service? response = await DataBaseRepositry.isFav(serviceID);
       emit(FavSuccessState(response));
     } catch (ex) {
