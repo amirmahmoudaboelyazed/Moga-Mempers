@@ -92,14 +92,13 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                             } else if (call.method.contains("writeGas")) {
                                 ArrayList<String> list = (ArrayList<String>) call.arguments;
-                                String charge = list.get(0);
-                                String cardId = list.get(1);
-                                String cardData = list.get(2);
-                                Log.d("writeGas : ", charge + cardId + cardData);
+                                String cardId = list.get(0);
+                                String cardData = list.get(1);
+                                Log.d("writeGas : ",  cardId + cardData);
                                 if (call.method.contains("Verifone")) {
 //                                    CurrentData.getInstance().setUnifiedCardcharge(charge);
 //                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_GAS_CARD_CMD, charge);
-                                    gasDamenLibOperations.writeGasCharge(cardId, charge);
+                                    gasDamenLibOperations.writeGasCharge(cardId, cardData);
                                 }
                             } else if (call.method.contains("readWater")) {
 //                                Toast.makeText(MainActivity.this, "Test", Toast.LENGTH_SHORT).show();//call when press read

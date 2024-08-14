@@ -31,6 +31,7 @@ class Data {
   String? refTransactionNumber;
   String? approvalNumber;
   CardVM? cardVM;
+  String? damenCardData;
   List<String>? khalesCardData;
   List<CardList>? cardList;
   PrintBill? printBill;
@@ -48,6 +49,7 @@ class Data {
       this.refTransactionNumber,
       this.approvalNumber,
       this.cardVM,
+      this.damenCardData,
       this.khalesCardData,
       this.printBill,
       this.amount,
@@ -66,6 +68,7 @@ class Data {
     approvalNumber = json['ApprovalNumber'];
     cardVM =
         json['CardVM'] != null ? new CardVM.fromJson(json['CardVM']) : null;
+    damenCardData = json['cardData'];
     khalesCardData = json['KhalesCardData'].cast<String>();
     printBill = json['PrintBill'] != null
         ? new PrintBill.fromJson(json['PrintBill'])
@@ -99,6 +102,7 @@ class Data {
     if (this.cardVM != null) {
       data['CardVM'] = this.cardVM!.toJson();
     }
+    data['cardData'] = this.damenCardData;
     data['KhalesCardData'] = this.khalesCardData;
     if (this.printBill != null) {
       data['PrintBill'] = this.printBill!.toJson();

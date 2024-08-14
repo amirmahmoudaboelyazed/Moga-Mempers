@@ -311,3 +311,33 @@ Future<http.Response> reversalCardEelectricityApi(
     throw Exception("Error while fetching data");
   }
 }
+
+Future<http.Response> reversalDamenCardApi(
+    String PaymentBillInfo, bool chargeStatus) async {
+  try {
+    print(PaymentBillInfo);
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    var url = "api/V1/Transactions/Reversal/CardEelectricity/10";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: jsonEncode(<String, dynamic>{
+        'PaymentBillInfo': PaymentBillInfo,
+        'ChargeStatus ': chargeStatus,
+      }),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      // print("body" + paymentBody.toJson().toString());
+      //
+      // print("statusCode" + statusCode.toString());
+      // print("res" + response.body.toString());
+
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
