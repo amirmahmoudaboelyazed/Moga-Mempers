@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:mogapayment/Model/Body/DamenBody/DamenEnquiryBody.dart';
-import 'package:mogapayment/Model/Body/ServicesBody/EnquiryBody.dart';
 import 'package:mogapayment/Ui/Utils/AppBarServices.dart';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
@@ -101,7 +100,7 @@ class _DamenServicesEnquiry extends State<DamenServicesEnquiry> {
 
   @override
   Widget build(BuildContext context) {
-    print("inside Damen Services");
+    // print("inside Damen Services");
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     return Scaffold(
@@ -202,7 +201,7 @@ class _DamenServicesEnquiry extends State<DamenServicesEnquiry> {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String type = androidInfo.brand;
-    print('read${widget.cardType}' + type);
+    // print('read${widget.cardType}' + type);
     await Common.platform
         .invokeMethod('read${widget.cardType}' + type)
         .then((value) {
