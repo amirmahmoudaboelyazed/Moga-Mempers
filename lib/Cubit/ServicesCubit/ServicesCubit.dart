@@ -474,7 +474,7 @@ class ServicesCubit extends Cubit<ServicesState> {
             // UtilsFunctions.createToast("لا يوجد شحنة");
             print("Enter Pay Response **** لا يوجد شحنة");
 
-            reversalCardEelectricity(
+            reversalCardElectricity(
                 context, khalesPaymentBody.paymentBillInfo);
           } else {
             print("Enter khalesCardData length" +
@@ -523,7 +523,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
                   UtilsFunctions.createToast(
                       "حدث خطأ اثناء كتابة الشحنة ,  جاري الغاء الشحنة");
-                  reversalCardEelectricity(
+                  reversalCardElectricity(
                       context, khalesPaymentBody.paymentBillInfo);
 
                   break;
@@ -695,7 +695,7 @@ class ServicesCubit extends Cubit<ServicesState> {
             // UtilsFunctions.createToast("لا يوجد شحنة");
             print("Enter Pay Response **** لا يوجد شحنة");
 
-            reversalCardEelectricity(context, damenPaymentBody.paymentBillInfo);
+            reversalCardElectricity(context, damenPaymentBody.paymentBillInfo);
           } else {
             print("Enter khalesCardData length" +
                 "${paymentResponse.data!.khalesCardData!.length}");
@@ -743,7 +743,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
                   UtilsFunctions.createToast(
                       "حدث خطأ اثناء كتابة الشحنة ,  جاري الغاء الشحنة");
-                  reversalCardEelectricity(
+                  reversalCardElectricity(
                       context, damenPaymentBody.paymentBillInfo);
 
                   break;
@@ -803,7 +803,7 @@ class ServicesCubit extends Cubit<ServicesState> {
     }
   }
 
-  reversalCardEelectricity(context, PaymentBillInfo) async {
+  reversalCardElectricity(context, PaymentBillInfo) async {
     try {
       Common.speak("retrieved_process");
       http.Response response =
@@ -850,7 +850,7 @@ class ServicesCubit extends Cubit<ServicesState> {
       insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed");
       UtilsFunctions.createToast("CancelFailed");
       print("e" + e.toString());
-      reversalCardEelectricity(context, PaymentBillInfo);
+      reversalCardElectricity(context, PaymentBillInfo);
       // UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
