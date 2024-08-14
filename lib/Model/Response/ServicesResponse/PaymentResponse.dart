@@ -68,7 +68,7 @@ class Data {
     approvalNumber = json['ApprovalNumber'];
     cardVM =
         json['CardVM'] != null ? new CardVM.fromJson(json['CardVM']) : null;
-    damenCardData = json['cardData'];
+    damenCardData = json['CardData'];
     khalesCardData = json['KhalesCardData'].cast<String>();
     printBill = json['PrintBill'] != null
         ? new PrintBill.fromJson(json['PrintBill'])
@@ -102,7 +102,7 @@ class Data {
     if (this.cardVM != null) {
       data['CardVM'] = this.cardVM!.toJson();
     }
-    data['cardData'] = this.damenCardData;
+    data['CardData'] = this.damenCardData;
     data['KhalesCardData'] = this.khalesCardData;
     if (this.printBill != null) {
       data['PrintBill'] = this.printBill!.toJson();
