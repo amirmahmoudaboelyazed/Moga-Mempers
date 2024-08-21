@@ -13,7 +13,7 @@ import 'package:mogapayment/Datebase/Entity/Service.dart';
 
 part 'datebase.g.dart';
 
-@Database(version: 1, entities: [Category, Provider, Service, Parameter])
+@Database(version: 2, entities: [Category, Provider, Service, Parameter])
 abstract class AppDatabase extends FloorDatabase {
   CategoryDao get categoryDao;
 

@@ -1,13 +1,11 @@
+import 'package:flutter/material.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
-import 'package:mogapayment/Ui/Screens/Settings/SettingsCategory.dart';
+import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Common.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:mogapayment/main.dart';
-import 'package:flutter/material.dart';
-import 'package:mogapayment/Ui/Screens/Home/Home.dart';
-import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
 import 'package:scoped_model/scoped_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -130,7 +128,7 @@ class _ChangeLanguage extends State<ChangeLanguage> {
                                 Navigator.pushAndRemoveUntil<dynamic>(
                                   context,
                                   MaterialPageRoute<dynamic>(
-                                    builder: (BuildContext context) => MainHome(false,""),
+                                    builder: (BuildContext context) => MainHome(false),
                                   ),
                                       (route) => false,
                                 );

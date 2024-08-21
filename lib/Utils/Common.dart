@@ -23,10 +23,12 @@ class Common {
   static const String CheckCloseApp = 'checkCloseApp';
   static const String CheckRememberPass = 'checkRememberPass';
   static const String isLogin = 'isLogin';
+  static const String isDataSaved = 'isDataSaved';
   static const String PrinterType = 'printerType';
   static const String Version = 'version';
   static const String OldMessage = 'OldMessage';
-  static const String version = 'VTestGas 15082024';
+  static const String StorageGranted = 'StorageGranted';
+  static const String version = 'V 21082024';
   static const platform = MethodChannel('pioneers.flutter.dev/print');
 
   static Future requestHeader() async {
@@ -47,12 +49,14 @@ class Common {
     return headers;
   }
 
+
   static Future<void> logout() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString(Common.AccessToken, "");
     prefs.setString(Common.RefreshToken, "");
     prefs.setBool(Common.isLogin, false);
   }
+
 
   static Future<void> speak(i) async {
 

@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:mogapayment/Datebase/DatebaseRepositry.dart';
 import 'package:mogapayment/Datebase/Entity/Category.dart';
 import 'package:mogapayment/Datebase/Entity/Provider.dart';
 import 'package:mogapayment/Ui/Screens/Services/Favourite.dart';
@@ -39,20 +42,26 @@ class _CategoryTile extends State<CategoryTile> {
                     alignment: Alignment.topCenter,
                     child:
                     category.nameAr != Translations.of(context)!.favourite
-                        ? Image.network(
-                      "https://${AppUrl.AppDomain}${category.icon}",
-                      height: 60,
-                      fit: BoxFit.fill,
-                      errorBuilder: (context, error, stackTrace) {
-                        // print(error); //do something
-                        return const SizedBox(
-                          height: 60,
-                          width: 60,
-                        );
-                      },
+                        ?
+                    // Image.network("https://${AppUrl.AppDomain}${category.icon}",
+                    //   height: 60,
+                    //   fit: BoxFit.fill,
+                    //   errorBuilder: (context, error, stackTrace) {
+                    //     // print(error); //do something
+                    //     return const SizedBox(
+                    //       height: 60,
+                    //       width: 60,
+                    //     );
+                    //   },
+                    //
+                    //   // width: screenWidth.width,
+                    // )
 
-                      // width: screenWidth.width,
-                    )
+                    Image.file(File(category.icon),
+                      height: 60,
+                      width: 60,
+                      fit: BoxFit.fill,)
+
                         : Image.asset(
                       "assets/images/favorite.png",
                       height: 60,

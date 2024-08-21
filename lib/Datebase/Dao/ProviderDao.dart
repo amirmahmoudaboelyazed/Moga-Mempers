@@ -18,4 +18,7 @@ abstract class ProviderDao {
 
   @Query('DELETE FROM Provider')
   Future<void> deleteAllProviders();
+
+  @Query("UPDATE Provider SET icon=:newValue WHERE id = :providerID")
+  Future<void> updateProviderIcon(String newValue, String providerID);
 }

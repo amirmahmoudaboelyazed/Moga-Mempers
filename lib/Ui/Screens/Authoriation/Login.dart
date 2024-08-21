@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,12 +13,14 @@ import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:platform_device_id/platform_device_id.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../Utils/Common.dart';
 import '../SellersServices/TechnicalSupport.dart';
+// import 'package:super_easy_permissions/super_easy_permissions.dart';
 
 class Login extends StatefulWidget {
   @override
@@ -35,12 +36,27 @@ class _Login extends State<Login> {
   late String loginPass;
   String deviceID = "";
 
+  setPermissions() async {
+    final Permission storagePermission = Permission.storage;
+    await storagePermission.request();
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    if (await Permission.storage.request().isGranted) {
+      // Either the permission was already granted before or the user just granted it.
+      prefs.setBool(Common.StorageGranted, true);
+      // validateFields();
+    }else{
+      prefs.setBool(Common.StorageGranted, false);
+      UtilsFunctions.createToast("لم يتم السماح للتطبيق باستخدام ذاكرة الهاتف");
+      await Permission.storage.request();
+    }
+
+  }
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     getUserPassword();
-
+    setPermissions();
     _getId();
   }
 
@@ -124,8 +140,18 @@ class _Login extends State<Login> {
                           Container(
                             margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
                             child: RoundedButton(
-                                Translations.of(context)!.login, () {
-                              validateFields();
+                                Translations.of(context)!.login, ()async {
+                              SharedPreferences prefs = await SharedPreferences.getInstance();
+                              if (prefs.getBool(Common.StorageGranted)!) {
+                                // Either the permission was already granted before or the user just granted it.
+                                validateFields();
+                              }else{
+                                prefs.setBool(Common.StorageGranted, false);
+                                UtilsFunctions.createToast("لم يتم السماح للتطبيق باستخدام ذاكرة الهاتف");
+                                await Permission.storage.request();
+                              }
+
+
                             }, GeneralColor.appColor, GeneralColor.white),
                           ),
                           Center(
@@ -313,6 +339,7 @@ class _Login extends State<Login> {
       alignment: Alignment.center,
       margin: const EdgeInsets.fromLTRB(20, 0, 20, 10),
       child: Column(
+
         children: [
           Row(
               mainAxisAlignment: MainAxisAlignment.center,

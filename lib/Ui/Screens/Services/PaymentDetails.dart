@@ -1633,7 +1633,7 @@ class _PaymentDetails extends State<PaymentDetails> {
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => MainHome(false,""),
+          builder: (BuildContext context) => MainHome(false),
         ),
         (route) => false,
       );

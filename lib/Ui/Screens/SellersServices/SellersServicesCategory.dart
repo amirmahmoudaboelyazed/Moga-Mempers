@@ -1,12 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mogapayment/Ui/Screens/Home/Home.dart';
-import 'package:mogapayment/Ui/Screens/Reports/BillsReports/BillsReports.dart';
-import 'package:mogapayment/Ui/Screens/Reports/CreditMovementsReport/CreditMovementsReport.dart';
-import 'package:mogapayment/Ui/Screens/Reports/PendingBills.dart';
-import 'package:mogapayment/Ui/Screens/SellersServices/Tickets/AddTicket.dart';
-import 'package:mogapayment/Ui/Screens/SellersServices/AgentsCredits.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/CreditTransfer.dart';
+import 'package:mogapayment/Ui/Screens/SellersServices/Tickets/AddTicket.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/UploadReceipt.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
@@ -14,18 +8,16 @@ import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../../Cubit/HomeCubit/HomeCubit.dart';
+
 import '../../../Repositry/SellersRepositry.dart';
 import '../../../Utils/Common.dart';
 import '../../Utils/UtilsFunctions.dart';
-import '../Home/MainHome.dart';
 import '../Settings/SettingsCategory.dart';
 import 'CreateNewAgentUnderAgent.dart';
 import 'FollowMachineResults.dart';
 import 'Merchant/followMerchantBalances.dart';
 import 'Merchant/marchantList.dart';
 import 'TechnicalSupport.dart';
-import 'TermBalance/ResellerRequestedCreditReport.dart';
 import 'followDeposit.dart';
 
 class SellersServicesCategory extends StatefulWidget {
@@ -315,7 +307,7 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                               builder: (context) => SettingsCategory()));
                     },
                   ),
-                  InkWell(
+                /*  InkWell(
                     child: Card(
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(15.0),
@@ -339,7 +331,7 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                         Navigator.pushAndRemoveUntil<dynamic>(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => MainHome(true,""),
+                            builder: (context) => MainHome(true),
                           ),
                           (route) => true,
                         );
@@ -347,7 +339,7 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                       // Progress.show(context);
                       // BlocProvider.of<HomeCubit>(context).getServices(context);
                     },
-                  ),
+                  ),*/
 
                   InkWell(
                     child: Card(

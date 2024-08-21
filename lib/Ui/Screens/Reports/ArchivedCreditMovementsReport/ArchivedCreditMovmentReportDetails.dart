@@ -1,9 +1,15 @@
+import 'dart:io';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:bluetooth_thermal_printer/bluetooth_thermal_printer.dart';
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:esc_pos_utils/esc_pos_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:image/image.dart' as im;
 import 'package:mogapayment/Model/General/DetailsPayModel.dart';
 import 'package:mogapayment/Model/Response/ReportsResponse/PrintResponse.dart';
-import 'package:mogapayment/Ui/Screens/Home/Home.dart';
-import 'package:mogapayment/Ui/Screens/Reports/BillsReports/BillsReports.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Ui/Widgets/Services/DetailsPayTile.dart';
@@ -11,18 +17,11 @@ import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Common.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
-import 'package:esc_pos_utils/esc_pos_utils.dart';
-import 'package:screenshot/screenshot.dart';
-import 'package:image/image.dart' as im;
-import 'dart:typed_data';
-import 'dart:ui' as ui;
-
-import 'package:bluetooth_thermal_printer/bluetooth_thermal_printer.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'dart:io';
-import 'package:flutter/rendering.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:screenshot/screenshot.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import '../../Home/MainHome.dart';
 import '../../SellersServices/Tickets/AddTicket.dart';
 
@@ -777,7 +776,7 @@ class _ArchivedCreditMovmentReportDetails
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => MainHome(false,""),
+          builder: (BuildContext context) => MainHome(false),
         ),
         (route) => false,
       );

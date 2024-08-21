@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:mogapayment/Datebase/Entity/Category.dart';
 import 'package:mogapayment/Datebase/Entity/Provider.dart';
@@ -40,6 +42,7 @@ class _ProviderTile extends State<ProviderTile> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 provider.icon.isNotEmpty?
+                /*provider.icon.startsWith("/Attachements")?
                 Image.network(
                   "https://${AppUrl.AppDomain}${provider.icon}",
                   height: 60,
@@ -55,7 +58,19 @@ class _ProviderTile extends State<ProviderTile> {
                   },
 
                   // width: screenWidth.width,
-                ): Image.asset("assets/images/app_logo.png"),
+                )
+                    :*/
+                Image.file(File(provider.icon),
+                  height: 55,
+                  width: 49,
+
+                  fit: BoxFit.fill,)
+                    :
+                Image.asset("assets/images/app_logo.png",
+                  height: 55,
+                  width: 49,
+
+                  fit: BoxFit.fill,),
 
                 Container(
                   alignment: Alignment.center,
@@ -69,8 +84,8 @@ class _ProviderTile extends State<ProviderTile> {
                   ),
                 ),
                 Container(
-                  width: 40,
-                  height: 40,
+                  width: 38,
+                  height: 38,
                   child: CircleAvatar(
 
                     backgroundImage: AssetImage(
@@ -119,11 +134,11 @@ class _ProviderTile extends State<ProviderTile> {
           )*/
       ),
       onTap: () {
-        print("https://${AppUrl.AppDomain}${provider.icon}");
+        // print("https://${AppUrl.AppDomain}${provider.icon}");
         Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (context) => Services(provider.id.toString(),
+                builder: (context) => Services(provider.id.toString(),provider.icon,
                     provider.nameAr, categoryID, categoryName)));
       },
     );

@@ -801,7 +801,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(false, ""),
+            builder: (BuildContext context) => MainHome(false),
           ),
           (route) => false,
         );
@@ -823,7 +823,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(false, ""),
+            builder: (BuildContext context) => MainHome(false),
           ),
           (route) => false,
         );
@@ -855,7 +855,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           Navigator.pushAndRemoveUntil<dynamic>(
             context,
             MaterialPageRoute<dynamic>(
-              builder: (BuildContext context) => MainHome(false, ""),
+              builder: (BuildContext context) => MainHome(false),
             ),
                 (route) => false,
           );
@@ -878,7 +878,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(false, ""),
+            builder: (BuildContext context) => MainHome(false),
           ),
           (route) => false,
         );

@@ -1,15 +1,12 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:restart_app/restart_app.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
-import 'package:mogapayment/Ui/Screens/Home/Home.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
-import 'package:floor/floor.dart';
 import 'package:mogapayment/Utils/Common.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
+
 import '../../../Datebase/Datebase/datebase.dart';
 import '../Home/MainHome.dart';
 
@@ -71,7 +68,7 @@ class _Splash extends State<Splash> {
                 context,
                 MaterialPageRoute<dynamic>(builder: (BuildContext context) {
                   if (isLogin) {
-                    return MainHome(false,"");
+                    return MainHome(false);
                   } else {
                     return Login();
                   }

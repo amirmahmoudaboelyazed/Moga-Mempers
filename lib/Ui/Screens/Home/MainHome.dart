@@ -1,14 +1,19 @@
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
+import 'package:mogapayment/Datebase/DatebaseRepositry.dart';
+import 'package:mogapayment/Datebase/Entity/Service.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:mogapayment/Datebase/TransactionsDio.dart';
 import 'package:mogapayment/Model/General/MainCategory.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../../Cubit/HomeCubit/HomeCubit.dart';
@@ -29,19 +34,17 @@ import 'Offers/OffersRepositry.dart';
 
 class MainHome extends StatefulWidget {
   bool isUpdate ;
-  String serviceID;
-  MainHome(this.isUpdate, this.serviceID);
+  MainHome(this.isUpdate);
 
   @override
-  _MainHome createState() => _MainHome(isUpdate,serviceID);
+  _MainHome createState() => _MainHome(isUpdate);
 }
 
 class _MainHome extends State<MainHome> {
   bool isUpdate ;
-  String serviceID;
   OffersResponse? offersResponse;
 
-  _MainHome(this.isUpdate,this.serviceID);
+  _MainHome(this.isUpdate);
 
   getOffersList() {
     getOffersApi().then((value) {
@@ -87,6 +90,7 @@ class _MainHome extends State<MainHome> {
     await audio.request();
   }
 
+
   int _current = 0;
   List<String> images = [];
   CarouselController controller = CarouselController();
@@ -102,6 +106,8 @@ class _MainHome extends State<MainHome> {
       ),
     );
   }
+  // Function to run isolate and receive data
+
 
   @override
   void initState() {
@@ -110,19 +116,20 @@ class _MainHome extends State<MainHome> {
     getAllTransactions();
     getOffersList();
     setPermissions();
+
   }
 
 
   @override
   Widget build(BuildContext context) {
     // Common.mainHomeContext == null ? Common.mainHomeContext = context : null;
-    Future.delayed(Duration(seconds: 1), () {
+   /* Future.delayed(Duration(seconds: 1), () {
       if (isUpdate) {
         updateServices(context);
       }else if(isUpdate&& serviceID.isNotEmpty){
         updateOneService(context, serviceID);
       }
-    });
+    });*/
 
 
     double aspectRatio = 1.2;

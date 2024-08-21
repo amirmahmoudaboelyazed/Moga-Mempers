@@ -23,6 +23,8 @@ class Translations {
     return Localizations.of<Translations>(context, Translations);
   }
 
+
+
   String get appName {
     return Intl.message(
       'appName',

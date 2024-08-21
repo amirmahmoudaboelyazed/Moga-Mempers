@@ -1,10 +1,8 @@
 import 'package:badges/badges.dart';
+import 'package:badges/badges.dart' as badges;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mogapayment/Ui/Utils/Progress.dart';
-import 'package:badges/badges.dart' as badges;
-import 'package:mogapayment/Ui/Utils/ServicesProgress.dart';
 
 import '../../Cubit/HomeCubit/HomeCubit.dart';
 import '../../Utils/Colors/GeneralColor.dart';
@@ -121,7 +119,7 @@ class _MainHeader extends State<MainHeader> {
                 Navigator.pushAndRemoveUntil<dynamic>(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => MainHome(true,""),
+                    builder: (context) => MainHome(false),
                   ),
                       (route) => true,
                 );

@@ -3,23 +3,18 @@ import 'dart:typed_data';
 import 'package:bluetooth_thermal_printer/bluetooth_thermal_printer.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:esc_pos_utils/esc_pos_utils.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:screenshot/screenshot.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:image/image.dart' as im;
 import 'package:mogapayment/Model/Response/ReportsResponse/DailyCredit/DailyCreditResponse.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
+import 'package:screenshot/screenshot.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../Model/Body/ReportsBody/DailyCreditBody.dart';
 import '../../../Model/General/GeneralDataModel.dart';
 import '../../../Utils/Colors/GeneralColor.dart';
 import '../../../Utils/Common.dart';
 import '../../../Utils/Language/translation_strings.dart';
-import '../../Screens/Home/Home.dart';
-import 'package:image/image.dart' as im;
-
 import '../../Screens/Home/MainHome.dart';
-import '../../Utils/UtilsFunctions.dart';
 
 class DailyCreditSection extends StatefulWidget {
   Data data;
@@ -335,7 +330,7 @@ class _DailyCreditSection extends State<DailyCreditSection> {
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => MainHome(false,""),
+          builder: (BuildContext context) => MainHome(false),
         ),
         (route) => false,
       );

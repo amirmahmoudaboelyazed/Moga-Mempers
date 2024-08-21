@@ -1,10 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:mogapayment/Model/Response/AuthorizationResponse/CreateNewAccountResponse.dart';
+import 'package:http/http.dart' as http;
 import 'package:mogapayment/Model/Response/HomeResponse/credit_response.dart';
-import 'package:mogapayment/Ui/Screens/Home/Home.dart';
-import 'package:mogapayment/Ui/Screens/SellersServices/SellersServicesCategory.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Ui/Utils/GeneralInputField.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
@@ -12,14 +10,11 @@ import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
-import 'package:http/http.dart' as http;
 
 import '../../../Model/Body/SellersBody/transfer_body.dart';
-import '../../../Repositry/HomeRepositry.dart';
 import '../../../Repositry/SellersRepositry.dart';
 import '../../Utils/Progress.dart';
 import '../Home/MainHome.dart';
-import 'Merchant/followMerchantBalances.dart';
 
 class TransferCredit extends StatefulWidget {
   final String userCode;
@@ -317,7 +312,7 @@ class _TransferCredit extends State<TransferCredit> {
             Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(
-                    builder: (context) => MainHome(false,"")));
+                    builder: (context) => MainHome(false)));
           } else {
             UtilsFunctions.createToast(parsed["Message"]);
           }

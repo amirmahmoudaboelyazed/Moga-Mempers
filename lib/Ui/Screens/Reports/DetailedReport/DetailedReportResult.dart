@@ -1,8 +1,10 @@
 import 'dart:typed_data';
 
 import 'package:bluetooth_thermal_printer/bluetooth_thermal_printer.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:esc_pos_utils/esc_pos_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:image/image.dart' as im;
 import 'package:screenshot/screenshot.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -12,16 +14,8 @@ import '../../../../Utils/Colors/GeneralColor.dart';
 import '../../../../Utils/Common.dart';
 import '../../../../Utils/FontSizeFile.dart';
 import '../../../../Utils/Language/translation_strings.dart';
-import '../../../Utils/AppBarCustom.dart';
 import '../../../Utils/UtilsFunctions.dart';
-import '../../Home/Home.dart';
 import '../../Home/MainHome.dart';
-import 'DetailedReport.dart';
-import 'package:image/image.dart' as im;
-
-
-import 'package:bluetooth_thermal_printer/bluetooth_thermal_printer.dart';
-import 'package:device_info_plus/device_info_plus.dart';
 
 
 class DetailedReportResult extends StatefulWidget {
@@ -348,7 +342,7 @@ class _DetailedReportResult extends State<DetailedReportResult> {
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => MainHome(false,""),
+          builder: (BuildContext context) => MainHome(false),
         ),
             (route) => false,
       );

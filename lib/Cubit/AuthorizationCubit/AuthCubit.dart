@@ -1,24 +1,23 @@
 import 'dart:convert';
+import 'dart:isolate';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:http/http.dart' as http;
+import 'package:mogapayment/Datebase/DatebaseRepositry.dart';
 import 'package:mogapayment/Model/Body/AuthorizationBody/LoginBody.dart';
-import 'package:mogapayment/Model/Response/AuthorizationResponse/LoginResponse.dart'
-    as c1;
-import 'package:mogapayment/Model/Response/ServicesResponse/ServicesListResponse.dart'
-    as c2;
 import 'package:mogapayment/Model/Response/AuthorizationResponse/AddressResponse.dart'
     as c3;
+import 'package:mogapayment/Model/Response/AuthorizationResponse/LoginResponse.dart'
+    as c1;
 import 'package:mogapayment/Model/Response/HomeResponse/AccountInfoResponse.dart'
     as c4;
+import 'package:mogapayment/Model/Response/ServicesResponse/ServicesListResponse.dart'
+    as c2;
 import 'package:mogapayment/Repositry/AuthorizationRepositry.dart';
 import 'package:mogapayment/Repositry/ServicesRepositry.dart';
 import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
-import 'package:mogapayment/Datebase/DatebaseRepositry.dart';
-import 'package:http/http.dart' as http;
-
-import 'package:mogapayment/Ui/Screens/Home/Home.dart';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Common.dart';
@@ -66,11 +65,12 @@ class AuthCubit extends Cubit<AuthState> {
         UtilsFunctions.createToast(response.message!);
         if (response.message!.contains("اسم مستخدم او كلمه مرور خطأ")) {
           Common.speak("account_data_invalid");
-        } else if (response.message!.contains("ليس لديك صلاحيات للدخول من هنا")) {
+        } else if (response.message!
+            .contains("ليس لديك صلاحيات للدخول من هنا")) {
           Common.speak("no_access");
-        // }else if (response.message!.contains("حدث خطأ حاول مرة اخري")) {
-        //   Common.speak("internet_connection_not_avail");
-        }else if (response.message!.contains("جهاز غير مسجل")) {
+          // }else if (response.message!.contains("حدث خطأ حاول مرة اخري")) {
+          //   Common.speak("internet_connection_not_avail");
+        } else if (response.message!.contains("جهاز غير مسجل")) {
           Common.speak("device_not_registered");
         }
       }
@@ -100,7 +100,7 @@ class AuthCubit extends Cubit<AuthState> {
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(false,""),
+            builder: (BuildContext context) => MainHome(true),
           ),
           (route) => false,
         );
@@ -187,10 +187,8 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-
   checkDatebase(BuildContext context, c1.Data loginData) async {
     var response = await DataBaseRepositry.getCategories();
-
     if (response.isEmpty) {
       updateApp(context, loginData);
     } else {
@@ -209,7 +207,27 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
+  Future<void> runIsolate(c2.Data servicesData) async {
+    await Future.delayed(Duration(seconds: 1));
+    print("In Isolate Method Start Api");
+    // Create a ReceivePort to get data from the isolate
+    ReceivePort receivePort = ReceivePort();
 
+    // Spawn the isolate
+      await Isolate.spawn(storeIcons(servicesData), receivePort.sendPort);
+
+
+    // Listen for the data from the isolate
+    receivePort.listen((data) {
+      print('The result is $data');
+      receivePort.close();
+    });
+  }
+
+  storeIcons(c2.Data data) async {
+    await DataBaseRepositry.updateServiceAndProviderData(
+        data.item!.services!, data.item!.providers!);
+  }
 
   Future<bool> removeAllData(BuildContext context) async {
     try {
@@ -248,14 +266,13 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-
-
   updateServices(
       BuildContext context, c1.Data loginData, c2.Data servicesData) async {
     try {
       await DataBaseRepositry.storeData(servicesData, context);
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString(Common.Version, servicesData.version!.api!);
+      runIsolate(servicesData);
       saveUserData(context, loginData);
     } catch (e) {
       print("updateServicesException : " + e.toString());
@@ -273,6 +290,7 @@ class AuthCubit extends Cubit<AuthState> {
     prefs.setString(Common.AccessToken, data.accessToken!);
     prefs.setString(Common.RefreshToken, data.refreshToken!);
     prefs.setBool(Common.isLogin, true);
+    // prefs.setBool(Common.isDataSaved, true);
     getAccountInfo(context);
   }
 

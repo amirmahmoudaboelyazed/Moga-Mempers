@@ -235,6 +235,12 @@ class _$ProviderDao extends ProviderDao {
   Future<void> insertProvider(Provider provider) async {
     await _providerInsertionAdapter.insert(provider, OnConflictStrategy.abort);
   }
+  @override
+  Future<void> updateProviderIcon(String newValue, String serviceID) async {
+    await _queryAdapter.queryNoReturn(
+        'UPDATE Provider SET icon=?1 WHERE id = ?2',
+        arguments: [newValue , serviceID]);
+  }
 }
 
 class _$ServiceDao extends ServiceDao {
@@ -371,6 +377,13 @@ class _$ServiceDao extends ServiceDao {
     await _queryAdapter.queryNoReturn(
         'UPDATE Service SET isFavourite=?1 WHERE id = ?2',
         arguments: [newValue ? 1 : 0, serviceID]);
+  }
+
+  @override
+  Future<void> updateServiceIcon(String newValue, String serviceID) async {
+    await _queryAdapter.queryNoReturn(
+        'UPDATE Service SET icon=?1 WHERE id = ?2',
+        arguments: [newValue , serviceID]);
   }
 
   @override

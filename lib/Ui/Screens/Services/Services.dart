@@ -1,39 +1,41 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:mogapayment/Datebase/Entity/Service.dart';
-import 'package:mogapayment/Ui/Screens/Services/Providers.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Ui/Utils/NetworkErrorFullPage.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
-import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Ui/Widgets/Services/ServiceTile.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../Utils/Common.dart';
 
 class Services extends StatefulWidget {
   String providerID;
+  String ProviderIcon;
   String providerName;
   String categoryID;
   String categoryName;
 
+
   Services(
-      this.providerID, this.providerName, this.categoryID, this.categoryName);
+      this.providerID,this.ProviderIcon, this.providerName, this.categoryID, this.categoryName);
 
   @override
   _Services createState() =>
-      _Services(providerID, providerName, categoryID, categoryName);
+      _Services(providerID,ProviderIcon, providerName, categoryID, categoryName);
 }
 
 class _Services extends State<Services> {
   String providerID;
+  String ProviderIcon;
   String providerName;
   String categoryID;
   String categoryName;
 
   _Services(
-      this.providerID, this.providerName, this.categoryID, this.categoryName);
+      this.providerID,this.ProviderIcon, this.providerName, this.categoryID, this.categoryName);
 
   String lan = "";
 
@@ -102,8 +104,8 @@ class _Services extends State<Services> {
         child: ListView.builder(
           physics: const NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          itemCount: data!.length,
-          itemBuilder: (context, index) => ServiceTile(data[index], providerID, providerName,
+          itemCount: data.length,
+          itemBuilder: (context, index) => ServiceTile(data[index], providerID,ProviderIcon, providerName,
               categoryID, categoryName),
         ),
       ),
