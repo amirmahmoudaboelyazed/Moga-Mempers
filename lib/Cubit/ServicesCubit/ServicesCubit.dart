@@ -677,7 +677,9 @@ class ServicesCubit extends Cubit<ServicesState> {
       // Progress.dismiss();
       PaymentResponse paymentResponse = PaymentResponse.fromJson(json.decode(response.body));
       if (statusCode == 200) {
-        print("Enter Pay Response **** statusCode == 200");
+        print("Enter Pay Response ** statusCode == 200");
+
+        print("Enter Pay Response.code ** ${paymentResponse.code}");
 
         if (paymentResponse.code == 200) {
           print("Enter Pay Response **** paymentResponse.code == 200");
@@ -687,6 +689,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
           if (paymentResponse.data!.damenCardData == null || paymentResponse.data!.damenCardData!.isEmpty) {
             print("Empty Data ${paymentResponse.data!.damenCardData}");
+            Common.speak("retrieved_process");
             insertIntoTransactionsDB(damenPaymentBody.paymentBillInfo, "WriteFailed");
             reversalDamenCardElectricity(context, damenPaymentBody.paymentBillInfo,false);
           } else {
@@ -724,7 +727,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                   // UtilsFunctions.createToast(
                   //     "${paymentBody.paymentBillInfo} : WriteFailed");
                   print("Enter writeElectricity Response **** ${damenPaymentBody.paymentBillInfo} : WriteFailed");
-
+                  Common.speak("retrieved_process");
                   UtilsFunctions.createToast("حدث خطأ اثناء كتابة الشحنة ,  جاري الغاء الشحنة");
                   reversalDamenCardElectricity(context, damenPaymentBody.paymentBillInfo,false);
 
@@ -737,9 +740,8 @@ class ServicesCubit extends Cubit<ServicesState> {
           }
         } else {
           Progress.dismiss();
-          print(
-              "Enter Pay Response failed 1**** ${damenPaymentBody.paymentBillInfo} : PayFailed");
-          print("Enter Pay Response failed 1**** paymentResponse.message!");
+          print("Enter Pay Response failed 1** ${damenPaymentBody.paymentBillInfo} : PayFailed");
+          reversalDamenCardElectricity(context, damenPaymentBody.paymentBillInfo,false);
           // Progress.dismiss();
           UtilsFunctions.createToast(paymentResponse.message!);
           if (paymentResponse.message == "رصيد غير كافى") {
@@ -757,6 +759,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         // Progress.dismiss();
         // Progress.dismiss();
         insertIntoTransactionsDB(damenPaymentBody.paymentBillInfo, "PayFailed");
+        reversalDamenCardElectricity(context, damenPaymentBody.paymentBillInfo,false);
         print(
             "Enter Pay Response failed 2 **** ${damenPaymentBody.paymentBillInfo} : PayFailed");
         // UtilsFunctions.createToast(
@@ -775,8 +778,8 @@ class ServicesCubit extends Cubit<ServicesState> {
         // UtilsFunctions.createToast(
         //     "${paymentBody.paymentBillInfo} : PayFailed");
         // UtilsFunctions.createToast(paymentResponse.message!);
-        print(
-            "Enter Pay Response failed 3 **** ${damenPaymentBody.paymentBillInfo} : PayFailed");
+        print("Enter Pay Response failed 3 **** ${damenPaymentBody.paymentBillInfo} : PayFailed");
+        reversalDamenCardElectricity(context, damenPaymentBody.paymentBillInfo,false);
 
         // Progress.dismiss();
       }

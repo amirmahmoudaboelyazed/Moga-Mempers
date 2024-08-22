@@ -119,7 +119,6 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
                           itemCount: list.length,
                           itemBuilder: (context, index) =>
                               DetailsPayTile(list[index]),
-                          
                         ),
                       ),
                       paymentType == 1 || paymentType == 5
@@ -142,7 +141,8 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
                                         color: Colors.transparent,
                                         child: InkWell(
                                           onTap: () {
-                                            validate(data.amount.toString(),data.billDetailes!);
+                                            validate(data.amount.toString(),
+                                                data.billDetailes!);
                                           },
                                           child: Center(
                                             child: Text(
@@ -196,7 +196,8 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
                               child: RoundedButton(
                                 Translations.of(context)!.pay,
                                 () {
-                                  validate(data.amount.toString(),data.billDetailes!);
+                                  validate(data.amount.toString(),
+                                      data.billDetailes!);
                                 },
                                 GeneralColor.appColor,
                                 GeneralColor.white,
@@ -250,39 +251,53 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
     return list;
   }
 
-  validate(String amount,List<BillDetailes> billDetails) {
+  validate(String amount, List<BillDetailes> billDetails) {
     // List<Fields> listNewFiled = [];
     // for (int i = 0; i < fields.length; i++) {
     //   // listNewFiled.add(Fields(id: fields[i].id, value: fields[i].value));
     //   listNewFiled.add( Fields(key: fields[i].key, value: fields[i].value));
     // }
-    String minAmount="";
-     for (int i = 0; i < billDetails.length; i++) {
-      if(billDetails[i].key=="اقل قيمة"){
-         minAmount=billDetails[i].value!;
+    String minAmount = "";
+    for (int i = 0; i < billDetails.length; i++) {
+      if (billDetails[i].key == "اقل قيمة") {
+        minAmount = billDetails[i].value!;
       }
-
     }
-   
-     if(double.parse(amount)<double.parse(minAmount)){
-       UtilsFunctions.createToast(" اقل قيمة للشحن هي $minAmount");
-     }else{
-       KhalesPaymentBody khalesPaymentBody = KhalesPaymentBody(
-           amount: double.parse(amount),
-           serviceId: serviceID,
-           // currentServiceProviderId: currentServiceProviderId,
-           currentServiceProviderId: 0,
-           // fields: listNewFiled,
-           paymentBillInfo: data.paymentBillInfo,
-           khalesCard: widget.khalesCard,
-           inqueryAmount: "0",
-           CardCount: CardCount,
-           serviceVersion: serviceVersion);
+    if (minAmount.isNotEmpty) {
+      if (double.parse(amount) < double.parse(minAmount)) {
+        UtilsFunctions.createToast(" اقل قيمة للشحن هي $minAmount");
+      } else {
+        KhalesPaymentBody khalesPaymentBody = KhalesPaymentBody(
+            amount: double.parse(amount),
+            serviceId: serviceID,
+            // currentServiceProviderId: currentServiceProviderId,
+            currentServiceProviderId: 0,
+            // fields: listNewFiled,
+            paymentBillInfo: data.paymentBillInfo,
+            khalesCard: widget.khalesCard,
+            inqueryAmount: "0",
+            CardCount: CardCount,
+            serviceVersion: serviceVersion);
 
-       BlocProvider.of<ServicesCubit>(context).payKhalesServices(context, "V1",
-           khalesPaymentBody, serviceID, serviceName, widget.cardType);
-     }
+        BlocProvider.of<ServicesCubit>(context).payKhalesServices(context, "V1",
+            khalesPaymentBody, serviceID, serviceName, widget.cardType);
+      }
+    } else {
+      KhalesPaymentBody khalesPaymentBody = KhalesPaymentBody(
+          amount: double.parse(amount),
+          serviceId: serviceID,
+          // currentServiceProviderId: currentServiceProviderId,
+          currentServiceProviderId: 0,
+          // fields: listNewFiled,
+          paymentBillInfo: data.paymentBillInfo,
+          khalesCard: widget.khalesCard,
+          inqueryAmount: "0",
+          CardCount: CardCount,
+          serviceVersion: serviceVersion);
 
+      BlocProvider.of<ServicesCubit>(context).payKhalesServices(context, "V1",
+          khalesPaymentBody, serviceID, serviceName, widget.cardType);
+    }
 
     // Navigator.push(
     //     context,
@@ -290,7 +305,6 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
     //         builder: (context) => PaymentDetails(
     //             serviceID, serviceName, c2.PaymentResponse(code: 200,message: "",data: c2.Data()))));
     // Progress.show(context);
-
   }
 
   _showDialogUpdate(BuildContext context2) {
@@ -414,7 +428,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
                         Translations.of(context2)!.confirm,
                         () {
                           Navigator.pop(context);
-                          validate(amount,widget.data.billDetailes!);
+                          validate(amount, widget.data.billDetailes!);
                         },
                         GeneralColor.appColor,
                         GeneralColor.white,

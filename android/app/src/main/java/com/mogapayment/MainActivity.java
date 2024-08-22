@@ -87,7 +87,6 @@ public class MainActivity extends FlutterActivity implements Operations {
                                     Log.e( "ReadGasVerifone: ","Verifone" );
 //                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_GAS_CARD_CMD, "");
                                     gasDamenLibOperations.inquiryDamenGas();
-
                                 }
 
                             } else if (call.method.contains("writeGas")) {

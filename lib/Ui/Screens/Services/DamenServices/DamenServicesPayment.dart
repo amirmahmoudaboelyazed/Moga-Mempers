@@ -239,6 +239,7 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
     //   // listNewFiled.add(Fields(id: fields[i].id, value: fields[i].value));
     //   listNewFiled.add( Fields(key: fields[i].key, value: fields[i].value));
     // }
+    // if(double.parse(amount)<)
     DamenPaymentBody damenPaymentBody = DamenPaymentBody(
         amount: double.parse(amount),
         serviceId: serviceID,
@@ -379,6 +380,9 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
                         Translations.of(context2)!.confirm,
                         () {
                           Navigator.pop(context);
+                          // double.parse(amount)<data.amount?
+                          // UtilsFunctions.createToast(" اقل قيمة للشحن هي ${data.amount}")
+                          //     :
                           validate(amount);
                         },
                         GeneralColor.appColor,
