@@ -328,6 +328,7 @@ class _Login extends State<Login> {
           AppId: deviceID,
           IsConfirmationProcess: "0",
           AppType: "1",
+          VersionID: Common.AppVersion,
           OldSmsCode: oldMessage);
       Progress.show(context);
       BlocProvider.of<AuthCubit>(context).login(loginBody, context);

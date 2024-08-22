@@ -28,7 +28,8 @@ class Common {
   static const String Version = 'version';
   static const String OldMessage = 'OldMessage';
   static const String StorageGranted = 'StorageGranted';
-  static const String version = 'V 21082024';
+  static const String version = 'V 22082024';
+  static const String AppVersion = '1';
   static const platform = MethodChannel('pioneers.flutter.dev/print');
 
   static Future requestHeader() async {

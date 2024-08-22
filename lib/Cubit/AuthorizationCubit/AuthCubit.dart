@@ -60,6 +60,13 @@ class AuthCubit extends Cubit<AuthState> {
                       password: loginBody.password!,
                       deviceID: loginBody.AppId!,
                     )));
+      } else if (response.code == 666) {
+        UtilsFunctions.createToast(response.message!);
+        DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+        AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+        String type = androidInfo.brand;
+        print(type);
+        await Common.platform.invokeMethod('update' + type, []);
       } else {
         Progress.dismiss();
         UtilsFunctions.createToast(response.message!);

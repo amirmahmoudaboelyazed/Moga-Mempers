@@ -292,7 +292,6 @@ class _MainHome extends State<MainHome> {
                           ),
                         )),
                     onTap: () async {
-                      // Common.speak("thanks");
                       DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
                       AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
                       String type = androidInfo.brand;

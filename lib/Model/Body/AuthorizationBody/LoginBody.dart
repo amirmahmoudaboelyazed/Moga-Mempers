@@ -14,6 +14,7 @@ class LoginBody {
     String? password,
     bool? rememberMe,
     String? AppId,
+    String? VersionID,
     String? OldSmsCode,
     String? IsConfirmationProcess,
     String? AppType,
@@ -22,6 +23,7 @@ class LoginBody {
     _password = password;
     _rememberMe = rememberMe;
     _AppId = AppId;
+    _VersionID = VersionID;
     _OldSmsCode = OldSmsCode;
     _IsConfirmationProcess = IsConfirmationProcess;
     _AppType = AppType;
@@ -32,6 +34,7 @@ class LoginBody {
     _password = json['Password'];
     _rememberMe = json['RememberMe'];
     _AppId = json['AppId'];
+    _VersionID = json['VersionID'];
     _OldSmsCode = json['OldSmsCode'];
     _IsConfirmationProcess = json['IsConfirmationProcess'];
     _AppType = json['AppType'];
@@ -41,6 +44,7 @@ class LoginBody {
   String? _password;
   bool? _rememberMe;
   String? _AppId;
+  String? _VersionID;
   String? _OldSmsCode;
   String? _IsConfirmationProcess;
   String? _AppType;
@@ -50,6 +54,7 @@ class LoginBody {
     String? password,
     bool? rememberMe,
     String? AppId,
+    String? VersionID,
     String? OldSmsCode,
     String? IsConfirmationProcess,
     String? AppType,
@@ -59,6 +64,7 @@ class LoginBody {
         password: password ?? _password,
         rememberMe: rememberMe ?? _rememberMe,
         AppId: AppId ?? _AppId,
+        VersionID: VersionID ?? _VersionID,
         OldSmsCode: OldSmsCode ?? _OldSmsCode,
         IsConfirmationProcess: IsConfirmationProcess ?? _IsConfirmationProcess,
         AppType: AppType ?? _AppType,
@@ -71,6 +77,7 @@ class LoginBody {
   bool? get rememberMe => _rememberMe;
 
   String? get AppId => _AppId;
+  String? get VersionID => _VersionID;
 
   String? get OldSmsCode => _OldSmsCode;
 
@@ -83,6 +90,7 @@ class LoginBody {
     map['Password'] = _password;
     map['RememberMe'] = _rememberMe;
     map['AppId'] = _AppId;
+    map['VersionID'] = _VersionID;
     map['OldSmsCode'] = _OldSmsCode;
     map['IsConfirmationProcess'] = _IsConfirmationProcess;
     map['AppType'] = _AppType;
