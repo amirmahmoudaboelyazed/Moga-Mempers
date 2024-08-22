@@ -266,6 +266,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
     if (minAmount.isNotEmpty) {
       if (double.parse(amount) < double.parse(minAmount)) {
         UtilsFunctions.createToast(" اقل قيمة للشحن هي $minAmount");
+        Common.speak("amount_less_demand");
       } else {
         KhalesPaymentBody khalesPaymentBody = KhalesPaymentBody(
             amount: double.parse(amount),
@@ -353,7 +354,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
                                       .contains("يجب أن تكون القيمة بين") ||
                                   value.message!.contains(
                                       "Payment Amount validation Error")) {
-                                Common.speak("pay_amount_not_avail");
+                                Common.speak("amount_less_demand");
                               }
                               // else{
                               //    UtilsFunctions.createToast(value.message!);
