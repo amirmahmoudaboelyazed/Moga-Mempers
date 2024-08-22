@@ -239,7 +239,6 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
     //   // listNewFiled.add(Fields(id: fields[i].id, value: fields[i].value));
     //   listNewFiled.add( Fields(key: fields[i].key, value: fields[i].value));
     // }
-    // if(double.parse(amount)<)
     DamenPaymentBody damenPaymentBody = DamenPaymentBody(
         amount: double.parse(amount),
         serviceId: serviceID,
@@ -253,12 +252,6 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
         serviceVersion: serviceVersion
     );
 
-    // Navigator.push(
-    //     context,
-    //     MaterialPageRoute(
-    //         builder: (context) => PaymentDetails(
-    //             serviceID, serviceName, c2.PaymentResponse(code: 200,message: "",data: c2.Data()))));
-    // Progress.show(context);
     BlocProvider.of<ServicesCubit>(context).payDamenServices(
         context, "V1", damenPaymentBody, serviceID, serviceName, widget.cardType);
   }
