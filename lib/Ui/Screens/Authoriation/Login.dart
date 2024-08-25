@@ -20,7 +20,6 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../Utils/Common.dart';
 import '../SellersServices/TechnicalSupport.dart';
-// import 'package:super_easy_permissions/super_easy_permissions.dart';
 
 class Login extends StatefulWidget {
   @override
@@ -35,21 +34,12 @@ class _Login extends State<Login> {
   late String loginName;
   late String loginPass;
   String deviceID = "";
+  final Permission storagePermission = Permission.storage;
+
 
   setPermissions() async {
-    final Permission storagePermission = Permission.storage;
+    final status = await storagePermission.status;
     await storagePermission.request();
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    if (await Permission.storage.request().isGranted) {
-      // Either the permission was already granted before or the user just granted it.
-      prefs.setBool(Common.StorageGranted, true);
-      // validateFields();
-    }else{
-      prefs.setBool(Common.StorageGranted, false);
-      UtilsFunctions.createToast("لم يتم السماح للتطبيق باستخدام ذاكرة الهاتف");
-      await Permission.storage.request();
-    }
-
   }
   @override
   void initState() {
@@ -59,6 +49,7 @@ class _Login extends State<Login> {
     setPermissions();
     _getId();
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -137,19 +128,28 @@ class _Login extends State<Login> {
                               ],
                             ),
                           ),
+
                           Container(
                             margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
                             child: RoundedButton(
                                 Translations.of(context)!.login, ()async {
-                              SharedPreferences prefs = await SharedPreferences.getInstance();
-                              if (prefs.getBool(Common.StorageGranted)!) {
-                                // Either the permission was already granted before or the user just granted it.
-                                validateFields();
+                              var status = await storagePermission.status;
+                              print("PermissionStatus: $status");
+                              if (status == PermissionStatus.permanentlyDenied) {
+                                openAppSettings();
                               }else{
-                                prefs.setBool(Common.StorageGranted, false);
-                                UtilsFunctions.createToast("لم يتم السماح للتطبيق باستخدام ذاكرة الهاتف");
-                                await Permission.storage.request();
+                                if (status.isGranted) {
+                                  validateFields();
+                                  // Either the permission was already granted before or the user just granted it.
+
+                                }else{
+
+                                  UtilsFunctions.createToast("برجاء تفعيل صلاحية التخزين");
+
+                                  openAppSettings();
+                                }
                               }
+
 
 
                             }, GeneralColor.appColor, GeneralColor.white),
