@@ -508,18 +508,24 @@ class _MainHome extends State<MainHome> {
       print(items.toString());
 
       items.forEach((element) {
-        if (element["status"] == "PaySuccess" ||
-            element["status"] == "CancelFailed" ||
-            element["status"] == "Pending" ||
-            element["status"] == "WriteFailed") {
-          if (element["type"] == "Elec") {
+        if (element["type"] == "Elec") {
+          if (element["status"] == "PaySuccess" ||
+              element["status"] == "CancelFailed" ||
+              element["status"] == "Pending" ||
+              element["status"] == "WriteFailed") {
             reversalCardElectricity(element["transactionsId"]);
           } else {
-            reversalDamenCard(element["transactionsId"], false);
+            deleteFromTransactionsDB(element["ID"]);
           }
         } else {
-          deleteFromTransactionsDB(element["ID"]);
+          if (element["status"] == "WriteSuccess" ) {
+            reversalDamenCard(element["transactionsId"], true);
+          }else{
+            reversalDamenCard(element["transactionsId"], false);
+          }
+
         }
+
       });
       print(items.length);
 
