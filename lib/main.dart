@@ -36,7 +36,7 @@ Future<void> main() async {
       onCreate: (Database db, int version) async {
     // When creating the db, create the table
     await db.execute(
-        'CREATE TABLE transactions (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,transactionsId TEXT, status TEXT)');
+        'CREATE TABLE transactions (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,transactionsId TEXT, status TEXT, type TEXT)');
   });
 
   return runApp(MyApp(

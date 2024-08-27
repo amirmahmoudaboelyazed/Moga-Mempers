@@ -107,7 +107,6 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                                 } else if (call.method.contains("Ciontek")) {
 //                                    waterKhalesLib.inquiryEFinanceWater();
-
                                 }
 
                             } else if (call.method.contains("writeWater")) {
