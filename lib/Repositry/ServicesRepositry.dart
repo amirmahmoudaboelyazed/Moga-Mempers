@@ -324,7 +324,7 @@ Future<http.Response> reversalDamenCardApi(
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: jsonEncode(<String, dynamic>{
         'PaymentBillInfo': PaymentBillInfo,
-        'ChargeStatus ': chargeStatus,
+        'ChargeStatus': chargeStatus,
       }),
       headers: header,
     )

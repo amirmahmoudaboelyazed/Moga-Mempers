@@ -65,7 +65,7 @@ class _PaymentDetails extends State<PaymentDetails> {
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String type = androidInfo.brand;
     // UtilsFunctions.createToast(type);
-    List<DetailsPayModel> list = getListDetailsPay(true,data);
+    List<DetailsPayModel> list = getListDetailsPay(true, data);
     List<List<String>> printCardList = [];
     List<String> printList = [];
     String s1 = "";
@@ -94,8 +94,8 @@ class _PaymentDetails extends State<PaymentDetails> {
         // printList.add("/line/");
       } else if (element.isSeperator == true && element.key == "--") {
         printList.add("/line/");
-      } else if ( element.key! == "اسم المركز") {
-      }else if ( element.isSeperator == true) {
+      } else if (element.key! == "اسم المركز") {
+      } else if (element.isSeperator == true) {
       } else {
         printList.add("${element.key!} : ${element.value!}");
       }
@@ -109,7 +109,6 @@ class _PaymentDetails extends State<PaymentDetails> {
     printList.add("/center/" + "عمليه دفع ناجحه");
     printList.add("/line/");
 
-
     // data.refTransactionNumber!.isEmpty ? null : printList.add("/line/");
 
     data.printBill!.descriptionAr!.isEmpty
@@ -117,10 +116,10 @@ class _PaymentDetails extends State<PaymentDetails> {
         : printList.add(data.printBill!.descriptionAr!);
 
     printList.add("/line/");
-    printList.add( "/Network/" +"عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
+    printList.add(
+        "/Network/" + "عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
 
     printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
-
 
     /* data.printBill!.QRCodeValue == null || data.printBill!.QRCodeValue!.isEmpty
         ? null
@@ -129,13 +128,12 @@ class _PaymentDetails extends State<PaymentDetails> {
       printList.add("/base64Qr/" + value);
     });*/
 
-
     printCardList.add(printList);
 /////////////////////////////
     if (data.cardList != null || data.cardList!.isNotEmpty) {
       for (int i = 0; i < data.cardList!.length; i++) {
         var e = data.cardList![i];
-        List<DetailsPayModel> list = getListDetailsPay(true,e);
+        List<DetailsPayModel> list = getListDetailsPay(true, e);
 
         printList = [];
         printList.add("/header/" + serviceName);
@@ -160,22 +158,21 @@ class _PaymentDetails extends State<PaymentDetails> {
                     "${Translations.of(context)!.serial} : ${e.cardVM!.serial!}")
                 : null;
             // printList.add("/line/");
-          } else if (element.isSeperator == true && element.key == "--" ) {
+          } else if (element.isSeperator == true && element.key == "--") {
             printList.add("/line/");
-          } else if ( element.key! == "اسم المركز") {
-          }else if ( element.isSeperator == true) {
-          }  else {
+          } else if (element.key! == "اسم المركز") {
+          } else if (element.isSeperator == true) {
+          } else {
             printList.add("${element.key!} : ${element.value!}");
           }
         }
         e.refTransactionNumber!.isEmpty
             ? null
             : printList.add(
-            "${Translations.of(context)!.refNumber} : ${e.refTransactionNumber}");
+                "${Translations.of(context)!.refNumber} : ${e.refTransactionNumber}");
         // printList.add("/line/");
         printList.add("/center/" + "عمليه دفع ناجحه");
         printList.add("/line/");
-
 
         // e.refTransactionNumber!.isEmpty ? null : printList.add("/line/");
 
@@ -183,9 +180,11 @@ class _PaymentDetails extends State<PaymentDetails> {
             ? null
             : printList.add(data.printBill!.descriptionAr!);
         printList.add("/line/");
-        printList.add( "/Network/" +"عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
+        printList.add("/Network/" +
+            "عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
 
-        printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
+        printList
+            .add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
 
         /*  e.printBill!.QRCodeValue == null ||
             e.printBill!.QRCodeValue!.isEmpty
@@ -197,9 +196,8 @@ class _PaymentDetails extends State<PaymentDetails> {
         });*/
 
         printCardList.add(printList);
-     }
-    }
-    else {}
+      }
+    } else {}
 
     await Common.platform.invokeMethod('print' + type, printCardList);
   }
@@ -217,9 +215,11 @@ class _PaymentDetails extends State<PaymentDetails> {
 
     printList.add("/header/" + serviceName);
     printList.add("/line/");
-    printList.add("${Translations.of(context)!.refNumber} : ${data.printBill!.refNumber.toString()}");
+    printList.add(
+        "${Translations.of(context)!.refNumber} : ${data.printBill!.refNumber.toString()}");
     // printList.add(data.printBill!.refNumber.toString());
-    printList.add("${Translations.of(context)!.operNumber} : ${data.printBill!.transactionId}");
+    printList.add(
+        "${Translations.of(context)!.operNumber} : ${data.printBill!.transactionId}");
     printList.add("${"رقم التاجر"} : ${data.printBill!.userCode}");
     printList.add(
       "${"التوقيت"} : ${data.date!} ${data.time!}",
@@ -250,7 +250,7 @@ class _PaymentDetails extends State<PaymentDetails> {
     printList.add("${"مصاريف الخدمة"} : ${data.serviceCost!}");
     printList.add("${"صافي الشحن"} : ${data.amount!}");
     printList.add("${"المبلغ الكلي"} : ${data.amount! + data.serviceCost!}");
-   /* printList.add("/line/");
+    /* printList.add("/line/");
     if (data.printBill!.descriptionAr!.length <= 25) {
       printList.add("/center/" + data.printBill!.descriptionAr!);
     } else {
@@ -269,12 +269,107 @@ class _PaymentDetails extends State<PaymentDetails> {
         ? printList.add("/center/" + data.printBill!.descriptionAr!)
         : null;*/
 
-    if(data.printBill!.descriptionAr!.isNotEmpty){
+    if (data.printBill!.descriptionAr!.isNotEmpty) {
       printList.add("/line/");
       printList.add("/center/" + data.printBill!.descriptionAr!);
     }
     printList.add("/line/");
-    printList.add( "/Network/" +"عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
+    printList.add(
+        "/Network/" + "عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
+
+    printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
+
+    /* data.printBill!.QRCodeValue == null ||  data.printBill!.QRCodeValue!.isEmpty
+        ? null
+        : await Common.toQrImageData(
+        data.printBill!.QRCodeValue.toString())
+        .then((value) async {
+      printList.add("/base64Qr/" + value);
+    });*/
+    printCardList.add(printList);
+
+    await Common.platform.invokeMethod('print' + type, printCardList);
+  }
+
+  Future<void> _printToGasPos() async {
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    String s1 = "";
+    String s2 = "";
+    String type = androidInfo.brand;
+    print(type);
+    // UtilsFunctions.createToast(type);
+    List<List<String>> printCardList = [];
+    List<String> printList = [];
+    printList.add("/center/" + "كود التاجر: ${data.printBill!.userCode}");
+    printList.add("/line/");
+    printList.add("/center/" + "عملية ناحجة");
+    printList.add("نوع العملية: " + serviceName);
+    printList.add("/line/");
+    printList.add("/center/" + "بيانات اضافية");
+    if (data.printBill!.printServiceDetailes != null &&
+        data.printBill!.printServiceDetailes!.isNotEmpty) {
+      for (int i = 0; i < data.printBill!.printServiceDetailes!.length; i++) {
+        if (!data.printBill!.printServiceDetailes!.elementAt(i).isSeperator!) {
+          if (data.printBill!.printServiceDetailes!
+                  .elementAt(i)
+                  .key!
+                  .contains("اقل قيمة") ||
+              data.printBill!.printServiceDetailes!
+                  .elementAt(i)
+                  .key!
+                  .contains("اقصى قيمة")) {
+          } else {
+            printList.add(
+                "${data.printBill!.printServiceDetailes!.elementAt(i).key} : ${data.printBill!.printServiceDetailes!.elementAt(i).value}");
+          }
+        }
+      }
+    }
+    printList.add("/line/");
+    printList.add(
+        "${Translations.of(context)!.refNumber} : ${data.printBill!.refNumber.toString()}");
+    // printList.add(data.printBill!.refNumber.toString());
+    printList.add(
+      "${"التوقيت"} : ${data.date!} ${data.time!}",
+    );
+    printList.add("/line/");
+    printList.add(
+        "${Translations.of(context)!.operNumber} : ${data.printBill!.transactionId}");
+
+    printList.add("/line/");
+
+    // printList.add("${"رقم الكارت"} : ${widget.CardID}");
+    printList.add("${"قيمة الشحن"} : ${data.amount!}");
+    printList.add("${"صافي الشحن"} : ${data.amount!}");
+    printList.add("${"تكلفة الخدمة"} : ${data.serviceCost!}");
+    printList.add("${"المبلغ الكلي"} : ${data.amount! + data.serviceCost!}");
+    /* printList.add("/line/");
+    if (data.printBill!.descriptionAr!.length <= 25) {
+      printList.add("/center/" + data.printBill!.descriptionAr!);
+    } else {
+      for (int x = 0; x < data.printBill!.descriptionAr!.length; x++) {
+        if (x >= 25 &&
+            data.printBill!.descriptionAr!.substring(0, x).endsWith(" ")) {
+          s1 = data.printBill!.descriptionAr!.substring(0, x);
+          s2 = data.printBill!.descriptionAr!.substring(x);
+          printList.add("/center/" + s1);
+          printList.add("/center/" + s2);
+          break;
+        }
+      }
+    }
+    s1.isEmpty
+        ? printList.add("/center/" + data.printBill!.descriptionAr!)
+        : null;*/
+
+    if (data.printBill!.descriptionAr!.isNotEmpty) {
+      printList.add("/line/");
+      printList.add("/center/" + data.printBill!.descriptionAr!);
+    }
+    printList.add("/line/");
+    printList.add(
+        "/Network/" + "عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
 
     printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
 
@@ -292,7 +387,7 @@ class _PaymentDetails extends State<PaymentDetails> {
 
   @override
   Widget build(BuildContext context) {
-    List<DetailsPayModel> listPrint = getListDetailsPay(true,data);
+    List<DetailsPayModel> listPrint = getListDetailsPay(true, data);
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     double screenWidth = MediaQuery.of(context).size.width;
@@ -351,7 +446,14 @@ class _PaymentDetails extends State<PaymentDetails> {
                                   ? getBluetooth()
                                   : serviceName.contains("كهرباء")
                                       ? _printToElecPos()
-                                      : _printToPos();
+                                      : serviceName.contains("غاز") ||
+                                              serviceName.contains("طاقة") ||
+                                              serviceName.contains("ناتجاس") ||
+                                              serviceName.contains("كارت الفيوم") ||
+                                              serviceName.contains("بتروتريد") ||
+                                              serviceName.contains("Gas")
+                                          ? _printToGasPos()
+                                          : _printToPos();
                             });
                           },
                           child: Center(
@@ -444,7 +546,7 @@ class _PaymentDetails extends State<PaymentDetails> {
         child: Screenshot(
           controller: screenshotController,
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 5.0,horizontal: 15),
+            padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 15),
             child: Container(
               color: Colors.white,
               child: Column(
@@ -454,7 +556,6 @@ class _PaymentDetails extends State<PaymentDetails> {
                     width: 120,
                     height: 40,
                   ),
-
                   SizedBox(
                     height: 25,
                     child: Text(
@@ -603,7 +704,7 @@ class _PaymentDetails extends State<PaymentDetails> {
   Widget showDetails() {
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double screenWidth = MediaQuery.of(context).size.width;
-    List<DetailsPayModel> list = getListDetailsPay(false,data);
+    List<DetailsPayModel> list = getListDetailsPay(false, data);
 
     return isCard
         ? MediaQuery.removePadding(
@@ -879,7 +980,8 @@ class _PaymentDetails extends State<PaymentDetails> {
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: data.cardList!.length,
                   itemBuilder: (context, index) {
-                    List<DetailsPayModel> list = getListDetailsPay(false,data.cardList![index]);
+                    List<DetailsPayModel> list =
+                        getListDetailsPay(false, data.cardList![index]);
                     return Column(
                       children: [
                         Column(
@@ -918,7 +1020,8 @@ class _PaymentDetails extends State<PaymentDetails> {
                             Container(
                               margin: const EdgeInsets.fromLTRB(0, 5, 0, 0),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
                                     Translations.of(context)!.operDate,
@@ -940,7 +1043,8 @@ class _PaymentDetails extends State<PaymentDetails> {
                             Container(
                               margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
                                     Translations.of(context)!.operTime,
@@ -962,7 +1066,8 @@ class _PaymentDetails extends State<PaymentDetails> {
                             Container(
                               margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
                                     Translations.of(context)!.serviceCode,
@@ -984,7 +1089,8 @@ class _PaymentDetails extends State<PaymentDetails> {
                             Container(
                               margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
                                     Translations.of(context)!.accNumber,
@@ -1006,7 +1112,8 @@ class _PaymentDetails extends State<PaymentDetails> {
                             Container(
                               margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
                                     Translations.of(context)!.operNumber,
@@ -1044,51 +1151,51 @@ class _PaymentDetails extends State<PaymentDetails> {
                         ),
                         isCard
                             ? Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              width: screenWidth,
-                              child: Text(
-                                Translations.of(context)!.chargeCode,
-                                style: TextStyle(
-                                    color: GeneralColor.black,
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: FontSizeFile.xs_size),
-                              ),
-                            ),
-                            Container(
-                              child: Text(
-                                data.cardList![index].cardVM!.code ?? "",
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                    color: GeneralColor.black,
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: FontSizeFile.l_size),
-                              ),
-                            ),
-                            // Container(
-                            //   margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
-                            //   child: Text(
-                            //     Translations.of(context)!.serial,
-                            //     style: TextStyle(
-                            //         color: GeneralColor.black,
-                            //         fontWeight: FontWeight.w700,
-                            //         fontSize: FontSizeFile.xs_size),
-                            //   ),
-                            // ),
-                            // Container(
-                            //   margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
-                            //   child: Text(
-                            //     data.cardVM!.serial! ?? "",
-                            //     textAlign: TextAlign.center,
-                            //     style: TextStyle(
-                            //         color: GeneralColor.black,
-                            //         fontWeight: FontWeight.w700,
-                            //         fontSize: FontSizeFile.m_size),
-                            //   ),
-                            // ),
-                          ],
-                        )
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Container(
+                                    width: screenWidth,
+                                    child: Text(
+                                      Translations.of(context)!.chargeCode,
+                                      style: TextStyle(
+                                          color: GeneralColor.black,
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: FontSizeFile.xs_size),
+                                    ),
+                                  ),
+                                  Container(
+                                    child: Text(
+                                      data.cardList![index].cardVM!.code ?? "",
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                          color: GeneralColor.black,
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: FontSizeFile.l_size),
+                                    ),
+                                  ),
+                                  // Container(
+                                  //   margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
+                                  //   child: Text(
+                                  //     Translations.of(context)!.serial,
+                                  //     style: TextStyle(
+                                  //         color: GeneralColor.black,
+                                  //         fontWeight: FontWeight.w700,
+                                  //         fontSize: FontSizeFile.xs_size),
+                                  //   ),
+                                  // ),
+                                  // Container(
+                                  //   margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
+                                  //   child: Text(
+                                  //     data.cardVM!.serial! ?? "",
+                                  //     textAlign: TextAlign.center,
+                                  //     style: TextStyle(
+                                  //         color: GeneralColor.black,
+                                  //         fontWeight: FontWeight.w700,
+                                  //         fontSize: FontSizeFile.m_size),
+                                  //   ),
+                                  // ),
+                                ],
+                              )
                             : Container(),
                         MediaQuery.removePadding(
                           context: context,
@@ -1106,27 +1213,27 @@ class _PaymentDetails extends State<PaymentDetails> {
                             data.printBill!.descriptionAr!.isEmpty
                                 ? Container()
                                 : Column(
-                              children: [
-                                Container(
-                                  alignment: Alignment.center,
-                                  width: screenWidth,
-                                  margin:
-                                  const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                                  child: Text(
-                                    data.printBill!.descriptionAr!,
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
+                                    children: [
+                                      Container(
+                                        alignment: Alignment.center,
+                                        width: screenWidth,
+                                        margin: const EdgeInsets.fromLTRB(
+                                            0, 0, 0, 5),
+                                        child: Text(
+                                          data.printBill!.descriptionAr!,
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                              color: GeneralColor.black,
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: FontSizeFile.s_size),
+                                        ),
+                                      ),
+                                      Divider(
+                                        height: 8,
                                         color: GeneralColor.black,
-                                        fontWeight: FontWeight.w700,
-                                        fontSize: FontSizeFile.s_size),
+                                      ),
+                                    ],
                                   ),
-                                ),
-                                Divider(
-                                  height: 8,
-                                  color: GeneralColor.black,
-                                ),
-                              ],
-                            ),
                             Text(
                               "Powered by " + data.printBill!.poweredByAr!,
                               textAlign: TextAlign.center,
@@ -1143,7 +1250,6 @@ class _PaymentDetails extends State<PaymentDetails> {
                         ),
                       ],
                     );
-
                   },
                 ),
               ],
@@ -1413,7 +1519,7 @@ class _PaymentDetails extends State<PaymentDetails> {
           );
   }
 
-  List<DetailsPayModel> getListDetailsPay(bool isPrint,data) {
+  List<DetailsPayModel> getListDetailsPay(bool isPrint, data) {
     List<DetailsPayModel> list = [];
     if (!isPrint) {
       DetailsPayModel detailsPayModel = DetailsPayModel(

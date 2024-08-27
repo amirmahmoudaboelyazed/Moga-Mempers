@@ -38,7 +38,6 @@ class _Login extends State<Login> {
 
 
   setPermissions() async {
-    final status = await storagePermission.status;
     await storagePermission.request();
   }
   @override
