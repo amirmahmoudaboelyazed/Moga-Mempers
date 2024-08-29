@@ -748,7 +748,7 @@ class ServicesCubit extends Cubit<ServicesState> {
             print("Enter DamenCardData" + "${paymentResponse.data!.damenCardData}");
             await Common.platform.invokeMethod('write${cardType}' + type,
                 [damenPaymentBody.damenCard.gasData.CARD_ID,paymentResponse.data!.damenCardData]).then((value) {
-              print("Enter writeElectricity Response **** statusCode" + "${value["statusCode"]}");
+              print("Enter write Damen Response **** statusCode" + "${value["statusCode"]}");
 
               switch (value["statusCode"]) {
                 case 100:
@@ -756,7 +756,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                   Progress.dismiss();
                   // write success confirmation
                   reversalDamenCard(context, damenPaymentBody.paymentBillInfo,true);
-                  print("Enter writeElectricity Response **** ${damenPaymentBody.paymentBillInfo} : WriteSuccess");
+                  print("Enter write Damen Response **** ${damenPaymentBody.paymentBillInfo} : WriteSuccess");
                   Common.speak("payment_success");
                   // AudioPlayer().play(AssetSource('images/successPay.mp3'));
                   Future.delayed(Duration(milliseconds: 1000), () {
@@ -847,12 +847,13 @@ class ServicesCubit extends Cubit<ServicesState> {
       http.Response response =
           await reversalDamenCardApi(PaymentBillInfo,chargeStatus);
       int statusCode = response.statusCode;
-      print(response.body);
+      print("reversalDamenCard Cubit: ${response.body}");
       Progress.dismiss();
       if (statusCode == 200) {
         if(chargeStatus){
-          print("تم كتابة الشحنة بنجاح");
+          print("تم كتابة الشحنة بنجاح داخلي");
         }else{
+          print("تم الغاء الشحنة بنجاح داخلي");
           Common.speak("retrieved_process");
           insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess","Gas");
           deleteFromTransactionsDB(PaymentBillInfo);

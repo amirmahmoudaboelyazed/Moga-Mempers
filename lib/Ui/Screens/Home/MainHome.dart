@@ -508,6 +508,7 @@ class _MainHome extends State<MainHome> {
       print(items.toString());
 
       items.forEach((element) {
+        print("transaction db: ${element["status"]}");
         if (element["type"] == "Elec") {
           if (element["status"] == "PaySuccess" ||
               element["status"] == "CancelFailed" ||
@@ -520,9 +521,10 @@ class _MainHome extends State<MainHome> {
         } else {
           if (element["status"] == "WriteSuccess" ) {
             reversalDamenCard(element["transactionsId"], true);
-          }else{
+          }else if(element["status"] != "CancelSuccess" ){
             reversalDamenCard(element["transactionsId"], false);
           }
+          deleteFromTransactionsDB(element["ID"]);
 
         }
 
@@ -542,7 +544,7 @@ class _MainHome extends State<MainHome> {
 
       if (statusCode == 200) {
         insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", "Elec");
-        deleteFromTransactionsDB(PaymentBillInfo);
+        // deleteFromTransactionsDB(PaymentBillInfo);
       } else if (statusCode == 401) {
         insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Elec");
         Common.logout();
@@ -570,23 +572,18 @@ class _MainHome extends State<MainHome> {
       http.Response response =
           await reversalDamenCardApi(PaymentBillInfo, chargeStatus);
       int statusCode = response.statusCode;
-      print(response.body);
+      print("reversalDamenCard Home: ${response.body}");
       Progress.dismiss();
       if (statusCode == 200) {
         if (chargeStatus) {
-          print("تم كتابة الشحنة بنجاح");
+          print("تم كتابة الشحنة بنجاح رئيسية");
+          UtilsFunctions.createToast("تم كتابة الشحنة بنجاح");
         } else {
+          print("تم الغاء الشحنة بنجاح رئيسية");
           Common.speak("retrieved_process");
           insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", "Gas");
-          deleteFromTransactionsDB(PaymentBillInfo);
+          // deleteFromTransactionsDB(PaymentBillInfo);
           UtilsFunctions.createToast("تم الغاء الشحنة");
-          Navigator.pushAndRemoveUntil<dynamic>(
-            context,
-            MaterialPageRoute<dynamic>(
-              builder: (BuildContext context) => MainHome(false),
-            ),
-            (route) => false,
-          );
         }
       } else if (statusCode == 401) {
         insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Gas");
@@ -603,13 +600,13 @@ class _MainHome extends State<MainHome> {
         insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Gas");
         UtilsFunctions.createToast("CancelFailed");
         UtilsFunctions.createToast(statusCode.toString());
-        Navigator.pushAndRemoveUntil<dynamic>(
-          context,
-          MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(false),
-          ),
-          (route) => false,
-        );
+        // Navigator.pushAndRemoveUntil<dynamic>(
+        //   context,
+        //   MaterialPageRoute<dynamic>(
+        //     builder: (BuildContext context) => MainHome(false),
+        //   ),
+        //   (route) => false,
+        // );
       }
     } catch (e) {
       insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Gas");
