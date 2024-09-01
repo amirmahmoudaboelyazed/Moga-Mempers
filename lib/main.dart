@@ -186,7 +186,7 @@ class _RestartWidgetState extends State<RestartWidget> {
                 Locale('en', ''), // English
               ],
               debugShowCheckedModeBanner: false,
-              title: "Mpga Pay",
+              title: "Moga Pay",
               home: Splash(isLogin),
               routes: routes)),
     );

@@ -70,7 +70,6 @@ android {
     }
 
     packagingOptions {
-
         pickFirst 'lib/armeabi-v7a/libcrypto.so'
         pickFirst 'lib/arm64-v8a/libcrypto.so'
         pickFirst 'lib/x86_64/libcrypto.so'
@@ -106,14 +105,16 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.cardview:cardview:1.0.0'
 
-
-
     // Verifone Gas
     implementation files('libs/gas-verifonex990.aar')
 
     // Sunmi Electricity
     implementation files('libs/eppclib-release.aar')
 
+    // Sunmi Water
+    implementation files('libs/IS_Water_unified.aar')
+    implementation files('libs/Kh_Water_unified.aar')
+    implementation files('libs/SW_Lib.aar')
 
     // Sunmi
     implementation 'com.sunmi:sunmiui:1.1.27'
