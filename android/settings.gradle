@@ -1,6 +1,3 @@
-//include ':ESMC_CS10_Library-release'
-//include ':classes', ':eppclib-release'
-//include ':app', ':CYKH_Moga_CS10_V2.3.2'
 include ':app'
 
 // Sunmi Last Version 24
