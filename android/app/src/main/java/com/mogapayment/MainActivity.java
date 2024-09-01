@@ -114,7 +114,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 String charge = list.get(0);
                                 String cardId = list.get(1);
                                 String cardData = list.get(2);
-                                Log.d("writeElectricity : ", charge + cardId + cardData);
+                                Log.d("writeWater : ", charge + cardId + cardData);
                                 if (call.method.contains("Verifone")) {
                                     CurrentData.getInstance().setUnifiedCardcharge(charge);
                                     electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_WATER_CARD_CMD, charge);
