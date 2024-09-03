@@ -86,7 +86,7 @@ class _Favourite extends State<Favourite> {
         child: ListView.builder(
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
-            itemCount: data!.length,
+            itemCount: data.length,
             itemBuilder: (context, index) => FavouriteTile(data[index])),
       ),
       /* child: GridView(

@@ -448,6 +448,7 @@ class _PaymentDetails extends State<PaymentDetails> {
                                       ? _printToElecPos()
                                       : serviceName.contains("غاز") ||
                                               serviceName.contains("طاقة") ||
+                                              serviceName.contains("طاقه") ||
                                               serviceName.contains("ناتجاس") ||
                                               serviceName.contains("كارت الفيوم") ||
                                               serviceName.contains("بتروتريد") ||

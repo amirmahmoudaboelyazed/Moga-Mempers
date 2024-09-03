@@ -123,7 +123,7 @@ class _BillsByID extends State<BillsByID> {
                   return ProgressWidget();
                 }
                 else if (state is BillsByIDSuccessState) {
-                  BillsByIdReportResponse billsByIDResponse=state.billsByIDResponse!;
+                  BillsByIdReportResponse billsByIDResponse=state.billsByIDResponse;
 
                   print("BillsByIDSuccessState");
                   return Expanded(

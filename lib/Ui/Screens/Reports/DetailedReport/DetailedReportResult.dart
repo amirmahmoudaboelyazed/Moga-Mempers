@@ -39,7 +39,7 @@ class _DetailedReportResult extends State<DetailedReportResult> {
   Future<void> _printToPos(List<Data> list) async {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
-    String type = androidInfo.brand!;
+    String type = androidInfo.brand;
     UtilsFunctions.createToast(type);
     List<List<String>> printCardList = [];
     List<String> printList = [];

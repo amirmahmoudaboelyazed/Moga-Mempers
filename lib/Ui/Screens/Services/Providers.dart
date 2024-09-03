@@ -95,7 +95,7 @@ class _Providers extends State<Providers> {
         child: ListView.builder(
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
-            itemCount: data!.length,
+            itemCount: data.length,
             itemBuilder: (context, index) => ProviderTile(data[index], categoryID, categoryName)),
       ),
       /*child: GridView(

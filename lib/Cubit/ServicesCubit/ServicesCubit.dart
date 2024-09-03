@@ -748,17 +748,44 @@ class ServicesCubit extends Cubit<ServicesState> {
             print("Enter DamenCardData" + "${paymentResponse.data!.damenCardData}");
             await Common.platform.invokeMethod('write${cardType}' + type,
                 [damenPaymentBody.damenCard.gasData.CARD_ID,paymentResponse.data!.damenCardData]).then((value) {
-              print("Enter write Damen Response **** statusCode" + "${value["statusCode"]}");
+              print("write  Lib Response **** statusCode: " + "${value["statusCode"]}");
 
-              switch (value["statusCode"]) {
+              if(value["statusCode"]==100){
+                insertIntoTransactionsDB(damenPaymentBody.paymentBillInfo, "WriteSuccess","Gas");
+                print("Insert Into DB: **** ${damenPaymentBody.paymentBillInfo} : WriteSuccess");
+                // write success confirmation
+                reversalDamenCard(context, damenPaymentBody.paymentBillInfo,true);
+                Progress.dismiss();
+                Common.speak("payment_success");
+                Future.delayed(Duration(milliseconds: 1000), () {
+                  Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => PaymentDetails(
+                              serviceID,
+                              serviceName,
+                              damenPaymentBody.damenCard.gasData.CARD_ID,
+                              paymentResponse.data!)));
+                });
+              }else{
+                insertIntoTransactionsDB(damenPaymentBody.paymentBillInfo, "WriteFailed","Gas");
+                Progress.dismiss();
+                print("Enter writeElectricity Response **** ${damenPaymentBody.paymentBillInfo} : WriteFailed");
+                Common.speak("retrieved_process");
+                UtilsFunctions.createToast("حدث خطأ اثناء كتابة الشحنة ,  جاري الغاء الشحنة");
+                reversalDamenCard(context, damenPaymentBody.paymentBillInfo,false);
+
+              }
+              /*switch (value["statusCode"]) {
+
                 case 100:
-                  insertIntoTransactionsDB(damenPaymentBody.paymentBillInfo, "WriteSuccess","Gas");
-                  Progress.dismiss();
+                    insertIntoTransactionsDB(damenPaymentBody.paymentBillInfo, "WriteSuccess","Gas");
+                    print("Insert Into DB: **** ${damenPaymentBody.paymentBillInfo} : WriteSuccess");
                   // write success confirmation
-                  reversalDamenCard(context, damenPaymentBody.paymentBillInfo,true);
-                  print("Enter write Damen Response **** ${damenPaymentBody.paymentBillInfo} : WriteSuccess");
-                  Common.speak("payment_success");
-                  // AudioPlayer().play(AssetSource('images/successPay.mp3'));
+                    reversalDamenCard(context, damenPaymentBody.paymentBillInfo,true);
+                    Progress.dismiss();
+                    Common.speak("payment_success");
+
                   Future.delayed(Duration(milliseconds: 1000), () {
                     Navigator.pushReplacement(
                         context,
@@ -776,16 +803,14 @@ class ServicesCubit extends Cubit<ServicesState> {
                   //call cancel method
                   insertIntoTransactionsDB(damenPaymentBody.paymentBillInfo, "WriteFailed","Gas");
                   Progress.dismiss();
-                  // UtilsFunctions.createToast(
-                  //     "${paymentBody.paymentBillInfo} : WriteFailed");
                   print("Enter writeElectricity Response **** ${damenPaymentBody.paymentBillInfo} : WriteFailed");
                   Common.speak("retrieved_process");
                   UtilsFunctions.createToast("حدث خطأ اثناء كتابة الشحنة ,  جاري الغاء الشحنة");
                   reversalDamenCard(context, damenPaymentBody.paymentBillInfo,false);
-
                   break;
-              }
-            }); /*.catchError((onError) {
+              }*/
+            });
+            /*.catchError((onError) {
               Progress.dismiss();
               print(onError);
             });*/
@@ -826,7 +851,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         );
       } else {
         Progress.dismiss();
-        // insertIntoTransactionsDB(paymentBody.paymentBillInfo, "PayFailed");
+        insertIntoTransactionsDB(damenPaymentBody.paymentBillInfo, "PayFailed","Gas");
         // UtilsFunctions.createToast(
         //     "${paymentBody.paymentBillInfo} : PayFailed");
         // UtilsFunctions.createToast(paymentResponse.message!);
@@ -848,15 +873,16 @@ class ServicesCubit extends Cubit<ServicesState> {
           await reversalDamenCardApi(PaymentBillInfo,chargeStatus);
       int statusCode = response.statusCode;
       print("reversalDamenCard Cubit: ${response.body}");
+      print("response.statusCode: ${response.statusCode}");
       Progress.dismiss();
       if (statusCode == 200) {
+        deleteFromTransactionsDB(PaymentBillInfo);
+        print("chargeStatus: $chargeStatus");
         if(chargeStatus){
           print("تم كتابة الشحنة بنجاح داخلي");
         }else{
           print("تم الغاء الشحنة بنجاح داخلي");
           Common.speak("retrieved_process");
-          insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess","Gas");
-          deleteFromTransactionsDB(PaymentBillInfo);
           UtilsFunctions.createToast("تم الغاء الشحنة");
           Navigator.pushAndRemoveUntil<dynamic>(
             context,
@@ -867,7 +893,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           );
         }
       } else if (statusCode == 401) {
-        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed","Gas");
+
         UtilsFunctions.createToast("${PaymentBillInfo} : CancelFailed");
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(
@@ -878,7 +904,6 @@ class ServicesCubit extends Cubit<ServicesState> {
           (route) => false,
         );
       } else {
-        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed","Gas");
         UtilsFunctions.createToast("CancelFailed");
         UtilsFunctions.createToast(statusCode.toString());
         Navigator.pushAndRemoveUntil<dynamic>(
@@ -890,10 +915,16 @@ class ServicesCubit extends Cubit<ServicesState> {
         );
       }
     } catch (e) {
-      insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed","Gas");
-      UtilsFunctions.createToast("CancelFailed");
-      print("e" + e.toString());
       reversalDamenCard(context, PaymentBillInfo,false);
+      Navigator.pushAndRemoveUntil<dynamic>(
+        context,
+        MaterialPageRoute<dynamic>(
+          builder: (BuildContext context) => MainHome(false),
+        ),
+            (route) => false,
+      );
+      print("e" + e.toString());
+
       // UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }

@@ -37,7 +37,7 @@ class _DailyCreditSection extends State<DailyCreditSection> {
   Future<void> _printToPos(List<GeneralDataModel> list) async {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
-    String type = androidInfo.brand!;
+    String type = androidInfo.brand;
     // UtilsFunctions.createToast(type);
     List<String> printList = [];
     List<List<String>> printCardList = [];

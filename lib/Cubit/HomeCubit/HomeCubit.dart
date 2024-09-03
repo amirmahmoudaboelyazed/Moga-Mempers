@@ -1,30 +1,27 @@
 import 'dart:convert';
-import 'dart:io';
-import 'package:dio/dio.dart';
-import 'package:http/http.dart' as http;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:http/http.dart' as http;
 import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:mogapayment/Datebase/DatebaseRepositry.dart';
 import 'package:mogapayment/Datebase/Entity/Category.dart';
 import 'package:mogapayment/Model/Response/HomeResponse/AccountInfoResponse.dart'
     as c2;
-import 'package:mogapayment/Model/Response/HomeResponse/BalanceResponse.dart'
-    as c3;
 import 'package:mogapayment/Model/Response/HomeResponse/AppInfoResponse.dart'
     as c4;
+import 'package:mogapayment/Model/Response/HomeResponse/BalanceResponse.dart'
+    as c3;
 import 'package:mogapayment/Model/Response/ServicesResponse/ServicesListResponse.dart';
-import 'package:mogapayment/Repositry/ServicesRepositry.dart';
 import 'package:mogapayment/Repositry/HomeRepositry.dart';
+import 'package:mogapayment/Repositry/ServicesRepositry.dart';
 import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
-import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Screens/Home/Home.dart';
+import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/ServicesProgress.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Common.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
-import 'package:mogapayment/Datebase/DatebaseRepositry.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Datebase/Entity/Service.dart';

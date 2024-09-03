@@ -529,7 +529,7 @@ class _MainHome extends State<MainHome> {
         }
 
       });
-      print(items.length);
+      // print(items.length);
 
       Progress.dismiss();
     });
@@ -569,24 +569,23 @@ class _MainHome extends State<MainHome> {
 
   reversalDamenCard(PaymentBillInfo, bool chargeStatus) async {
     try {
-      http.Response response =
-          await reversalDamenCardApi(PaymentBillInfo, chargeStatus);
+      http.Response response = await reversalDamenCardApi(PaymentBillInfo, chargeStatus);
       int statusCode = response.statusCode;
       print("reversalDamenCard Home: ${response.body}");
       Progress.dismiss();
       if (statusCode == 200) {
+        deleteFromTransactionsDB(PaymentBillInfo);
         if (chargeStatus) {
           print("تم كتابة الشحنة بنجاح رئيسية");
           UtilsFunctions.createToast("تم كتابة الشحنة بنجاح");
         } else {
           print("تم الغاء الشحنة بنجاح رئيسية");
           Common.speak("retrieved_process");
-          insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", "Gas");
-          // deleteFromTransactionsDB(PaymentBillInfo);
+          // insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", "Gas");
           UtilsFunctions.createToast("تم الغاء الشحنة");
         }
       } else if (statusCode == 401) {
-        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Gas");
+        // insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Gas");
         UtilsFunctions.createToast("${PaymentBillInfo} : CancelFailed");
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(
@@ -597,7 +596,7 @@ class _MainHome extends State<MainHome> {
           (route) => false,
         );
       } else {
-        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Gas");
+        // insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Gas");
         UtilsFunctions.createToast("CancelFailed");
         UtilsFunctions.createToast(statusCode.toString());
         // Navigator.pushAndRemoveUntil<dynamic>(
@@ -609,7 +608,7 @@ class _MainHome extends State<MainHome> {
         // );
       }
     } catch (e) {
-      insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Gas");
+      // insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Gas");
       UtilsFunctions.createToast("CancelFailed");
       print("e" + e.toString());
       // reversalDamenCard(PaymentBillInfo,false);
