@@ -330,7 +330,7 @@ class _DailyCreditSection extends State<DailyCreditSection> {
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => MainHome(false),
+          builder: (BuildContext context) => MainHome(),
         ),
         (route) => false,
       );

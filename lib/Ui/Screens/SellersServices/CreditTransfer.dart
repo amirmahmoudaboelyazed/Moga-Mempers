@@ -312,7 +312,7 @@ class _TransferCredit extends State<TransferCredit> {
             Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(
-                    builder: (context) => MainHome(false)));
+                    builder: (context) => MainHome()));
           } else {
             UtilsFunctions.createToast(parsed["Message"]);
           }

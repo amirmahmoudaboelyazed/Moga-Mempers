@@ -9,6 +9,7 @@ import 'package:http/http.dart' as http;
 import 'package:mogapayment/Datebase/TransactionsDio.dart';
 import 'package:mogapayment/Model/General/MainCategory.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../../Cubit/HomeCubit/HomeCubit.dart';
@@ -28,20 +29,16 @@ import 'Offers/OfferResponse.dart';
 import 'Offers/OffersRepositry.dart';
 
 class MainHome extends StatefulWidget {
-  bool isUpdate;
-
-  MainHome(this.isUpdate);
+  MainHome();
 
   @override
-  _MainHome createState() => _MainHome(isUpdate);
+  _MainHome createState() => _MainHome();
 }
 
 class _MainHome extends State<MainHome> {
-  bool isUpdate;
-
   OffersResponse? offersResponse;
 
-  _MainHome(this.isUpdate);
+  _MainHome();
 
   getOffersList() {
     getOffersApi().then((value) {
@@ -65,15 +62,15 @@ class _MainHome extends State<MainHome> {
     Common.speak("servcies_updating");
     ServicesProgress.show(context);
     BlocProvider.of<HomeCubit>(context).getServices(context);
-    isUpdate = false;
   }
 
-  updateOneService(context, serviceID) {
+  updateOneService(context) async {
     // Progress.show(context);
+    SharedPreferences prefs = await SharedPreferences.getInstance();
     Common.speak("servcies_updating");
     ServicesProgress.show(context);
-    BlocProvider.of<HomeCubit>(context).getPartialServices(context, serviceID);
-    isUpdate = false;
+    BlocProvider.of<HomeCubit>(context).getPartialServices(
+        context, prefs.getInt(Common.LastServiceID).toString(), true);
   }
 
   setPermissions() async {
@@ -117,13 +114,12 @@ class _MainHome extends State<MainHome> {
   @override
   Widget build(BuildContext context) {
     // Common.mainHomeContext == null ? Common.mainHomeContext = context : null;
-    /* Future.delayed(Duration(seconds: 1), () {
-      if (isUpdate) {
-        updateServices(context);
-      }else if(isUpdate&& serviceID.isNotEmpty){
-        updateOneService(context, serviceID);
+    Future.delayed(Duration(seconds: 1), () async {
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool(Common.isNewServices)!) {
+        updateOneService(context);
       }
-    });*/
+    });
 
     double aspectRatio = 1.2;
     if (MediaQuery.of(context).size.height < 500) {
@@ -140,7 +136,7 @@ class _MainHome extends State<MainHome> {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                MainHeader(isUpdate),
+                MainHeader(),
                 SizedBox(
                   height: 20,
                 ),
@@ -519,15 +515,13 @@ class _MainHome extends State<MainHome> {
             deleteFromTransactionsDB(element["ID"]);
           }
         } else {
-          if (element["status"] == "WriteSuccess" ) {
+          if (element["status"] == "WriteSuccess") {
             reversalDamenCard(element["transactionsId"], true);
-          }else if(element["status"] != "CancelSuccess" ){
+          } else if (element["status"] != "CancelSuccess") {
             reversalDamenCard(element["transactionsId"], false);
           }
           deleteFromTransactionsDB(element["ID"]);
-
         }
-
       });
       // print(items.length);
 
@@ -569,7 +563,8 @@ class _MainHome extends State<MainHome> {
 
   reversalDamenCard(PaymentBillInfo, bool chargeStatus) async {
     try {
-      http.Response response = await reversalDamenCardApi(PaymentBillInfo, chargeStatus);
+      http.Response response =
+          await reversalDamenCardApi(PaymentBillInfo, chargeStatus);
       int statusCode = response.statusCode;
       print("reversalDamenCard Home: ${response.body}");
       Progress.dismiss();
@@ -580,7 +575,7 @@ class _MainHome extends State<MainHome> {
           UtilsFunctions.createToast("تم كتابة الشحنة بنجاح");
         } else {
           print("تم الغاء الشحنة بنجاح رئيسية");
-          Common.speak("retrieved_process");
+          // Common.speak("retrieved_process");
           // insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", "Gas");
           UtilsFunctions.createToast("تم الغاء الشحنة");
         }
@@ -602,7 +597,7 @@ class _MainHome extends State<MainHome> {
         // Navigator.pushAndRemoveUntil<dynamic>(
         //   context,
         //   MaterialPageRoute<dynamic>(
-        //     builder: (BuildContext context) => MainHome(false),
+        //     builder: (BuildContext context) => MainHome(),
         //   ),
         //   (route) => false,
         // );

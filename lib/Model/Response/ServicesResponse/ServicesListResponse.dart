@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ffi';
 /// Data : {"Item":{"Categories":[{"Id":1,"NameAr":"معاملات ماليه","DescriptionAr":"معاملات ماليه","Icon":"-","Sort":1},{"Id":2,"NameAr":"خدمات حكوميه","DescriptionAr":"خدمات حكوميه","Icon":"-","Sort":2}],"Providers":[{"Id":1,"NameAr":"بى تك","DescriptionAr":"بى تك","Icon":"-","Sort":1,"CategoryId":1},{"Id":2,"NameAr":"خدمات المرور","DescriptionAr":"خدمات المرور","Icon":"-","Sort":2,"CategoryId":2}],"Services":[{"Id":1,"NameAr":"دفع فاتورة ب ى تك","Icon":"-","Sort":1,"ProviderId":1,"CurrentServiceProviderId":1,"ServiceConfig":{"DescriptionAr":"-","PoweredByAr":"CP","PriceValue":0.00,"PriceMinValue":1.00,"PriceMaxValue":1000.00,"PaymentType":1}},{"Id":2,"NameAr":"دفع مخالفات المرور","Icon":"-","Sort":1,"ProviderId":2,"CurrentServiceProviderId":1,"ServiceConfig":{"DescriptionAr":"test","PoweredByAr":"CP","PriceValue":0.00,"PriceMinValue":1.00,"PriceMaxValue":2.00,"PaymentType":1}}],"Parameters":[{"Id":7,"NameAr":"الرقم","MinLength":5,"MaxLength":5,"Sort":1,"ControleType":1,"ServiceId":1},{"Id":10,"NameAr":"الرقم القومي","MinLength":14,"MaxLength":14,"Sort":2,"ControleType":1,"ServiceId":2},{"Id":11,"NameAr":"الجزء الرقمي للوحة","MinLength":3,"MaxLength":5,"Sort":3,"ControleType":1,"ServiceId":2},{"Id":12,"NameAr":"عدد سنين التجديد","MinLength":3,"MaxLength":5,"Sort":3,"ControleType":1,"ServiceId":2},{"Id":13,"NameAr":"الموبايل","MinLength":3,"MaxLength":5,"Sort":3,"ControleType":1,"ServiceId":2}]},"Version":{"Api":"1"}}
 /// Code : 200
 /// Message : "عمليه ناجحه"
@@ -54,24 +55,30 @@ String dataToJson(Data data) => json.encode(data.toJson());
 class Data {
   Data({
     Item? item,
-    Version? version,}){
+    Version? version,
+  int? lastServiceID,}){
     _item = item;
     _version = version;
+    _lastServiceID = lastServiceID;
   }
 
   Data.fromJson(dynamic json) {
     _item = json['ServiceList'] != null ? Item.fromJson(json['ServiceList']) : null;
     _version = json['Version'] != null ? Version.fromJson(json['Version']) : null;
+    _lastServiceID = json['LastServiceID'];
   }
   Item? _item;
   Version? _version;
+  int? _lastServiceID;
   Data copyWith({  Item? item,
     Version? version,
   }) => Data(  item: item ?? _item,
     version: version ?? _version,
+    lastServiceID: lastServiceID ?? _lastServiceID,
   );
   Item? get item => _item;
   Version? get version => _version;
+  int? get lastServiceID => _lastServiceID;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -81,6 +88,7 @@ class Data {
     if (_version != null) {
       map['Version'] = _version?.toJson();
     }
+    map['LastServiceID'] = _lastServiceID;
     return map;
   }
 

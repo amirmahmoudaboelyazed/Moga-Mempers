@@ -133,11 +133,11 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  getPartialServices(BuildContext context, String serviceID) async {
+  getPartialServices(BuildContext context, String serviceID, bool isBulk) async {
     try {
-      var response = await getPartialServicesListApi(serviceID);
+      var response = await getPartialServicesListApi(serviceID,isBulk);
       if (response.code == 200) {
-        updateOneServiceInApp(context, response.data!, serviceID);
+        updateOneServiceInApp(context, response.data!, serviceID,isBulk);
       } else if (response.code == 401) {
         ServicesProgress.dismiss();
         UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
@@ -171,13 +171,19 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  updateOneServiceInApp(BuildContext context, Data data, String serviceId) async {
-    bool isDeleted = await removeOneServiceData(context, serviceId);
-    if (isDeleted) {
+  updateOneServiceInApp(BuildContext context, Data data, String serviceId, bool isBulk) async {
+    if(!isBulk){
+      bool isDeleted = await removeOneServiceData(context, serviceId);
+      if (isDeleted) {
+        updateOneService(context, data);
+      } else {
+        errorMessage(context);
+      }
+    }else{
       updateOneService(context, data);
-    } else {
-      errorMessage(context);
     }
+
+
   }
 
   Future<bool> removeAllData(BuildContext context) async {
@@ -261,7 +267,7 @@ class HomeCubit extends Cubit<HomeState> {
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => MainHome(false),
+          builder: (BuildContext context) => MainHome(),
         ),
         (route) => false,
       );
@@ -277,6 +283,7 @@ class HomeCubit extends Cubit<HomeState> {
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString(Common.Version, data.version!.api!);
       ServicesProgress.dismiss();
+      prefs.setBool(Common.isNewServices, false);
       Future.delayed(Duration(milliseconds: 2400), () {
         Common.speak("service_has_been_updated");
       });
@@ -335,7 +342,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   /////////////// Balance //////////////////////
 
-  getBalance(BuildContext context, bool isUpdate) async {
+  getBalance(BuildContext context) async {
     try {
       emit(BalanceLoadingState());
       http.Response response = await getBalanceApi();
@@ -344,15 +351,10 @@ class HomeCubit extends Cubit<HomeState> {
         c3.BalanceResponse balanceResponse =
             c3.BalanceResponse.fromJson(json.decode(response.body));
         if (balanceResponse.data!.serviceCredit! < 500) {
-          if (!isUpdate) {
             Future.delayed(Duration(milliseconds: 1500), () {
               Common.speak("low_balance");
             });
-          } else {
-            Future.delayed(Duration(milliseconds: 5500), () {
-              Common.speak("low_balance");
-            });
-          }
+
         }
 
         emit(BalanceSuccessState(balanceResponse));

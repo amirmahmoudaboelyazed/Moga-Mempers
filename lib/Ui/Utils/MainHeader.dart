@@ -13,16 +13,14 @@ import '../Screens/Home/MainHome.dart';
 import '../Screens/Home/notifications/notifications_screen.dart';
 
 class MainHeader extends StatefulWidget {
-  bool isUpdate ;
-  MainHeader(this.isUpdate);
+  MainHeader();
 
   @override
-  _MainHeader createState() => _MainHeader(isUpdate);
+  _MainHeader createState() => _MainHeader();
 }
 
 class _MainHeader extends State<MainHeader> {
-  bool isUpdate ;
-  _MainHeader(this.isUpdate);
+  _MainHeader();
 
   @override
   void initState() {
@@ -54,7 +52,7 @@ class _MainHeader extends State<MainHeader> {
         ),
         Container(
           alignment: Alignment.centerRight,
-          margin: const EdgeInsets.only(top:35,right: 80),
+          margin: const EdgeInsets.only(top: 35, right: 80),
           child: InkWell(
               onTap: () {
                 Navigator.push(
@@ -76,41 +74,41 @@ class _MainHeader extends State<MainHeader> {
                 ),
               )
 
-            // Stack(
-            //   children: [
-            //     Image.asset(
-            //       'assets/images/bell.png',
-            //       width: 35,
-            //       height: 35,
-            //     ),
-            //     Positioned(
-            //       // draw a red marble
-            //       top: 0.0,
-            //       right: 0.0,
-            //       bottom: 0,
-            //       child: Container(
-            //         padding: EdgeInsets.all(3),
-            //         decoration: BoxDecoration(
-            //           color: Colors.red,
-            //
-            //           shape: BoxShape.circle,
-            //         ),
-            //         child: Center(
-            //           child: Text("0",
-            //               style: new TextStyle(
-            //                   color: Colors.white,
-            //                   fontSize: 12.0,
-            //                   fontWeight: FontWeight.w500)),
-            //         ),
-            //       ),
-            //     ),
-            //   ],
-            // ),
-          ),
+              // Stack(
+              //   children: [
+              //     Image.asset(
+              //       'assets/images/bell.png',
+              //       width: 35,
+              //       height: 35,
+              //     ),
+              //     Positioned(
+              //       // draw a red marble
+              //       top: 0.0,
+              //       right: 0.0,
+              //       bottom: 0,
+              //       child: Container(
+              //         padding: EdgeInsets.all(3),
+              //         decoration: BoxDecoration(
+              //           color: Colors.red,
+              //
+              //           shape: BoxShape.circle,
+              //         ),
+              //         child: Center(
+              //           child: Text("0",
+              //               style: new TextStyle(
+              //                   color: Colors.white,
+              //                   fontSize: 12.0,
+              //                   fontWeight: FontWeight.w500)),
+              //         ),
+              //       ),
+              //     ),
+              //   ],
+              // ),
+              ),
         ),
         Container(
           alignment: Alignment.centerRight,
-          margin: const EdgeInsets.only(top:35,right: 25),
+          margin: const EdgeInsets.only(top: 35, right: 25),
           child: InkWell(
             onTap: () {
               // ServicesProgress.show(context);
@@ -119,9 +117,9 @@ class _MainHeader extends State<MainHeader> {
                 Navigator.pushAndRemoveUntil<dynamic>(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => MainHome(false),
+                    builder: (context) => MainHome(),
                   ),
-                      (route) => true,
+                  (route) => true,
                 );
               });
             },
@@ -135,7 +133,7 @@ class _MainHeader extends State<MainHeader> {
         Padding(
           padding: const EdgeInsets.only(left: 8, right: 8, top: 90),
           child: BlocProvider(
-            create: (_) => HomeCubit()..getBalance(context,isUpdate),
+            create: (_) => HomeCubit()..getBalance(context),
             child: BlocConsumer<HomeCubit, HomeState>(
               listener: (context, state) {},
               builder: (context, state) {
@@ -144,10 +142,9 @@ class _MainHeader extends State<MainHeader> {
                     color: GeneralColor.appColor,
                   );
                 } else if (state is BalanceSuccessState) {
-
                   return InkWell(
                     onTap: () {
-                      BlocProvider.of<HomeCubit>(context).getBalance(context,isUpdate);
+                      BlocProvider.of<HomeCubit>(context).getBalance(context);
                     },
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -176,8 +173,7 @@ class _MainHeader extends State<MainHeader> {
                               style: TextStyle(
                                   color: GeneralColor.white,
                                   fontSize: FontSizeFile.xxs_size,
-                                  fontWeight: FontWeight.w800
-                              ),
+                                  fontWeight: FontWeight.w800),
                             ),
                           ],
                         ),
@@ -234,8 +230,7 @@ class _MainHeader extends State<MainHeader> {
                               style: TextStyle(
                                   color: GeneralColor.white,
                                   fontSize: FontSizeFile.xxs_size,
-                                  fontWeight: FontWeight.w800
-                              ),
+                                  fontWeight: FontWeight.w800),
                             ),
                           ],
                         ),
@@ -262,8 +257,7 @@ class _MainHeader extends State<MainHeader> {
                               style: TextStyle(
                                   color: GeneralColor.white,
                                   fontSize: FontSizeFile.xxs_size,
-                                  fontWeight: FontWeight.w800
-                              ),
+                                  fontWeight: FontWeight.w800),
                             ),
                           ],
                         ),
@@ -273,7 +267,8 @@ class _MainHeader extends State<MainHeader> {
                 } else {
                   return InkWell(
                     onTap: () {
-                      BlocProvider.of<HomeCubit>(context).getBalance(context,isUpdate);
+                      BlocProvider.of<HomeCubit>(context)
+                          .getBalance(context);
                     },
                     child: SizedBox(
                       child: Icon(

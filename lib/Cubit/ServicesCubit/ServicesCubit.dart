@@ -32,6 +32,7 @@ import 'package:mogapayment/Ui/Utils/ServicesProgress.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Common.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Datebase/TransactionsDio.dart';
 import '../../Ui/Screens/Home/MainHome.dart';
@@ -86,10 +87,14 @@ class ServicesCubit extends Cubit<ServicesState> {
       int statusCode = response.statusCode;
       Progress.dismiss();
       if (statusCode == 200) {
+        SharedPreferences prefs = await SharedPreferences.getInstance();
         EnquiryResponse enquiryResponse =
             EnquiryResponse.fromJson(json.decode(response.body));
         if (enquiryResponse.code == 200) {
           print("enquiryBody: ${enquiryBody.toString()}");
+          if(enquiryResponse.data!.serviceListVersion!= prefs.getInt(Common.ServiceListVersion)){
+            prefs.setBool(Common.isNewServices, true);
+          }
           Navigator.pushReplacement(
               context,
               MaterialPageRoute(
@@ -112,8 +117,15 @@ class ServicesCubit extends Cubit<ServicesState> {
 
           ServicesProgress.show(context);
           BlocProvider.of<HomeCubit>(context)
-              .getPartialServices(context, serviceID);
-        } else {
+              .getPartialServices(context, serviceID,false);
+        } else if (enquiryResponse.code == 666) {
+          UtilsFunctions.createToast(enquiryResponse.message!);
+          DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+          AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+          String type = androidInfo.brand;
+          print(type);
+          await Common.platform.invokeMethod('update' + type, []);
+        }else {
           if (enquiryResponse.message!.contains("رقم العميل غير صحيح") ||
               enquiryResponse.message!
                   .contains("Bill account is not available")) {
@@ -379,9 +391,13 @@ class ServicesCubit extends Cubit<ServicesState> {
       int statusCode = response.statusCode;
       Progress.dismiss();
       if (statusCode == 200) {
+        SharedPreferences prefs = await SharedPreferences.getInstance();
         EnquiryResponse enquiryResponse =
             EnquiryResponse.fromJson(json.decode(response.body));
         if (enquiryResponse.code == 200) {
+          if(enquiryResponse.data!.serviceListVersion!= prefs.getInt(Common.ServiceListVersion)){
+            prefs.setBool(Common.isNewServices, true);
+          }
           print("enquiryBody: ${khalesEnquiryBody.toString()}");
           Navigator.pushReplacement(
               context,
@@ -404,7 +420,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
           ServicesProgress.show(context);
           BlocProvider.of<HomeCubit>(context)
-              .getPartialServices(context, serviceID);
+              .getPartialServices(context, serviceID,false);
         } else {
           if (enquiryResponse.message!.contains("رقم العميل غير صحيح") ||
               enquiryResponse.message!
@@ -599,7 +615,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(false),
+            builder: (BuildContext context) => MainHome(),
           ),
               (route) => false,
         );
@@ -621,7 +637,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(false),
+            builder: (BuildContext context) => MainHome(),
           ),
               (route) => false,
         );
@@ -651,10 +667,15 @@ class ServicesCubit extends Cubit<ServicesState> {
       int statusCode = response.statusCode;
       Progress.dismiss();
       if (statusCode == 200) {
+        SharedPreferences prefs = await SharedPreferences.getInstance();
+
         EnquiryResponse enquiryResponse =
             EnquiryResponse.fromJson(json.decode(response.body));
         if (enquiryResponse.code == 200) {
           print("enquiryBody: ${damenEnquiryBody.toString()}");
+          if(enquiryResponse.data!.serviceListVersion!= prefs.getInt(Common.ServiceListVersion)){
+            prefs.setBool(Common.isNewServices, true);
+          }
           Navigator.pushReplacement(
               context,
               MaterialPageRoute(
@@ -676,7 +697,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
           ServicesProgress.show(context);
           BlocProvider.of<HomeCubit>(context)
-              .getPartialServices(context, serviceID);
+              .getPartialServices(context, serviceID,false);
         } else {
           if (enquiryResponse.message!.contains("رقم العميل غير صحيح") ||
               enquiryResponse.message!
@@ -887,7 +908,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           Navigator.pushAndRemoveUntil<dynamic>(
             context,
             MaterialPageRoute<dynamic>(
-              builder: (BuildContext context) => MainHome(false),
+              builder: (BuildContext context) => MainHome(),
             ),
                 (route) => false,
           );
@@ -909,7 +930,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(false),
+            builder: (BuildContext context) => MainHome(),
           ),
           (route) => false,
         );
@@ -919,7 +940,7 @@ class ServicesCubit extends Cubit<ServicesState> {
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => MainHome(false),
+          builder: (BuildContext context) => MainHome(),
         ),
             (route) => false,
       );

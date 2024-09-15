@@ -53,7 +53,7 @@ class _Home extends State<Home> {
                       Navigator.push<dynamic>(
                         context,
                         MaterialPageRoute<dynamic>(
-                          builder: (BuildContext context) => MainHome(false),
+                          builder: (BuildContext context) => MainHome(),
                         ),
 
                       );

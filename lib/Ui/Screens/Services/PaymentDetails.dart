@@ -516,6 +516,7 @@ class _PaymentDetails extends State<PaymentDetails> {
                         color: Colors.transparent,
                         child: InkWell(
                           onTap: () {
+
                             Navigator.pop(context);
                             // Navigator.pop(context);
                           },
@@ -1740,7 +1741,7 @@ class _PaymentDetails extends State<PaymentDetails> {
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => MainHome(false),
+          builder: (BuildContext context) => MainHome(),
         ),
         (route) => false,
       );

@@ -30,6 +30,9 @@ class Common {
   static const String StorageGranted = 'StorageGranted';
   static const String version = 'VTest 03092024';
   static const String AppVersion = '1';
+  static const String ServiceListVersion = 'ServiceListVersion';
+  static const String LastServiceID  = 'LastServiceID ';
+  static const String isNewServices = 'isNewServices';
   static const platform = MethodChannel('pioneers.flutter.dev/print');
 
   static Future requestHeader() async {
@@ -45,7 +48,8 @@ class Common {
     print("Bearer ${prefs.getString(Common.AccessToken) ?? ""}");
     Map<String, String> headers = {
       'Content-type': 'application/json',
-      "Authorization": "Bearer ${prefs.getString(Common.AccessToken) ?? ""}"
+      "Authorization": "Bearer ${prefs.getString(Common.AccessToken) ?? ""}",
+      "app-version": "${Common.AppVersion}"
     };
     return headers;
   }
@@ -57,7 +61,6 @@ class Common {
     prefs.setString(Common.RefreshToken, "");
     prefs.setBool(Common.isLogin, false);
   }
-
 
   static Future<void> speak(i) async {
 

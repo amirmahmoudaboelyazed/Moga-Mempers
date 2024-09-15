@@ -70,7 +70,10 @@ class _CreditMovementsReportDetails
       if (list[i].key == "كود الشحن") {
         printList.add(list[i].key!);
         printList.add("/chargeCard/" +
-            " ${list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").endsWith("-") ? list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").substring(0, list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").length - 1) : list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-")}");
+            " ${list[i].value!.replaceAllMapped(RegExp(r".{4}"),
+                    (match) => "${match.group(0)}-").endsWith("-") ? list[i].value!.replaceAllMapped(RegExp(r".{4}"),
+                    (match) => "${match.group(0)}-").substring(0, list[i].value!.replaceAllMapped(RegExp(r".{4}"),
+                    (match) => "${match.group(0)}-").length - 1) : list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-")}");
       } else if (list[i].key == "العمولة") {
       } else if (list[i].value!.contains("الاسم")) {
         printList.add("${list[i].value}");
@@ -776,7 +779,7 @@ class _CreditMovementsReportDetails
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => MainHome(false),
+          builder: (BuildContext context) => MainHome(),
         ),
         (route) => false,
       );

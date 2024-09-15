@@ -46,7 +46,7 @@ Future<ServicesListResponse> getServicesListApi() async {
 }
 
 
-Future<ServicesListResponse> getPartialServicesListApi(String serviceId) async {
+Future<ServicesListResponse> getPartialServicesListApi(String serviceId, bool isBulk) async {
   try {
     var header = await Common.requestHeaderWithToken();
     return http
@@ -54,7 +54,7 @@ Future<ServicesListResponse> getPartialServicesListApi(String serviceId) async {
       Uri(
           scheme: "https",
           host: AppUrl.AppDomain,
-          path: "api/Services/GetPartialServiceList/ServiceId/$serviceId"),
+          path: "api/Services/GetPartialServiceList/ServiceId/$serviceId/ISBulk/$isBulk"),
 
       headers: header,
     )

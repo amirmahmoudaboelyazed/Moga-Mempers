@@ -68,7 +68,7 @@ class _Splash extends State<Splash> {
                 context,
                 MaterialPageRoute<dynamic>(builder: (BuildContext context) {
                   if (isLogin) {
-                    return MainHome(false);
+                    return MainHome();
                   } else {
                     return Login();
                   }

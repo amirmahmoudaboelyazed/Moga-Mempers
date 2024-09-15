@@ -50,6 +50,7 @@ class AuthCubit extends Cubit<AuthState> {
         _prefs.setString(Common.OldMessage, loginBody.OldSmsCode!);
         saveUserPassword(
             loginBody.rememberMe, loginBody.userName, loginBody.password);
+        _prefs.setInt(Common.ServiceListVersion, 0);
         checkDatebase(context, response.data!);
       } else if (response.code == 555) {
         Navigator.push(
@@ -107,7 +108,7 @@ class AuthCubit extends Cubit<AuthState> {
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(true),
+            builder: (BuildContext context) => MainHome(),
           ),
           (route) => false,
         );
@@ -279,6 +280,7 @@ class AuthCubit extends Cubit<AuthState> {
       await DataBaseRepositry.storeData(servicesData, context);
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString(Common.Version, servicesData.version!.api!);
+      prefs.setInt(Common.LastServiceID, servicesData.lastServiceID!);
       runIsolate(servicesData);
       saveUserData(context, loginData);
     } catch (e) {

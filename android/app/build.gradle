@@ -117,8 +117,8 @@ dependencies {
     implementation files('libs/SW_Lib.aar')
 
     // Sunmi
-    implementation 'com.sunmi:sunmiui:1.1.27'
-    implementation 'com.sunmi:printerlibrary:1.0.13'
+//    implementation 'com.sunmi:sunmiui:1.1.27'
+//    implementation 'com.sunmi:printerlibrary:1.0.13'
 
 
 }
