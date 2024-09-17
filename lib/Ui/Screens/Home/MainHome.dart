@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:device_info_plus/device_info_plus.dart';
@@ -67,8 +68,8 @@ class _MainHome extends State<MainHome> {
   updateOneService(context) async {
     // Progress.show(context);
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    Common.speak("servcies_updating");
-    ServicesProgress.show(context);
+    // Common.speak("servcies_updating");
+    // ServicesProgress.show(context);
     BlocProvider.of<HomeCubit>(context).getPartialServices(
         context, prefs.getInt(Common.LastServiceID).toString(), true);
   }
@@ -87,6 +88,7 @@ class _MainHome extends State<MainHome> {
   int _current = 0;
   List<String> images = [];
   CarouselController controller = CarouselController();
+  bool isUpdate=false;
 
   Widget _imageView(String image) {
     return Padding(
@@ -116,7 +118,11 @@ class _MainHome extends State<MainHome> {
     // Common.mainHomeContext == null ? Common.mainHomeContext = context : null;
     Future.delayed(Duration(seconds: 1), () async {
       SharedPreferences prefs = await SharedPreferences.getInstance();
-      if (prefs.getBool(Common.isNewServices)!) {
+      isUpdate=prefs.getBool(Common.isNewServices)!;
+      print("isUpdate: $isUpdate");
+      if (isUpdate) {
+
+        // runIsolate(context);
         updateOneService(context);
       }
     });
@@ -140,7 +146,6 @@ class _MainHome extends State<MainHome> {
                 SizedBox(
                   height: 20,
                 ),
-
                 offersResponse == null
                     ? Padding(
                         padding: const EdgeInsets.only(bottom: 30),
@@ -235,7 +240,7 @@ class _MainHome extends State<MainHome> {
                   height: 10,
                 ),
 
-                InkWell(
+               /* InkWell(
                     child: Container(
                         width: MediaQuery.of(context).size.width / 2 + 10,
                         decoration: BoxDecoration(
@@ -287,7 +292,7 @@ class _MainHome extends State<MainHome> {
                       String type = androidInfo.brand;
                       print(type);
                       await Common.platform.invokeMethod('update' + type, []);
-                    }),
+                    }),*/
                 SizedBox(
                   height: 10,
                 ),
@@ -438,7 +443,7 @@ class _MainHome extends State<MainHome> {
         name: Translations.of(context)!.services,
         img: "assets/images/creditcard.png"));
     list.add(MainCategory(
-        name: Translations.of(context)!.payByService,
+        name: Translations.of(context)!.payByFawry,
         img: "assets/images/payByService.png"));
     list.add(MainCategory(
         name: Translations.of(context)!.sellersServices,
@@ -610,4 +615,5 @@ class _MainHome extends State<MainHome> {
       // UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
+
 }

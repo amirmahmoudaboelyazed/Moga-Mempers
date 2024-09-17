@@ -139,10 +139,15 @@ class HomeCubit extends Cubit<HomeState> {
       if (response.code == 200) {
         updateOneServiceInApp(context, response.data!, serviceID,isBulk);
       } else if (response.code == 401) {
-        ServicesProgress.dismiss();
+        if(!isBulk){
+          ServicesProgress.dismiss();
+        }
+
         UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
       } else {
-        ServicesProgress.dismiss();
+        if(!isBulk){
+          ServicesProgress.dismiss();
+        }
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
@@ -175,12 +180,13 @@ class HomeCubit extends Cubit<HomeState> {
     if(!isBulk){
       bool isDeleted = await removeOneServiceData(context, serviceId);
       if (isDeleted) {
-        updateOneService(context, data);
+        updateOneService(context, data, isBulk);
+
       } else {
         errorMessage(context);
       }
     }else{
-      updateOneService(context, data);
+      updateOneService(context, data, isBulk);
     }
 
 
@@ -277,28 +283,40 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  updateOneService(BuildContext context, Data data) async {
+  updateOneService(BuildContext context, Data data, bool isBulk) async {
     try {
       await DataBaseRepositry.storePartialData(data, context);
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString(Common.Version, data.version!.api!);
-      ServicesProgress.dismiss();
-      prefs.setBool(Common.isNewServices, false);
-      Future.delayed(Duration(milliseconds: 2400), () {
+      if(!isBulk){
+        ServicesProgress.dismiss();
+      }
+      if(isBulk){
+        prefs.setBool(Common.isNewServices, false);
+        prefs.setInt(Common.LastServiceID, data.lastServiceID!);
+        print(" data.lastServiceID!${ data.lastServiceID!}");
+      }
+      Future.delayed(Duration(milliseconds: 1000), () {
         Common.speak("service_has_been_updated");
       });
-
       UtilsFunctions.createToast(Translations.of(context)!.updateSuccess);
-
-      Future.delayed(Duration(milliseconds: 1000), () {
-        Navigator.push<dynamic>(
-          context,
-          MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => Home(),
-          ),
-        );
-      });
-
+      if(!isBulk){
+        // Future.delayed(Duration(milliseconds: 1000), () {
+        //   Navigator.push<dynamic>(
+        //     context,
+        //     MaterialPageRoute<dynamic>(
+        //       builder: (BuildContext context) => MainHome(),
+        //     ),
+        //   );
+          Future.delayed(Duration(milliseconds: 1000), () {
+            Navigator.push<dynamic>(
+              context,
+              MaterialPageRoute<dynamic>(
+                builder: (BuildContext context) => Home(),
+              ),
+            );
+          });
+      }
     } catch (e) {
       ServicesProgress.dismiss();
       print("updateOneService: ${e.toString()}");
@@ -342,7 +360,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   /////////////// Balance //////////////////////
 
-  getBalance(BuildContext context) async {
+  getBalance(BuildContext context,bool isUpdate) async {
     try {
       emit(BalanceLoadingState());
       http.Response response = await getBalanceApi();
@@ -350,12 +368,14 @@ class HomeCubit extends Cubit<HomeState> {
       if (statusCode == 200) {
         c3.BalanceResponse balanceResponse =
             c3.BalanceResponse.fromJson(json.decode(response.body));
-        if (balanceResponse.data!.serviceCredit! < 500) {
-            Future.delayed(Duration(milliseconds: 1500), () {
+        if(!isUpdate){
+          if (balanceResponse.data!.serviceCredit! < 500) {
+            Future.delayed(Duration(milliseconds: 1000), () {
               Common.speak("low_balance");
             });
-
+          }
         }
+
 
         emit(BalanceSuccessState(balanceResponse));
       } else if (statusCode == 401) {

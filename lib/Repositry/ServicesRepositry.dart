@@ -33,10 +33,11 @@ Future<ServicesListResponse> getServicesListApi() async {
       final int statusCode = response.statusCode;
 
       print("statusCode" + statusCode.toString());
-      print("res" + response.body.toString());
+
 
       ServicesListResponse servicesListResponse =
           ServicesListResponse.fromJson(json.decode(response.body));
+      print("getServicesListApiRes: " + servicesListResponse.data!.item!.services!.toString());
 
       return servicesListResponse;
     });

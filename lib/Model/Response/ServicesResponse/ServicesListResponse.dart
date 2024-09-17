@@ -1,16 +1,22 @@
 import 'dart:convert';
 import 'dart:ffi';
+
 /// Data : {"Item":{"Categories":[{"Id":1,"NameAr":"معاملات ماليه","DescriptionAr":"معاملات ماليه","Icon":"-","Sort":1},{"Id":2,"NameAr":"خدمات حكوميه","DescriptionAr":"خدمات حكوميه","Icon":"-","Sort":2}],"Providers":[{"Id":1,"NameAr":"بى تك","DescriptionAr":"بى تك","Icon":"-","Sort":1,"CategoryId":1},{"Id":2,"NameAr":"خدمات المرور","DescriptionAr":"خدمات المرور","Icon":"-","Sort":2,"CategoryId":2}],"Services":[{"Id":1,"NameAr":"دفع فاتورة ب ى تك","Icon":"-","Sort":1,"ProviderId":1,"CurrentServiceProviderId":1,"ServiceConfig":{"DescriptionAr":"-","PoweredByAr":"CP","PriceValue":0.00,"PriceMinValue":1.00,"PriceMaxValue":1000.00,"PaymentType":1}},{"Id":2,"NameAr":"دفع مخالفات المرور","Icon":"-","Sort":1,"ProviderId":2,"CurrentServiceProviderId":1,"ServiceConfig":{"DescriptionAr":"test","PoweredByAr":"CP","PriceValue":0.00,"PriceMinValue":1.00,"PriceMaxValue":2.00,"PaymentType":1}}],"Parameters":[{"Id":7,"NameAr":"الرقم","MinLength":5,"MaxLength":5,"Sort":1,"ControleType":1,"ServiceId":1},{"Id":10,"NameAr":"الرقم القومي","MinLength":14,"MaxLength":14,"Sort":2,"ControleType":1,"ServiceId":2},{"Id":11,"NameAr":"الجزء الرقمي للوحة","MinLength":3,"MaxLength":5,"Sort":3,"ControleType":1,"ServiceId":2},{"Id":12,"NameAr":"عدد سنين التجديد","MinLength":3,"MaxLength":5,"Sort":3,"ControleType":1,"ServiceId":2},{"Id":13,"NameAr":"الموبايل","MinLength":3,"MaxLength":5,"Sort":3,"ControleType":1,"ServiceId":2}]},"Version":{"Api":"1"}}
 /// Code : 200
 /// Message : "عمليه ناجحه"
 
-ServicesListResponse servicesListResponseFromJson(String str) => ServicesListResponse.fromJson(json.decode(str));
-String servicesListResponseToJson(ServicesListResponse data) => json.encode(data.toJson());
+ServicesListResponse servicesListResponseFromJson(String str) =>
+    ServicesListResponse.fromJson(json.decode(str));
+
+String servicesListResponseToJson(ServicesListResponse data) =>
+    json.encode(data.toJson());
+
 class ServicesListResponse {
   ServicesListResponse({
     Data? data,
     int? code,
-    String? message,}){
+    String? message,
+  }) {
     _data = data;
     _code = code;
     _message = message;
@@ -21,18 +27,26 @@ class ServicesListResponse {
     _code = json['Code'];
     _message = json['Message'];
   }
+
   Data? _data;
   int? _code;
   String? _message;
-  ServicesListResponse copyWith({  Data? data,
+
+  ServicesListResponse copyWith({
+    Data? data,
     int? code,
     String? message,
-  }) => ServicesListResponse(  data: data ?? _data,
-    code: code ?? _code,
-    message: message ?? _message,
-  );
+  }) =>
+      ServicesListResponse(
+        data: data ?? _data,
+        code: code ?? _code,
+        message: message ?? _message,
+      );
+
   Data? get data => _data;
+
   int? get code => _code;
+
   String? get message => _message;
 
   Map<String, dynamic> toJson() {
@@ -44,40 +58,52 @@ class ServicesListResponse {
     map['Message'] = _message;
     return map;
   }
-
 }
 
 /// Item : {"Categories":[{"Id":1,"NameAr":"معاملات ماليه","DescriptionAr":"معاملات ماليه","Icon":"-","Sort":1},{"Id":2,"NameAr":"خدمات حكوميه","DescriptionAr":"خدمات حكوميه","Icon":"-","Sort":2}],"Providers":[{"Id":1,"NameAr":"بى تك","DescriptionAr":"بى تك","Icon":"-","Sort":1,"CategoryId":1},{"Id":2,"NameAr":"خدمات المرور","DescriptionAr":"خدمات المرور","Icon":"-","Sort":2,"CategoryId":2}],"Services":[{"Id":1,"NameAr":"دفع فاتورة ب ى تك","Icon":"-","Sort":1,"ProviderId":1,"CurrentServiceProviderId":1,"ServiceConfig":{"DescriptionAr":"-","PoweredByAr":"CP","PriceValue":0.00,"PriceMinValue":1.00,"PriceMaxValue":1000.00,"PaymentType":1}},{"Id":2,"NameAr":"دفع مخالفات المرور","Icon":"-","Sort":1,"ProviderId":2,"CurrentServiceProviderId":1,"ServiceConfig":{"DescriptionAr":"test","PoweredByAr":"CP","PriceValue":0.00,"PriceMinValue":1.00,"PriceMaxValue":2.00,"PaymentType":1}}],"Parameters":[{"Id":7,"NameAr":"الرقم","MinLength":5,"MaxLength":5,"Sort":1,"ControleType":1,"ServiceId":1},{"Id":10,"NameAr":"الرقم القومي","MinLength":14,"MaxLength":14,"Sort":2,"ControleType":1,"ServiceId":2},{"Id":11,"NameAr":"الجزء الرقمي للوحة","MinLength":3,"MaxLength":5,"Sort":3,"ControleType":1,"ServiceId":2},{"Id":12,"NameAr":"عدد سنين التجديد","MinLength":3,"MaxLength":5,"Sort":3,"ControleType":1,"ServiceId":2},{"Id":13,"NameAr":"الموبايل","MinLength":3,"MaxLength":5,"Sort":3,"ControleType":1,"ServiceId":2}]}
 /// Version : {"Api":"1"}
 
 Data dataFromJson(String str) => Data.fromJson(json.decode(str));
+
 String dataToJson(Data data) => json.encode(data.toJson());
+
 class Data {
   Data({
     Item? item,
     Version? version,
-  int? lastServiceID,}){
+    int? lastServiceID,
+  }) {
     _item = item;
     _version = version;
     _lastServiceID = lastServiceID;
   }
 
   Data.fromJson(dynamic json) {
-    _item = json['ServiceList'] != null ? Item.fromJson(json['ServiceList']) : null;
-    _version = json['Version'] != null ? Version.fromJson(json['Version']) : null;
+    _item =
+        json['ServiceList'] != null ? Item.fromJson(json['ServiceList']) : null;
+    _version =
+        json['Version'] != null ? Version.fromJson(json['Version']) : null;
     _lastServiceID = json['LastServiceID'];
   }
+
   Item? _item;
   Version? _version;
   int? _lastServiceID;
-  Data copyWith({  Item? item,
+
+  Data copyWith({
+    Item? item,
     Version? version,
-  }) => Data(  item: item ?? _item,
-    version: version ?? _version,
-    lastServiceID: lastServiceID ?? _lastServiceID,
-  );
+  }) =>
+      Data(
+        item: item ?? _item,
+        version: version ?? _version,
+        lastServiceID: lastServiceID ?? _lastServiceID,
+      );
+
   Item? get item => _item;
+
   Version? get version => _version;
+
   int? get lastServiceID => _lastServiceID;
 
   Map<String, dynamic> toJson() {
@@ -91,26 +117,34 @@ class Data {
     map['LastServiceID'] = _lastServiceID;
     return map;
   }
-
 }
 
 /// Api : "1"
 
 Version versionFromJson(String str) => Version.fromJson(json.decode(str));
+
 String versionToJson(Version data) => json.encode(data.toJson());
+
 class Version {
   Version({
-    String? api,}){
+    String? api,
+  }) {
     _api = api;
   }
 
   Version.fromJson(dynamic json) {
     _api = json['Api'];
   }
+
   String? _api;
-  Version copyWith({  String? api,
-  }) => Version(  api: api ?? _api,
-  );
+
+  Version copyWith({
+    String? api,
+  }) =>
+      Version(
+        api: api ?? _api,
+      );
+
   String? get api => _api;
 
   Map<String, dynamic> toJson() {
@@ -118,7 +152,6 @@ class Version {
     map['Api'] = _api;
     return map;
   }
-
 }
 
 /// Categories : [{"Id":1,"NameAr":"معاملات ماليه","DescriptionAr":"معاملات ماليه","Icon":"-","Sort":1},{"Id":2,"NameAr":"خدمات حكوميه","DescriptionAr":"خدمات حكوميه","Icon":"-","Sort":2}]
@@ -127,13 +160,16 @@ class Version {
 /// Parameters : [{"Id":7,"NameAr":"الرقم","MinLength":5,"MaxLength":5,"Sort":1,"ControleType":1,"ServiceId":1},{"Id":10,"NameAr":"الرقم القومي","MinLength":14,"MaxLength":14,"Sort":2,"ControleType":1,"ServiceId":2},{"Id":11,"NameAr":"الجزء الرقمي للوحة","MinLength":3,"MaxLength":5,"Sort":3,"ControleType":1,"ServiceId":2},{"Id":12,"NameAr":"عدد سنين التجديد","MinLength":3,"MaxLength":5,"Sort":3,"ControleType":1,"ServiceId":2},{"Id":13,"NameAr":"الموبايل","MinLength":3,"MaxLength":5,"Sort":3,"ControleType":1,"ServiceId":2}]
 
 Item itemFromJson(String str) => Item.fromJson(json.decode(str));
+
 String itemToJson(Item data) => json.encode(data.toJson());
+
 class Item {
   Item({
     List<Categories>? categories,
     List<Providers>? providers,
     List<Services>? services,
-    List<Parameters>? parameters,}){
+    List<Parameters>? parameters,
+  }) {
     _categories = categories;
     _providers = providers;
     _services = services;
@@ -166,22 +202,31 @@ class Item {
       });
     }
   }
+
   List<Categories>? _categories;
   List<Providers>? _providers;
   List<Services>? _services;
   List<Parameters>? _parameters;
-  Item copyWith({  List<Categories>? categories,
+
+  Item copyWith({
+    List<Categories>? categories,
     List<Providers>? providers,
     List<Services>? services,
     List<Parameters>? parameters,
-  }) => Item(  categories: categories ?? _categories,
-    providers: providers ?? _providers,
-    services: services ?? _services,
-    parameters: parameters ?? _parameters,
-  );
+  }) =>
+      Item(
+        categories: categories ?? _categories,
+        providers: providers ?? _providers,
+        services: services ?? _services,
+        parameters: parameters ?? _parameters,
+      );
+
   List<Categories>? get categories => _categories;
+
   List<Providers>? get providers => _providers;
+
   List<Services>? get services => _services;
+
   List<Parameters>? get parameters => _parameters;
 
   Map<String, dynamic> toJson() {
@@ -200,7 +245,6 @@ class Item {
     }
     return map;
   }
-
 }
 
 /// Id : 7
@@ -212,8 +256,11 @@ class Item {
 /// ServiceId : 1
 /// Key : "key1"
 
-Parameters parametersFromJson(String str) => Parameters.fromJson(json.decode(str));
+Parameters parametersFromJson(String str) =>
+    Parameters.fromJson(json.decode(str));
+
 String parametersToJson(Parameters data) => json.encode(data.toJson());
+
 class Parameters {
   Parameters({
     int? id,
@@ -223,7 +270,8 @@ class Parameters {
     int? sort,
     int? controleType,
     int? serviceId,
-    String? key,}){
+    String? key,
+  }) {
     _id = id;
     _nameAr = nameAr;
     _minLength = minLength;
@@ -244,6 +292,7 @@ class Parameters {
     _serviceId = json['ServiceId'];
     _key = json['Key'];
   }
+
   int? _id;
   String? _nameAr;
   int? _minLength;
@@ -252,7 +301,9 @@ class Parameters {
   int? _controleType;
   int? _serviceId;
   String? _key;
-  Parameters copyWith({  int? id,
+
+  Parameters copyWith({
+    int? id,
     String? nameAr,
     int? minLength,
     int? maxLength,
@@ -260,22 +311,32 @@ class Parameters {
     int? controleType,
     int? serviceId,
     String? key,
-  }) => Parameters(  id: id ?? _id,
-    nameAr: nameAr ?? _nameAr,
-    minLength: minLength ?? _minLength,
-    maxLength: maxLength ?? _maxLength,
-    sort: sort ?? _sort,
-    controleType: controleType ?? _controleType,
-    serviceId: serviceId ?? _serviceId,
-    key: key ?? _key,
-  );
+  }) =>
+      Parameters(
+        id: id ?? _id,
+        nameAr: nameAr ?? _nameAr,
+        minLength: minLength ?? _minLength,
+        maxLength: maxLength ?? _maxLength,
+        sort: sort ?? _sort,
+        controleType: controleType ?? _controleType,
+        serviceId: serviceId ?? _serviceId,
+        key: key ?? _key,
+      );
+
   int? get id => _id;
+
   String? get nameAr => _nameAr;
+
   int? get minLength => _minLength;
+
   int? get maxLength => _maxLength;
+
   int? get sort => _sort;
+
   int? get controleType => _controleType;
+
   int? get serviceId => _serviceId;
+
   String? get key => _key;
 
   Map<String, dynamic> toJson() {
@@ -290,7 +351,6 @@ class Parameters {
     map['Key'] = _key;
     return map;
   }
-
 }
 
 /// Id : 1
@@ -302,7 +362,9 @@ class Parameters {
 /// ServiceConfig : {"DescriptionAr":"-","PoweredByAr":"CP","PriceValue":0.00,"PriceMinValue":1.00,"PriceMaxValue":1000.00,"PaymentType":1}
 
 Services servicesFromJson(String str) => Services.fromJson(json.decode(str));
+
 String servicesToJson(Services data) => json.encode(data.toJson());
+
 class Services {
   Services({
     int? id,
@@ -313,16 +375,19 @@ class Services {
     int? currentServiceProviderId,
     bool? isFav,
     ServiceConfig? serviceConfig,
-    int? serviceVersion,}){
+    int? serviceVersion,
+    String? fawryCode,
+  }) {
     _id = id;
     _nameAr = nameAr;
     _icon = icon;
     _sort = sort;
     _providerId = providerId;
     _currentServiceProviderId = currentServiceProviderId;
-    _isFav =isFav;
+    _isFav = isFav;
     _serviceConfig = serviceConfig;
     _serviceVersion = serviceVersion;
+    _fawryCode = fawryCode;
   }
 
   Services.fromJson(dynamic json) {
@@ -332,10 +397,14 @@ class Services {
     _sort = json['Sort'];
     _providerId = json['ProviderId'];
     _currentServiceProviderId = json['CurrentServiceProviderId'];
-    _isFav =json['isFav'];
-    _serviceConfig = json['ServiceConfig'] != null ? ServiceConfig.fromJson(json['ServiceConfig']) : null;
+    _isFav = json['isFav'];
+    _serviceConfig = json['ServiceConfig'] != null
+        ? ServiceConfig.fromJson(json['ServiceConfig'])
+        : null;
     _serviceVersion = json['ServiceVersion'];
+    _fawryCode = json['FawryCode'] ?? "";
   }
+
   int? _id;
   String? _nameAr;
   String? _icon;
@@ -345,7 +414,10 @@ class Services {
   bool? _isFav;
   ServiceConfig? _serviceConfig;
   int? _serviceVersion;
-  Services copyWith({  int? id,
+  String? _fawryCode;
+
+  Services copyWith({
+    int? id,
     String? nameAr,
     String? icon,
     int? sort,
@@ -354,25 +426,41 @@ class Services {
     bool? isFav,
     ServiceConfig? serviceConfig,
     int? serviceVersion,
-  }) => Services(  id: id ?? _id,
-    nameAr: nameAr ?? _nameAr,
-    icon: icon ?? _icon,
-    sort: sort ?? _sort,
-    providerId: providerId ?? _providerId,
-    currentServiceProviderId: currentServiceProviderId ?? _currentServiceProviderId,
-    isFav :isFav??_isFav,
-    serviceConfig: serviceConfig ?? _serviceConfig,
-    serviceVersion: serviceVersion ?? _serviceVersion,
-  );
+    String? fawryCode,
+  }) =>
+      Services(
+        id: id ?? _id,
+        nameAr: nameAr ?? _nameAr,
+        icon: icon ?? _icon,
+        sort: sort ?? _sort,
+        providerId: providerId ?? _providerId,
+        currentServiceProviderId:
+            currentServiceProviderId ?? _currentServiceProviderId,
+        isFav: isFav ?? _isFav,
+        serviceConfig: serviceConfig ?? _serviceConfig,
+        serviceVersion: serviceVersion ?? _serviceVersion,
+        fawryCode: fawryCode ?? _fawryCode,
+      );
+
   int? get id => _id;
+
   String? get nameAr => _nameAr;
+
   String? get icon => _icon;
+
   int? get sort => _sort;
+
   int? get providerId => _providerId;
+
   int? get currentServiceProviderId => _currentServiceProviderId;
+
   bool? get isFav => _isFav;
+
   ServiceConfig? get serviceConfig => _serviceConfig;
+
   int? get serviceVersion => _serviceVersion;
+
+  String? get fawryCode => _fawryCode;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -387,9 +475,10 @@ class Services {
       map['ServiceConfig'] = _serviceConfig?.toJson();
     }
     map['ServiceVersion'] = _serviceVersion;
+    map['FawryCode'] = _fawryCode ?? "";
+
     return map;
   }
-
 }
 
 /// DescriptionAr : "-"
@@ -399,8 +488,11 @@ class Services {
 /// PriceMaxValue : 1000.00
 /// PaymentType : 1
 
-ServiceConfig serviceConfigFromJson(String str) => ServiceConfig.fromJson(json.decode(str));
+ServiceConfig serviceConfigFromJson(String str) =>
+    ServiceConfig.fromJson(json.decode(str));
+
 String serviceConfigToJson(ServiceConfig data) => json.encode(data.toJson());
+
 class ServiceConfig {
   ServiceConfig({
     String? descriptionAr,
@@ -410,8 +502,7 @@ class ServiceConfig {
     double? priceMaxValue,
     int? paymentType,
     int? ExceptionCase,
-
-  }){
+  }) {
     _descriptionAr = descriptionAr;
     _poweredByAr = poweredByAr;
     _priceValue = priceValue;
@@ -430,6 +521,7 @@ class ServiceConfig {
     _paymentType = json['PaymentType'];
     _ExceptionCase = json['ExceptionCase'];
   }
+
   String? _descriptionAr;
   String? _poweredByAr;
   double? _priceValue;
@@ -437,27 +529,38 @@ class ServiceConfig {
   double? _priceMaxValue;
   int? _paymentType;
   int? _ExceptionCase;
-  ServiceConfig copyWith({  String? descriptionAr,
+
+  ServiceConfig copyWith({
+    String? descriptionAr,
     String? poweredByAr,
     double? priceValue,
     double? priceMinValue,
     double? priceMaxValue,
     int? paymentType,
     int? ExceptionCase,
-  }) => ServiceConfig(  descriptionAr: descriptionAr ?? _descriptionAr,
-    poweredByAr: poweredByAr ?? _poweredByAr,
-    priceValue: priceValue ?? _priceValue,
-    priceMinValue: priceMinValue ?? _priceMinValue,
-    priceMaxValue: priceMaxValue ?? _priceMaxValue,
-    paymentType: paymentType ?? _paymentType,
-    ExceptionCase: ExceptionCase ?? _ExceptionCase,
-  );
+  }) =>
+      ServiceConfig(
+        descriptionAr: descriptionAr ?? _descriptionAr,
+        poweredByAr: poweredByAr ?? _poweredByAr,
+        priceValue: priceValue ?? _priceValue,
+        priceMinValue: priceMinValue ?? _priceMinValue,
+        priceMaxValue: priceMaxValue ?? _priceMaxValue,
+        paymentType: paymentType ?? _paymentType,
+        ExceptionCase: ExceptionCase ?? _ExceptionCase,
+      );
+
   String? get descriptionAr => _descriptionAr;
+
   String? get poweredByAr => _poweredByAr;
+
   double? get priceValue => _priceValue;
+
   double? get priceMinValue => _priceMinValue;
+
   double? get priceMaxValue => _priceMaxValue;
+
   int? get paymentType => _paymentType;
+
   int? get ExceptionCase => _ExceptionCase;
 
   Map<String, dynamic> toJson() {
@@ -471,7 +574,6 @@ class ServiceConfig {
     map['ExceptionCase'] = _ExceptionCase;
     return map;
   }
-
 }
 
 /// Id : 1
@@ -482,7 +584,9 @@ class ServiceConfig {
 /// CategoryId : 1
 
 Providers providersFromJson(String str) => Providers.fromJson(json.decode(str));
+
 String providersToJson(Providers data) => json.encode(data.toJson());
+
 class Providers {
   Providers({
     int? id,
@@ -490,7 +594,8 @@ class Providers {
     String? descriptionAr,
     String? icon,
     int? sort,
-    int? categoryId,}){
+    int? categoryId,
+  }) {
     _id = id;
     _nameAr = nameAr;
     _descriptionAr = descriptionAr;
@@ -507,30 +612,41 @@ class Providers {
     _sort = json['Sort'];
     _categoryId = json['CategoryId'];
   }
+
   int? _id;
   String? _nameAr;
   String? _descriptionAr;
   String? _icon;
   int? _sort;
   int? _categoryId;
-  Providers copyWith({  int? id,
+
+  Providers copyWith({
+    int? id,
     String? nameAr,
     String? descriptionAr,
     String? icon,
     int? sort,
     int? categoryId,
-  }) => Providers(  id: id ?? _id,
-    nameAr: nameAr ?? _nameAr,
-    descriptionAr: descriptionAr ?? _descriptionAr,
-    icon: icon ?? _icon,
-    sort: sort ?? _sort,
-    categoryId: categoryId ?? _categoryId,
-  );
+  }) =>
+      Providers(
+        id: id ?? _id,
+        nameAr: nameAr ?? _nameAr,
+        descriptionAr: descriptionAr ?? _descriptionAr,
+        icon: icon ?? _icon,
+        sort: sort ?? _sort,
+        categoryId: categoryId ?? _categoryId,
+      );
+
   int? get id => _id;
+
   String? get nameAr => _nameAr;
+
   String? get descriptionAr => _descriptionAr;
+
   String? get icon => _icon;
+
   int? get sort => _sort;
+
   int? get categoryId => _categoryId;
 
   Map<String, dynamic> toJson() {
@@ -543,7 +659,6 @@ class Providers {
     map['CategoryId'] = _categoryId;
     return map;
   }
-
 }
 
 /// Id : 1
@@ -552,15 +667,19 @@ class Providers {
 /// Icon : "-"
 /// Sort : 1
 
-Categories categoriesFromJson(String str) => Categories.fromJson(json.decode(str));
+Categories categoriesFromJson(String str) =>
+    Categories.fromJson(json.decode(str));
+
 String categoriesToJson(Categories data) => json.encode(data.toJson());
+
 class Categories {
   Categories({
     int? id,
     String? nameAr,
     String? descriptionAr,
     String? icon,
-    int? sort,}){
+    int? sort,
+  }) {
     _id = id;
     _nameAr = nameAr;
     _descriptionAr = descriptionAr;
@@ -575,26 +694,36 @@ class Categories {
     _icon = json['Icon'];
     _sort = json['Sort'];
   }
+
   int? _id;
   String? _nameAr;
   String? _descriptionAr;
   String? _icon;
   int? _sort;
-  Categories copyWith({  int? id,
+
+  Categories copyWith({
+    int? id,
     String? nameAr,
     String? descriptionAr,
     String? icon,
     int? sort,
-  }) => Categories(  id: id ?? _id,
-    nameAr: nameAr ?? _nameAr,
-    descriptionAr: descriptionAr ?? _descriptionAr,
-    icon: icon ?? _icon,
-    sort: sort ?? _sort,
-  );
+  }) =>
+      Categories(
+        id: id ?? _id,
+        nameAr: nameAr ?? _nameAr,
+        descriptionAr: descriptionAr ?? _descriptionAr,
+        icon: icon ?? _icon,
+        sort: sort ?? _sort,
+      );
+
   int? get id => _id;
+
   String? get nameAr => _nameAr;
+
   String? get descriptionAr => _descriptionAr;
+
   String? get icon => _icon;
+
   int? get sort => _sort;
 
   Map<String, dynamic> toJson() {
@@ -606,5 +735,4 @@ class Categories {
     map['Sort'] = _sort;
     return map;
   }
-
 }

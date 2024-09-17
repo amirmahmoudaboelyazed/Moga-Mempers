@@ -125,6 +125,7 @@ class DataBaseRepositry {
           item.isFav ?? false,
           item.serviceConfig!.ExceptionCase ?? 0,
           item.serviceVersion ?? 0,
+          item.fawryCode ?? "",
         );
         // print("serviceVersion: ${item.serviceVersion}");
         try {
@@ -213,6 +214,7 @@ class DataBaseRepositry {
           item.isFav ?? false,
           item.serviceConfig!.ExceptionCase ?? 0,
           item.serviceVersion ?? 0,
+          item.fawryCode ?? "",
         );
         try {
           await servicesDao.insertService(service);
@@ -309,7 +311,7 @@ class DataBaseRepositry {
     } else {
       if (isNumeric(id)) {
         for (var element in list) {
-          element.id == int.parse(id) ? searchedList.add(element) : null;
+          element.FawryCode.contains(id) ? searchedList.add(element) : null;
         }
       } else {
         for (var element in list) {

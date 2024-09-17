@@ -37,7 +37,7 @@ class _SearchByService extends State<SearchByService> {
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(
-              Translations.of(context)!.payByService,
+              Translations.of(context)!.payByFawry,
               () {
                 Navigator.pop(context);
               },
@@ -78,7 +78,7 @@ class _SearchByService extends State<SearchByService> {
                                     keyboardType: TextInputType.text,
                                     decoration: InputDecoration(
                                       hintText:
-                                          "${Translations.of(context)!.serviceName} - ${Translations.of(context)!.serviceCode}",
+                                          "${Translations.of(context)!.serviceName} - ${Translations.of(context)!.fawryCode}",
                                       border: OutlineInputBorder(
                                           borderSide: BorderSide(
                                               color: GeneralColor.appColor),
@@ -96,7 +96,7 @@ class _SearchByService extends State<SearchByService> {
                                     Translations.of(context)!.search, () {
                                   if (serviceCode.text.isEmpty) {
                                     UtilsFunctions.createToast(
-                                        "ادخل اسم او كود الخدمة....");
+                                        "ادخل اسم الخدمة او كود فوري....");
                                   } else {
                                     homeCubit.getAllServices(
                                         context, serviceCode.text);

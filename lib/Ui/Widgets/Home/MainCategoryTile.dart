@@ -137,7 +137,7 @@ class _MainCategoryTile extends State<MainCategoryTile> {
     } else if (name == Translations.of(context)!.followMerchantBalances) {
       Navigator.push(context,
           MaterialPageRoute(builder: (context) => FollowMerchantBalances()));
-    } else if (name == Translations.of(context)!.payByService) {
+    } else if (name == Translations.of(context)!.payByFawry) {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => SearchByService()));
     } else if (name == Translations.of(context)!.transferBalance) {

@@ -1795,6 +1795,13 @@ class Translations {
     );
   }
 
+  String get fawryCode {
+    return Intl.message(
+      'fawryCode',
+      name: 'fawryCode',
+    );
+  }
+
   String get accountName {
     return Intl.message(
       'accountName',
@@ -1827,6 +1834,13 @@ class Translations {
     return Intl.message(
       'payByService',
       name: 'payByService',
+    );
+  }
+
+  String get payByFawry {
+    return Intl.message(
+      'payByFawry',
+      name: 'payByFawry',
     );
   }
 }

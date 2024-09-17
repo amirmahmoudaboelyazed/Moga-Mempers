@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:isolate';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
@@ -68,6 +69,7 @@ class ServicesCubit extends Cubit<ServicesState> {
       var response = await DataBaseRepositry.getParameters(serviceID);
       emit(ParameterSuccessState(response));
     } catch (ex) {
+      print("getLocalParametersEX: ${ex.toString()}");
       emit(ErrorState(ex.toString()));
     }
   }
@@ -92,8 +94,13 @@ class ServicesCubit extends Cubit<ServicesState> {
             EnquiryResponse.fromJson(json.decode(response.body));
         if (enquiryResponse.code == 200) {
           print("enquiryBody: ${enquiryBody.toString()}");
+          print("serviceListVersion: ${enquiryResponse.data!.serviceListVersion!}");
+          print("serviceListVersion2: ${prefs.getInt(Common.ServiceListVersion)}");
+
           if(enquiryResponse.data!.serviceListVersion!= prefs.getInt(Common.ServiceListVersion)){
-            prefs.setBool(Common.isNewServices, true);
+            prefs.setInt(Common.ServiceListVersion,enquiryResponse.data!.serviceListVersion!);
+            runIsolate(context);
+            // prefs.setBool(Common.isNewServices, true);
           }
           Navigator.pushReplacement(
               context,
@@ -1113,7 +1120,8 @@ class ServicesCubit extends Cubit<ServicesState> {
                           serviceVersion)));
             }
           }
-        } else {
+        }
+        else {
           Navigator.push(
               context,
               MaterialPageRoute(
@@ -1144,9 +1152,11 @@ class ServicesCubit extends Cubit<ServicesState> {
           //     context, "V1", enquiryBody, serviceID, serviceName, paymentType);
         }
       }
+
     } catch (ex) {
       Progress.dismiss();
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+      print("DirectPaEx: ${ex.toString()}");
     }
   }
 
@@ -1169,6 +1179,32 @@ class ServicesCubit extends Cubit<ServicesState> {
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
+  Future<void> runIsolate(BuildContext context) async {
+    await Future.delayed(Duration(seconds: 1));
+    print("In Isolate Method Start Api");
+    // Create a ReceivePort to get data from the isolate
+    ReceivePort receivePort = ReceivePort();
+
+    // Spawn the isolate
+    await Isolate.spawn(updateOneService(context), receivePort.sendPort);
+
+
+    // Listen for the data from the isolate
+    receivePort.listen((data) {
+      print('The result is $data');
+      receivePort.close();
+    });
+  }
+
+  updateOneService(context) async {
+    // Progress.show(context);
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    // Common.speak("servcies_updating");
+    // ServicesProgress.show(context);
+    BlocProvider.of<HomeCubit>(context).getPartialServices(
+        context, prefs.getInt(Common.LastServiceID).toString(), true);
+  }
+
 
 // getContacts() async {
 //   // try {

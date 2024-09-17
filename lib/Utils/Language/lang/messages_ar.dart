@@ -337,9 +337,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "TechnicalSupport": MessageLookupByLibrary.simpleMessage("الدعم الفني"),
         "num": MessageLookupByLibrary.simpleMessage("العدد"),
         "serviceName": MessageLookupByLibrary.simpleMessage("اسم الخدمة"),
+        "fawryCode": MessageLookupByLibrary.simpleMessage("كود فوري"),
         "accountName": MessageLookupByLibrary.simpleMessage("اسم صاحب الحساب"),
         "mobileNumber": MessageLookupByLibrary.simpleMessage("رقم الموبيل"),
         "Requested": MessageLookupByLibrary.simpleMessage("الأجل"),
         "payByService": MessageLookupByLibrary.simpleMessage("الدفع بكود الخدمة"),
+        "payByFawry": MessageLookupByLibrary.simpleMessage("الدفع بكود فوري"),
+
   };
 }

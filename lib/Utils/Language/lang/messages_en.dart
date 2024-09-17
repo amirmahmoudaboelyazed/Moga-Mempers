@@ -208,9 +208,9 @@ class MessageLookup extends MessageLookupByLibrary {
             "Not found credits for clients"),
         "sendDoctor": MessageLookupByLibrary.simpleMessage("Send doctor"),
         "operationID": MessageLookupByLibrary.simpleMessage("Operation ID"),
-    "operationSearchID": MessageLookupByLibrary.simpleMessage("رقم العملية/رقم العميل"),
-
-    "chargeCode": MessageLookupByLibrary.simpleMessage("Charge code"),
+        "operationSearchID":
+            MessageLookupByLibrary.simpleMessage("رقم العملية/رقم العميل"),
+        "chargeCode": MessageLookupByLibrary.simpleMessage("Charge code"),
         "serial": MessageLookupByLibrary.simpleMessage("Serial"),
         "cardValue": MessageLookupByLibrary.simpleMessage("Card value"),
         "callUs": MessageLookupByLibrary.simpleMessage("Call us"),
@@ -276,11 +276,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Accepted number"),
         "transactionsReports":
             MessageLookupByLibrary.simpleMessage("Transactions reports"),
-    "transactionsReportsArchived": MessageLookupByLibrary.simpleMessage("تقارير العمليات المأرشفة"),
+        "transactionsReportsArchived":
+            MessageLookupByLibrary.simpleMessage("تقارير العمليات المأرشفة"),
         "billsReports": MessageLookupByLibrary.simpleMessage("Bills reports"),
-    "billsReportsArchived": MessageLookupByLibrary.simpleMessage("تقارير الفواتير المأرشفة"),
-
-    "choosePrinter": MessageLookupByLibrary.simpleMessage("Choose printer"),
+        "billsReportsArchived":
+            MessageLookupByLibrary.simpleMessage("تقارير الفواتير المأرشفة"),
+        "choosePrinter": MessageLookupByLibrary.simpleMessage("Choose printer"),
         "bluetoothPrinter":
             MessageLookupByLibrary.simpleMessage("Bluetooth printer"),
         "mobiwirePrinter":
@@ -291,9 +292,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "sellersServices":
             MessageLookupByLibrary.simpleMessage("Sellers services"),
         "pendingBills": MessageLookupByLibrary.simpleMessage("Pending bills"),
-    "printByBillNumber": MessageLookupByLibrary.simpleMessage("Print By Bill Number"),
-
-    "email": MessageLookupByLibrary.simpleMessage("Email"),
+        "printByBillNumber":
+            MessageLookupByLibrary.simpleMessage("Print By Bill Number"),
+        "email": MessageLookupByLibrary.simpleMessage("Email"),
         "userCode": MessageLookupByLibrary.simpleMessage("User code"),
         "serviceCredit":
             MessageLookupByLibrary.simpleMessage("Services credit"),
@@ -357,6 +358,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Technical Support"),
         "num": MessageLookupByLibrary.simpleMessage("Number"),
         "serviceName": MessageLookupByLibrary.simpleMessage("Service Name"),
+        "fawryCode": MessageLookupByLibrary.simpleMessage("Fawry Code"),
         "accountName":
             MessageLookupByLibrary.simpleMessage("Account Holder's Name"),
         "mobileNumber": MessageLookupByLibrary.simpleMessage("Mobile Number"),
@@ -364,5 +366,6 @@ class MessageLookup extends MessageLookupByLibrary {
         "MerchantReports":
             MessageLookupByLibrary.simpleMessage("Merchant Reports"),
         "payByService": MessageLookupByLibrary.simpleMessage("pay By Service"),
+        "payByFawry": MessageLookupByLibrary.simpleMessage("Pay By Fawry Code"),
       };
 }

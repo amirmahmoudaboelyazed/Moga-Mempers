@@ -46,6 +46,9 @@ class Service {
   @ColumnInfo(name: "ServiceVersion")
   final int ServiceVersion;
 
+  @ColumnInfo(name: "FawryCode")
+  final String FawryCode;
+
   Service(
       this.id,
       this.nameAr,
@@ -61,6 +64,7 @@ class Service {
       this.paymentType,
       this.isFavourite,
       this.ExceptionCase,
-      this.ServiceVersion
+      this.ServiceVersion,
+      this.FawryCode
       );
 }

@@ -70,6 +70,7 @@ class _Services extends State<Services> {
               child: BlocProvider(
                 create: (_) =>
                 ServicesCubit()..getLocalServices(providerID, context),
+
                 child: BlocConsumer<ServicesCubit, ServicesState>(
                   listener: (context, state) {},
                   builder: (context, state) {

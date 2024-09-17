@@ -13,6 +13,7 @@ import '../Screens/Home/MainHome.dart';
 import '../Screens/Home/notifications/notifications_screen.dart';
 
 class MainHeader extends StatefulWidget {
+
   MainHeader();
 
   @override
@@ -30,11 +31,12 @@ class _MainHeader extends State<MainHeader> {
   }
 
   String UserCode = "0";
-
+  bool isUpdate=false;
   getUserCode() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     setState(() {
       UserCode = prefs.getString(Common.UserCode) ?? "0";
+      isUpdate =prefs.getBool(Common.isNewServices)!;
     });
   }
 
@@ -133,7 +135,7 @@ class _MainHeader extends State<MainHeader> {
         Padding(
           padding: const EdgeInsets.only(left: 8, right: 8, top: 90),
           child: BlocProvider(
-            create: (_) => HomeCubit()..getBalance(context),
+            create: (_) => HomeCubit()..getBalance(context,isUpdate),
             child: BlocConsumer<HomeCubit, HomeState>(
               listener: (context, state) {},
               builder: (context, state) {
@@ -144,7 +146,7 @@ class _MainHeader extends State<MainHeader> {
                 } else if (state is BalanceSuccessState) {
                   return InkWell(
                     onTap: () {
-                      BlocProvider.of<HomeCubit>(context).getBalance(context);
+                      BlocProvider.of<HomeCubit>(context).getBalance(context,isUpdate);
                     },
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -268,7 +270,7 @@ class _MainHeader extends State<MainHeader> {
                   return InkWell(
                     onTap: () {
                       BlocProvider.of<HomeCubit>(context)
-                          .getBalance(context);
+                          .getBalance(context,isUpdate);
                     },
                     child: SizedBox(
                       child: Icon(
