@@ -228,6 +228,9 @@ public class MainActivity extends FlutterActivity implements Operations {
                                     } else if (call.method.contains("Ciontek")) {
                                         type = "Ciontek";
                                         startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
+                                    }else {
+                                        type = "Mobile";
+                                        startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
                                     }
 
                                 } else if (call.method.contains("SelfUpdatePrinter")) {
@@ -251,7 +254,9 @@ public class MainActivity extends FlutterActivity implements Operations {
                                     } else if (call.method.contains("Ciontek")) {
                                         type = "Ciontek";
                                         startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
-
+                                    } else {
+                                        type = "Mobile";
+                                        startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
                                     }
                                 } else {
 

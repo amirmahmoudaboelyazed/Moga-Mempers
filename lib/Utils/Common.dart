@@ -28,11 +28,13 @@ class Common {
   static const String Version = 'version';
   static const String OldMessage = 'OldMessage';
   static const String StorageGranted = 'StorageGranted';
-  static const String version = 'VTest 17092024';
+  static const String version = 'VTest 24092024';
   static const String AppVersion = '1';
   static const String ServiceListVersion = 'ServiceListVersion';
-  static const String LastServiceID  = 'LastServiceID ';
+  static const String LastServiceID = 'LastServiceID ';
   static const String isNewServices = 'isNewServices';
+  static const String isAudioPlaying = 'isAudioPlaying';
+  static const String CurrentBalance = 'CurrentBalance';
   static const platform = MethodChannel('pioneers.flutter.dev/print');
 
   static Future requestHeader() async {
@@ -54,18 +56,27 @@ class Common {
     return headers;
   }
 
-
   static Future<void> logout() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString(Common.AccessToken, "");
     prefs.setString(Common.RefreshToken, "");
     prefs.setBool(Common.isLogin, false);
+    prefs.setDouble(Common.CurrentBalance, -1);
   }
 
+  List<int> sounds = [];
+  bool isPlaying = false;
+  var player =AudioPlayer();
+  void addSounds(sound) {
+    sounds.add(sound);
+  }
+
+
+
   static Future<void> speak(i) async {
+    AudioPlayer().play(AssetSource('sounds/${i}.mp3'));
 
-
-   AudioPlayer().play(AssetSource('sounds/${i}.mp3'));
+    AudioPlayer().onPlayerComplete.listen((event) {});
   }
 
   static Future<String> toQrImageData(String refNum) async {

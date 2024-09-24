@@ -72,10 +72,12 @@ class Data {
     Item? item,
     Version? version,
     int? lastServiceID,
+    List<int>? removedServices,
   }) {
     _item = item;
     _version = version;
     _lastServiceID = lastServiceID;
+    _removedServices = removedServices;
   }
 
   Data.fromJson(dynamic json) {
@@ -84,27 +86,35 @@ class Data {
     _version =
         json['Version'] != null ? Version.fromJson(json['Version']) : null;
     _lastServiceID = json['LastServiceID'];
+    if (json['RemovedServices'] != null) {
+      _removedServices = json['RemovedServices'].cast<int>();
+    }
   }
 
   Item? _item;
   Version? _version;
   int? _lastServiceID;
+  List<int>? _removedServices;
 
   Data copyWith({
     Item? item,
     Version? version,
+    int? lastServiceID,
+    List<int>? removedServices,
   }) =>
       Data(
         item: item ?? _item,
         version: version ?? _version,
         lastServiceID: lastServiceID ?? _lastServiceID,
+        removedServices: removedServices ?? _removedServices,
       );
 
   Item? get item => _item;
 
   Version? get version => _version;
-
   int? get lastServiceID => _lastServiceID;
+
+  List<int>? get removedServices => _removedServices;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -115,6 +125,9 @@ class Data {
       map['Version'] = _version?.toJson();
     }
     map['LastServiceID'] = _lastServiceID;
+    if (_removedServices != null) {
+      map['RemovedServices'] = this.removedServices;
+    }
     return map;
   }
 }

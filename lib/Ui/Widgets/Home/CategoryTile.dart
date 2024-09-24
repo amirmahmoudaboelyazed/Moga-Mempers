@@ -27,7 +27,7 @@ class _CategoryTile extends State<CategoryTile> {
 
   @override
   Widget build(BuildContext context) {
-    return  InkWell(
+    return InkWell(
         child: Card(
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(15.0),
@@ -40,34 +40,42 @@ class _CategoryTile extends State<CategoryTile> {
                 children: [
                   Align(
                     alignment: Alignment.topCenter,
-                    child:
-                    category.nameAr != Translations.of(context)!.favourite
+                    child: category.nameAr !=
+                            Translations.of(context)!.favourite
                         ?
-                    // Image.network("https://${AppUrl.AppDomain}${category.icon}",
-                    //   height: 60,
-                    //   fit: BoxFit.fill,
-                    //   errorBuilder: (context, error, stackTrace) {
-                    //     // print(error); //do something
-                    //     return const SizedBox(
-                    //       height: 60,
-                    //       width: 60,
-                    //     );
-                    //   },
-                    //
-                    //   // width: screenWidth.width,
-                    // )
+                        // Image.network("https://${AppUrl.AppDomain}${category.icon}",
+                        //   height: 60,
+                        //   fit: BoxFit.fill,
+                        //   errorBuilder: (context, error, stackTrace) {
+                        //     // print(error); //do something
+                        //     return const SizedBox(
+                        //       height: 60,
+                        //       width: 60,
+                        //     );
+                        //   },
+                        //
+                        //   // width: screenWidth.width,
+                        // )
 
-                    Image.file(File(category.icon),
-                      height: 60,
-                      width: 60,
-                      fit: BoxFit.fill,)
-
+                        category.icon.isNotEmpty
+                            ? Image.file(
+                                File(category.icon),
+                                height: 60,
+                                width: 60,
+                                fit: BoxFit.fill,
+                              )
+                            : Image.asset(
+                                "assets/images/app_logo.png",
+                                height: 55,
+                                width: 49,
+                                fit: BoxFit.fill,
+                              )
                         : Image.asset(
-                      "assets/images/favorite.png",
-                      height: 60,
-                      width: 60,
-                      fit: BoxFit.fill,
-                    ),
+                            "assets/images/favorite.png",
+                            height: 60,
+                            width: 60,
+                            fit: BoxFit.fill,
+                          ),
                   ),
                   Container(
                     alignment: Alignment.center,

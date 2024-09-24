@@ -53,8 +53,8 @@ class _MainHome extends State<MainHome> {
         print(offersResponse!.data!.length);
       });
     }).catchError((onError) {
-      getOffersList();
-      print(onError);
+      // getOffersList();
+      print("onError: $onError");
     });
   }
 
@@ -66,12 +66,18 @@ class _MainHome extends State<MainHome> {
   }
 
   updateOneService(context) async {
-    // Progress.show(context);
     SharedPreferences prefs = await SharedPreferences.getInstance();
     // Common.speak("servcies_updating");
     // ServicesProgress.show(context);
-    BlocProvider.of<HomeCubit>(context).getPartialServices(
-        context, prefs.getInt(Common.LastServiceID).toString(), true);
+    Future.delayed(Duration(seconds: 1), ()  {
+      isUpdate=prefs.getBool(Common.isNewServices)!;
+      print("isUpdate: $isUpdate");
+      if (isUpdate) {
+        BlocProvider.of<HomeCubit>(context).getPartialServices(
+            context, prefs.getInt(Common.LastServiceID).toString(), true);
+      }
+    });
+
   }
 
   setPermissions() async {
@@ -111,21 +117,13 @@ class _MainHome extends State<MainHome> {
     getAllTransactions();
     getOffersList();
     setPermissions();
+    // updateOneService(context);
   }
 
   @override
   Widget build(BuildContext context) {
     // Common.mainHomeContext == null ? Common.mainHomeContext = context : null;
-    Future.delayed(Duration(seconds: 1), () async {
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      isUpdate=prefs.getBool(Common.isNewServices)!;
-      print("isUpdate: $isUpdate");
-      if (isUpdate) {
 
-        // runIsolate(context);
-        updateOneService(context);
-      }
-    });
 
     double aspectRatio = 1.2;
     if (MediaQuery.of(context).size.height < 500) {
@@ -142,7 +140,7 @@ class _MainHome extends State<MainHome> {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                MainHeader(),
+                MainHeader(isUpdate),
                 SizedBox(
                   height: 20,
                 ),
@@ -514,6 +512,7 @@ class _MainHome extends State<MainHome> {
           if (element["status"] == "PaySuccess" ||
               element["status"] == "CancelFailed" ||
               element["status"] == "Pending" ||
+              element["status"] == "PayFailed" ||
               element["status"] == "WriteFailed") {
             reversalCardElectricity(element["transactionsId"]);
           } else {

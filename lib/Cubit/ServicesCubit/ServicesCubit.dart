@@ -97,10 +97,9 @@ class ServicesCubit extends Cubit<ServicesState> {
           print("serviceListVersion: ${enquiryResponse.data!.serviceListVersion!}");
           print("serviceListVersion2: ${prefs.getInt(Common.ServiceListVersion)}");
 
-          if(enquiryResponse.data!.serviceListVersion!= prefs.getInt(Common.ServiceListVersion)){
+          if(enquiryResponse.data!.serviceListVersion! > prefs.getInt(Common.ServiceListVersion)!){
             prefs.setInt(Common.ServiceListVersion,enquiryResponse.data!.serviceListVersion!);
-            runIsolate(context);
-            // prefs.setBool(Common.isNewServices, true);
+            prefs.setBool(Common.isNewServices, true);
           }
           Navigator.pushReplacement(
               context,
@@ -125,19 +124,24 @@ class ServicesCubit extends Cubit<ServicesState> {
           ServicesProgress.show(context);
           BlocProvider.of<HomeCubit>(context)
               .getPartialServices(context, serviceID,false);
-        } else if (enquiryResponse.code == 666) {
+        }
+        else if (enquiryResponse.code == 666) {
           UtilsFunctions.createToast(enquiryResponse.message!);
-          DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-          AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
-          String type = androidInfo.brand;
-          print(type);
-          await Common.platform.invokeMethod('update' + type, []);
+          Common.logout();
+          Navigator.pushAndRemoveUntil<dynamic>(
+            context,
+            MaterialPageRoute<dynamic>(
+              builder: (BuildContext context) => Login(),
+            ),
+                (route) => false,
+          );
         }else {
           if (enquiryResponse.message!.contains("رقم العميل غير صحيح") ||
               enquiryResponse.message!
                   .contains("Bill account is not available")) {
             UtilsFunctions.createToast("الرقم غير صحيح");
           } else {
+            print("enquiryResponse: ${enquiryResponse.toString()}");
             UtilsFunctions.createToast(enquiryResponse.message!);
           }
 
@@ -153,8 +157,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           (route) => false,
         );
       } else {
-        UtilsFunctions.createToast(
-            Translations.of(context)!.errorPleaseTryAgain);
+        UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
       }
     } catch (e) {
       UtilsFunctions.createToast(e.toString());
@@ -555,7 +558,8 @@ class ServicesCubit extends Cubit<ServicesState> {
               print(onError);
             });*/
           }
-        } else {
+        }
+        else {
           Progress.dismiss();
           print(
               "Enter Pay Response failed 1**** ${khalesPaymentBody.paymentBillInfo} : PayFailed");

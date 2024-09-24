@@ -136,18 +136,15 @@ class HomeCubit extends Cubit<HomeState> {
   getPartialServices(BuildContext context, String serviceID, bool isBulk) async {
     try {
       var response = await getPartialServicesListApi(serviceID,isBulk);
+      print("response.code: ${response.code}");
       if (response.code == 200) {
         updateOneServiceInApp(context, response.data!, serviceID,isBulk);
+        // removeServicesIfExistInApp(context,  response.data!);
       } else if (response.code == 401) {
-        if(!isBulk){
-          ServicesProgress.dismiss();
-        }
-
+        ServicesProgress.dismiss();
         UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
       } else {
-        if(!isBulk){
-          ServicesProgress.dismiss();
-        }
+        ServicesProgress.dismiss();
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
@@ -161,8 +158,8 @@ class HomeCubit extends Cubit<HomeState> {
       print("PartialServicesEx: ${e.toString()}");
       UtilsFunctions.createToast(e.toString());
 
-      Progress.dismiss();
-      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+      ServicesProgress.dismiss();
+      UtilsFunctions.createToast(e.toString());
     }
   }
 
@@ -188,6 +185,21 @@ class HomeCubit extends Cubit<HomeState> {
     }else{
       updateOneService(context, data, isBulk);
     }
+  }
+
+  removeServicesIfExistInApp(BuildContext context, Data data ) async {
+    var servicesId=data.removedServices!;
+    if(servicesId.isNotEmpty){
+      servicesId.forEach((element)async {
+        bool isDeleted = await removeOneServiceData(context,element.toString());
+        if (!isDeleted) {
+          print("couldn't delete service with id: $element");
+        }
+      });
+    }else{
+      print("No Services To Delete");
+    }
+
 
 
   }
@@ -288,34 +300,40 @@ class HomeCubit extends Cubit<HomeState> {
       await DataBaseRepositry.storePartialData(data, context);
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString(Common.Version, data.version!.api!);
-      if(!isBulk){
-        ServicesProgress.dismiss();
-      }
+      ServicesProgress.dismiss();
       if(isBulk){
         prefs.setBool(Common.isNewServices, false);
         prefs.setInt(Common.LastServiceID, data.lastServiceID!);
         print(" data.lastServiceID!${ data.lastServiceID!}");
+        Future.delayed(Duration(milliseconds: 1500), () {
+          Common.speak("services_updated");
+        });
+      }else{
+        Future.delayed(Duration(milliseconds: 1500), () {
+          Common.speak("service_has_been_updated");
+        });
       }
-      Future.delayed(Duration(milliseconds: 1000), () {
-        Common.speak("service_has_been_updated");
-      });
+
+
       UtilsFunctions.createToast(Translations.of(context)!.updateSuccess);
-      if(!isBulk){
-        // Future.delayed(Duration(milliseconds: 1000), () {
-        //   Navigator.push<dynamic>(
-        //     context,
-        //     MaterialPageRoute<dynamic>(
-        //       builder: (BuildContext context) => MainHome(),
-        //     ),
-        //   );
-          Future.delayed(Duration(milliseconds: 1000), () {
-            Navigator.push<dynamic>(
-              context,
-              MaterialPageRoute<dynamic>(
-                builder: (BuildContext context) => Home(),
-              ),
-            );
-          });
+      if(isBulk){
+        Future.delayed(Duration(milliseconds: 1000), () {
+          Navigator.push<dynamic>(
+            context,
+            MaterialPageRoute<dynamic>(
+              builder: (BuildContext context) => MainHome(),
+            ),
+          );
+        });
+      }else{
+        Future.delayed(Duration(milliseconds: 1000), () {
+          Navigator.push<dynamic>(
+            context,
+            MaterialPageRoute<dynamic>(
+              builder: (BuildContext context) => Home(),
+            ),
+          );
+        });
       }
     } catch (e) {
       ServicesProgress.dismiss();
@@ -370,9 +388,16 @@ class HomeCubit extends Cubit<HomeState> {
             c3.BalanceResponse.fromJson(json.decode(response.body));
         if(!isUpdate){
           if (balanceResponse.data!.serviceCredit! < 500) {
-            Future.delayed(Duration(milliseconds: 1000), () {
-              Common.speak("low_balance");
-            });
+            SharedPreferences prefs = await SharedPreferences.getInstance();
+
+            if(prefs.getDouble(Common.CurrentBalance) != balanceResponse.data!.serviceCredit!){
+              Future.delayed(Duration(milliseconds: 1500), () {
+                Common.speak("low_balance");
+                prefs.setDouble(Common.CurrentBalance, balanceResponse.data!.serviceCredit!);
+              });
+            }
+
+
           }
         }
 

@@ -62,12 +62,20 @@ class AuthCubit extends Cubit<AuthState> {
                       deviceID: loginBody.AppId!,
                     )));
       } else if (response.code == 666) {
+        Progress.dismiss();
         UtilsFunctions.createToast(response.message!);
         DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
         AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
         String type = androidInfo.brand;
+        if(!type.contains("Verifone") && !type.contains("MobiWire")&& !type.contains("SUNMI")){
+          type="Mobile";
+        }
         print(type);
-        await Common.platform.invokeMethod('update' + type, []);
+        if(!type.contains("SUNMI")){
+          await Common.platform.invokeMethod('update' + type, []);
+        }else{
+          UtilsFunctions.createToast("يجب تحديث التطبيق من الاستور");
+        }
       } else {
         Progress.dismiss();
         UtilsFunctions.createToast(response.message!);
@@ -113,10 +121,20 @@ class AuthCubit extends Cubit<AuthState> {
           (route) => false,
         );
       } else if (statusCode == 666) {
+        Progress.dismiss();
+        UtilsFunctions.createToast("يجب تحديث التطبيق");
         DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
         AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
         String type = androidInfo.brand;
-        await Common.platform.invokeMethod('Update' + type, []);
+        if(!type.contains("Verifone") && !type.contains("MobiWire")&& !type.contains("SUNMI")){
+          type="Mobile";
+        }
+        print(type);
+        if(!type.contains("SUNMI")){
+          await Common.platform.invokeMethod('update' + type, []);
+        }else{
+          UtilsFunctions.createToast("يجب تحديث التطبيق من الاستور");
+        }
       } else if (statusCode == 401) {
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(

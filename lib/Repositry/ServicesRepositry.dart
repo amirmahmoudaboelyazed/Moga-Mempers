@@ -37,7 +37,6 @@ Future<ServicesListResponse> getServicesListApi() async {
 
       ServicesListResponse servicesListResponse =
           ServicesListResponse.fromJson(json.decode(response.body));
-      print("getServicesListApiRes: " + servicesListResponse.data!.item!.services!.toString());
 
       return servicesListResponse;
     });
@@ -62,8 +61,8 @@ Future<ServicesListResponse> getPartialServicesListApi(String serviceId, bool is
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
 
-      print("statusCode: " + statusCode.toString());
-      print("resPartial: " + response.body.toString());
+      print("statusCodePartial**: " + statusCode.toString());
+      print("resPartial**: " + response.body.toString());
 
       ServicesListResponse servicesListResponse =
           ServicesListResponse.fromJson(json.decode(response.body));
@@ -71,7 +70,7 @@ Future<ServicesListResponse> getPartialServicesListApi(String serviceId, bool is
       return servicesListResponse;
     });
   } catch (e) {
-    throw Exception("Error while fetching data");
+    throw Exception("PartialEx**: ${e.toString()}");
   }
 }
 
@@ -94,8 +93,8 @@ Future<http.Response> enquiryServicesApi(
       final int statusCode = response.statusCode;
       // print("body" + enquiryBody.toJson().toString());
       //
-      // print("statusCode" + statusCode.toString());
-      // print("res" + response.body.toString());
+      print("statusCode" + statusCode.toString());
+      print("enquiryServicesApiResponse: " + response.body.toString());
 
       print(response.body);
       return response;

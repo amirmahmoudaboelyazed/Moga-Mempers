@@ -40,6 +40,13 @@ class _Login extends State<Login> {
   setPermissions() async {
     final status = await storagePermission.status;
     await storagePermission.request();
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    String type = androidInfo.brand;
+    if(!type.contains("Verifone") && !type.contains("MobiWire")&& !type.contains("SUNMI")){
+      type="Mobile";
+    }
+    print("deviceInfo: $type");
   }
   @override
   void initState() {
@@ -48,6 +55,7 @@ class _Login extends State<Login> {
     getUserPassword();
     setPermissions();
     _getId();
+
   }
 
 
