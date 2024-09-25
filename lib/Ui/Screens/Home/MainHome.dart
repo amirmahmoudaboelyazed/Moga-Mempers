@@ -117,7 +117,7 @@ class _MainHome extends State<MainHome> {
     getAllTransactions();
     getOffersList();
     setPermissions();
-    // updateOneService(context);
+    updateOneService(context);
   }
 
   @override
@@ -581,7 +581,7 @@ class _MainHome extends State<MainHome> {
           print("تم الغاء الشحنة بنجاح رئيسية");
           // Common.speak("retrieved_process");
           // insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", "Gas");
-          UtilsFunctions.createToast("تم الغاء الشحنة");
+          // UtilsFunctions.createToast("تم الغاء الشحنة");
         }
       } else if (statusCode == 401) {
         // insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Gas");

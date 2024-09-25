@@ -341,6 +341,9 @@ class _PaymentDetails extends State<PaymentDetails> {
 
     // printList.add("${"رقم الكارت"} : ${widget.CardID}");
     printList.add("${"قيمة الشحن"} : ${data.amount!}");
+    // printList.add("${"الغرامات"} :  ${data.damenPensions!}");
+    // printList.add("${"الخصومات"} :  ${data.damenDiscounts!}");
+    // printList.add("${"الدفعة"} :  ${data.damenUserPayments!}");
     printList.add("${"صافي الشحن"} : ${data.amount!}");
     printList.add("${"تكلفة الخدمة"} : ${data.serviceCost!}");
     printList.add("${"المبلغ الكلي"} : ${data.amount! + data.serviceCost!}");

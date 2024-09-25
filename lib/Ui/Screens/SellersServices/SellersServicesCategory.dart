@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/CreditTransfer.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/Tickets/AddTicket.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/UploadReceipt.dart';
@@ -9,9 +10,12 @@ import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../Cubit/HomeCubit/HomeCubit.dart';
 import '../../../Repositry/SellersRepositry.dart';
 import '../../../Utils/Common.dart';
+import '../../Utils/ServicesProgress.dart';
 import '../../Utils/UtilsFunctions.dart';
+import '../Home/MainHome.dart';
 import '../Settings/SettingsCategory.dart';
 import 'CreateNewAgentUnderAgent.dart';
 import 'FollowMachineResults.dart';
@@ -307,7 +311,7 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                               builder: (context) => SettingsCategory()));
                     },
                   ),
-                /*  InkWell(
+                 /* InkWell(
                     child: Card(
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(15.0),
@@ -327,17 +331,17 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                       ),
                     ),
                     onTap: () {
-                      Future.delayed(Duration.zero, () {
-                        Navigator.pushAndRemoveUntil<dynamic>(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => MainHome(true),
-                          ),
-                          (route) => true,
-                        );
-                      });
-                      // Progress.show(context);
-                      // BlocProvider.of<HomeCubit>(context).getServices(context);
+                      // Future.delayed(Duration.zero, () {
+                      //   Navigator.pushAndRemoveUntil<dynamic>(
+                      //     context,
+                      //     MaterialPageRoute(
+                      //       builder: (context) => MainHome(),
+                      //     ),
+                      //     (route) => true,
+                      //   );
+                      // });
+                      ServicesProgress.show(context);
+                      BlocProvider.of<HomeCubit>(context).getServices(context);
                     },
                   ),*/
 

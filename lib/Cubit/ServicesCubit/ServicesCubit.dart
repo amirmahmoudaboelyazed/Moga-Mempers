@@ -1000,7 +1000,8 @@ class ServicesCubit extends Cubit<ServicesState> {
       } else {
         // print("ElseEmpty");
         if (paymentType == 5) {
-          print("paymentType 5");
+          print("exceptionCase: $exceptionCase ");
+          print("currentProviderID: $currentProviderID ");
           if (currentProviderID == "8") {
             // print("currentProviderID 8");
             //CardWater
@@ -1063,7 +1064,8 @@ class ServicesCubit extends Cubit<ServicesState> {
                           "Electricity",
                           serviceVersion)));
             }
-          } else if (currentProviderID == "10" || currentProviderID == "11") {
+          }
+          else if (currentProviderID == "10" || currentProviderID == "11") {
             if (exceptionCase == 2) {
               //CardWater
               Navigator.push(
@@ -1084,9 +1086,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                           serviceVersion)));
             }
             //CardGas
-            else if (exceptionCase == 3 ||
-                exceptionCase == 4 ||
-                exceptionCase == 5) {
+            else if (exceptionCase == 3 || exceptionCase == 4 || exceptionCase == 5) {
               Navigator.push(
                   context,
                   MaterialPageRoute(
