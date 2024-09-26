@@ -93,12 +93,12 @@ class ServicesCubit extends Cubit<ServicesState> {
         EnquiryResponse enquiryResponse =
             EnquiryResponse.fromJson(json.decode(response.body));
         if (enquiryResponse.code == 200) {
-          print("enquiryBody: ${enquiryBody.toString()}");
           print("serviceListVersion: ${enquiryResponse.data!.serviceListVersion!}");
           print("serviceListVersion2: ${prefs.getInt(Common.ServiceListVersion)}");
 
           if(enquiryResponse.data!.serviceListVersion! > prefs.getInt(Common.ServiceListVersion)!){
             prefs.setInt(Common.ServiceListVersion,enquiryResponse.data!.serviceListVersion!);
+            print("serviceListVersion3: ${prefs.getInt(Common.ServiceListVersion)}");
             prefs.setBool(Common.isNewServices, true);
           }
           Navigator.pushReplacement(

@@ -48,8 +48,7 @@ class DataBaseRepositry {
   ///////////////// insert //////////////////////////
 
   static storeCategories(List<Categories> categories) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await $FloorAppDatabase.databaseBuilder('app_database.db').build();
 
     final categoriesDao = database.categoryDao;
     List<Category> list = [];
@@ -59,6 +58,8 @@ class DataBaseRepositry {
       final extension = file_extension.extension(item.icon!);
       String iconName="${item.nameAr!}$extension";
       String icon;
+      // var response=categoriesDao.getCategories();
+      // if(item.id)
       // print("iconName: $iconName");
       final file=await saveImage("https://${AppUrl.AppDomain}${item.icon}",iconName);
       if(file!=null){
@@ -71,6 +72,7 @@ class DataBaseRepositry {
       }
       category = Category(
           item.id!, item.nameAr!, item.descriptionAr!, icon, item.sort!);
+
       list.add(category);
       await categoriesDao.insertCategory(category);
     }
@@ -332,8 +334,6 @@ class DataBaseRepositry {
     List<Category> list = await categoriesDao.getCategories();
     return list;
   }
-
-
 
   static Future<List<Provider>> getAllProviders() async {
     final database =

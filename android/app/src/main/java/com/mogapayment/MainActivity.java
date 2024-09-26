@@ -34,7 +34,7 @@ public class MainActivity extends FlutterActivity implements Operations {
     HandleElecLib handleElecLib;
     int returnedStatusCode = 0;
     MethodChannel.Result result;
-    private static final String CHANNEL = "pioneers.flutter.dev/print";
+    private static final String CHANNEL = "mogapay.flutter.dev/print";
     ElectricityKhalesLib electricityKhalesLib;
     WaterKhalesLib waterKhalesLib;
     ElectricityKhalesLibVeri electricityKhalesLibVeri;
