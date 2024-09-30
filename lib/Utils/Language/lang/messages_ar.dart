@@ -129,6 +129,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "airChargeWe": MessageLookupByLibrary.simpleMessage("شحن هوا وي"),
         "enquiry": MessageLookupByLibrary.simpleMessage("تنفيذ"),
         "amount": MessageLookupByLibrary.simpleMessage("القيمة"),
+        "minAmount": MessageLookupByLibrary.simpleMessage("أقل قيمة"),
+        "maxAmount": MessageLookupByLibrary.simpleMessage("أقصي قيمة"),
         "processDone":
             MessageLookupByLibrary.simpleMessage("تم تنفيذ العملية بنجاح"),
         "print": MessageLookupByLibrary.simpleMessage("طباعة"),

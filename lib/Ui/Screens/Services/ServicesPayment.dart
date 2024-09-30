@@ -249,6 +249,34 @@ class _ServicesPayment extends State<ServicesPayment> {
       // listNewFiled.add(Fields(id: fields[i].id, value: fields[i].value));
       listNewFiled.add( Fields(key: fields[i].key, value: fields[i].value));
     }
+   /*
+    double currentAmount=double.parse(amount);
+    if(data.minAmount !=0){
+      if(currentAmount< data.minAmount!){
+        UtilsFunctions.createToast("لا يمكن دفع قيمة أقل من ${data.minAmount}");
+      }
+    }else if(data.maxAmount !=0){
+      if(currentAmount > data.maxAmount!){
+        UtilsFunctions.createToast("لا يمكن دفع قيمة أكبر من ${data.minAmount}");
+      }
+    }else{
+      PaymentBody paymentBody = PaymentBody(
+          amount: currentAmount,
+          serviceId: serviceID,
+          // currentServiceProviderId: currentServiceProviderId,
+          currentServiceProviderId: 0,
+          fields: listNewFiled,
+          paymentBillInfo: data.paymentBillInfo,
+          // khalesElectricityCard: widget.khalesElectricityCard,
+          inqueryAmount: "0",
+          CardCount: CardCount,
+          serviceVersion: serviceVersion
+      );
+
+      BlocProvider.of<ServicesCubit>(context).payServices(
+          context, "V1", paymentBody, serviceID, serviceName, widget.cardType);
+    }
+    */
     PaymentBody paymentBody = PaymentBody(
         amount: double.parse(amount),
         serviceId: serviceID,

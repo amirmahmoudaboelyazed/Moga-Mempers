@@ -257,6 +257,33 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
     //   // listNewFiled.add(Fields(id: fields[i].id, value: fields[i].value));
     //   listNewFiled.add( Fields(key: fields[i].key, value: fields[i].value));
     // }
+
+   /* double currentAmount=double.parse(amount);
+    if(data.minAmount !=0){
+      if(currentAmount< data.minAmount!){
+        UtilsFunctions.createToast("لا يمكن دفع قيمة أقل من ${data.minAmount}");
+      }
+    }else if(data.maxAmount !=0){
+      if(currentAmount > data.maxAmount!){
+        UtilsFunctions.createToast("لا يمكن دفع قيمة أكبر من ${data.minAmount}");
+      }
+    }else{
+      KhalesPaymentBody khalesPaymentBody = KhalesPaymentBody(
+          amount: currentAmount,
+          serviceId: serviceID,
+          // currentServiceProviderId: currentServiceProviderId,
+          currentServiceProviderId: 0,
+          // fields: listNewFiled,
+          paymentBillInfo: data.paymentBillInfo,
+          khalesCard: widget.khalesCard,
+          inqueryAmount: "0",
+          CardCount: CardCount,
+          serviceVersion: serviceVersion);
+
+      BlocProvider.of<ServicesCubit>(context).payKhalesServices(context, "V1",
+          khalesPaymentBody, serviceID, serviceName, widget.cardType);
+    }*/
+
     String minAmount = "";
     for (int i = 0; i < billDetails.length; i++) {
       if (billDetails[i].key == "اقل قيمة") {

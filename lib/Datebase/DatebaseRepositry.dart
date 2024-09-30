@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:mogapayment/Datebase/Dao/CategoryDao.dart';
+import 'package:mogapayment/Datebase/Dao/ParameterDao.dart';
 import 'package:mogapayment/Datebase/Datebase/datebase.dart';
 import 'package:mogapayment/Datebase/Entity/Category.dart';
 import 'package:mogapayment/Datebase/Entity/Parameter.dart';
@@ -13,7 +15,6 @@ import 'package:mogapayment/Utils/AppUrl.dart';
 import 'package:path/path.dart' as file_extension;
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
-
 
 class DataBaseRepositry {
   static storeData(Data data, BuildContext context) async {
@@ -27,7 +28,7 @@ class DataBaseRepositry {
     }
   }
 
-  static storePartialData(Data data, BuildContext context) async {
+  static storePartialServiceData(Data data, BuildContext context) async {
     try {
       await storeServices(data.item!.services!);
       await storeParameters(data.item!.parameters!);
@@ -36,7 +37,8 @@ class DataBaseRepositry {
     }
   }
 
-  static updateServiceAndProviderData(List<Services> services,List<Providers> providers) async {
+  static updateServiceAndProviderData(
+      List<Services> services, List<Providers> providers) async {
     try {
       await updateProviderIcon(providers);
       // await updateServiceIcon(services);
@@ -48,7 +50,8 @@ class DataBaseRepositry {
   ///////////////// insert //////////////////////////
 
   static storeCategories(List<Categories> categories) async {
-    final database = await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database =
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
 
     final categoriesDao = database.categoryDao;
     List<Category> list = [];
@@ -56,19 +59,14 @@ class DataBaseRepositry {
     for (int i = 0; i < categories.length; i++) {
       Categories item = categories.elementAt(i);
       final extension = file_extension.extension(item.icon!);
-      String iconName="${item.nameAr!}$extension";
+      String iconName = "${item.nameAr!}$extension";
       String icon;
-      // var response=categoriesDao.getCategories();
-      // if(item.id)
-      // print("iconName: $iconName");
-      final file=await saveImage("https://${AppUrl.AppDomain}${item.icon}",iconName);
-      if(file!=null){
-        // print("CategoryFile.path:${file.path}");
-         icon=file.path;
-        // print("Saved");
-      }else{
-        icon=item.icon!;
-        // print("Not Saved");
+      final file =
+          await saveImage("https://${AppUrl.AppDomain}${item.icon}", iconName);
+      if (file != null) {
+        icon = file.path;
+      } else {
+        icon = item.icon!;
       }
       category = Category(
           item.id!, item.nameAr!, item.descriptionAr!, icon, item.sort!);
@@ -86,7 +84,6 @@ class DataBaseRepositry {
     for (int i = 0; i < providers.length; i++) {
       try {
         Providers item = providers.elementAt(i);
-
         Provider provider = Provider(
             item.id ?? 0,
             item.nameAr ?? "",
@@ -108,13 +105,12 @@ class DataBaseRepositry {
     final servicesDao = database.serviceDao;
     List<Service> list = [];
     for (int i = 0; i < services.length; i++) {
-
       try {
         Services item = services.elementAt(i);
         Service service = Service(
           item.id ?? 0,
           item.nameAr ?? "",
-          item.icon?? "",
+          item.icon ?? "",
           item.sort ?? 0,
           item.providerId ?? 0,
           item.currentServiceProviderId ?? 0,
@@ -130,18 +126,10 @@ class DataBaseRepositry {
           item.fawryCode ?? "",
         );
         // print("serviceVersion: ${item.serviceVersion}");
-        try {
-          list.add(service);
-        } catch (ex) {
-          print("storeServicesEx: ${ex.toString()}");
-          continue;
-        }
-        try {
-          await servicesDao.insertService(service);
-        } catch (ex) {
-          print("storeServicesEx1: ${ex.toString()}");
-          continue;
-        }
+
+        list.add(service);
+
+        await servicesDao.insertService(service);
       } catch (e) {
         // print("storeServices: ${e.toString()}");
       }
@@ -183,27 +171,111 @@ class DataBaseRepositry {
     }
     UtilsFunctions.createToast("Done");
   }
+
   ///////////////////////////////////////
+
+  ///// Store Partial Data
+
+  static storePartialData(Data data, BuildContext context) async {
+    try {
+      await storeOneCategory(data.item!.categories!);
+      await storeOneProvider(data.item!.providers!);
+      await storeOneService(data.item!.services!);
+      await storeNewParameter(data.item!.parameters!);
+    } catch (e) {
+      print("storePartialDataEX : $e");
+    }
+  }
+
+  ///// Store Category
+  static storeOneCategory(List<Categories> categories) async {
+    final database =
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final categoriesDao = database.categoryDao;
+    List<Category> list = [];
+    for (int i = 0; i < categories.length; i++) {
+      try {
+        Categories item = categories.elementAt(i);
+        print("New Category Id: ${item.id}");
+        Category category;
+        Category? response = await isCategoryExist(item.id.toString());
+        if (response == null) {
+          final extension = file_extension.extension(item.icon!);
+          String iconName = "${item.nameAr!}$extension";
+          String icon;
+          final file = await saveImage(
+              "https://${AppUrl.AppDomain}${item.icon}", iconName);
+          if (file != null) {
+            icon = file.path;
+          } else {
+            icon = item.icon!;
+          }
+          category = Category(
+              item.id!, item.nameAr!, item.descriptionAr!, icon, item.sort!);
+
+          list.add(category);
+          await categoriesDao.insertCategory(category);
+        } else {
+          print("No Category Stored: ${response.id}");
+        }
+      } catch (e) {
+        print("storeOneCategory: ${e.toString()}");
+      }
+    }
+  }
+
+///// Store Provider
+  static storeOneProvider(List<Providers> providers) async {
+    final database =
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final providersDao = database.providerDao;
+    List<Provider> list = [];
+    for (int i = 0; i < providers.length; i++) {
+      try {
+        Providers item = providers.elementAt(i);
+        Provider? response = await isProviderExist(item.id.toString());
+        if (response == null) {
+          final extension = file_extension.extension(item.icon!);
+          String iconName = "${item.nameAr!}$extension";
+          String icon;
+          final file = await saveImage(
+              "https://${AppUrl.AppDomain}${item.icon}", iconName);
+          if (file != null) {
+            icon = file.path;
+          } else {
+            icon = item.icon!;
+          }
+          Provider provider = Provider(
+              item.id ?? 0,
+              item.nameAr ?? "",
+              item.descriptionAr ?? "",
+              icon,
+              item.sort ?? 0,
+              item.categoryId ?? 0);
+          list.add(provider);
+          await providersDao.insertProvider(provider);
+        } else {
+          print("No Provider Stored: ${response.id}");
+        }
+      } catch (e) {
+        print("storeOneProviderEx: ${e.toString()}");
+      }
+    }
+  }
 
   ///// update one service
   static storeOneService(List<Services> services) async {
-    final database = await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database =
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
     final servicesDao = database.serviceDao;
-      try {
-        Services item = services.elementAt(0);
-        final extension = file_extension.extension(item.icon!);
-        String iconName="${item.nameAr!}$extension";
-        String icon="";
-        final file=await saveImage("https://${AppUrl.AppDomain}${item.icon}",iconName);
-        if(file!=null){
-          icon=file.path;
-        }else{
-          icon=item.icon!;
-        }
+    try {
+      Services item = services.elementAt(0);
+      Service? service = await servicesDao.isFavService(item.id.toString());
+      if (service == null) {
         Service service = Service(
           item.id ?? 0,
           item.nameAr ?? "",
-          icon,
+          item.icon ?? "",
           item.sort ?? 0,
           item.providerId ?? 0,
           item.currentServiceProviderId ?? 0,
@@ -222,39 +294,102 @@ class DataBaseRepositry {
           await servicesDao.insertService(service);
         } catch (ex) {
           print("storeServicesEx1: ${ex.toString()}");
-
         }
-      } catch (e) {
-
-    }
+      } else {
+        print("No Service Stored: ${service.id}");
+      }
+    } catch (e) {}
   }
 
+  static storeNewParameter(List<Parameters> parameters) async {
+    final database =
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final parametersDao = database.parameterDao;
+    List<Parameter> list = [];
+    for (int i = 0; i < parameters.length; i++) {
+      try {
+        Parameters item = parameters.elementAt(i);
+        Parameter? parameter = await isParameterExist(item.id.toString());
+        if (parameter == null) {
+          Parameter parameter = Parameter(
+              item.id ?? 0,
+              item.nameAr ?? "",
+              item.minLength ?? 0,
+              item.maxLength ?? 0,
+              item.controleType ?? 0,
+              item.serviceId ?? 0,
+              item.key ?? "");
+          // print("item.key: ${item.key}");
+          try {
+            list.add(parameter);
+          } catch (ex) {
+            print("ParametersEx: ${ex.toString()}");
+            continue;
+          }
+          try {
+            await parametersDao.insertParameter(parameter);
+          } catch (ex) {
+            print("ParametersEx1: ${ex.toString()}");
+            continue;
+          }
+        } else {
+          print("No Parameter Stored: : ${parameter.id}");
+        }
+      } catch (e) {
+        print("ParametersEx2: ${e.toString()}");
+      }
+    }
+    UtilsFunctions.createToast("Done");
+  }
 
+  static Future<Category?> isCategoryExist(String categoryId) async {
+    final database =
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final categoryDao = database.categoryDao;
+    Category? category = await categoryDao.getCategory(categoryId);
+    return category;
+  }
+
+  static Future<Provider?> isProviderExist(String providerId) async {
+    final database =
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final providerDao = database.providerDao;
+    Provider? provider = await providerDao.getProvider(providerId);
+    return provider;
+  }
+
+  static Future<Parameter?> isParameterExist(String parameterId) async {
+    final database =
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final parameterDao = database.parameterDao;
+    Parameter? parameter = await parameterDao.getParameter(parameterId);
+    return parameter;
+  }
 
 ////////////// update service and provider icons ////////////
   static updateServiceIcon(List<Services> services) async {
     final database =
-    await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
     final servicesDao = database.serviceDao;
     for (int i = 0; i < services.length; i++) {
-
       try {
         Services item = services.elementAt(i);
         final extension = file_extension.extension(item.icon!);
-        String iconName="${item.nameAr!}$extension";
+        String iconName = "${item.nameAr!}$extension";
         String icon;
         // print("iconName: $iconName");
-        final file=await saveImage("https://${AppUrl.AppDomain}${item.icon}",iconName);
-        if(file!=null){
+        final file = await saveImage(
+            "https://${AppUrl.AppDomain}${item.icon}", iconName);
+        if (file != null) {
           print("ServiceFile.path:${file.path}");
-          icon=file.path;
+          icon = file.path;
           // print("Saved");
-        }else{
-          icon="";
+        } else {
+          icon = "";
           // print("Not Saved");
         }
         try {
-          await servicesDao.updateServiceIcon(icon,"${item.id}");
+          await servicesDao.updateServiceIcon(icon, "${item.id}");
         } catch (ex) {
           // print("storeServicesEx1: ${ex.toString()}");
           continue;
@@ -264,27 +399,29 @@ class DataBaseRepositry {
       }
     }
   }
+
   static updateProviderIcon(List<Providers> providers) async {
     final database =
-    await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
     final providersDao = database.providerDao;
     for (int i = 0; i < providers.length; i++) {
       try {
         Providers item = providers.elementAt(i);
         final extension = file_extension.extension(item.icon!);
-        String iconName="${item.nameAr!}$extension";
+        String iconName = "${item.nameAr!}$extension";
         String icon;
         // print("iconName: $iconName");
-        final file=await saveImage("https://${AppUrl.AppDomain}${item.icon}",iconName);
-        if(file!=null){
+        final file = await saveImage(
+            "https://${AppUrl.AppDomain}${item.icon}", iconName);
+        if (file != null) {
           print("ProvidersFile.path:${file.path}");
-          icon=file.path;
+          icon = file.path;
           // print("Saved");
-        }else{
-          icon="";
+        } else {
+          icon = "";
           // print("Not Saved");
         }
-        await providersDao.updateProviderIcon(icon,"${item.id}");
+        await providersDao.updateProviderIcon(icon, "${item.id}");
       } catch (e) {
         print(e.toString());
       }
@@ -412,7 +549,8 @@ class DataBaseRepositry {
   }
 
   static Future<bool> removeOneServiceFromDateBase(String serviceID) async {
-    final database = await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database =
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
     final servicesDao = database.serviceDao;
     try {
       await servicesDao.deleteOneService(serviceID);
@@ -421,6 +559,41 @@ class DataBaseRepositry {
     }
     Service? service = await servicesDao.isFavService(serviceID);
     if (service == null) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+
+  static Future<bool> removeCategoriesIfExistFromDateBase(String categoryId) async {
+    final database =
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final categoryDao = database.categoryDao;
+    try {
+      await categoryDao.deleteCategoriesIfExist(categoryId);
+    } catch (e) {
+      // print("deleteOneService: ${e.toString()}");
+    }
+    Category? category = await categoryDao.getCategory(categoryId);
+    if (category == null) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  static Future<bool> removeProvidersIfExistFromDateBase(String providerID) async {
+    final database =
+        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final providerDao = database.providerDao;
+    try {
+      await providerDao.deleteProvidersIfExist(providerID);
+    } catch (e) {
+      // print("deleteOneService: ${e.toString()}");
+    }
+    Provider? provider = await providerDao.getProvider(providerID);
+    if (provider == null) {
       return true;
     } else {
       return false;
@@ -440,7 +613,6 @@ class DataBaseRepositry {
       return false;
     }
   }
-
 
   static Future<bool> removeParametersForOneServiceFromDateBase(
       String serviceID) async {
@@ -503,34 +675,32 @@ class DataBaseRepositry {
     // final path=createFolder("MogaPayment");
     final File file = File('${appStorage.path}/$imageName');
 
-    try{
-      final response =
-      await Dio().get(
-          url,
+    try {
+      final response = await Dio().get(url,
           options: Options(
             responseType: ResponseType.bytes,
             followRedirects: false,
             receiveTimeout: Duration.zero,
           ));
 
-      final raf=file.openSync(mode: FileMode.write);
+      final raf = file.openSync(mode: FileMode.write);
       raf.writeFromSync(response.data);
       await raf.close();
 
       return file;
-    }catch(e){
+    } catch (e) {
       print("Save Image Error: ${e.toString()}");
       return null;
     }
-
   }
 
   static Future<String> createFolder(String cow) async {
     final dir = Directory((Platform.isAndroid
-        ? await getExternalStorageDirectory() //FOR ANDROID
-        : await getApplicationSupportDirectory() //FOR IOS
-    )!
-        .path + '/$cow');
+                ? await getExternalStorageDirectory() //FOR ANDROID
+                : await getApplicationSupportDirectory() //FOR IOS
+            )!
+            .path +
+        '/$cow');
     var status = await Permission.storage.status;
     if (!status.isGranted) {
       await Permission.storage.request();

@@ -37,6 +37,7 @@ public class MainActivity extends FlutterActivity implements Operations {
     private static final String CHANNEL = "mogapay.flutter.dev/print";
     ElectricityKhalesLib electricityKhalesLib;
     WaterKhalesLib waterKhalesLib;
+    WaterKhalesLibVeri waterKhalesLibVeri;
     ElectricityKhalesLibVeri electricityKhalesLibVeri;
     private static final int PERMISSION_REQUEST_READ_PHONE_STATE = 100;
     private String serial = "";
@@ -49,6 +50,7 @@ public class MainActivity extends FlutterActivity implements Operations {
         super.configureFlutterEngine(flutterEngine);
         electricityKhalesLib = new ElectricityKhalesLib(this);
         waterKhalesLib = new WaterKhalesLib(this);
+        waterKhalesLibVeri = new WaterKhalesLibVeri(this);
         electricityKhalesLibVeri = new ElectricityKhalesLibVeri(this);
         gasDamenLibOperations = new GasDamenLibOperations(this);
 
@@ -103,8 +105,8 @@ public class MainActivity extends FlutterActivity implements Operations {
 //                                Toast.makeText(MainActivity.this, "Test", Toast.LENGTH_SHORT).show();//call when press read
                                 handleElecLib = new HandleElecLib();
                                 if (call.method.contains("Verifone")) {
-                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_WATER_CARD_CMD, "");
-
+//                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_WATER_CARD_CMD, "");
+                                    waterKhalesLibVeri.inquiryEFinanceWater();
                                 } else if (call.method.contains("SUNMI")) {
                                     waterKhalesLib.inquiryEFinanceWater();
                                 }
@@ -117,8 +119,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 Log.d("writeWater : ", charge + cardId + cardData);
                                 if (call.method.contains("Verifone")) {
                                     CurrentData.getInstance().setUnifiedCardcharge(charge);
-                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_WATER_CARD_CMD, charge);
-
+//                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_WATER_CARD_CMD, charge);
+                                    waterKhalesLibVeri.writeWaterCharge(cardId,charge);
                                 } else if (call.method.contains("SUNMI")) {
                                     waterKhalesLib.writeWaterCharge(cardId, charge);
 

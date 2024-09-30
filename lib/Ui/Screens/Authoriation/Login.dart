@@ -35,14 +35,20 @@ class _Login extends State<Login> {
   late String loginPass;
   String deviceID = "";
   final Permission storagePermission = Permission.storage;
+  final Permission mediaPermission = Permission.photos;
 
 
   setPermissions() async {
     final status = await storagePermission.status;
-    await storagePermission.request();
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String type = androidInfo.brand;
+    int androidVersion = androidInfo.version.sdkInt;
+    if(androidVersion<31){
+      await storagePermission.request();
+    }else{
+      await mediaPermission.request();
+    }
     if(!type.contains("Verifone") && !type.contains("MobiWire")&& !type.contains("SUNMI")){
       type="Mobile";
     }
@@ -141,16 +147,22 @@ class _Login extends State<Login> {
                             margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
                             child: RoundedButton(
                                 Translations.of(context)!.login, ()async {
-                              var status = await storagePermission.status;
-                              print("PermissionStatus: $status");
-                              if (status == PermissionStatus.permanentlyDenied) {
+                              var storageStatus = await storagePermission.status;
+                              var mediaStatus = await mediaPermission.status;
+                              print("storagePermission: $storageStatus");
+                              print("mediaPermission: $mediaStatus");
+                              if (storageStatus == PermissionStatus.permanentlyDenied) {
                                 openAppSettings();
                               }else{
-                                if (status.isGranted) {
+                                if (storageStatus.isGranted) {
                                   validateFields();
                                   // Either the permission was already granted before or the user just granted it.
 
-                                }else{
+                                }else if (mediaStatus.isGranted) {
+                                  validateFields();
+                                  // Either the permission was already granted before or the user just granted it.
+
+                                }else {
 
                                   UtilsFunctions.createToast("برجاء تفعيل صلاحية التخزين");
 

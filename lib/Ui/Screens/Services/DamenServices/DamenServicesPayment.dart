@@ -216,6 +216,9 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
       list.add(detailsPayModel);
     } else {}
     DetailsPayModel detailsPayModel = DetailsPayModel(
+        key: Translations.of(context)!.minAmount, value: data.minAmount.toString());
+    list.add(detailsPayModel);
+     detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.amount, value: data.amount.toString());
     list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(
@@ -239,21 +242,34 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
     //   // listNewFiled.add(Fields(id: fields[i].id, value: fields[i].value));
     //   listNewFiled.add( Fields(key: fields[i].key, value: fields[i].value));
     // }
-    DamenPaymentBody damenPaymentBody = DamenPaymentBody(
-        amount: double.parse(amount),
-        serviceId: serviceID,
-        // currentServiceProviderId: currentServiceProviderId,
-        currentServiceProviderId: 0,
-        // fields: listNewFiled,
-        paymentBillInfo: data.paymentBillInfo,
-        damenCard: widget.damenCard,
-        inqueryAmount: "0",
-        CardCount: CardCount,
-        serviceVersion: serviceVersion
-    );
+    double currentAmount=double.parse(amount);
+    if(data.minAmount !=0){
+      if(currentAmount< data.minAmount!){
+        UtilsFunctions.createToast("لا يمكن دفع قيمة أقل من ${data.minAmount}");
+      }
+    }else if(data.maxAmount !=0){
+      if(currentAmount > data.maxAmount!){
+        UtilsFunctions.createToast("لا يمكن دفع قيمة أكبر من ${data.minAmount}");
+      }
+    }else{
+      DamenPaymentBody damenPaymentBody = DamenPaymentBody(
+          amount:currentAmount ,
+          serviceId: serviceID,
+          // currentServiceProviderId: currentServiceProviderId,
+          currentServiceProviderId: 0,
+          // fields: listNewFiled,
+          paymentBillInfo: data.paymentBillInfo,
+          damenCard: widget.damenCard,
+          inqueryAmount: "0",
+          CardCount: CardCount,
+          serviceVersion: serviceVersion
+      );
 
-    BlocProvider.of<ServicesCubit>(context).payDamenServices(
-        context, "V1", damenPaymentBody, serviceID, serviceName, widget.cardType);
+      BlocProvider.of<ServicesCubit>(context).payDamenServices(
+          context, "V1", damenPaymentBody, serviceID, serviceName, widget.cardType);
+    }
+
+
   }
 
   _showDialogUpdate(BuildContext context2) {

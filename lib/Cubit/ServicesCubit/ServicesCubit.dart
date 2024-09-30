@@ -93,10 +93,11 @@ class ServicesCubit extends Cubit<ServicesState> {
         EnquiryResponse enquiryResponse =
             EnquiryResponse.fromJson(json.decode(response.body));
         if (enquiryResponse.code == 200) {
-          print("serviceListVersion: ${enquiryResponse.data!.serviceListVersion!}");
-          print("serviceListVersion2: ${prefs.getInt(Common.ServiceListVersion)}");
 
-          if(enquiryResponse.data!.serviceListVersion! > prefs.getInt(Common.ServiceListVersion)!){
+          int currentServiceListVersion=prefs.getInt(Common.ServiceListVersion) == null ? 0 : prefs.getInt(Common.ServiceListVersion)!;
+          print("serviceListVersion: ${enquiryResponse.data!.serviceListVersion!}");
+          print("serviceListVersion2: $currentServiceListVersion");
+          if(enquiryResponse.data!.serviceListVersion! > currentServiceListVersion){
             prefs.setInt(Common.ServiceListVersion,enquiryResponse.data!.serviceListVersion!);
             print("serviceListVersion3: ${prefs.getInt(Common.ServiceListVersion)}");
             prefs.setBool(Common.isNewServices, true);
@@ -405,7 +406,12 @@ class ServicesCubit extends Cubit<ServicesState> {
         EnquiryResponse enquiryResponse =
             EnquiryResponse.fromJson(json.decode(response.body));
         if (enquiryResponse.code == 200) {
-          if(enquiryResponse.data!.serviceListVersion!= prefs.getInt(Common.ServiceListVersion)){
+          int currentServiceListVersion=prefs.getInt(Common.ServiceListVersion) == null ? 0 : prefs.getInt(Common.ServiceListVersion)!;
+          print("serviceListVersion: ${enquiryResponse.data!.serviceListVersion!}");
+          print("serviceListVersion2: $currentServiceListVersion");
+          if(enquiryResponse.data!.serviceListVersion! > currentServiceListVersion){
+            prefs.setInt(Common.ServiceListVersion,enquiryResponse.data!.serviceListVersion!);
+            print("serviceListVersion3: ${prefs.getInt(Common.ServiceListVersion)}");
             prefs.setBool(Common.isNewServices, true);
           }
           print("enquiryBody: ${khalesEnquiryBody.toString()}");
@@ -436,6 +442,8 @@ class ServicesCubit extends Cubit<ServicesState> {
               enquiryResponse.message!
                   .contains("Bill account is not available")) {
             UtilsFunctions.createToast("الرقم غير صحيح");
+          }else if (enquiryResponse.message!.contains("Biller Request Customer To contact the Biller Office") ) {
+            UtilsFunctions.createToast("من فضلك توجه الى شركة الكهرباء لتغير كارت الشحن");
           } else {
             UtilsFunctions.createToast(enquiryResponse.message!);
           }
@@ -684,7 +692,12 @@ class ServicesCubit extends Cubit<ServicesState> {
             EnquiryResponse.fromJson(json.decode(response.body));
         if (enquiryResponse.code == 200) {
           print("enquiryBody: ${damenEnquiryBody.toString()}");
-          if(enquiryResponse.data!.serviceListVersion!= prefs.getInt(Common.ServiceListVersion)){
+          int currentServiceListVersion=prefs.getInt(Common.ServiceListVersion) == null ? 0 : prefs.getInt(Common.ServiceListVersion)!;
+          print("serviceListVersion: ${enquiryResponse.data!.serviceListVersion!}");
+          print("serviceListVersion2: $currentServiceListVersion");
+          if(enquiryResponse.data!.serviceListVersion! > currentServiceListVersion){
+            prefs.setInt(Common.ServiceListVersion,enquiryResponse.data!.serviceListVersion!);
+            print("serviceListVersion3: ${prefs.getInt(Common.ServiceListVersion)}");
             prefs.setBool(Common.isNewServices, true);
           }
           Navigator.pushReplacement(

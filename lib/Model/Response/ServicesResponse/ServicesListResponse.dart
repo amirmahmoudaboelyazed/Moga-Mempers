@@ -72,11 +72,15 @@ class Data {
     Item? item,
     Version? version,
     int? lastServiceID,
+    List<int>? removedCategories,
+    List<int>? removedProviders,
     List<int>? removedServices,
   }) {
     _item = item;
     _version = version;
     _lastServiceID = lastServiceID;
+    _removedCategories = removedCategories;
+    _removedProviders = removedProviders;
     _removedServices = removedServices;
   }
 
@@ -86,6 +90,12 @@ class Data {
     _version =
         json['Version'] != null ? Version.fromJson(json['Version']) : null;
     _lastServiceID = json['LastServiceID'];
+    if (json['RemovedCategories'] != null) {
+      _removedCategories = json['RemovedCategories'].cast<int>();
+    }
+    if (json['RemovedProviders'] != null) {
+      _removedProviders = json['RemovedProviders'].cast<int>();
+    }
     if (json['RemovedServices'] != null) {
       _removedServices = json['RemovedServices'].cast<int>();
     }
@@ -94,25 +104,36 @@ class Data {
   Item? _item;
   Version? _version;
   int? _lastServiceID;
+  List<int>? _removedCategories;
+  List<int>? _removedProviders;
   List<int>? _removedServices;
 
   Data copyWith({
     Item? item,
     Version? version,
     int? lastServiceID,
+    List<int>? removedCategories,
+    List<int>? removedProviders,
     List<int>? removedServices,
   }) =>
       Data(
         item: item ?? _item,
         version: version ?? _version,
         lastServiceID: lastServiceID ?? _lastServiceID,
+        removedCategories: removedCategories ?? _removedCategories,
+        removedProviders: removedProviders ?? _removedProviders,
         removedServices: removedServices ?? _removedServices,
       );
 
   Item? get item => _item;
 
   Version? get version => _version;
+
   int? get lastServiceID => _lastServiceID;
+
+  List<int>? get removedCategories => _removedCategories;
+
+  List<int>? get removedProviders => _removedProviders;
 
   List<int>? get removedServices => _removedServices;
 
@@ -125,6 +146,13 @@ class Data {
       map['Version'] = _version?.toJson();
     }
     map['LastServiceID'] = _lastServiceID;
+
+    if (_removedCategories != null) {
+      map['RemovedCategories'] = this.removedCategories;
+    }
+    if (_removedProviders != null) {
+      map['RemovedProviders'] = this.removedProviders;
+    }
     if (_removedServices != null) {
       map['RemovedServices'] = this.removedServices;
     }

@@ -50,7 +50,7 @@ class AuthCubit extends Cubit<AuthState> {
         _prefs.setString(Common.OldMessage, loginBody.OldSmsCode!);
         saveUserPassword(
             loginBody.rememberMe, loginBody.userName, loginBody.password);
-        _prefs.setInt(Common.ServiceListVersion, 0);
+        // _prefs.setInt(Common.ServiceListVersion, 0);
         checkDatebase(context, response.data!);
       } else if (response.code == 555) {
         Navigator.push(

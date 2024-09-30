@@ -311,14 +311,8 @@ class _PaymentDetails extends State<PaymentDetails> {
         data.printBill!.printServiceDetailes!.isNotEmpty) {
       for (int i = 0; i < data.printBill!.printServiceDetailes!.length; i++) {
         if (!data.printBill!.printServiceDetailes!.elementAt(i).isSeperator!) {
-          if (data.printBill!.printServiceDetailes!
-                  .elementAt(i)
-                  .key!
-                  .contains("اقل قيمة") ||
-              data.printBill!.printServiceDetailes!
-                  .elementAt(i)
-                  .key!
-                  .contains("اقصى قيمة")) {
+          if (data.printBill!.printServiceDetailes!.elementAt(i).key!.contains("اقل قيمة") ||
+              data.printBill!.printServiceDetailes!.elementAt(i).key!.contains("اقصى قيمة")) {
           } else {
             printList.add(
                 "${data.printBill!.printServiceDetailes!.elementAt(i).key} : ${data.printBill!.printServiceDetailes!.elementAt(i).value}");

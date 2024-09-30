@@ -13,7 +13,8 @@ import 'package:mogapayment/Model/Response/HomeResponse/AppInfoResponse.dart'
     as c4;
 import 'package:mogapayment/Model/Response/HomeResponse/BalanceResponse.dart'
     as c3;
-import 'package:mogapayment/Model/Response/ServicesResponse/ServicesListResponse.dart' as serviceListResponse;
+import 'package:mogapayment/Model/Response/ServicesResponse/ServicesListResponse.dart'
+    as serviceListResponse;
 import 'package:mogapayment/Repositry/HomeRepositry.dart';
 import 'package:mogapayment/Repositry/ServicesRepositry.dart';
 import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
@@ -139,14 +140,17 @@ class HomeCubit extends Cubit<HomeState> {
     try {
       var response = await getPartialServicesListApi(serviceID, isBulk);
       print("response.code: ${response.code}");
+      // print("response.data.removedCategories!: ${response.data!.removedCategories.toString()}");
+      // print("response.data.removedProviders!: ${response.data!.removedProviders.toString()}");
       if (response.code == 200) {
+        removeCategoriesIfExistInApp(context, response.data!);
+        removeProvidersIfExistInApp(context, response.data!);
         removeServicesIfExistInApp(context, response.data!);
-        if(!isBulk){
-          updateOneServiceInApp(context, response.data!, serviceID, isBulk);
-        }else{
+        if (isBulk) {
           updateServices(context, response.data!);
+        } else {
+          updateOneServiceInApp(context, response.data!, serviceID);
         }
-
       } else if (response.code == 401) {
         ServicesProgress.dismiss();
         UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
@@ -184,21 +188,18 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  updateOneServiceInApp(
-      BuildContext context, serviceListResponse.Data data, String serviceId, bool isBulk) async {
-    if (!isBulk) {
-      bool isDeleted = await removeOneServiceData(context, serviceId);
-      if (isDeleted) {
-        updateOneService(context, data, isBulk);
-      } else {
-        errorMessage(context);
-      }
+  updateOneServiceInApp(BuildContext context, serviceListResponse.Data data,
+      String serviceId) async {
+    bool isDeleted = await removeOneServiceData(context, serviceId);
+    if (isDeleted) {
+      updateOneService(context, data);
     } else {
-      updateOneService(context, data, isBulk);
+      errorMessage(context);
     }
   }
 
-  removeServicesIfExistInApp(BuildContext context, serviceListResponse.Data data) async {
+  removeServicesIfExistInApp(
+      BuildContext context, serviceListResponse.Data data) async {
     var servicesId = data.removedServices!;
     if (servicesId.isNotEmpty) {
       servicesId.forEach((element) async {
@@ -210,6 +211,39 @@ class HomeCubit extends Cubit<HomeState> {
       });
     } else {
       print("No Services To Delete");
+    }
+  }
+
+  removeCategoriesIfExistInApp(
+      BuildContext context, serviceListResponse.Data data) async {
+    var categoriesId = data.removedCategories!;
+
+    if (categoriesId.isNotEmpty) {
+      categoriesId.forEach((element) async {
+        bool isDeleted =
+            await DataBaseRepositry.removeCategoriesIfExistFromDateBase(element.toString()) ;
+        if (!isDeleted) {
+          print("couldn't delete Category with id: $element");
+        }
+      });
+    } else {
+      print("No Categories To Delete");
+    }
+  }
+
+  removeProvidersIfExistInApp(
+      BuildContext context, serviceListResponse.Data data) async {
+    var providerId = data.removedProviders!;
+    if (providerId.isNotEmpty) {
+      providerId.forEach((element) async {
+        bool isDeleted =
+            await  DataBaseRepositry.removeProvidersIfExistFromDateBase(element.toString());
+        if (!isDeleted) {
+          print("couldn't delete provider with id: $element");
+        }
+      });
+    } else {
+      print("No providers To Delete");
     }
   }
 
@@ -250,7 +284,8 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  Future<bool> removeOneServiceData(BuildContext context, String serviceId) async {
+  Future<bool> removeOneServiceData(
+      BuildContext context, String serviceId) async {
     try {
       bool deleteParameters = false;
       try {
@@ -282,11 +317,16 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  updateServices(BuildContext context, serviceListResponse.Data servicesData) async {
+  updateServices(
+      BuildContext context, serviceListResponse.Data servicesData) async {
     try {
-      await DataBaseRepositry.storeData(servicesData, context);
+      await DataBaseRepositry.storePartialData(servicesData, context);
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString(Common.Version, servicesData.version!.api!);
+      prefs.setBool(Common.isNewServices, false);
+      prefs.setInt(Common.LastServiceID, servicesData.lastServiceID!);
+      print(" data.lastServiceID: ${servicesData.lastServiceID!}");
+      // runIsolate(servicesData);
       ServicesProgress.dismiss();
       Common.speak("update_done");
       UtilsFunctions.createToast(Translations.of(context)!.updateSuccess);
@@ -303,45 +343,45 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  updateOneService(BuildContext context, serviceListResponse.Data data, bool isBulk) async {
+  updateOneService(BuildContext context, serviceListResponse.Data data) async {
     try {
-      await DataBaseRepositry.storePartialData(data, context);
+      await DataBaseRepositry.storePartialServiceData(data, context);
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString(Common.Version, data.version!.api!);
       ServicesProgress.dismiss();
-      if (isBulk) {
-        prefs.setBool(Common.isNewServices, false);
-        prefs.setInt(Common.LastServiceID, data.lastServiceID!);
-        print(" data.lastServiceID!${data.lastServiceID!}");
-        Future.delayed(Duration(milliseconds: 1500), () {
-          Common.speak("services_updated");
-        });
-      } else {
-        Future.delayed(Duration(milliseconds: 1500), () {
-          Common.speak("service_has_been_updated");
-        });
-      }
+      // if (isBulk) {
+      //   prefs.setBool(Common.isNewServices, false);
+      //   prefs.setInt(Common.LastServiceID, data.lastServiceID!);
+      //   print(" data.lastServiceID!${data.lastServiceID!}");
+      //   Future.delayed(Duration(milliseconds: 1500), () {
+      //     Common.speak("services_updated");
+      //   });
+      // } else {
+      Future.delayed(Duration(milliseconds: 1500), () {
+        Common.speak("service_has_been_updated");
+      });
+      // }
 
       UtilsFunctions.createToast(Translations.of(context)!.updateSuccess);
-      if (isBulk) {
-        Future.delayed(Duration(milliseconds: 1000), () {
-          Navigator.push<dynamic>(
-            context,
-            MaterialPageRoute<dynamic>(
-              builder: (BuildContext context) => MainHome(),
-            ),
-          );
-        });
-      } else {
-        Future.delayed(Duration(milliseconds: 1000), () {
-          Navigator.push<dynamic>(
-            context,
-            MaterialPageRoute<dynamic>(
-              builder: (BuildContext context) => Home(),
-            ),
-          );
-        });
-      }
+      // if (isBulk) {
+      //   Future.delayed(Duration(milliseconds: 1000), () {
+      //     Navigator.push<dynamic>(
+      //       context,
+      //       MaterialPageRoute<dynamic>(
+      //         builder: (BuildContext context) => MainHome(),
+      //       ),
+      //     );
+      //   });
+      // } else {
+      Future.delayed(Duration(milliseconds: 1000), () {
+        Navigator.push<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Home(),
+          ),
+        );
+      });
+      // }
     } catch (e) {
       ServicesProgress.dismiss();
       print("updateOneService: ${e.toString()}");
@@ -424,28 +464,6 @@ class HomeCubit extends Cubit<HomeState> {
     } catch (ex) {
       emit(BalanceErrorState(ex.toString()));
     }
-  }
-
-//////////////
-  Future<void> runIsolate(serviceListResponse.Data servicesData) async {
-    await Future.delayed(Duration(seconds: 1));
-    print("In Isolate Method Start Api");
-    // Create a ReceivePort to get data from the isolate
-    ReceivePort receivePort = ReceivePort();
-
-    // Spawn the isolate
-    await Isolate.spawn(storeIcons(servicesData), receivePort.sendPort);
-
-    // Listen for the data from the isolate
-    receivePort.listen((data) {
-      print('The result is $data');
-      receivePort.close();
-    });
-  }
-
-  storeIcons(serviceListResponse.Data data) async {
-    await DataBaseRepositry.updateServiceAndProviderData(
-        data.item!.services!, data.item!.providers!);
   }
 
   //////////////////// app info //////////////

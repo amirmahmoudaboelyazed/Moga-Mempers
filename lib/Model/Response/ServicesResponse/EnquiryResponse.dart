@@ -73,6 +73,8 @@ class Data {
   Data({
     int? serviceListVersion,
     double? amount,
+    double? minAmount,
+    double? maxAmount,
     double? serviceCost,
     double? commission,
     String? paymentBillInfo,
@@ -80,6 +82,8 @@ class Data {
   }) {
     _serviceListVersion = serviceListVersion;
     _amount = amount;
+    _minAmount = minAmount;
+    _maxAmount = maxAmount;
     _serviceCost = serviceCost;
     _commission = commission;
     _paymentBillInfo = paymentBillInfo;
@@ -89,6 +93,8 @@ class Data {
   Data.fromJson(dynamic json) {
     _serviceListVersion = json['ServiceListVersion'];
     _amount = json['Amount'];
+    _minAmount = json['MinAmount'];
+    _maxAmount = json['MaxAmount'];
     _serviceCost = json['ServiceCost'];
     _commission = json['Commission'];
     _paymentBillInfo = json['PaymentBillInfo'];
@@ -102,6 +108,8 @@ class Data {
 
   int? _serviceListVersion;
   double? _amount;
+  double? _minAmount;
+  double? _maxAmount;
   double? _serviceCost;
   double? _commission;
   String? _paymentBillInfo;
@@ -110,6 +118,8 @@ class Data {
   Data copyWith({
     int? serviceListVersion,
     double? amount,
+    double? minAmount,
+    double? maxAmount,
     double? serviceCost,
     double? commission,
     String? paymentBillInfo,
@@ -118,6 +128,8 @@ class Data {
       Data(
         serviceListVersion: serviceListVersion ?? _serviceListVersion,
         amount: amount ?? _amount,
+        minAmount: minAmount ?? _minAmount,
+        maxAmount: maxAmount ?? _maxAmount,
         serviceCost: serviceCost ?? _serviceCost,
         commission: commission ?? _commission,
         paymentBillInfo: paymentBillInfo ?? _paymentBillInfo,
@@ -126,6 +138,8 @@ class Data {
 
   int? get serviceListVersion => _serviceListVersion;
   double? get amount => _amount;
+  double? get minAmount => _minAmount;
+  double? get maxAmount => _maxAmount;
 
   double? get serviceCost => _serviceCost;
 
@@ -139,6 +153,8 @@ class Data {
     final map = <String, dynamic>{};
     map['ServiceListVersion'] = _serviceListVersion;
     map['Amount'] = _amount;
+    map['MinAmount'] = _minAmount;
+    map['MaxAmount'] = _maxAmount;
     map['ServiceCost'] = _serviceCost;
     map['Commission'] = _commission;
     map['PaymentBillInfo'] = _paymentBillInfo;

@@ -155,8 +155,26 @@ class _$CategoryDao extends CategoryDao {
   }
 
   @override
+  Future<Category?> getCategory(String categoryId) async {
+    return _queryAdapter.query('SELECT * FROM Category WHERE id = ?1',
+        mapper: (Map<String, Object?> row) => Category(
+            row['id'] as int,
+            row['nameAr'] as String,
+            row['descriptionAr'] as String,
+            row['icon'] as String,
+            row['sort'] as int),
+        arguments: [categoryId]);
+  }
+
+  @override
   Future<void> deleteAllCategories() async {
     await _queryAdapter.queryNoReturn('DELETE FROM Category');
+  }
+
+  @override
+  Future<void> deleteCategoriesIfExist(String categoryId) async {
+    await _queryAdapter.queryNoReturn('DELETE FROM Category WHERE id = ?1',
+        arguments: [categoryId]);
   }
 
   @override
@@ -219,10 +237,28 @@ class _$ProviderDao extends ProviderDao {
             row['sort'] as int,
             row['categoryId'] as int));
   }
+  @override
+  Future<Provider?> getProvider(String providerId) async {
+    return _queryAdapter.query('SELECT * FROM Provider WHERE id = ?1',
+        mapper: (Map<String, Object?> row) => Provider(
+            row['id'] as int,
+            row['nameAr'] as String,
+            row['descriptionAr'] as String,
+            row['icon'] as String,
+            row['sort'] as int,
+            row['categoryId'] as int),
+        arguments: [providerId]);
+  }
 
   @override
   Future<void> deleteAllProviders() async {
     await _queryAdapter.queryNoReturn('DELETE FROM Provider');
+  }
+
+  @override
+  Future<void> deleteProvidersIfExist(String providerId) async {
+    await _queryAdapter.queryNoReturn('DELETE FROM Provider WHERE id = ?1',
+        arguments: [providerId]);
   }
 
   @override
@@ -447,6 +483,21 @@ class _$ParameterDao extends ParameterDao {
             row['serviceId'] as int,
             row['Key'] as String),
         arguments: [serviceID]);
+  }
+
+  @override
+  Future<Parameter?> getParameter(String id) async {
+    return _queryAdapter.query(
+        'SELECT * FROM Parameter WHERE id = ?1',
+        mapper: (Map<String, Object?> row) => Parameter(
+            row['id'] as int,
+            row['nameAr'] as String,
+            row['minLength'] as int,
+            row['maxLength'] as int,
+            row['controleType'] as int,
+            row['serviceId'] as int,
+            row['Key'] as String),
+        arguments: [id]);
   }
 
   @override

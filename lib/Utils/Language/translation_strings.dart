@@ -23,8 +23,6 @@ class Translations {
     return Localizations.of<Translations>(context, Translations);
   }
 
-
-
   String get appName {
     return Intl.message(
       'appName',
@@ -108,13 +106,13 @@ class Translations {
       name: 'createAcc',
     );
   }
+
   String get updateApp {
     return Intl.message(
       'updateApp',
       name: 'updateApp',
     );
   }
-
 
   String get updateServices {
     return Intl.message(
@@ -542,6 +540,7 @@ class Translations {
       name: 'waitMoments',
     );
   }
+
   String get servicesUpdate {
     return Intl.message(
       'servicesUpdate',
@@ -714,6 +713,20 @@ class Translations {
     return Intl.message(
       'amount',
       name: 'amount',
+    );
+  }
+
+  String get minAmount {
+    return Intl.message(
+      'minAmount',
+      name: 'minAmount',
+    );
+  }
+
+  String get maxAmount {
+    return Intl.message(
+      'maxAmount',
+      name: 'maxAmount',
     );
   }
 
