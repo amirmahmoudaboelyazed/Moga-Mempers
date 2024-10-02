@@ -60,9 +60,9 @@ Future<ServicesListResponse> getPartialServicesListApi(String serviceId, bool is
     )
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
-
-      print("statusCodePartial**: " + statusCode.toString());
-      print("resPartial**: " + response.body.toString());
+      //
+      // print("statusCodePartial**: " + statusCode.toString());
+      // print("resPartial**: " + response.body.toString());
 
       ServicesListResponse servicesListResponse =
           ServicesListResponse.fromJson(json.decode(response.body));

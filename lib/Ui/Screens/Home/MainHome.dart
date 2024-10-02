@@ -74,7 +74,7 @@ class _MainHome extends State<MainHome> {
       // print("LastServiceID: ${prefs.getInt(Common.LastServiceID)}");
       print("LastServiceID2: $lastServiceId");
       if (isUpdate) {
-        Common.speak("servcies_updating");
+        Common.speak("services_update_wait");
         ServicesProgress.show(context);
         BlocProvider.of<HomeCubit>(context).getPartialServices(
             context, lastServiceId.toString(), true);

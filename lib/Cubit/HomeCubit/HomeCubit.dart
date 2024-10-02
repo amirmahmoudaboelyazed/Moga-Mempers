@@ -135,17 +135,25 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  getPartialServices(
-      BuildContext context, String serviceID, bool isBulk) async {
+  getPartialServices(BuildContext context, String serviceID, bool isBulk) async {
     try {
       var response = await getPartialServicesListApi(serviceID, isBulk);
       print("response.code: ${response.code}");
-      // print("response.data.removedCategories!: ${response.data!.removedCategories.toString()}");
-      // print("response.data.removedProviders!: ${response.data!.removedProviders.toString()}");
+      print(
+          "response.data.removedCategories!: ${response.data!.removedCategories.toString()}");
+      print(
+          "response.data.removedProviders!: ${response.data!.removedProviders.toString()}");
       if (response.code == 200) {
-        removeCategoriesIfExistInApp(context, response.data!);
-        removeProvidersIfExistInApp(context, response.data!);
-        removeServicesIfExistInApp(context, response.data!);
+        if (response.data!.removedServices != null) {
+          await removeServicesIfExistInApp(context, response.data!);
+        }
+        if (response.data!.removedProviders != null) {
+          await removeProvidersIfExistInApp(context, response.data!);
+        }
+        if (response.data!.removedCategories != null) {
+          await removeCategoriesIfExistInApp(context, response.data!);
+        }
+
         if (isBulk) {
           updateServices(context, response.data!);
         } else {
@@ -188,8 +196,7 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  updateOneServiceInApp(BuildContext context, serviceListResponse.Data data,
-      String serviceId) async {
+  updateOneServiceInApp(BuildContext context, serviceListResponse.Data data, String serviceId) async {
     bool isDeleted = await removeOneServiceData(context, serviceId);
     if (isDeleted) {
       updateOneService(context, data);
@@ -198,15 +205,21 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  removeServicesIfExistInApp(
-      BuildContext context, serviceListResponse.Data data) async {
+  removeServicesIfExistInApp(BuildContext context, serviceListResponse.Data data) async {
     var servicesId = data.removedServices!;
     if (servicesId.isNotEmpty) {
       servicesId.forEach((element) async {
-        bool isDeleted =
-            await removeOneServiceData(context, element.toString());
-        if (!isDeleted) {
-          print("couldn't delete service with id: $element");
+        bool deleteParameters =
+            await DataBaseRepositry.removeParametersForOneServiceFromDateBase(
+                element.toString());
+        if (deleteParameters) {
+          bool isDeleted =
+              await removeOneServiceData(context, element.toString());
+          if (!isDeleted) {
+            print("couldn't delete service with id: $element");
+          }
+        } else {
+          print("No Parameters To Delete");
         }
       });
     } else {
@@ -214,14 +227,14 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  removeCategoriesIfExistInApp(
-      BuildContext context, serviceListResponse.Data data) async {
+  removeCategoriesIfExistInApp(BuildContext context, serviceListResponse.Data data) async {
     var categoriesId = data.removedCategories!;
 
     if (categoriesId.isNotEmpty) {
       categoriesId.forEach((element) async {
         bool isDeleted =
-            await DataBaseRepositry.removeCategoriesIfExistFromDateBase(element.toString()) ;
+            await DataBaseRepositry.removeCategoriesIfExistFromDateBase(
+                element.toString());
         if (!isDeleted) {
           print("couldn't delete Category with id: $element");
         }
@@ -231,13 +244,13 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  removeProvidersIfExistInApp(
-      BuildContext context, serviceListResponse.Data data) async {
+  removeProvidersIfExistInApp(BuildContext context, serviceListResponse.Data data) async {
     var providerId = data.removedProviders!;
     if (providerId.isNotEmpty) {
       providerId.forEach((element) async {
         bool isDeleted =
-            await  DataBaseRepositry.removeProvidersIfExistFromDateBase(element.toString());
+            await DataBaseRepositry.removeProvidersIfExistFromDateBase(
+                element.toString());
         if (!isDeleted) {
           print("couldn't delete provider with id: $element");
         }
@@ -284,8 +297,7 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  Future<bool> removeOneServiceData(
-      BuildContext context, String serviceId) async {
+  Future<bool> removeOneServiceData(BuildContext context, String serviceId) async {
     try {
       bool deleteParameters = false;
       try {
@@ -317,8 +329,7 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  updateServices(
-      BuildContext context, serviceListResponse.Data servicesData) async {
+  updateServices(BuildContext context, serviceListResponse.Data servicesData) async {
     try {
       await DataBaseRepositry.storePartialData(servicesData, context);
       SharedPreferences prefs = await SharedPreferences.getInstance();

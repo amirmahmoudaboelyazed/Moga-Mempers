@@ -573,7 +573,7 @@ class DataBaseRepositry {
     try {
       await categoryDao.deleteCategoriesIfExist(categoryId);
     } catch (e) {
-      // print("deleteOneService: ${e.toString()}");
+      print("deleteOne category: ${e.toString()}");
     }
     Category? category = await categoryDao.getCategory(categoryId);
     if (category == null) {
@@ -590,7 +590,7 @@ class DataBaseRepositry {
     try {
       await providerDao.deleteProvidersIfExist(providerID);
     } catch (e) {
-      // print("deleteOneService: ${e.toString()}");
+      print("deleteOneService: ${e.toString()}");
     }
     Provider? provider = await providerDao.getProvider(providerID);
     if (provider == null) {
