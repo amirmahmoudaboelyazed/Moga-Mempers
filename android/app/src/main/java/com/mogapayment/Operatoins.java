@@ -7,7 +7,7 @@ interface Operations {
 
     void afterWriteSuccessEleCard();
 
-    void afterWriteFailEleCard();
+    void afterWriteFailEleCard(int responseCode);
 
     void powerOffEleCard(int res_power);
 }

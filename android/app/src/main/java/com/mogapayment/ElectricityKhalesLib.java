@@ -175,13 +175,13 @@ public class ElectricityKhalesLib {
 
 //        prgDialog.get().show();
 
-
+        CardResponse cardResponse = new CardResponse();
         try {
             //prePaidCard = PrePaidCard.createCardObject();
 
             if (prePaidCard != null) {
 
-                CardResponse cardResponse = new CardResponse();
+
 
                 cardResponse = prePaidCard.checkCardExists();
 
@@ -190,7 +190,7 @@ public class ElectricityKhalesLib {
 
 //                    prgDialog.get().cancel();
                     //show error dialog like : Card is removed
-                    operation.afterWriteFailEleCard();
+                    operation.afterWriteFailEleCard(cardResponse.responseCode);
                     return;
 
                 } else {
@@ -209,7 +209,7 @@ public class ElectricityKhalesLib {
                         // Show error dialog
                         // Start Cancellation
                         //another card has been used
-                        operation.afterWriteFailEleCard();
+                        operation.afterWriteFailEleCard(cardResponse.responseCode);
                         return;
                     }
                 }
@@ -225,7 +225,7 @@ public class ElectricityKhalesLib {
                     operation.afterWriteSuccessEleCard();
                 } else { // Fail to write Charge
                     //Start Cancellation
-                    operation.afterWriteFailEleCard();
+                    operation.afterWriteFailEleCard(cardResponse.responseCode);
                 }
                 if (prePaidCard != null) {
 //                    int res_power = prePaidCard.Powerdowncard();  // must to call finally
@@ -237,7 +237,7 @@ public class ElectricityKhalesLib {
         } catch (Exception ex) {
 
             // Start Cancellation
-            operation.afterWriteFailEleCard();
+            operation.afterWriteFailEleCard(cardResponse.responseCode);
             if (prePaidCard != null) {
 //                int res_power = prePaidCard.Powerdowncard();  // must to call finally
 ////                Utils.log("Res Power Payment : " + res_power);

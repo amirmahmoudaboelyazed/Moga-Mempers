@@ -116,6 +116,9 @@ dependencies {
     implementation files('libs/Kh_Water_unified.aar')
     implementation files('libs/SW_Lib.aar')
 
+    // Sunmi Gas
+    implementation files('libs/gas_damen.aar')
+    implementation files('libs/gas_sunmi_damen.aar')
     // Sunmi
 //    implementation 'com.sunmi:sunmiui:1.1.27'
 //    implementation 'com.sunmi:printerlibrary:1.0.13'

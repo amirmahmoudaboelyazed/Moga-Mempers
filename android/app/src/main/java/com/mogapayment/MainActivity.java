@@ -19,6 +19,8 @@ import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
+import com.electrometer.gas.Device.SunmiP2Device;
+
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -44,6 +46,8 @@ public class MainActivity extends FlutterActivity implements Operations {
 
     // gas intialization
     GasDamenLibOperations gasDamenLibOperations;
+    GasSunmiDamenLibOperations gasSunmiDamenLibOperations;
+
 
     @Override
     public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
@@ -53,6 +57,8 @@ public class MainActivity extends FlutterActivity implements Operations {
         waterKhalesLibVeri = new WaterKhalesLibVeri(this);
         electricityKhalesLibVeri = new ElectricityKhalesLibVeri(this);
         gasDamenLibOperations = new GasDamenLibOperations(this);
+        gasSunmiDamenLibOperations = new GasSunmiDamenLibOperations(this);
+
 
 
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), CHANNEL)
@@ -64,8 +70,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 handleElecLib = new HandleElecLib();
                                 if (call.method.contains("Verifone")) {
                                     electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_ELEC_CARD_CMD, "");
-
-                                } else if (call.method.contains("Ciontek") || call.method.contains("SUNMI")) {
+//                                    call.method.contains("Ciontek") ||
+                                } else if ( call.method.contains("SUNMI")) {
                                     electricityKhalesLib.inquiryEFinanceElectricity();
                                 }
 
@@ -79,7 +85,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 if (call.method.contains("Verifone")) {
                                     CurrentData.getInstance().setUnifiedCardcharge(charge);
                                     electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_ELEC_CARD_CMD, charge);
-                                } else if (call.method.contains("Ciontek") || call.method.contains("SUNMI")) {
+                                } else if ( call.method.contains("SUNMI")) {
                                     electricityKhalesLib.writeElectricityCharge(cardId, charge);
                                 }
 
@@ -89,6 +95,9 @@ public class MainActivity extends FlutterActivity implements Operations {
                                     Log.e("ReadGasVerifone: ", "Verifone");
 //                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_GAS_CARD_CMD, "");
                                     gasDamenLibOperations.inquiryDamenGas();
+                                }
+                                else if ( call.method.contains("SUNMI")) {
+                                    gasSunmiDamenLibOperations.inquirySunmiDamenGas();
                                 }
 
                             } else if (call.method.contains("writeGas")) {
@@ -100,6 +109,9 @@ public class MainActivity extends FlutterActivity implements Operations {
 //                                    CurrentData.getInstance().setUnifiedCardcharge(charge);
 //                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_GAS_CARD_CMD, charge);
                                     gasDamenLibOperations.writeGasCharge(cardId, cardData);
+                                }
+                                else if ( call.method.contains("SUNMI")) {
+                                    gasSunmiDamenLibOperations.writeSunmiGasCharge(cardData,cardId);
                                 }
                             } else if (call.method.contains("readWater")) {
 //                                Toast.makeText(MainActivity.this, "Test", Toast.LENGTH_SHORT).show();//call when press read
@@ -356,8 +368,9 @@ public class MainActivity extends FlutterActivity implements Operations {
     }
 
     @Override
-    public void afterWriteFailEleCard() {
-        returnedStatusCode = -1;
+    public void afterWriteFailEleCard(int res) {
+
+        returnedStatusCode = res;
         Map<String, Object> map = new HashMap<>();
         map.put("statusCode", returnedStatusCode);
         result.success(map);

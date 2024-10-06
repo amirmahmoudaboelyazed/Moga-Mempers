@@ -157,7 +157,7 @@ public class ElectricityKhalesLibVeri {
                         CurrentData.getInstance().setELEC_WATER_LIB_Status(0);
                         CurrentData.getInstance().setTransFailResultMsg(msg.getData().getString(FAIL_MESSAGE));
 //                        Toast.makeText(context, "حدث خطأ في كتابة الشحنة", Toast.LENGTH_SHORT).show();
-                        operations.afterWriteFailEleCard();
+                        operations.afterWriteFailEleCard(-1);
                     }
                     break;
                 }

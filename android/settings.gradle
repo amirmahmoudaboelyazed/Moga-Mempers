@@ -1,6 +1,6 @@
 include ':app'
 
-// Sunmi Last Version 24
+// Sunmi Last Version 25
 
 def localPropertiesFile = new File(rootProject.projectDir, "local.properties")
 def properties = new Properties()

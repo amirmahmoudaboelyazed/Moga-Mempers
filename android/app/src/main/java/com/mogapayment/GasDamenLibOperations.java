@@ -1,22 +1,13 @@
 package com.mogapayment;
 
-import static com.mogapayment.ElectricityKhalesLibVeri.LIBRARY_RESPONSE_CODE;
-import static com.mogapayment.ElectricityKhalesLibVeri.LIBRARY_STATUS;
-import static com.mogapayment.ElectricityKhalesLibVeri.READ_GAS_CARD_CMD;
-
 import android.content.Context;
-import android.os.Handler;
-import android.os.Message;
 import android.os.Messenger;
-import android.os.RemoteException;
 import android.util.Log;
 
+import com.electrometer.gas.Electrometer_implementation.ElectrometerGas;
 import com.electrometer.gas_verifonex990.Electrometer_implementation.CardProperties;
 import com.electrometer.gas_verifonex990.Electrometer_implementation.ElectrometerVerifoneGas;
 import com.electrometer.gas_verifonex990.Electrometer_implementation.SewedyElectrometerModel;
-import com.mogapayment.Test.InitBindService;
-
-import java.lang.ref.WeakReference;
 
 public class GasDamenLibOperations {
     private String companyId;
@@ -26,7 +17,7 @@ public class GasDamenLibOperations {
     private String cardId;
     private int responseCodeResult;
     private final Operations operation;
-    private ElectrometerVerifoneGas electrometerGas;
+    private ElectrometerVerifoneGas electrometerVerifoneGas;
     private Messenger mActivityMessenger;
 
     public GasDamenLibOperations(Context gasDamenContext) {
@@ -34,7 +25,7 @@ public class GasDamenLibOperations {
         operation = (Operations) gasDamenContext;
 //        this.mActivityMessenger = new Messenger(
 //                new GasDamenLibOperations.ActivityHandler(GasDamenContext));
-        electrometerGas = ElectrometerVerifoneGas.getInstance(GasDamenContext);
+        electrometerVerifoneGas = ElectrometerVerifoneGas.getInstance(GasDamenContext);
     }
 
     private void initVariables() {
@@ -51,15 +42,8 @@ public class GasDamenLibOperations {
      */
     public void inquiryDamenGas() {
         Log.e( "inquiryDamenGas: ", "Inside Inquiry");
-//        if (InitBindService.getBoundServiceMessenger() == null) {
-//            CurrentData.getInstance().setELEC_WATER_LIB_Status(0);
-//            CurrentData.getInstance().setTransFailResultMsg("Confirm On Library Service");
-////                navigatorTo(context2);
-//            operation.afterReadFailEleCard("Confirm On Library Service");
-//            return;
-//        }
         initVariables();
-        SewedyElectrometerModel sewedyElectrometerModel = electrometerGas.readCardData();
+        SewedyElectrometerModel sewedyElectrometerModel = electrometerVerifoneGas.readCardData();
         int code=sewedyElectrometerModel.getStatusCode();
         if (code == 0) {
             CardProperties cardProperties = sewedyElectrometerModel.getCardProperties();
@@ -76,7 +60,6 @@ public class GasDamenLibOperations {
 
     }
 
-
     private void handleMagneticCardError(String message) {
         Log.e("inquiryDamenGas", "handleGasCardError: " + message);
         operation.afterReadFailEleCard(message);
@@ -86,7 +69,7 @@ public class GasDamenLibOperations {
     public void writeGasCharge(String returnedCardId, String charge) {
 
 
-        SewedyElectrometerModel sewedyElectrometerModel = electrometerGas.writeData(charge, returnedCardId);
+        SewedyElectrometerModel sewedyElectrometerModel = electrometerVerifoneGas.writeData(charge, returnedCardId);
 
         int iRet = sewedyElectrometerModel.getStatusCode();
 
@@ -100,9 +83,10 @@ public class GasDamenLibOperations {
             operation.afterWriteSuccessEleCard();
         } else { // Fail to write Charge
             //Start Cancellation
-            operation.afterWriteFailEleCard();
+            operation.afterWriteFailEleCard(iRet);
         }
     }
+
 
     /*class ActivityHandler extends Handler {
         private final WeakReference<Context> mActivity;
