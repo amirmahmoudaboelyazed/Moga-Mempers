@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mogapayment/Cubit/HomeCubit/HomeCubit.dart';
 import 'package:platform_device_id/platform_device_id.dart';
 import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:mogapayment/Datebase/Entity/Parameter.dart';
@@ -131,7 +132,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
               physics: const ClampingScrollPhysics(),
               child: BlocProvider(
                 create: (_) =>
-                    ServicesCubit()..getLocalParameters(serviceID, context),
+                    ServicesCubit()..getLocalParameters(serviceID, context,paymentType),
                 child: BlocConsumer<ServicesCubit, ServicesState>(
                   listener: (context, state) {},
                   builder: (context, state) {
@@ -141,7 +142,26 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
                       UtilsFunctions.createToast(state.message);
                       return NetworkErrorFullPage();
                     } else {
-                      return Container();
+                      return  Container();
+                      // return state.dataList.length !=0 ?
+                      // setParameters(state.dataList) :
+                      // BlocProvider(
+                      //     create: (_) =>
+                      //     HomeCubit()..getServiceDetails(context, serviceID),
+                      //     child: BlocConsumer<ServicesCubit, ServicesState>(
+                      // listener: (context, state) {},
+                      // builder: (context, state) {
+                      //   if (state is ParameterSuccessState) {
+                      //     return setParameters(state.dataList);
+                      //   } else if (state is ErrorState) {
+                      //     UtilsFunctions.createToast(state.message);
+                      //     return NetworkErrorFullPage();
+                      //   } else {
+                      //     return Container();
+                      //   }
+                      // },
+                      // ),
+                      // );
                     }
                   },
                 ),

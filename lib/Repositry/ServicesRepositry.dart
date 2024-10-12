@@ -46,6 +46,35 @@ Future<ServicesListResponse> getServicesListApi() async {
 }
 
 
+Future<ServicesListResponse> getServiceDetailsListApi(String serviceId) async {
+  try {
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(
+          scheme: "https",
+          host: AppUrl.AppDomain,
+          path: "api/Services/GetPartialServiceList/ServiceId/$serviceId"),
+
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      //
+      // print("statusCodePartial**: " + statusCode.toString());
+      // print("resPartial**: " + response.body.toString());
+
+      ServicesListResponse servicesListResponse =
+          ServicesListResponse.fromJson(json.decode(response.body));
+
+      return servicesListResponse;
+    });
+  } catch (e) {
+    throw Exception("ServiceDetailsEx**: ${e.toString()}");
+  }
+}
+
+
 Future<ServicesListResponse> getPartialServicesListApi(String serviceId, bool isBulk) async {
   try {
     var header = await Common.requestHeaderWithToken();
@@ -55,6 +84,7 @@ Future<ServicesListResponse> getPartialServicesListApi(String serviceId, bool is
           scheme: "https",
           host: AppUrl.AppDomain,
           path: "api/Services/GetPartialServiceList/ServiceId/$serviceId/ISBulk/$isBulk"),
+      //"GetPartialServiceList/ItemId/{ItemId}/Type/{Type}"
 
       headers: header,
     )
@@ -73,6 +103,38 @@ Future<ServicesListResponse> getPartialServicesListApi(String serviceId, bool is
     throw Exception("PartialEx**: ${e.toString()}");
   }
 }
+
+
+Future<ServicesListResponse> getUnsavedItemsApi(String itemId, int type) async {
+  // type 1 send category id to get providers, 2 send provider id to get services
+  try {
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(
+          scheme: "https",
+          host: AppUrl.AppDomain,
+          path: "api/Services/GetPartialServiceList/ItemId/$itemId/Type/$type"),
+
+
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      //
+      // print("statusCodePartial**: " + statusCode.toString());
+      print("resUnsavedItems**: " + response.body.toString());
+
+      ServicesListResponse servicesListResponse =
+      ServicesListResponse.fromJson(json.decode(response.body));
+
+      return servicesListResponse;
+    });
+  } catch (e) {
+    throw Exception("UnsavedItemsEx**: ${e.toString()}");
+  }
+}
+
 
 /// general Services Enquiry and Payment
 Future<http.Response> enquiryServicesApi(

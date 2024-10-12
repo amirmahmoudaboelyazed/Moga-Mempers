@@ -46,9 +46,17 @@ class ServicesCubit extends Cubit<ServicesState> {
 
   static ServicesCubit get(context) => BlocProvider.of(context);
 
-  getLocalProviders(String serviceID, BuildContext context) async {
+  getLocalProviders(String categoryID, BuildContext context) async {
     try {
-      var response = await DataBaseRepositry.getProviders(serviceID);
+      var response = await DataBaseRepositry.getProviders(categoryID);
+
+    // if(response.isEmpty){
+    // Common.speak("services_update_wait");
+    //  response= (await HomeCubit()..getUnsavedItems(context, categoryID, 1)) as List<Provider>;
+    // emit(ProvidersSuccessState(response));
+    // }else{
+    // emit(ProvidersSuccessState(response));
+    // }
       emit(ProvidersSuccessState(response));
     } catch (ex) {
       emit(ErrorState(ex.toString()));
@@ -58,16 +66,33 @@ class ServicesCubit extends Cubit<ServicesState> {
   getLocalServices(String providerID, BuildContext context) async {
     try {
       var response = await DataBaseRepositry.getServices(providerID);
+      // if(response.isEmpty){
+      //   Common.speak("services_update_wait");
+      //   response= (await HomeCubit()..getUnsavedItems(context, providerID, 1)) as List<Service>;
+      //   emit(ServicesSuccessState(response));
+      // }else{
+      //   emit(ServicesSuccessState(response));
+      // }
       emit(ServicesSuccessState(response));
     } catch (ex) {
       emit(ErrorState(ex.toString()));
     }
   }
 
-  getLocalParameters(String serviceID, BuildContext context) async {
+  getLocalParameters(String serviceID, BuildContext context , int serviceType) async {
     try {
       var response = await DataBaseRepositry.getParameters(serviceID);
-      emit(ParameterSuccessState(response));
+      print("getLocalParametersResponse: ${response.toString()}");
+      if(response.isEmpty && serviceType !=4){
+        Common.speak("service_is_being_updated");
+        response= await HomeCubit().getServiceDetails(context, serviceID);
+        print("getParametersResponse2: ${response.toString()}");
+        emit(ParameterSuccessState(response));
+      }else{
+        emit(ParameterSuccessState(response));
+      }
+
+
     } catch (ex) {
       print("getLocalParametersEX: ${ex.toString()}");
       emit(ErrorState(ex.toString()));
@@ -515,7 +540,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                 "${paymentResponse.data!.khalesCardData!.length}");
             print("Enter DamenCardData[0]" +
                 "${paymentResponse.data!.khalesCardData![0]}");
-            await Common.platform.invokeMethod('write${cardType}' + type, [
+            await Common.platform.invokeMethod('write${cardType}' + type+ Common.Khales, [
               paymentResponse.data!.khalesCardData![0],
               khalesPaymentBody.khalesCard.billingAcct,
               khalesPaymentBody.khalesCard.cardData
@@ -791,7 +816,7 @@ class ServicesCubit extends Cubit<ServicesState> {
             reversalDamenCard(context, damenPaymentBody.paymentBillInfo,false);
           } else {
             print("Enter DamenCardData" + "${paymentResponse.data!.damenCardData}");
-            await Common.platform.invokeMethod('write${cardType}' + type,
+            await Common.platform.invokeMethod('write${cardType}' + type+ Common.Damen,
                 [damenPaymentBody.damenCard.gasData.CARD_ID,paymentResponse.data!.damenCardData]).then((value) {
               print("write  Lib Response **** statusCode: " + "${value["statusCode"]}");
 
@@ -1010,7 +1035,8 @@ class ServicesCubit extends Cubit<ServicesState> {
                     "",
                     -1,
                     serviceVersion)));
-      } else {
+      }
+      else {
         // print("ElseEmpty");
         if (paymentType == 5) {
           print("exceptionCase: $exceptionCase ");

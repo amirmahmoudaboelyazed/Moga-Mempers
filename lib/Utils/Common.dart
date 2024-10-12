@@ -28,13 +28,17 @@ class Common {
   static const String Version = 'version';
   static const String OldMessage = 'OldMessage';
   static const String StorageGranted = 'StorageGranted';
-  static const String version = 'V1.0 03102024';
+  static const String version = 'V1.0 13102024';
   static const String AppVersion = '1';
   static const String ServiceListVersion = 'ServiceListVersion';
   static const String LastServiceID = 'LastServiceID ';
   static const String isNewServices = 'isNewServices';
   static const String isAudioPlaying = 'isAudioPlaying';
   static const String CurrentBalance = 'CurrentBalance';
+
+  static const String Khales = 'KHALES';
+  static const String Damen = 'DAMEN';
+  static const String Fawry = 'FAWRY';
   static const platform = MethodChannel('mogapay.flutter.dev/print');
 
   static Future requestHeader() async {

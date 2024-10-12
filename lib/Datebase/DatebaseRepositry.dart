@@ -185,6 +185,16 @@ class DataBaseRepositry {
     } catch (e) {
       print("storePartialDataEX : $e");
     }
+  } ///// Store Unsaved Data
+
+  static storeUnsavedData(Data data, BuildContext context) async {
+    try {
+      await storeOneProvider(data.item!.providers!);
+      await storeOneService(data.item!.services!);
+      await storeNewParameter(data.item!.parameters!);
+    } catch (e) {
+      print("storeUnsavedDataEX : $e");
+    }
   }
 
   ///// Store Category

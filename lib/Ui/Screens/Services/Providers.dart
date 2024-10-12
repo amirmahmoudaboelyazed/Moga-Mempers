@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mogapayment/Cubit/HomeCubit/HomeCubit.dart';
+import 'package:mogapayment/Ui/Utils/ServicesProgress.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:mogapayment/Datebase/Entity/Provider.dart';
@@ -60,17 +62,37 @@ class _Providers extends State<Providers> {
               physics: const ClampingScrollPhysics(),
               child: BlocProvider(
                 create: (_) =>
-                ServicesCubit()..getLocalProviders(categoryID, context),
+                ServicesCubit()
+                  ..getLocalProviders(categoryID, context),
                 child: BlocConsumer<ServicesCubit, ServicesState>(
                   listener: (context, state) {},
                   builder: (context, state) {
                     if (state is ProvidersSuccessState) {
-                      return setProviders(state.dataList);
+                      return state.dataList.isNotEmpty ?
+                       setProviders(state.dataList) :
+                      BlocProvider(
+                        create: (_) =>
+                        HomeCubit()..getUnsavedItems(context, categoryID, 1),
+                        child: BlocConsumer<ServicesCubit, ServicesState>(
+                          listener: (context, state) {},
+                          builder: (context, state) {
+                            if (state is ProvidersSuccessState) {
+                              return setProviders(state.dataList);
+                            } else if (state is ErrorState) {
+                              UtilsFunctions.createToast(state.message);
+                              return NetworkErrorFullPage();
+                            } else {
+                              return Container();
+                            }
+                          },
+                        ),
+                      );
                     } else if (state is ErrorState) {
                       UtilsFunctions.createToast(state.message);
                       return NetworkErrorFullPage();
                     } else {
                       return Container();
+
                     }
                   },
                 ),
@@ -84,7 +106,10 @@ class _Providers extends State<Providers> {
 
   setProviders(List<Provider> data) {
     double aspectRatio = 1.3;
-    if (MediaQuery.of(context).size.height < 500) {
+    if (MediaQuery
+        .of(context)
+        .size
+        .height < 500) {
       aspectRatio = 1.0;
     }
     return Container(
@@ -96,7 +121,8 @@ class _Providers extends State<Providers> {
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             itemCount: data.length,
-            itemBuilder: (context, index) => ProviderTile(data[index], categoryID, categoryName)),
+            itemBuilder: (context, index) =>
+                ProviderTile(data[index], categoryID, categoryName)),
       ),
       /*child: GridView(
           physics: const NeverScrollableScrollPhysics(),

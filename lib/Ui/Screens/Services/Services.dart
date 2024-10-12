@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mogapayment/Cubit/HomeCubit/HomeCubit.dart';
 import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:mogapayment/Datebase/Entity/Service.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Ui/Utils/NetworkErrorFullPage.dart';
+import 'package:mogapayment/Ui/Utils/ServicesProgress.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Ui/Widgets/Services/ServiceTile.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
@@ -75,11 +77,19 @@ class _Services extends State<Services> {
                   listener: (context, state) {},
                   builder: (context, state) {
                     if (state is ServicesSuccessState) {
-                      return setServices(state.dataList);
+                      return state.dataList.isNotEmpty ?
+                      setServices(state.dataList) :
+                      BlocProvider(
+                        create: (_) =>
+                        HomeCubit()..getUnsavedItems(context, providerID, 2),
+                        child: Container()
+                      );
+                      // return setServices(state.dataList);
                     } else if (state is ErrorState) {
                       UtilsFunctions.createToast(state.message);
                       return NetworkErrorFullPage();
                     } else {
+                      // return HomeCubit().getUnsavedItems(context, providerID, 2);
                       return Container();
                     }
                   },

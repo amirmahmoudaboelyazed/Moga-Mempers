@@ -63,13 +63,11 @@ class _ProviderTile extends State<ProviderTile> {
                 Image.file(File(provider.icon),
                   height: 55,
                   width: 49,
-
                   fit: BoxFit.fill,)
                     :
                 Image.asset("assets/images/app_logo.png",
                   height: 55,
                   width: 49,
-
                   fit: BoxFit.fill,),
 
                 Container(

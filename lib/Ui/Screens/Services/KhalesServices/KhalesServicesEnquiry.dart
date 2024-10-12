@@ -194,9 +194,9 @@ class _KhalesServicesEnquiry extends State<KhalesServicesEnquiry> {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String type = androidInfo.brand;
-    print('read${widget.cardType}' + type);
+    print('read${widget.cardType}' + type + Common.Khales);
     await Common.platform
-        .invokeMethod('read${widget.cardType}' + type)
+        .invokeMethod('read${widget.cardType}' + type+ Common.Khales)
         .then((value) {
       setState(() {
         isRead = false;

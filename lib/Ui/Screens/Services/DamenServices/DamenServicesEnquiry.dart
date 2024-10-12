@@ -203,7 +203,7 @@ class _DamenServicesEnquiry extends State<DamenServicesEnquiry> {
     String type = androidInfo.brand;
     // print('read${widget.cardType}' + type);
     await Common.platform
-        .invokeMethod('read${widget.cardType}' + type)
+        .invokeMethod('read${widget.cardType}' + type+ Common.Damen)
         .then((value) {
       setState(() {
         isRead = false;

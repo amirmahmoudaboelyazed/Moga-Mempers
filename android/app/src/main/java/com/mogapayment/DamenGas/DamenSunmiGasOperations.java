@@ -1,31 +1,31 @@
-package com.mogapayment;
+package com.mogapayment.DamenGas;
 
 import android.content.Context;
-import android.os.Messenger;
 import android.util.Log;
 
 import com.electrometer.gas.Electrometer_implementation.CardProperties;
 import com.electrometer.gas.Electrometer_implementation.ElectrometerGas;
 import com.electrometer.gas.Electrometer_implementation.SewedyElectrometerModel;
+import com.mogapayment.KhalesGas.SunmiP2Application;
+import com.mogapayment.Operations;
+import com.sunmi.pay.hardware.aidlv2.readcard.ReadCardOptV2;
 
 
-public class GasSunmiDamenLibOperations {
+public class DamenSunmiGasOperations {
     private String companyId;
     private String cardData;
     private Context GasDamenContext;
-    private boolean session = false;
     private String cardId;
-    private int responseCodeResult;
     private final Operations operation;
     private ElectrometerGas electrometerSunmiGas;
-    private Messenger mActivityMessenger;
+    ReadCardOptV2 readCardOptV2 = null;
+    SewedyElectrometerModel sewedyElectrometerModel;
 
-    public GasSunmiDamenLibOperations(Context gasDamenContext) {
+    public DamenSunmiGasOperations(Context gasDamenContext) {
         GasDamenContext = gasDamenContext;
         operation = (Operations) gasDamenContext;
-//        this.mActivityMessenger = new Messenger(
-//                new GasDamenLibOperations.ActivityHandler(GasDamenContext));
-        electrometerSunmiGas = ElectrometerGas.getInstance(GasDamenContext,null);
+        readCardOptV2 = SunmiP2Application.getSunmiApplicationInstance(GasDamenContext).readCardOptV2;
+        electrometerSunmiGas = ElectrometerGas.getInstance(GasDamenContext, readCardOptV2);
     }
 
 
@@ -43,7 +43,7 @@ public class GasSunmiDamenLibOperations {
     public void inquirySunmiDamenGas() {
         Log.e("inquiryDamenGas: ", "Inside Inquiry");
         initVariables();
-        SewedyElectrometerModel sewedyElectrometerModel = electrometerSunmiGas.readCardData();
+         sewedyElectrometerModel = electrometerSunmiGas.readCardData();
         int code = sewedyElectrometerModel.getStatusCode();
         if (code == 0) {
             CardProperties cardProperties = sewedyElectrometerModel.getCardProperties();
@@ -59,10 +59,10 @@ public class GasSunmiDamenLibOperations {
         operation.afterReadSuccessEleCard(cardId, cardData, companyId);
 
     }
-    public void writeSunmiGasCharge(String charge,String returnedCardId) {
+    public void writeDamenSunmiGasCharge(String charge, String returnedCardId) {
 
 
-        SewedyElectrometerModel sewedyElectrometerModel = electrometerSunmiGas.writeData(charge, returnedCardId);
+        sewedyElectrometerModel = ElectrometerGas.getInstance(GasDamenContext, readCardOptV2).writeData(charge, returnedCardId);
 
         int iRet = sewedyElectrometerModel.getStatusCode();
 

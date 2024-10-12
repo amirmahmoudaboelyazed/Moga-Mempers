@@ -1,6 +1,6 @@
 package com.mogapayment;
 
-interface Operations {
+public interface Operations {
     void afterReadSuccessEleCard(String cardID, String cardData,String companyId);
 
     void afterReadFailEleCard(String msg);

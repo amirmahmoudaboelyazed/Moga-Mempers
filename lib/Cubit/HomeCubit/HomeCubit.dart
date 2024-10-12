@@ -135,6 +135,43 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
+  getServiceDetails(BuildContext context, String serviceID) async {
+    ServicesProgress.show(context);
+    try {
+      var response = await getServiceDetailsListApi(serviceID);
+      print("response.code: ${response.code}");
+      if (response.code == 200) {
+
+        updateOneServiceInApp(context, response.data!, serviceID);
+
+      } else if (response.code == 401) {
+        ServicesProgress.dismiss();
+        UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
+      } else if (response.code == 500) {
+        ServicesProgress.dismiss();
+        UtilsFunctions.createToast(
+            Translations.of(context)!.errorPleaseTryAgain);
+      } else {
+        ServicesProgress.dismiss();
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
+      }
+    } catch (e) {
+      print("PartialServicesEx: ${e.toString()}");
+      UtilsFunctions.createToast(e.toString());
+
+      ServicesProgress.dismiss();
+      UtilsFunctions.createToast(e.toString());
+    }
+  }
+
+
   getPartialServices(BuildContext context, String serviceID, bool isBulk) async {
     try {
       var response = await getPartialServicesListApi(serviceID, isBulk);
@@ -179,6 +216,41 @@ class HomeCubit extends Cubit<HomeState> {
       }
     } catch (e) {
       print("PartialServicesEx: ${e.toString()}");
+      UtilsFunctions.createToast(e.toString());
+
+      ServicesProgress.dismiss();
+      UtilsFunctions.createToast(e.toString());
+    }
+  }
+
+
+  getUnsavedItems(BuildContext context, String itemId, int type) async {
+    ServicesProgress.show(context);
+    Common.speak("services_update_wait");
+    try {
+      var response = await getUnsavedItemsApi(itemId, type);
+      if (response.code == 200) {
+        updateUnsavedData(context, response.data!);
+      } else if (response.code == 401) {
+        ServicesProgress.dismiss();
+        UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
+      } else if (response.code == 500) {
+        ServicesProgress.dismiss();
+        UtilsFunctions.createToast(
+            Translations.of(context)!.errorPleaseTryAgain);
+      } else {
+        ServicesProgress.dismiss();
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
+      }
+    } catch (e) {
+      print("UnsavedItemsEx: ${e.toString()}");
       UtilsFunctions.createToast(e.toString());
 
       ServicesProgress.dismiss();
@@ -354,36 +426,41 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
+  updateUnsavedData(
+      BuildContext context, serviceListResponse.Data servicesData) async {
+    try {
+      await DataBaseRepositry.storeUnsavedData(servicesData, context);
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      prefs.setString(Common.Version, servicesData.version!.api!);
+      ServicesProgress.dismiss();
+      Common.speak("update_done");
+      UtilsFunctions.createToast(Translations.of(context)!.updateSuccess);
+
+      Navigator.pushAndRemoveUntil<dynamic>(
+        context,
+        MaterialPageRoute<dynamic>(
+          builder: (BuildContext context) => MainHome(),
+        ),
+        (route) => false,
+      );
+    } catch (e) {
+      ServicesProgress.dismiss();
+      errorMessage(context);
+    }
+  }
+
   updateOneService(BuildContext context, serviceListResponse.Data data) async {
     try {
       await DataBaseRepositry.storePartialServiceData(data, context);
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString(Common.Version, data.version!.api!);
       ServicesProgress.dismiss();
-      // if (isBulk) {
-      //   prefs.setBool(Common.isNewServices, false);
-      //   prefs.setInt(Common.LastServiceID, data.lastServiceID!);
-      //   print(" data.lastServiceID!${data.lastServiceID!}");
-      //   Future.delayed(Duration(milliseconds: 1500), () {
-      //     Common.speak("services_updated");
-      //   });
-      // } else {
+
       Future.delayed(Duration(milliseconds: 1500), () {
         Common.speak("service_has_been_updated");
       });
-      // }
 
       UtilsFunctions.createToast(Translations.of(context)!.updateSuccess);
-      // if (isBulk) {
-      //   Future.delayed(Duration(milliseconds: 1000), () {
-      //     Navigator.push<dynamic>(
-      //       context,
-      //       MaterialPageRoute<dynamic>(
-      //         builder: (BuildContext context) => MainHome(),
-      //       ),
-      //     );
-      //   });
-      // } else {
       Future.delayed(Duration(milliseconds: 1000), () {
         Navigator.push<dynamic>(
           context,
