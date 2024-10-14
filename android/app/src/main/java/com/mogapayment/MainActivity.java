@@ -10,6 +10,7 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
 import android.util.Log;
 import android.widget.Toast;
 
@@ -21,11 +22,15 @@ import androidx.core.content.ContextCompat;
 import com.mogapayment.DamenGas.DamenSunmiGasOperations;
 import com.mogapayment.DamenGas.DamenVerifoneGasOperations;
 import com.mogapayment.KhalesGas.KhalesSunmiGasOperations;
+import com.mogapayment.KhalesGas.SunmiP2Application;
+import com.sunmi.pay.hardware.aidlv2.readcard.ReadCardOptV2;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
 
 import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
@@ -48,8 +53,10 @@ public class MainActivity extends FlutterActivity implements Operations {
     // gas damen initialization
     DamenVerifoneGasOperations damenVerifoneGasOperations;
     DamenSunmiGasOperations damenSunmiGasOperations;
+
     // gas khales initialization
     KhalesSunmiGasOperations khalesSunmiGasOperations;
+
     @Override
     public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
         super.configureFlutterEngine(flutterEngine);
@@ -60,6 +67,7 @@ public class MainActivity extends FlutterActivity implements Operations {
         damenVerifoneGasOperations = new DamenVerifoneGasOperations(this);
         damenSunmiGasOperations=new DamenSunmiGasOperations(this);
         khalesSunmiGasOperations=new KhalesSunmiGasOperations(this);
+//        SunmiP2Application.getSunmiApplicationInstance(this);
 
 
 
@@ -105,7 +113,21 @@ public class MainActivity extends FlutterActivity implements Operations {
                                         damenVerifoneGasOperations.inquiryDamenGas();
                                     }
                                     else if ( call.method.contains("SUNMI")) {
-                                        damenSunmiGasOperations.inquirySunmiDamenGas();
+                                        CountDownLatch countDownLatch = new CountDownLatch(1);
+                                        damenSunmiGasOperations.setupSunmiApplication(countDownLatch);
+                                        Executors.newSingleThreadExecutor().execute(() -> {
+                                                    try {
+                                                        countDownLatch.await();
+                                                    } catch (InterruptedException e) {
+                                                        Log.i("damenSunmiGas :", e.getMessage());
+                                                        e.printStackTrace();
+                                                    }
+                                                    Log.i("damenSunmiGas :", "readCardMetadata");
+
+                                            damenSunmiGasOperations.inquirySunmiDamenGas();
+                                                }
+                                        );
+
                                     }
                                 }
 

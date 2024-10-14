@@ -1,5 +1,6 @@
 package com.mogapayment.DamenGas;
 
+import android.app.Activity;
 import android.content.Context;
 import android.util.Log;
 
@@ -10,11 +11,15 @@ import com.mogapayment.KhalesGas.SunmiP2Application;
 import com.mogapayment.Operations;
 import com.sunmi.pay.hardware.aidlv2.readcard.ReadCardOptV2;
 
+import java.util.concurrent.CountDownLatch;
+
 
 public class DamenSunmiGasOperations {
+    private final String TAG = "DamenSunmiGas**";
     private String companyId;
     private String cardData;
     private Context GasDamenContext;
+    private Activity activity;
     private String cardId;
     private final Operations operation;
     private ElectrometerGas electrometerSunmiGas;
@@ -24,10 +29,25 @@ public class DamenSunmiGasOperations {
     public DamenSunmiGasOperations(Context gasDamenContext) {
         GasDamenContext = gasDamenContext;
         operation = (Operations) gasDamenContext;
-        readCardOptV2 = SunmiP2Application.getSunmiApplicationInstance(GasDamenContext).readCardOptV2;
-        electrometerSunmiGas = ElectrometerGas.getInstance(GasDamenContext, readCardOptV2);
+        activity = (Activity) gasDamenContext;
+//        readCardOpt = readCardOptV2;
     }
+public void setupSunmiApplication(CountDownLatch countDownLatch){
+    try { activity.runOnUiThread(new Runnable() {
+        @Override
+        public void run() {
+            readCardOptV2 = SunmiP2Application.getSunmiApplicationInstance(GasDamenContext).readCardOptV2;
+            electrometerSunmiGas = ElectrometerGas.getInstance(GasDamenContext, readCardOptV2);
+            countDownLatch.countDown();
+        }
+    });
+    } catch (Exception e) {
+        Log.e("SunmiDamen Exception : ", "error" + e.getMessage());
+        e.printStackTrace();
+        countDownLatch.countDown();
 
+    }
+}
 
     private void initVariables() {
 
@@ -54,8 +74,15 @@ public class DamenSunmiGasOperations {
             handleMagneticCardError(sewedyElectrometerModel.getReason());
             return;
         }
+        activity.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                Log.e(TAG, "read success  ");
 
-        operation.afterReadSuccessEleCard(cardId, cardData, companyId);
+                operation.afterReadSuccessEleCard(cardId, cardData, companyId);
+            }
+        });
+
 
     }
     public void writeDamenSunmiGasCharge(String charge, String returnedCardId) {
