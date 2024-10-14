@@ -35,7 +35,6 @@ public class DamenSunmiGasOperations {
         companyId = "";
         cardData = "";
 
-
     }
     /**
      * Making the Damen Magentic Card Inquiry
