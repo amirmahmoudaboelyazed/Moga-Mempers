@@ -1042,7 +1042,6 @@ class ServicesCubit extends Cubit<ServicesState> {
           print("exceptionCase: $exceptionCase ");
           print("currentProviderID: $currentProviderID ");
           if (currentProviderID == "8") {
-            // print("currentProviderID 8");
             //CardWater
             if (exceptionCase == 2) {
               Navigator.push(

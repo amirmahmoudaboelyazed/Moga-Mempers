@@ -117,11 +117,11 @@ dependencies {
     implementation files('libs/SW_Lib.aar')
 
     // Sunmi Gas
-    implementation files('libs/gas_sunmi_damen.aar')
+//    implementation files('libs/gas_sunmi_damen.aar')
 
 
     // Khales Sunmi Gas
-//    implementation files('libs/efinance_gas.aar')
+    implementation files('libs/efinance_gas.aar')
     implementation files('libs/PayLib-release-1.4.45.aar')
     implementation files('libs/PayLib-release-1.4.45-sources.jar')
     // Sunmi

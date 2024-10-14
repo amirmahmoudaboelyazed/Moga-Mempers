@@ -201,7 +201,7 @@ class _DamenServicesEnquiry extends State<DamenServicesEnquiry> {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String type = androidInfo.brand;
-    // print('read${widget.cardType}' + type);
+    print('DamenServices: read${widget.cardType}' + type+ Common.Damen);
     await Common.platform
         .invokeMethod('read${widget.cardType}' + type+ Common.Damen)
         .then((value) {

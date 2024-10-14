@@ -23,7 +23,7 @@ public class DamenSunmiGasOperations {
     private String cardId;
     private final Operations operation;
     private ElectrometerGas electrometerSunmiGas;
-    ReadCardOptV2 readCardOptV2 = null;
+    ReadCardOptV2 readCardOptV2 ;
     SewedyElectrometerModel sewedyElectrometerModel;
 
     public DamenSunmiGasOperations(Context gasDamenContext) {
@@ -33,10 +33,11 @@ public class DamenSunmiGasOperations {
 //        readCardOpt = readCardOptV2;
     }
 public void setupSunmiApplication(CountDownLatch countDownLatch){
+    readCardOptV2 = SunmiP2Application.getSunmiApplicationInstance(GasDamenContext).readCardOptV2;
     try { activity.runOnUiThread(new Runnable() {
         @Override
         public void run() {
-            readCardOptV2 = SunmiP2Application.getSunmiApplicationInstance(GasDamenContext).readCardOptV2;
+
             electrometerSunmiGas = ElectrometerGas.getInstance(GasDamenContext, readCardOptV2);
             countDownLatch.countDown();
         }

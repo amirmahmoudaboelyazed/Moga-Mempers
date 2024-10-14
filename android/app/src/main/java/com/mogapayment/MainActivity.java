@@ -66,8 +66,8 @@ public class MainActivity extends FlutterActivity implements Operations {
         electricityKhalesLibVeri = new ElectricityKhalesLibVeri(this);
         damenVerifoneGasOperations = new DamenVerifoneGasOperations(this);
         damenSunmiGasOperations=new DamenSunmiGasOperations(this);
+
         khalesSunmiGasOperations=new KhalesSunmiGasOperations(this);
-//        SunmiP2Application.getSunmiApplicationInstance(this);
 
 
 
@@ -101,32 +101,50 @@ public class MainActivity extends FlutterActivity implements Operations {
                             } else if (call.method.contains("readGas")) {
                                 handleElecLib = new HandleElecLib();
                                 if (call.method.contains(Constants.Khales)){
+                                    Log.e("ReadKhalesGas: ", "Khales");
+
                                     if (call.method.contains("Verifone")) {
-                                        Log.e("ReadKhalesGasVerifone: ", "Verifone");
+
                                     }
                                     else if ( call.method.contains("SUNMI")) {
                                         khalesSunmiGasOperations.inquiryKhalesSunmiGas();
                                     }
                                 } else if (call.method.contains(Constants.Damen)) {
+                                    Log.e("ReadKhalesGas: ", "Damen");
                                     if (call.method.contains("Verifone")) {
-                                        Log.e("ReadDamenGasVerifone: ", "Verifone");
                                         damenVerifoneGasOperations.inquiryDamenGas();
                                     }
                                     else if ( call.method.contains("SUNMI")) {
-                                        CountDownLatch countDownLatch = new CountDownLatch(1);
+                                        CountDownLatch countDownLatch = new CountDownLatch(3);
                                         damenSunmiGasOperations.setupSunmiApplication(countDownLatch);
-                                        Executors.newSingleThreadExecutor().execute(() -> {
-                                                    try {
-                                                        countDownLatch.await();
-                                                    } catch (InterruptedException e) {
-                                                        Log.i("damenSunmiGas :", e.getMessage());
-                                                        e.printStackTrace();
-                                                    }
-                                                    Log.i("damenSunmiGas :", "readCardMetadata");
+                                        new Handler().postDelayed(new Runnable() {
+                                                                      @Override
+                                                                      public void run() {
+                                                                          try {
+                                                                              Log.i("damenSunmiGas :", "readCardMetadata");
+                                                                              damenSunmiGasOperations.inquirySunmiDamenGas();
 
-                                            damenSunmiGasOperations.inquirySunmiDamenGas();
-                                                }
+                                                                          }
+                                                                          catch (Exception e) {
+                                                                              e.printStackTrace();
+                                                                              Log.i("damenSunmiGas :", e.getMessage());
+                                                                          }
+
+                                                                      }
+                                                                  },5000
                                         );
+//                                        Executors.newSingleThreadExecutor().execute(() -> {
+//                                                    try {
+//                                                        countDownLatch.await();
+//                                                    } catch (InterruptedException e) {
+//                                                        Log.i("damenSunmiGas :", e.getMessage());
+//                                                        e.printStackTrace();
+//                                                    }
+//                                                    Log.i("damenSunmiGas :", "readCardMetadata");
+//
+//                                            damenSunmiGasOperations.inquirySunmiDamenGas();
+//                                                }
+//                                        );
 
                                     }
                                 }

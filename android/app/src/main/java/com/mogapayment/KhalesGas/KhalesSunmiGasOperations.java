@@ -43,7 +43,7 @@ public class KhalesSunmiGasOperations {
      * Making the Damen Magentic Card Inquiry
      */
     public void inquiryKhalesSunmiGas() {
-        Log.e("inquiryDamenGas: ", "Inside Inquiry");
+        Log.e("inquiryKhalesGas: ", "Inside Inquiry");
         initVariables();
         sewedyElectrometerModel = electrometerSunmiGas.readCardData();
         int code = sewedyElectrometerModel.getStatusCode();
@@ -52,7 +52,7 @@ public class KhalesSunmiGasOperations {
             cardId = cardProperties.getCardId();
             companyId = cardProperties.getCompanyIdentifier();
             cardData = cardProperties.getCardBuffer();
-            Log.e("inquiryDamenGas: ", "cardId: " + cardId + " companyId: " + companyId + " cardData: " + cardData);
+            Log.e("inquiryKhalesGas: ", "cardId: " + cardId + " companyId: " + companyId + " cardData: " + cardData);
         } else {
             handleMagneticCardError(sewedyElectrometerModel.getReason());
             return;
@@ -83,9 +83,8 @@ public class KhalesSunmiGasOperations {
         }
     }
 
-
     private void handleMagneticCardError(String message) {
-        Log.e("inquiryDamenGas", "handleGasCardError: " + message);
+        Log.e("inquiryKhalesGas", "handleGasCardError: " + message);
         operation.afterReadFailEleCard(message);
     }
 
