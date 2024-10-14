@@ -99,85 +99,53 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 }
 
                             } else if (call.method.contains("readGas")) {
-                                handleElecLib = new HandleElecLib();
-                                if (call.method.contains(Constants.Khales)){
-                                    Log.e("ReadKhalesGas: ", "Khales");
+                                if ( call.method.contains("SUNMI")) {
+                                    CountDownLatch countDownLatch = new CountDownLatch(3);
+                                    damenSunmiGasOperations.setupSunmiApplication(countDownLatch);
+                                    new Handler().postDelayed(() -> {
+                                        try {
+                                            Log.i("SunmiGas :", "readCardMetadata");
+                                            damenSunmiGasOperations.inquirySunmiDamenGas();
 
-                                    if (call.method.contains("Verifone")) {
+                                        }
+                                        catch (Exception e) {
+                                            e.printStackTrace();
+                                            Log.i("SunmiGas :", e.getMessage());
+                                        }
 
-                                    }
-                                    else if ( call.method.contains("SUNMI")) {
-                                        khalesSunmiGasOperations.inquiryKhalesSunmiGas();
-                                    }
-                                } else if (call.method.contains(Constants.Damen)) {
-                                    Log.e("ReadKhalesGas: ", "Damen");
-                                    if (call.method.contains("Verifone")) {
-                                        damenVerifoneGasOperations.inquiryDamenGas();
-                                    }
-                                    else if ( call.method.contains("SUNMI")) {
-                                        CountDownLatch countDownLatch = new CountDownLatch(3);
-                                        damenSunmiGasOperations.setupSunmiApplication(countDownLatch);
-                                        new Handler().postDelayed(new Runnable() {
-                                                                      @Override
-                                                                      public void run() {
-                                                                          try {
-                                                                              Log.i("damenSunmiGas :", "readCardMetadata");
-                                                                              damenSunmiGasOperations.inquirySunmiDamenGas();
+                                    },5000);
 
-                                                                          }
-                                                                          catch (Exception e) {
-                                                                              e.printStackTrace();
-                                                                              Log.i("damenSunmiGas :", e.getMessage());
-                                                                          }
+                                }else if (call.method.contains("Verifone")) {
+                                    if (call.method.contains(Constants.Khales)){
+                                        Log.e("VerifoneReadKhalesGas: ", "Khales");
 
-                                                                      }
-                                                                  },5000
-                                        );
-//                                        Executors.newSingleThreadExecutor().execute(() -> {
-//                                                    try {
-//                                                        countDownLatch.await();
-//                                                    } catch (InterruptedException e) {
-//                                                        Log.i("damenSunmiGas :", e.getMessage());
-//                                                        e.printStackTrace();
-//                                                    }
-//                                                    Log.i("damenSunmiGas :", "readCardMetadata");
-//
-//                                            damenSunmiGasOperations.inquirySunmiDamenGas();
-//                                                }
-//                                        );
-
+                                    } else if (call.method.contains(Constants.Damen)) {
+                                        Log.e("VerifoneReadDamenGas: ", "Damen");
+                                            damenVerifoneGasOperations.inquiryDamenGas();
                                     }
                                 }
-
-
                             } else if (call.method.contains("writeGas")) {
                                 ArrayList<String> list = (ArrayList<String>) call.arguments;
                                 String cardId = list.get(0);
                                 String cardData = list.get(1);
                                 Log.d("writeGas : ", cardId + cardData);
-                                if (call.method.contains(Constants.Khales)){
-                                    Log.e("WriteKhalesGasVeri: ", "Khales");
-                                    if (call.method.contains("Verifone")) {
 
-                                    }
-                                    else if ( call.method.contains("SUNMI")) {
-                                        khalesSunmiGasOperations.writeKhalesSunmiGasCharge(cardData,cardId);
-                                    }
-                                } else if (call.method.contains(Constants.Damen)) {
-                                    Log.e("WriteDamenGasVerifone: ", "Damen");
-                                    if (call.method.contains("Verifone")) {
+                                if ( call.method.contains("SUNMI")) {
+                                    Log.i("SunmiGas :", "writeSunmiGas");
+                                    damenSunmiGasOperations.writeDamenSunmiGasCharge(cardData,cardId);
+
+                                } else if (call.method.contains("Verifone")) {
+                                    if (call.method.contains(Constants.Khales)){
+                                        Log.e("VerifoneWriteGas: ", "Khales");
+
+                                    } else if (call.method.contains(Constants.Damen)) {
+                                        Log.e("VerifoneWriteGas: ", "Damen");
                                         damenVerifoneGasOperations.writeGasCharge(cardData,cardId );
                                     }
-                                    else if ( call.method.contains("SUNMI")) {
-                                        damenSunmiGasOperations.writeDamenSunmiGasCharge(cardData,cardId);
-
-                                    }
                                 }
+
                             } else if (call.method.contains("readWater")) {
-//                                Toast.makeText(MainActivity.this, "Test", Toast.LENGTH_SHORT).show();//call when press read
-                                handleElecLib = new HandleElecLib();
                                 if (call.method.contains("Verifone")) {
-//                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_WATER_CARD_CMD, "");
                                     waterKhalesLibVeri.inquiryEFinanceWater();
                                 } else if (call.method.contains("SUNMI")) {
                                     waterKhalesLib.inquiryEFinanceWater();
