@@ -234,7 +234,10 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
       list.add(detailsPayModel);
     } else {}
     DetailsPayModel detailsPayModel = DetailsPayModel(
-        key: Translations.of(context)!.amount, value: data.amount.toString());
+        key: Translations.of(context)!.minAmount, value: data.minAmount.toString());
+    list.add(detailsPayModel);
+     detailsPayModel = DetailsPayModel(
+        key: Translations.of(context)!.maxAmount, value: data.amount.toString());
     list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.serviceCost,

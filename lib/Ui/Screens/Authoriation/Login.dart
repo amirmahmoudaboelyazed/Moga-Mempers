@@ -20,6 +20,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../Utils/Common.dart';
 import '../SellersServices/TechnicalSupport.dart';
+import 'CreateNewAccount.dart';
 
 class Login extends StatefulWidget {
   @override
@@ -197,12 +198,11 @@ class _Login extends State<Login> {
                           //       ),
                           //     ),
                           //     onTap: () {
-                          //       launch("tel:*868*2*01061944612*10\\#" );
-                          //       // Navigator.push(
-                          //       //     context,
-                          //       //     MaterialPageRoute(
-                          //       //         builder: (context) =>
-                          //       //             CreateNewAccount()));
+                          //       Navigator.push(
+                          //           context,
+                          //           MaterialPageRoute(
+                          //               builder: (context) =>
+                          //                   CreateNewAccount()));
                           //     }),
                         ],
                       ),

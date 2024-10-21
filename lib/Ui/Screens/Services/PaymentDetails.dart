@@ -388,151 +388,157 @@ class _PaymentDetails extends State<PaymentDetails> {
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     double screenWidth = MediaQuery.of(context).size.width;
-    return Screenshot(
-      controller: screenshotShareController,
-      child: Scaffold(
-        backgroundColor: GeneralColor.white,
-        body: Column(
-          children: [
-            Container(
-              margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
-              child: AppBarCustom(
-                serviceName,
-                () {
-                  // Navigator.push(
-                  //     context, MaterialPageRoute(builder: (context) => Home()));
-                  Navigator.pop(context);
-                  // Navigator.pop(context);
-                },
+    return WillPopScope(
+      onWillPop: () async {
+        // Return false to disable the back button
+        return false;
+      },
+      child: Screenshot(
+        controller: screenshotShareController,
+        child: Scaffold(
+          backgroundColor: GeneralColor.white,
+          body: Column(
+            children: [
+              Container(
+                margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
+                child: AppBarCustom(
+                  serviceName,
+                  () {
+                    // Navigator.push(
+                    //     context, MaterialPageRoute(builder: (context) => Home()));
+                    Navigator.pop(context);
+                    // Navigator.pop(context);
+                  },
+                ),
               ),
-            ),
-            Expanded(
-              child: SingleChildScrollView(
-                physics: const ClampingScrollPhysics(),
-                child: Container(
-                  padding: const EdgeInsets.fromLTRB(20, 5, 20, 15),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      showDetails(),
-                      printLayout(listPrint),
-                    ],
+              Expanded(
+                child: SingleChildScrollView(
+                  physics: const ClampingScrollPhysics(),
+                  child: Container(
+                    padding: const EdgeInsets.fromLTRB(20, 5, 20, 15),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.max,
+                      children: [
+                        showDetails(),
+                        printLayout(listPrint),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            Container(
-              margin: const EdgeInsets.fromLTRB(5, 10, 5, 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  InkWell(
-                    child: Container(
-                      height: 45,
-                      width: (screenWidth / 3) - 25,
-                      decoration: BoxDecoration(
-                        color: GeneralColor.appColor,
-                        borderRadius: BorderRadius.circular(10.0),
-                      ),
-                      child: Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          onTap: () {
-                            getPrinterType().then((value) {
-                              value == "bluetooth"
-                                  ? getBluetooth()
-                                  : serviceName.contains("كهرباء")
-                                      ? _printToElecPos()
-                                      : serviceName.contains("غاز") ||
-                                              serviceName.contains("طاقة") ||
-                                              serviceName.contains("طاقه") ||
-                                              serviceName.contains("ناتجاس") ||
-                                              serviceName.contains("كارت الفيوم") ||
-                                              serviceName.contains("بتروتريد") ||
-                                              serviceName.contains("Gas")
-                                          ? _printToGasPos()
-                                          : _printToPos();
-                            });
-                          },
-                          child: Center(
-                            child: Text(Translations.of(context)!.print,
-                                style: TextStyle(
-                                  color: GeneralColor.white,
-                                  fontSize: FontSizeFile.xs_size,
-                                  fontWeight: FontWeight.w700,
-                                )),
+              Container(
+                margin: const EdgeInsets.fromLTRB(5, 10, 5, 20),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    InkWell(
+                      child: Container(
+                        height: 45,
+                        width: (screenWidth / 3) - 25,
+                        decoration: BoxDecoration(
+                          color: GeneralColor.appColor,
+                          borderRadius: BorderRadius.circular(10.0),
+                        ),
+                        child: Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            onTap: () {
+                              getPrinterType().then((value) {
+                                value == "bluetooth"
+                                    ? getBluetooth()
+                                    : serviceName.contains("كهرباء")
+                                        ? _printToElecPos()
+                                        : serviceName.contains("غاز") ||
+                                                serviceName.contains("طاقة") ||
+                                                serviceName.contains("طاقه") ||
+                                                serviceName.contains("ناتجاس") ||
+                                                serviceName.contains("كارت الفيوم") ||
+                                                serviceName.contains("بتروتريد") ||
+                                                serviceName.contains("Gas")
+                                            ? _printToGasPos()
+                                            : _printToPos();
+                              });
+                            },
+                            child: Center(
+                              child: Text(Translations.of(context)!.print,
+                                  style: TextStyle(
+                                    color: GeneralColor.white,
+                                    fontSize: FontSizeFile.xs_size,
+                                    fontWeight: FontWeight.w700,
+                                  )),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  InkWell(
-                    child: Container(
-                      height: 45,
-                      width: (screenWidth / 3) - 25,
-                      decoration: BoxDecoration(
-                        color: GeneralColor.wGrey,
-                        borderRadius: BorderRadius.circular(10.0),
-                      ),
-                      child: Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          onTap: () {
-                            // Navigator.pushAndRemoveUntil<dynamic>(
-                            //   context,
-                            //   MaterialPageRoute<dynamic>(
-                            //     builder: (BuildContext context) =>
-                            //         Home(),
-                            //   ),
-                            //   (route) =>
-                            //       false,
-                            // );
-                            saveAndShare();
-                          },
-                          child: Center(
-                            child: Text(Translations.of(context)!.share,
-                                style: TextStyle(
-                                  color: GeneralColor.appColor,
-                                  fontSize: FontSizeFile.xs_size,
-                                  fontWeight: FontWeight.w700,
-                                )),
+                    InkWell(
+                      child: Container(
+                        height: 45,
+                        width: (screenWidth / 3) - 25,
+                        decoration: BoxDecoration(
+                          color: GeneralColor.wGrey,
+                          borderRadius: BorderRadius.circular(10.0),
+                        ),
+                        child: Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            onTap: () {
+                              // Navigator.pushAndRemoveUntil<dynamic>(
+                              //   context,
+                              //   MaterialPageRoute<dynamic>(
+                              //     builder: (BuildContext context) =>
+                              //         Home(),
+                              //   ),
+                              //   (route) =>
+                              //       false,
+                              // );
+                              saveAndShare();
+                            },
+                            child: Center(
+                              child: Text(Translations.of(context)!.share,
+                                  style: TextStyle(
+                                    color: GeneralColor.appColor,
+                                    fontSize: FontSizeFile.xs_size,
+                                    fontWeight: FontWeight.w700,
+                                  )),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  InkWell(
-                    child: Container(
-                      height: 45,
-                      width: (screenWidth / 3) - 25,
-                      decoration: BoxDecoration(
-                        color: Colors.red,
-                        borderRadius: BorderRadius.circular(10.0),
-                      ),
-                      child: Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          onTap: () {
+                    InkWell(
+                      child: Container(
+                        height: 45,
+                        width: (screenWidth / 3) - 25,
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          borderRadius: BorderRadius.circular(10.0),
+                        ),
+                        child: Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            onTap: () {
 
-                            Navigator.pop(context);
-                            // Navigator.pop(context);
-                          },
-                          child: Center(
-                            child: Text("خروج",
-                                style: TextStyle(
-                                  color: GeneralColor.white,
-                                  fontSize: FontSizeFile.xs_size,
-                                  fontWeight: FontWeight.w700,
-                                )),
+                              Navigator.pop(context);
+                              // Navigator.pop(context);
+                            },
+                            child: Center(
+                              child: Text("خروج",
+                                  style: TextStyle(
+                                    color: GeneralColor.white,
+                                    fontSize: FontSizeFile.xs_size,
+                                    fontWeight: FontWeight.w700,
+                                  )),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            )
-          ],
+                  ],
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );

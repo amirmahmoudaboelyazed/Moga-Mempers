@@ -53,51 +53,57 @@ class _Services extends State<Services> {
     getLan();
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
-    return Scaffold(
-      backgroundColor: GeneralColor.wGrey,
-      body: Column(
-        children: [
-          Container(
-            margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
-            child: AppBarCustom(
-              providerName,
-                  () {
-                Navigator.pop(context);
-              },
+    return WillPopScope(
+      onWillPop: () async {
+        // Return false to disable the back button
+        return false;
+      },
+      child: Scaffold(
+        backgroundColor: GeneralColor.wGrey,
+        body: Column(
+          children: [
+            Container(
+              margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
+              child: AppBarCustom(
+                providerName,
+                    () {
+                  Navigator.pop(context);
+                },
+              ),
             ),
-          ),
-          Expanded(
-            child: SingleChildScrollView(
-              physics: const ClampingScrollPhysics(),
-              child: BlocProvider(
-                create: (_) =>
-                ServicesCubit()..getLocalServices(providerID, context),
+            Expanded(
+              child: SingleChildScrollView(
+                physics: const ClampingScrollPhysics(),
+                child: BlocProvider(
+                  create: (_) =>
+                  ServicesCubit()..getLocalServices(providerID, context),
 
-                child: BlocConsumer<ServicesCubit, ServicesState>(
-                  listener: (context, state) {},
-                  builder: (context, state) {
-                    if (state is ServicesSuccessState) {
-                      return state.dataList.isNotEmpty ?
-                      setServices(state.dataList) :
-                      BlocProvider(
-                        create: (_) =>
-                        HomeCubit()..getUnsavedItems(context, providerID, 2),
-                        child: Container()
-                      );
-                      // return setServices(state.dataList);
-                    } else if (state is ErrorState) {
-                      UtilsFunctions.createToast(state.message);
-                      return NetworkErrorFullPage();
-                    } else {
-                      // return HomeCubit().getUnsavedItems(context, providerID, 2);
-                      return Container();
-                    }
-                  },
+                  child: BlocConsumer<ServicesCubit, ServicesState>(
+                    listener: (context, state) {},
+                    builder: (context, state) {
+                      if (state is ServicesSuccessState) {
+                        return state.dataList.isNotEmpty ?
+                        setServices(state.dataList) :
+                        BlocProvider(
+                          create: (_) =>
+                          HomeCubit()..getUnsavedItems(context, providerID, 2),
+                          child: Container()
+                        );
+                        // return setServices(state.dataList);
+                      } else if (state is ErrorState) {
+                        UtilsFunctions.createToast(state.message);
+                        return NetworkErrorFullPage();
+                      } else {
+                        // return HomeCubit().getUnsavedItems(context, providerID, 2);
+                        return Container();
+                      }
+                    },
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

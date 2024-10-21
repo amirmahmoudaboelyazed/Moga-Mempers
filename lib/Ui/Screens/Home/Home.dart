@@ -39,51 +39,57 @@ class _Home extends State<Home> {
     getLan();
     double marginTop = MediaQuery.of(context).padding.top;
 
-    return Scaffold(
-      body: Container(
-        color: GeneralColor.wGrey,
-        child: Column(
-          children: [
-            Container(
-              margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
-              child: AppBarCustom(
-                Translations.of(context)!.services,
-                    () {
-                  // Navigator.pop(context);
-                      Navigator.push<dynamic>(
-                        context,
-                        MaterialPageRoute<dynamic>(
-                          builder: (BuildContext context) => MainHome(),
-                        ),
+    return WillPopScope(
+      onWillPop: () async {
+        // Return false to disable the back button
+        return false;
+      },
+      child: Scaffold(
+        body: Container(
+          color: GeneralColor.wGrey,
+          child: Column(
+            children: [
+              Container(
+                margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
+                child: AppBarCustom(
+                  Translations.of(context)!.services,
+                      () {
+                    // Navigator.pop(context);
+                        Navigator.push<dynamic>(
+                          context,
+                          MaterialPageRoute<dynamic>(
+                            builder: (BuildContext context) => MainHome(),
+                          ),
 
-                      );
-                    },
+                        );
+                      },
+                ),
               ),
-            ),
-            Expanded(
-              child: SingleChildScrollView(
-                physics: const ClampingScrollPhysics(),
-                child: BlocProvider(
-                  create: (_) => HomeCubit()..getLocalCategories(context),
-                  child: BlocConsumer<HomeCubit, HomeState>(
-                    listener: (context, state) {},
-                    builder: (context, state) {
-                      if (state is CategoriesLoadState) {
-                        return ProgressWidget();
-                      } else if (state is CategoriesSuccessState) {
-                        return setCategories(state.dataList);
-                      } else if (state is CategoriesErrorState) {
-                        UtilsFunctions.createToast(state.message);
-                        return NetworkErrorFullPage();
-                      } else {
-                        return Container();
-                      }
-                    },
+              Expanded(
+                child: SingleChildScrollView(
+                  physics: const ClampingScrollPhysics(),
+                  child: BlocProvider(
+                    create: (_) => HomeCubit()..getLocalCategories(context),
+                    child: BlocConsumer<HomeCubit, HomeState>(
+                      listener: (context, state) {},
+                      builder: (context, state) {
+                        if (state is CategoriesLoadState) {
+                          return ProgressWidget();
+                        } else if (state is CategoriesSuccessState) {
+                          return setCategories(state.dataList);
+                        } else if (state is CategoriesErrorState) {
+                          UtilsFunctions.createToast(state.message);
+                          return NetworkErrorFullPage();
+                        } else {
+                          return Container();
+                        }
+                      },
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

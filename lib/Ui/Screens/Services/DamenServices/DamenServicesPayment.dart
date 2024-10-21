@@ -219,7 +219,7 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
         key: Translations.of(context)!.minAmount, value: data.minAmount.toString());
     list.add(detailsPayModel);
      detailsPayModel = DetailsPayModel(
-        key: Translations.of(context)!.amount, value: data.amount.toString());
+        key: Translations.of(context)!.maxAmount, value: data.amount.toString());
     list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.serviceCost,
@@ -243,15 +243,8 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
     //   listNewFiled.add( Fields(key: fields[i].key, value: fields[i].value));
     // }
     double currentAmount=double.parse(amount);
-    if(data.minAmount !=0){
-      if(currentAmount< data.minAmount!){
-        UtilsFunctions.createToast("لا يمكن دفع قيمة أقل من ${data.minAmount}");
-      }
-    }else if(data.maxAmount !=0){
-      if(currentAmount > data.maxAmount!){
-        UtilsFunctions.createToast("لا يمكن دفع قيمة أكبر من ${data.minAmount}");
-      }
-    }else{
+
+    if(currentAmount >= data.minAmount!  &&  currentAmount <= data.maxAmount!){
       DamenPaymentBody damenPaymentBody = DamenPaymentBody(
           amount:currentAmount ,
           serviceId: serviceID,
@@ -267,8 +260,10 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
 
       BlocProvider.of<ServicesCubit>(context).payDamenServices(
           context, "V1", damenPaymentBody, serviceID, serviceName, widget.cardType);
-    }
 
+    }else{
+      UtilsFunctions.createToast("قيمة غير متاحة ");
+    }
 
   }
 

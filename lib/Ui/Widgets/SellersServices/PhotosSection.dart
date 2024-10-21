@@ -205,7 +205,7 @@ class _PhotosSection extends State<PhotosSection> {
         selectPhotosFirst = false;
         icon = Icons.edit;
         _onImageButtonPressed(
-          ImageSource.gallery,
+          ImageSource.camera,
           context: context,
           isMultiImage: true,
         );
