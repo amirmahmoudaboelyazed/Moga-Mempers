@@ -68,7 +68,7 @@ public class MainActivity extends FlutterActivity implements Operations {
         damenSunmiGasOperations=new DamenSunmiGasOperations(this);
 
         khalesSunmiGasOperations=new KhalesSunmiGasOperations(this);
-
+        handleElecLib = new HandleElecLib();
 
 
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), CHANNEL)
@@ -85,6 +85,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 }
 
                             } else if (call.method.contains("writeElectricity")) {
+                                handleElecLib = new HandleElecLib();
                                 ArrayList<String> list = (ArrayList<String>) call.arguments;
                                 String charge = list.get(0);
                                 String cardId = list.get(1);
@@ -99,6 +100,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 }
 
                             } else if (call.method.contains("readGas")) {
+                                handleElecLib = new HandleElecLib();
                                 if ( call.method.contains("SUNMI")) {
                                     CountDownLatch countDownLatch = new CountDownLatch(3);
                                     damenSunmiGasOperations.setupSunmiApplication(countDownLatch);
@@ -125,6 +127,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                                     }
                                 }
                             } else if (call.method.contains("writeGas")) {
+                                handleElecLib = new HandleElecLib();
                                 ArrayList<String> list = (ArrayList<String>) call.arguments;
                                 String cardId = list.get(0);
                                 String cardData = list.get(1);
@@ -145,6 +148,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 }
 
                             } else if (call.method.contains("readWater")) {
+                                handleElecLib = new HandleElecLib();
                                 if (call.method.contains("Verifone")) {
                                     waterKhalesLibVeri.inquiryEFinanceWater();
                                 } else if (call.method.contains("SUNMI")) {
@@ -152,6 +156,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 }
 
                             } else if (call.method.contains("writeWater")) {
+                                handleElecLib = new HandleElecLib();
                                 ArrayList<String> list = (ArrayList<String>) call.arguments;
                                 String charge = list.get(0);
                                 String cardId = list.get(1);
