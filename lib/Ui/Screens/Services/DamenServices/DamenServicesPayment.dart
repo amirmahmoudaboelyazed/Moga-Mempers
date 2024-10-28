@@ -262,7 +262,7 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
           context, "V1", damenPaymentBody, serviceID, serviceName, widget.cardType);
 
     }else{
-      UtilsFunctions.createToast("قيمة غير متاحة ");
+      UtilsFunctions.createToast("قيمة غير متاحة");
     }
 
   }

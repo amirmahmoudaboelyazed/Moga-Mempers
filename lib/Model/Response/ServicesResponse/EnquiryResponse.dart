@@ -79,6 +79,7 @@ class Data {
     double? commission,
     String? paymentBillInfo,
     List<BillDetailes>? billDetailes,
+    List<BIL>? bIL,
   }) {
     _serviceListVersion = serviceListVersion;
     _amount = amount;
@@ -87,7 +88,8 @@ class Data {
     _serviceCost = serviceCost;
     _commission = commission;
     _paymentBillInfo = paymentBillInfo;
-    _billDetailes = billDetailes;
+    _billDetails = billDetailes;
+    _bIL = bIL;
   }
 
   Data.fromJson(dynamic json) {
@@ -99,9 +101,15 @@ class Data {
     _commission = json['Commission'];
     _paymentBillInfo = json['PaymentBillInfo'];
     if (json['BillDetailes'] != null) {
-      _billDetailes = [];
+      _billDetails = [];
       json['BillDetailes'].forEach((v) {
-        _billDetailes?.add(BillDetailes.fromJson(v));
+        _billDetails?.add(BillDetailes.fromJson(v));
+      });
+    }
+    if (json['BIL'] != null) {
+      _bIL = <BIL>[];
+      json['BIL'].forEach((v) {
+        _bIL!.add(new BIL.fromJson(v));
       });
     }
   }
@@ -113,7 +121,8 @@ class Data {
   double? _serviceCost;
   double? _commission;
   String? _paymentBillInfo;
-  List<BillDetailes>? _billDetailes;
+  List<BillDetailes>? _billDetails;
+  List<BIL>? _bIL;
 
   Data copyWith({
     int? serviceListVersion,
@@ -124,6 +133,7 @@ class Data {
     double? commission,
     String? paymentBillInfo,
     List<BillDetailes>? billDetailes,
+    List<BIL>? bIL,
   }) =>
       Data(
         serviceListVersion: serviceListVersion ?? _serviceListVersion,
@@ -133,7 +143,8 @@ class Data {
         serviceCost: serviceCost ?? _serviceCost,
         commission: commission ?? _commission,
         paymentBillInfo: paymentBillInfo ?? _paymentBillInfo,
-        billDetailes: billDetailes ?? _billDetailes,
+        billDetailes: billDetailes ?? _billDetails,
+        bIL: bIL ?? _bIL,
       );
 
   int? get serviceListVersion => _serviceListVersion;
@@ -147,7 +158,8 @@ class Data {
 
   String? get paymentBillInfo => _paymentBillInfo;
 
-  List<BillDetailes>? get billDetailes => _billDetailes;
+  List<BillDetailes>? get billDetailes => _billDetails;
+  List<BIL>? get bIL => _bIL;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -158,8 +170,11 @@ class Data {
     map['ServiceCost'] = _serviceCost;
     map['Commission'] = _commission;
     map['PaymentBillInfo'] = _paymentBillInfo;
-    if (_billDetailes != null) {
-      map['BillDetailes'] = _billDetailes?.map((v) => v.toJson()).toList();
+    if (_billDetails != null) {
+      map['BillDetailes'] = _billDetails?.map((v) => v.toJson()).toList();
+    }
+    if (_bIL != null) {
+      map['BIL'] = _bIL?.map((v) => v.toJson()).toList();
     }
     return map;
   }
@@ -182,18 +197,18 @@ class BillDetailes {
   }) {
     _key = key;
     _value = value;
-    _isSeperator = isSeperator;
+    _isSeparator = isSeperator;
   }
 
   BillDetailes.fromJson(dynamic json) {
     _key = json['Key'];
     _value = json['Value'];
-    _isSeperator = json['IsSeperator'];
+    _isSeparator = json['IsSeperator'];
   }
 
   String? _key;
   String? _value;
-  bool? _isSeperator;
+  bool? _isSeparator;
 
   BillDetailes copyWith({
     String? key,
@@ -203,20 +218,69 @@ class BillDetailes {
       BillDetailes(
         key: key ?? _key,
         value: value ?? _value,
-        isSeperator: isSeperator ?? _isSeperator,
+        isSeperator: isSeperator ?? _isSeparator,
       );
 
   String? get key => _key;
 
   String? get value => _value;
 
-  bool? get isSeperator => _isSeperator;
+  bool? get isSeperator => _isSeparator;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['Key'] = _key;
     map['Value'] = _value;
-    map['IsSeperator'] = _isSeperator;
+    map['IsSeperator'] = _isSeparator;
     return map;
+  }
+}
+
+class BIL {
+  String? nME;
+  String? nUM;
+  String? dUE;
+  String? bNM;
+  String? aVSA;
+  String? billRefNumber;
+  String? paymentNotes;
+  String? serviceCost;
+  String? commission;
+
+  BIL(
+      {this.nME,
+        this.nUM,
+        this.dUE,
+        this.bNM,
+        this.aVSA,
+        this.billRefNumber,
+        this.paymentNotes,
+        this.serviceCost,
+        this.commission});
+
+  BIL.fromJson(Map<String, dynamic> json) {
+    nME = json['NME'];
+    nUM = json['NUM'];
+    dUE = json['DUE'];
+    bNM = json['BNM'];
+    aVSA = json['aVSA'];
+    billRefNumber = json['BillRefNumber'];
+    paymentNotes = json['PaymentNotes'];
+    serviceCost = json['ServiceCost'];
+    commission = json['Commission'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['NME'] = this.nME;
+    data['NUM'] = this.nUM;
+    data['DUE'] = this.dUE;
+    data['BNM'] = this.bNM;
+    data['aVSA'] = this.aVSA;
+    data['BillRefNumber'] = this.billRefNumber;
+    data['PaymentNotes'] = this.paymentNotes;
+    data['ServiceCost'] = this.serviceCost;
+    data['Commission'] = this.commission;
+    return data;
   }
 }

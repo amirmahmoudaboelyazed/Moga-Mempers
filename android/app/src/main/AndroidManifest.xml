@@ -45,7 +45,10 @@
 
     <!--    <uses-permission android:name="com.sunmi.perm.CONTACTLESS_CARD" />-->
 
-    <uses-sdk tools:overrideLibrary="com.efinance.eppclib,com.example.iskrawater,com.center.khaless_water_handheld,com.efinance.eppclibwater,com.vfi.smartpos.deviceservice,com.electrometer.gas,io.github.ponnamkarthik.toast.fluttertoast,com.sunmi.library" />
+    <uses-sdk tools:overrideLibrary="com.efinance.eppclib,com.example.iskrawater,
+    com.center.khaless_water_handheld,com.efinance.eppclibwater,com.vfi.smartpos.deviceservice,
+    com.electrometer.gas,io.github.ponnamkarthik.toast.fluttertoast,com.sunmi.library,
+    com.electrometer.gas_verifonex990,com.electrometer.gas" />
 
     <application
         android:name=".BasicClass"

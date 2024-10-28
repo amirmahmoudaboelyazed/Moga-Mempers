@@ -49,7 +49,7 @@ class _MainHeader extends State<MainHeader> {
         Image.asset(
           'assets/images/header3.jpg',
           width: screenWidth,
-          height: 165,
+          height: 175,
           fit: BoxFit.fill,
         ),
         Container(

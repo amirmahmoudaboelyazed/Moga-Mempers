@@ -255,24 +255,12 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
   }
 
   validate(String amount, List<BillDetailes> billDetails) {
-    // List<Fields> listNewFiled = [];
-    // for (int i = 0; i < fields.length; i++) {
-    //   // listNewFiled.add(Fields(id: fields[i].id, value: fields[i].value));
-    //   listNewFiled.add( Fields(key: fields[i].key, value: fields[i].value));
-    // }
 
-   /* double currentAmount=double.parse(amount);
-    if(data.minAmount !=0){
-      if(currentAmount< data.minAmount!){
-        UtilsFunctions.createToast("لا يمكن دفع قيمة أقل من ${data.minAmount}");
-      }
-    }else if(data.maxAmount !=0){
-      if(currentAmount > data.maxAmount!){
-        UtilsFunctions.createToast("لا يمكن دفع قيمة أكبر من ${data.minAmount}");
-      }
-    }else{
+    double currentAmount=double.parse(amount);
+
+    if(currentAmount >= data.minAmount!  &&  currentAmount <= data.maxAmount!){
       KhalesPaymentBody khalesPaymentBody = KhalesPaymentBody(
-          amount: currentAmount,
+          amount: double.parse(amount),
           serviceId: serviceID,
           // currentServiceProviderId: currentServiceProviderId,
           currentServiceProviderId: 0,
@@ -281,13 +269,17 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
           khalesCard: widget.khalesCard,
           inqueryAmount: "0",
           CardCount: CardCount,
-          serviceVersion: serviceVersion);
+          serviceVersion: serviceVersion
+      );
 
       BlocProvider.of<ServicesCubit>(context).payKhalesServices(context, "V1",
           khalesPaymentBody, serviceID, serviceName, widget.cardType);
-    }*/
 
-    String minAmount = "";
+    }else{
+      UtilsFunctions.createToast("قيمة غير متاحة");
+    }
+
+  /*  String minAmount = "";
     for (int i = 0; i < billDetails.length; i++) {
       if (billDetails[i].key == "اقل قيمة") {
         minAmount = billDetails[i].value!;
@@ -328,14 +320,8 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
 
       BlocProvider.of<ServicesCubit>(context).payKhalesServices(context, "V1",
           khalesPaymentBody, serviceID, serviceName, widget.cardType);
-    }
+    }*/
 
-    // Navigator.push(
-    //     context,
-    //     MaterialPageRoute(
-    //         builder: (context) => PaymentDetails(
-    //             serviceID, serviceName, c2.PaymentResponse(code: 200,message: "",data: c2.Data()))));
-    // Progress.show(context);
   }
 
   _showDialogUpdate(BuildContext context2) {

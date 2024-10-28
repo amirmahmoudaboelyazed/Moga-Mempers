@@ -26,6 +26,7 @@ import '../../Utils/ServicesProgress.dart';
 import '../../Utils/UtilsFunctions.dart';
 import '../../Widgets/Home/MainCategoryTile.dart';
 import '../Authoriation/Login.dart';
+import '../Services/TestRadio.dart';
 import 'Offers/OfferResponse.dart';
 import 'Offers/OffersRepositry.dart';
 
@@ -287,16 +288,19 @@ class _MainHome extends State<MainHome> {
                           ),
                         )),
                     onTap: () async {
-                      DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-                      AndroidDeviceInfo androidInfo =
-                          await deviceInfo.androidInfo;
-                      String type = androidInfo.brand;
-                      print(type);
-                      await Common.platform.invokeMethod('update' + type, []);
-                    }),*/
+                      // DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                      // AndroidDeviceInfo androidInfo =
+                      //     await deviceInfo.androidInfo;
+                      // String type = androidInfo.brand;
+                      // print(type);
+                      // await Common.platform.invokeMethod('update' + type, []);
+                      Navigator.pushReplacement(
+                          context,MaterialPageRoute(
+                          builder: (context) => RadioButtonListExample()));
+                    }),
                 SizedBox(
                   height: 10,
-                ),
+                ),*/
                 InkWell(
                     child: Container(
                         width: MediaQuery.of(context).size.width - 30,

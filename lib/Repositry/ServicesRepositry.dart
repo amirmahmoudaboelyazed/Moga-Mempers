@@ -182,9 +182,9 @@ Future<http.Response> payServicesApi(
     )
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
-      // print("body" + paymentBody.toJson().toString());
+      print("body" + paymentBody.toJson().toString());
       //
-      // print("statusCode" + statusCode.toString());
+      print("statusCode" + statusCode.toString());
      log("payServicesApi" + response.body.toString());
 
       return response;

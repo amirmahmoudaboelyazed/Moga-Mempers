@@ -68,7 +68,7 @@ class _ServicesPayment extends State<ServicesPayment> {
   int paymentType;
   String CardCount;
   int serviceVersion;
-
+  List<String> bilRefNumbers=[];
   _ServicesPayment(this.serviceID,  this.serviceName, this.data, this.fields,
       this.currentServiceProviderId, this.paymentType, this.CardCount, this.serviceVersion);
 
@@ -220,6 +220,7 @@ class _ServicesPayment extends State<ServicesPayment> {
         }
       }
     }
+
     if (paymentType == 4) {
       DetailsPayModel detailsPayModel =
           DetailsPayModel(key: Translations.of(context)!.num, value: CardCount);
@@ -287,7 +288,9 @@ class _ServicesPayment extends State<ServicesPayment> {
         // khalesElectricityCard: widget.khalesElectricityCard,
         inqueryAmount: "0",
         CardCount: CardCount,
-        serviceVersion: serviceVersion
+        serviceVersion: serviceVersion,
+      billRefNumber: bilRefNumbers
+
     );
 
     // Navigator.push(

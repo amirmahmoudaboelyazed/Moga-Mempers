@@ -25,6 +25,7 @@ import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
 import 'package:mogapayment/Ui/Screens/Services/DamenServices/DamenServicesEnquiry.dart';
 import 'package:mogapayment/Ui/Screens/Services/DamenServices/DamenServicesPayment.dart';
 import 'package:mogapayment/Ui/Screens/Services/KhalesServices/KhalesServicesPayment.dart';
+import 'package:mogapayment/Ui/Screens/Services/MasrLifeInsuranceServicePayment.dart';
 import 'package:mogapayment/Ui/Screens/Services/PaymentDetails.dart';
 import 'package:mogapayment/Ui/Screens/Services/ServicesEnquiry.dart';
 import 'package:mogapayment/Ui/Screens/Services/ServicesPayment.dart';
@@ -118,7 +119,6 @@ class ServicesCubit extends Cubit<ServicesState> {
         EnquiryResponse enquiryResponse =
             EnquiryResponse.fromJson(json.decode(response.body));
         if (enquiryResponse.code == 200) {
-
           int currentServiceListVersion=prefs.getInt(Common.ServiceListVersion) == null ? 0 : prefs.getInt(Common.ServiceListVersion)!;
           print("serviceListVersion: ${enquiryResponse.data!.serviceListVersion!}");
           print("serviceListVersion2: $currentServiceListVersion");
@@ -127,20 +127,37 @@ class ServicesCubit extends Cubit<ServicesState> {
             print("serviceListVersion3: ${prefs.getInt(Common.ServiceListVersion)}");
             prefs.setBool(Common.isNewServices, true);
           }
-          Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => ServicesPayment(
-                      serviceID,
-                      serviceName,
-                      enquiryResponse.data!,
-                      enquiryBody.fields,
-                      enquiryBody.currentServiceProviderId,
-                      paymentType,
-                      // enquiryBody.khalesElectricityCard,
-                      enquiryBody.CardCount,
-                      cardType,
-                      enquiryBody.serviceVersion)));
+          if(enquiryResponse.data!.bIL!.isNotEmpty){
+            Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => MasrLifeInsuranceServicePayment(
+                        serviceID,
+                        serviceName,
+                        enquiryResponse.data!,
+                        enquiryBody.fields,
+                        enquiryBody.currentServiceProviderId,
+                        paymentType,
+                        // enquiryBody.khalesElectricityCard,
+                        enquiryBody.CardCount,
+                        cardType,
+                        enquiryBody.serviceVersion)));
+          }else{
+            Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => ServicesPayment(
+                        serviceID,
+                        serviceName,
+                        enquiryResponse.data!,
+                        enquiryBody.fields,
+                        enquiryBody.currentServiceProviderId,
+                        paymentType,
+                        enquiryBody.CardCount,
+                        cardType,
+                        enquiryBody.serviceVersion)));
+          }
+
         } else if (enquiryResponse.code == 888) {
           UtilsFunctions.createToast("جاري تحديث بيانات الخدمة");
           Future.delayed(Duration(milliseconds: 1200), () {

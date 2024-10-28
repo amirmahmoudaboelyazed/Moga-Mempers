@@ -44,7 +44,10 @@ android {
         applicationId "com.mogapayment"
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-build-configuration.
-        minSdkVersion 21
+        //Mobiwire 16
+//        minSdkVersion 16
+        // other Pos 21
+        minSdkVersion 16
         targetSdkVersion 33
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
@@ -120,7 +123,7 @@ dependencies {
 //    implementation files('libs/gas_sunmi_damen.aar')
 
 
-    // Khales Sunmi Gas
+    // Khales and Damen Sunmi Gas
     implementation files('libs/efinance_gas.aar')
     implementation files('libs/PayLib-release-1.4.45.aar')
     implementation files('libs/PayLib-release-1.4.45-sources.jar')
