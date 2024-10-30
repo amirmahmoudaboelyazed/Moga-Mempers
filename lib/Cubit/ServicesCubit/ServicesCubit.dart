@@ -769,11 +769,15 @@ class ServicesCubit extends Cubit<ServicesState> {
               enquiryResponse.message!
                   .contains("Bill account is not available")) {
             UtilsFunctions.createToast("الرقم غير صحيح");
+            Common.speak("invalid_number");
           } else {
+            if(enquiryResponse.message!.contains("هذا ليس كارت شحن")){
+
+            }
             UtilsFunctions.createToast(enquiryResponse.message!);
           }
 
-          Common.speak("invalid_number");
+
         }
       } else if (statusCode == 401) {
         Common.logout();

@@ -296,6 +296,10 @@ class _PaymentDetails extends State<PaymentDetails> {
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String s1 = "";
     String s2 = "";
+    String discounts="";
+    String pensions="";
+    String payment="";
+    double chargeNetValue=0;
     String type = androidInfo.brand;
     print(type);
     // UtilsFunctions.createToast(type);
@@ -311,15 +315,26 @@ class _PaymentDetails extends State<PaymentDetails> {
         data.printBill!.printServiceDetailes!.isNotEmpty) {
       for (int i = 0; i < data.printBill!.printServiceDetailes!.length; i++) {
         if (!data.printBill!.printServiceDetailes!.elementAt(i).isSeperator!) {
-          if (data.printBill!.printServiceDetailes!.elementAt(i).key!.contains("اقل قيمة") ||
-              data.printBill!.printServiceDetailes!.elementAt(i).key!.contains("اقصى قيمة")) {
-          } else {
+        //    else {
             printList.add(
                 "${data.printBill!.printServiceDetailes!.elementAt(i).key} : ${data.printBill!.printServiceDetailes!.elementAt(i).value}");
-          }
-        }
+            if (data.printBill!.printServiceDetailes!.elementAt(i).key!.contains("الخصومات") ){
+              discounts=data.printBill!.printServiceDetailes!.elementAt(i).value!;
+
+
+            }else if(data.printBill!.printServiceDetailes!.elementAt(i).key!.contains("الدفعات")){
+              payment=data.printBill!.printServiceDetailes!.elementAt(i).value!;
+
+
+            }else if(data.printBill!.printServiceDetailes!.elementAt(i).key!.contains("الغرامات")){
+              pensions=data.printBill!.printServiceDetailes!.elementAt(i).value!;
+
+            }
+           }
+        // }
       }
     }
+    chargeNetValue=data.amount!-double.parse(discounts)-double.parse(pensions)+double.parse(payment);
     printList.add("/line/");
     printList.add(
         "${Translations.of(context)!.refNumber} : ${data.printBill!.refNumber.toString()}");
@@ -328,8 +343,8 @@ class _PaymentDetails extends State<PaymentDetails> {
       "${"التوقيت"} : ${data.date!} ${data.time!}",
     );
     printList.add("/line/");
-    printList.add(
-        "${Translations.of(context)!.operNumber} : ${data.printBill!.transactionId}");
+    printList.add("${Translations.of(context)!.operNumber} : ${data.printBill!.transactionId}");
+    printList.add("${"صافي رصيد الكارت"} : ${chargeNetValue}");
 
     printList.add("/line/");
 
@@ -338,7 +353,6 @@ class _PaymentDetails extends State<PaymentDetails> {
     // printList.add("${"الغرامات"} :  ${data.damenPensions!}");
     // printList.add("${"الخصومات"} :  ${data.damenDiscounts!}");
     // printList.add("${"الدفعة"} :  ${data.damenUserPayments!}");
-    printList.add("${"صافي الشحن"} : ${data.amount!}");
     printList.add("${"تكلفة الخدمة"} : ${data.serviceCost!}");
     printList.add("${"المبلغ الكلي"} : ${data.amount! + data.serviceCost!}");
     /* printList.add("/line/");

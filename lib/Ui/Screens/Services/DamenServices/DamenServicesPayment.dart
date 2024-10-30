@@ -6,7 +6,8 @@ import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:mogapayment/Model/Body/DamenBody/DamenEnquiryBody.dart';
 import 'package:mogapayment/Model/Body/DamenBody/DamenPaymentBody.dart';
 import 'package:mogapayment/Model/General/DetailsPayModel.dart';
-import 'package:mogapayment/Model/Response/ServicesResponse/CalculateFessResponse.dart' as calculateFees;
+import 'package:mogapayment/Model/Response/ServicesResponse/CalculateFessResponse.dart'
+    as calculateFees;
 import 'package:mogapayment/Model/Response/ServicesResponse/EnquiryResponse.dart';
 import 'package:mogapayment/Repositry/ServicesRepositry.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
@@ -32,20 +33,26 @@ class DamenServicesPayment extends StatefulWidget {
   int serviceVersion;
 
   DamenServicesPayment(
-      this.serviceID,
-      this.serviceName,
-      this.data,
-      this.currentServiceProviderId,
-      this.paymentType,
-      this.damenCard,
-      this.CardCount,
-      this.cardType,
-      this.serviceVersion,
-      );
+    this.serviceID,
+    this.serviceName,
+    this.data,
+    this.currentServiceProviderId,
+    this.paymentType,
+    this.damenCard,
+    this.CardCount,
+    this.cardType,
+    this.serviceVersion,
+  );
 
   @override
-  _DamenServicesPayment createState() => _DamenServicesPayment(serviceID, serviceName,
-      data,  currentServiceProviderId, paymentType, CardCount,serviceVersion);
+  _DamenServicesPayment createState() => _DamenServicesPayment(
+      serviceID,
+      serviceName,
+      data,
+      currentServiceProviderId,
+      paymentType,
+      CardCount,
+      serviceVersion);
 }
 
 class _DamenServicesPayment extends State<DamenServicesPayment> {
@@ -58,8 +65,14 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
   String CardCount;
   int serviceVersion;
 
-  _DamenServicesPayment(this.serviceID,  this.serviceName, this.data,
-      this.currentServiceProviderId, this.paymentType, this.CardCount, this.serviceVersion);
+  _DamenServicesPayment(
+      this.serviceID,
+      this.serviceName,
+      this.data,
+      this.currentServiceProviderId,
+      this.paymentType,
+      this.CardCount,
+      this.serviceVersion);
 
   @override
   Widget build(BuildContext context) {
@@ -109,13 +122,14 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
                           ? Container(
                               margin: const EdgeInsets.fromLTRB(0, 20, 0, 5),
                               child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
                                   InkWell(
                                     child: Container(
                                       height: 50,
-                                      width: (screenWidth / 2) - 40,
+                                      width: (screenWidth / 2) - 20,
                                       decoration: BoxDecoration(
                                         color: GeneralColor.appColor,
                                         borderRadius:
@@ -125,7 +139,8 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
                                         color: Colors.transparent,
                                         child: InkWell(
                                           onTap: () {
-                                            validate(data.amount.toString());
+                                            // validate(data.amount.toString());
+                                            _showDialogUpdate(context);
                                           },
                                           child: Center(
                                             child: Text(
@@ -141,7 +156,7 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
                                       ),
                                     ),
                                   ),
-                                  InkWell(
+                                 /* InkWell(
                                     child: Container(
                                       height: 50,
                                       width: (screenWidth / 2) - 40,
@@ -170,7 +185,7 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
                                         ),
                                       ),
                                     ),
-                                  ),
+                                  ),*/
                                 ],
                               ),
                             )
@@ -179,7 +194,8 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
                               child: RoundedButton(
                                 Translations.of(context)!.pay,
                                 () {
-                                  validate(data.amount.toString());
+                                  // validate(data.amount.toString());
+                                  _showDialogUpdate(context);
                                 },
                                 GeneralColor.appColor,
                                 GeneralColor.white,
@@ -216,10 +232,12 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
       list.add(detailsPayModel);
     } else {}
     DetailsPayModel detailsPayModel = DetailsPayModel(
-        key: Translations.of(context)!.minAmount, value: data.minAmount.toString());
+        key: Translations.of(context)!.minAmount,
+        value: data.minAmount.toString());
     list.add(detailsPayModel);
-     detailsPayModel = DetailsPayModel(
-        key: Translations.of(context)!.maxAmount, value: data.amount.toString());
+    detailsPayModel = DetailsPayModel(
+        key: Translations.of(context)!.maxAmount,
+        value: data.amount.toString());
     list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.serviceCost,
@@ -242,11 +260,11 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
     //   // listNewFiled.add(Fields(id: fields[i].id, value: fields[i].value));
     //   listNewFiled.add( Fields(key: fields[i].key, value: fields[i].value));
     // }
-    double currentAmount=double.parse(amount);
+    double currentAmount = double.parse(amount);
 
-    if(currentAmount >= data.minAmount!  &&  currentAmount <= data.maxAmount!){
+    if (currentAmount >= data.minAmount! && currentAmount <= data.maxAmount!) {
       DamenPaymentBody damenPaymentBody = DamenPaymentBody(
-          amount:currentAmount ,
+          amount: currentAmount,
           serviceId: serviceID,
           // currentServiceProviderId: currentServiceProviderId,
           currentServiceProviderId: 0,
@@ -255,23 +273,20 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
           damenCard: widget.damenCard,
           inqueryAmount: "0",
           CardCount: CardCount,
-          serviceVersion: serviceVersion
-      );
+          serviceVersion: serviceVersion);
 
-      BlocProvider.of<ServicesCubit>(context).payDamenServices(
-          context, "V1", damenPaymentBody, serviceID, serviceName, widget.cardType);
-
-    }else{
+      BlocProvider.of<ServicesCubit>(context).payDamenServices(context, "V1",
+          damenPaymentBody, serviceID, serviceName, widget.cardType);
+    } else {
       UtilsFunctions.createToast("قيمة غير متاحة");
     }
-
   }
 
   _showDialogUpdate(BuildContext context2) {
     TextEditingController newValueController = TextEditingController();
 
     double screenWidth = MediaQuery.of(context).size.width;
-    String paymentBillInfo=data.paymentBillInfo.toString();
+    String paymentBillInfo = data.paymentBillInfo.toString();
     print("paymentBillInfo: $paymentBillInfo");
     showDialog(
         context: context,
@@ -287,6 +302,16 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Container(
+                    margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+                    child: Text('أقل قيمة للدفع: ${data.minAmount!} وأقصي قيمة للدفع: ${data.maxAmount!}',
+                        style: TextStyle(
+                          color: GeneralColor.appColor,
+                          fontSize:
+                          FontSizeFile.xxs_size,
+                          fontWeight: FontWeight.w700,
+                        )),
+                  ),
+                    Container(
                       margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
                       child: GeneralInputField(
                           text: Translations.of(context2)!.amount,
@@ -298,29 +323,40 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
                       child: RoundedButton(
                         Translations.of(context2)!.pay,
                         () {
-                          Navigator.pop(context);
-                          Progress.show(context2);
-                          CalculateFeesApi(newValueController.text, serviceID,paymentBillInfo)
-                              .then((value) {
-                            Progress.dismiss();
-                            if (value.code == 200) {
-                              _showDialogConfirmUpdate(context2, value.data!,newValueController.text);
-                            } else {
-                              UtilsFunctions.createToast(value.message!);
-                             if(value.message!.contains("يجب أن تكون القيمة بين")
-                            || value.message!.contains("Payment Amount validation Error")) {
-                               Common.speak("pay_amount_not_avail");
-                             }
-                            // else{
-                            //    UtilsFunctions.createToast(value.message!);
-                            //  }
+                          double currentAmount =
+                              double.parse(newValueController.text);
+                          if (currentAmount >= data.minAmount! &&
+                              currentAmount <= data.maxAmount!) {
+                            Navigator.pop(context);
+                            Progress.show(context2);
+                            CalculateFeesApi(newValueController.text, serviceID,
+                                paymentBillInfo)
+                                .then((value) {
+                              Progress.dismiss();
+                              if (value.code == 200) {
+                                _showDialogConfirmUpdate(context2, value.data!,
+                                    newValueController.text);
+                              } else {
+                                UtilsFunctions.createToast(value.message!);
+                                if (value.message!
+                                    .contains("يجب أن تكون القيمة بين") ||
+                                    value.message!.contains(
+                                        "Payment Amount validation Error")) {
+                                  Common.speak("pay_amount_not_avail");
+                                }
+                                // else{
+                                //    UtilsFunctions.createToast(value.message!);
+                                //  }
+                              }
+                            }).catchError((onError) {
+                              print(onError);
+                              Progress.dismiss();
+                              UtilsFunctions.createToast("يوجد خطا");
+                            });
+                          } else {
+                            Common.speak("pay_amount_not_avail");
+                          }
 
-                            }
-                          }).catchError((onError) {
-                            print(onError);
-                            Progress.dismiss();
-                            UtilsFunctions.createToast("يوجد خطا");
-                          });
                           // validate(newValueController.text);
                         },
                         GeneralColor.appColor,
@@ -335,7 +371,8 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
         });
   }
 
-  _showDialogConfirmUpdate(BuildContext context2, calculateFees.Data data,amount) {
+  _showDialogConfirmUpdate(
+      BuildContext context2, calculateFees.Data data, amount) {
     TextEditingController newValueController = TextEditingController();
     showDialog(
         context: context,
