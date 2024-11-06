@@ -118,7 +118,7 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
                               DetailsPayTile(list[index]),
                         ),
                       ),
-                      paymentType == 1 || paymentType == 5
+                     /* paymentType == 1 || paymentType == 5
                           ? Container(
                               margin: const EdgeInsets.fromLTRB(0, 20, 0, 5),
                               child: Row(
@@ -156,7 +156,7 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
                                       ),
                                     ),
                                   ),
-                                 /* InkWell(
+                                 *//* InkWell(
                                     child: Container(
                                       height: 50,
                                       width: (screenWidth / 2) - 40,
@@ -185,11 +185,12 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
                                         ),
                                       ),
                                     ),
-                                  ),*/
+                                  ),*//*
                                 ],
                               ),
                             )
-                          : Container(
+                          : */
+                      Container(
                               margin: const EdgeInsets.fromLTRB(0, 20, 0, 5),
                               child: RoundedButton(
                                 Translations.of(context)!.pay,

@@ -144,7 +144,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "english": MessageLookupByLibrary.simpleMessage("انجليزي"),
         "commission": MessageLookupByLibrary.simpleMessage("العمولة"),
         "serviceCost": MessageLookupByLibrary.simpleMessage("تكلفة الخدمة"),
-        "totalAmount": MessageLookupByLibrary.simpleMessage("اجمالي التكلفة"),
+        "totalAmount": MessageLookupByLibrary.simpleMessage("الاجمالي"),
         "available": MessageLookupByLibrary.simpleMessage("متاح"),
         "book": MessageLookupByLibrary.simpleMessage("احجز"),
         "updateMyData": MessageLookupByLibrary.simpleMessage("تعديل بياناتي"),

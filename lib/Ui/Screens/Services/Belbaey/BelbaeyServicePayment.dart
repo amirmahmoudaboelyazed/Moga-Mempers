@@ -70,7 +70,7 @@ class _BelbaeyServicePayment extends State<BelbaeyServicePayment> {
   String CardCount;
   int serviceVersion;
   List<String> bilRefNumbers = [];
-  TextEditingController amountController = TextEditingController();
+  TextEditingController otpController = TextEditingController();
 
 
   _BelbaeyServicePayment(
@@ -142,7 +142,7 @@ class _BelbaeyServicePayment extends State<BelbaeyServicePayment> {
                                 fontWeight: FontWeight.bold,
                                 fontSize: FontSizeFile.l_size),
                             textAlign: TextAlign.center,
-                            controller: amountController,
+                            controller: otpController,
                             keyboardType: TextInputType.number,
                             decoration: const InputDecoration(
                               border: InputBorder.none,
@@ -225,7 +225,7 @@ class _BelbaeyServicePayment extends State<BelbaeyServicePayment> {
                               child: RoundedButton(
                                 Translations.of(context)!.pay,
                                 () {
-                                  validate(amountController.text);
+                                  validate(data.amount!,otpController.text);
                                 },
                                 GeneralColor.appColor,
                                 GeneralColor.white,
@@ -280,7 +280,7 @@ class _BelbaeyServicePayment extends State<BelbaeyServicePayment> {
     return list;
   }
 
-  validate(String otp) {
+  validate(double amount,String otp) {
     if(otp.isEmpty){
       UtilsFunctions.createToast("برجاء ادخال رمز ال OTP للمتابعة");
     }else{
@@ -299,12 +299,12 @@ class _BelbaeyServicePayment extends State<BelbaeyServicePayment> {
       }
 
       PaymentBody paymentBody = PaymentBody(
-          amount: double.parse(otp),
+          amount: amount,
           serviceId: serviceID,
           currentServiceProviderId: 0,
           fields: listNewFiled,
           paymentBillInfo: data.paymentBillInfo,
-          inqueryAmount: "0",
+          inqueryAmount: amount,
           CardCount: CardCount,
           serviceVersion: serviceVersion,
           billRefNumber: bilRefNumbers);
@@ -435,7 +435,7 @@ class _BelbaeyServicePayment extends State<BelbaeyServicePayment> {
                         Translations.of(context2)!.confirm,
                         () {
                           Navigator.pop(context);
-                          validate(amount);
+                          validate(amount,otpController.text);
                         },
                         GeneralColor.appColor,
                         GeneralColor.white,
