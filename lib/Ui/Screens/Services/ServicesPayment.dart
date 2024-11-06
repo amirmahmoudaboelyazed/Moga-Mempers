@@ -22,7 +22,7 @@ import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:mogapayment/Model/Response/ServicesResponse/PaymentResponse.dart'
     as c2;
-import '../../../Model/Response/ServicesResponse/CalculateFessResponse.dart'
+import 'package:mogapayment/Model/Response/ServicesResponse/CalculateFessResponse.dart'
     as CF;
 
 import '../../../Repositry/ServicesRepositry.dart';
@@ -35,27 +35,35 @@ class ServicesPayment extends StatefulWidget {
   List<c1.Fields> fields;
   int? currentServiceProviderId;
   int paymentType;
+
   // en.KhalesElectricityCard khalesElectricityCard;
   String CardCount;
   String cardType;
   int serviceVersion;
 
   ServicesPayment(
-      this.serviceID,
-      this.serviceName,
-      this.data,
-      this.fields,
-      this.currentServiceProviderId,
-      this.paymentType,
-      // this.khalesElectricityCard,
-      this.CardCount,
-      this.cardType,
-      this.serviceVersion,
-      );
+    this.serviceID,
+    this.serviceName,
+    this.data,
+    this.fields,
+    this.currentServiceProviderId,
+    this.paymentType,
+    // this.khalesElectricityCard,
+    this.CardCount,
+    this.cardType,
+    this.serviceVersion,
+  );
 
   @override
-  _ServicesPayment createState() => _ServicesPayment(serviceID, serviceName,
-      data, fields, currentServiceProviderId, paymentType, CardCount,serviceVersion);
+  _ServicesPayment createState() => _ServicesPayment(
+      serviceID,
+      serviceName,
+      data,
+      fields,
+      currentServiceProviderId,
+      paymentType,
+      CardCount,
+      serviceVersion);
 }
 
 class _ServicesPayment extends State<ServicesPayment> {
@@ -68,9 +76,17 @@ class _ServicesPayment extends State<ServicesPayment> {
   int paymentType;
   String CardCount;
   int serviceVersion;
-  List<String> bilRefNumbers=[];
-  _ServicesPayment(this.serviceID,  this.serviceName, this.data, this.fields,
-      this.currentServiceProviderId, this.paymentType, this.CardCount, this.serviceVersion);
+  List<String> bilRefNumbers = [];
+
+  _ServicesPayment(
+      this.serviceID,
+      this.serviceName,
+      this.data,
+      this.fields,
+      this.currentServiceProviderId,
+      this.paymentType,
+      this.CardCount,
+      this.serviceVersion);
 
   @override
   Widget build(BuildContext context) {
@@ -248,9 +264,9 @@ class _ServicesPayment extends State<ServicesPayment> {
     List<Fields> listNewFiled = [];
     for (int i = 0; i < fields.length; i++) {
       // listNewFiled.add(Fields(id: fields[i].id, value: fields[i].value));
-      listNewFiled.add( Fields(key: fields[i].key, value: fields[i].value));
+      listNewFiled.add(Fields(key: fields[i].key, value: fields[i].value));
     }
-   /*
+    /*
     double currentAmount=double.parse(amount);
     if(data.minAmount !=0){
       if(currentAmount< data.minAmount!){
@@ -289,9 +305,7 @@ class _ServicesPayment extends State<ServicesPayment> {
         inqueryAmount: "0",
         CardCount: CardCount,
         serviceVersion: serviceVersion,
-      billRefNumber: bilRefNumbers
-
-    );
+        billRefNumber: bilRefNumbers);
 
     // Navigator.push(
     //     context,
@@ -307,7 +321,7 @@ class _ServicesPayment extends State<ServicesPayment> {
     TextEditingController newValueController = TextEditingController();
 
     double screenWidth = MediaQuery.of(context).size.width;
-    String paymentBillInfo=data.paymentBillInfo.toString();
+    String paymentBillInfo = data.paymentBillInfo.toString();
     print("paymentBillInfo: $paymentBillInfo");
     showDialog(
         context: context,
@@ -336,21 +350,24 @@ class _ServicesPayment extends State<ServicesPayment> {
                         () {
                           Navigator.pop(context);
                           Progress.show(context2);
-                          CalculateFeesApi(newValueController.text, serviceID,paymentBillInfo)
+                          CalculateFeesApi(newValueController.text, serviceID,
+                                  paymentBillInfo)
                               .then((value) {
                             Progress.dismiss();
                             if (value.code == 200) {
-                              _showDialogConfirmUpdate(context2, value.data!,newValueController.text);
+                              _showDialogConfirmUpdate(context2, value.data!,
+                                  newValueController.text);
                             } else {
                               UtilsFunctions.createToast(value.message!);
-                             if(value.message!.contains("يجب أن تكون القيمة بين")
-                            || value.message!.contains("Payment Amount validation Error")) {
-                               Common.speak("pay_amount_not_avail");
-                             }
-                            // else{
-                            //    UtilsFunctions.createToast(value.message!);
-                            //  }
-
+                              if (value.message!
+                                      .contains("يجب أن تكون القيمة بين") ||
+                                  value.message!.contains(
+                                      "Payment Amount validation Error")) {
+                                Common.speak("pay_amount_not_avail");
+                              }
+                              // else{
+                              //    UtilsFunctions.createToast(value.message!);
+                              //  }
                             }
                           }).catchError((onError) {
                             print(onError);
@@ -371,7 +388,7 @@ class _ServicesPayment extends State<ServicesPayment> {
         });
   }
 
-  _showDialogConfirmUpdate(BuildContext context2, CF.Data data,amount) {
+  _showDialogConfirmUpdate(BuildContext context2, CF.Data data, amount) {
     TextEditingController newValueController = TextEditingController();
     showDialog(
         context: context,

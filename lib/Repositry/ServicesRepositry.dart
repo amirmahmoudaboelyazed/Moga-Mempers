@@ -150,7 +150,7 @@ Future<http.Response> enquiryServicesApi(
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(enquiryBody),
       headers: header,
-    )
+    ).timeout(const Duration(seconds: 120))
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
       // print("body" + enquiryBody.toJson().toString());
@@ -179,7 +179,7 @@ Future<http.Response> payServicesApi(
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(paymentBody),
       headers: header,
-    )
+    ).timeout(const Duration(seconds: 120))
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
       print("body" + paymentBody.toJson().toString());
@@ -208,7 +208,7 @@ Future<http.Response> enquiryKhalesServicesApi(
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(enquiryBody),
       headers: header,
-    )
+    ).timeout(const Duration(seconds: 120))
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
       // print("body" + enquiryBody.toJson().toString());
@@ -237,7 +237,7 @@ Future<http.Response> payKhalesServicesApi(
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(paymentBody),
       headers: header,
-    )
+    ).timeout(const Duration(seconds: 120))
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
       // print("body" + paymentBody.toJson().toString());
@@ -268,7 +268,7 @@ Future<http.Response> enquiryDamenServicesApi(
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(enquiryBody),
       headers: header,
-    )
+    ).timeout(const Duration(seconds: 120))
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
       // print("body" + enquiryBody.toJson().toString());
@@ -297,7 +297,7 @@ Future<http.Response> payDamenServicesApi(
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(paymentBody),
       headers: header,
-    )
+    ).timeout(const Duration(seconds: 120))
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
       // print("body" + paymentBody.toJson().toString());
@@ -359,7 +359,7 @@ Future<http.Response> reversalCardEelectricityApi(
         'PaymentBillInfo': PaymentBillInfo,
       }),
       headers: header,
-    )
+    ).timeout(const Duration(seconds: 60))
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
       // print("body" + paymentBody.toJson().toString());

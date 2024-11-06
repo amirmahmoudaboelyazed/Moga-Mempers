@@ -22,6 +22,8 @@ import 'package:mogapayment/Model/Response/ServicesResponse/EnquiryResponse.dart
 import 'package:mogapayment/Model/Response/ServicesResponse/PaymentResponse.dart';
 import 'package:mogapayment/Repositry/ServicesRepositry.dart';
 import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
+import 'package:mogapayment/Ui/Screens/Services/Belbaey/BelbaeyServiceEnquiry.dart';
+import 'package:mogapayment/Ui/Screens/Services/Belbaey/BelbaeyServicePayment.dart';
 import 'package:mogapayment/Ui/Screens/Services/DamenServices/DamenServicesEnquiry.dart';
 import 'package:mogapayment/Ui/Screens/Services/DamenServices/DamenServicesPayment.dart';
 import 'package:mogapayment/Ui/Screens/Services/KhalesServices/KhalesServicesPayment.dart';
@@ -127,7 +129,22 @@ class ServicesCubit extends Cubit<ServicesState> {
             print("serviceListVersion3: ${prefs.getInt(Common.ServiceListVersion)}");
             prefs.setBool(Common.isNewServices, true);
           }
-          if(enquiryResponse.data!.bIL!.isNotEmpty){
+          if(serviceID=="596"){
+            Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => BelbaeyServicePayment(
+                        serviceID,
+                        serviceName,
+                        enquiryResponse.data!,
+                        enquiryBody.fields,
+                        enquiryBody.currentServiceProviderId,
+                        paymentType,
+                        // enquiryBody.khalesElectricityCard,
+                        enquiryBody.CardCount,
+                        cardType,
+                        enquiryBody.serviceVersion)));
+          }else if(enquiryResponse.data!.bIL!.isNotEmpty){
             Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(
@@ -1185,21 +1202,40 @@ class ServicesCubit extends Cubit<ServicesState> {
           }
         }
         else {
-          Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => ServicesEnquiry(
-                      serviceID,
-                      serviceName,
-                      currentProviderID,
-                      providerID,
-                      providerName,
-                      categoryID,
-                      categoryName,
-                      paymentType,
-                      "",
-                      -1,
-                      serviceVersion)));
+          if(exceptionCase==20){
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => BelbaeyServiceEnquiry(
+                        serviceID,
+                        serviceName,
+                        currentProviderID,
+                        providerID,
+                        providerName,
+                        categoryID,
+                        categoryName,
+                        paymentType,
+                        "",
+                        -1,
+                        serviceVersion)));
+          }else{
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => ServicesEnquiry(
+                        serviceID,
+                        serviceName,
+                        currentProviderID,
+                        providerID,
+                        providerName,
+                        categoryID,
+                        categoryName,
+                        paymentType,
+                        "",
+                        -1,
+                        serviceVersion)));
+          }
+
           // String? deviceId = await PlatformDeviceId.getDeviceId;
           // EnquiryBody enquiryBody = EnquiryBody(
           //   fields: [],
