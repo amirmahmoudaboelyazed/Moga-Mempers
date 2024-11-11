@@ -156,7 +156,7 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
                                       ),
                                     ),
                                   ),
-                                 *//* InkWell(
+                                  InkWell(
                                     child: Container(
                                       height: 50,
                                       width: (screenWidth / 2) - 40,
@@ -185,7 +185,7 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
                                         ),
                                       ),
                                     ),
-                                  ),*//*
+                                  ),
                                 ],
                               ),
                             )
@@ -372,8 +372,7 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
         });
   }
 
-  _showDialogConfirmUpdate(
-      BuildContext context2, calculateFees.Data data, amount) {
+  _showDialogConfirmUpdate(BuildContext context2, calculateFees.Data data, amount) {
     TextEditingController newValueController = TextEditingController();
     showDialog(
         context: context,

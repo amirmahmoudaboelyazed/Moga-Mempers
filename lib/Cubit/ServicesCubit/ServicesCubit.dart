@@ -220,6 +220,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
       }
     } catch (e) {
+      print("Enquiry Ex: ${e.toString()}");
       UtilsFunctions.createToast(e.toString());
       Progress.dismiss();
     }

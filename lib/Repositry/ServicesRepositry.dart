@@ -150,15 +150,15 @@ Future<http.Response> enquiryServicesApi(
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(enquiryBody),
       headers: header,
-    ).timeout(const Duration(seconds: 120))
+    ).timeout(const Duration(seconds: 240))
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
       // print("body" + enquiryBody.toJson().toString());
       //
-      print("statusCode" + statusCode.toString());
+      print("statusCode: " + statusCode.toString());
       print("enquiryServicesApiResponse: " + response.body.toString());
 
-      print(response.body);
+      // print(response.body);
       return response;
     });
   } catch (e) {
