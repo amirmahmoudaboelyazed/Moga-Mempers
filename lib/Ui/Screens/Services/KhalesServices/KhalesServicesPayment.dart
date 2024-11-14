@@ -256,7 +256,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
     return list;
   }
 
-  validate(String amount) {
+  validate(String amount, List<BillDetailes> billDetails) {
 
     double currentAmount=double.parse(amount);
 
@@ -421,7 +421,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
                         Translations.of(context2)!.confirm,
                             () {
                           Navigator.pop(context);
-                          validate(amount);
+                          validate(data.amount, widget.data.billDetailes!);
                         },
                         GeneralColor.appColor,
                         GeneralColor.white,
