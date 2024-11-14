@@ -901,6 +901,28 @@ class _PaymentDetails extends State<PaymentDetails> {
                         Container(
                           margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
                           child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                Translations.of(context)!.refNumber,
+                                style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: FontSizeFile.xs_size),
+                              ),
+                              Text(
+                                data.printBill!.refNumber.toString(),
+                                style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: FontSizeFile.xs_size),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                          child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(

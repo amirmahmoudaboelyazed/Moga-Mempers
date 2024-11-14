@@ -150,7 +150,7 @@ Future<http.Response> enquiryServicesApi(
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(enquiryBody),
       headers: header,
-    ).timeout(const Duration(seconds: 240))
+    ).timeout(const Duration(seconds: 120))
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
       // print("body" + enquiryBody.toJson().toString());
@@ -359,7 +359,7 @@ Future<http.Response> reversalCardEelectricityApi(
         'PaymentBillInfo': PaymentBillInfo,
       }),
       headers: header,
-    ).timeout(const Duration(seconds: 60))
+    ).timeout(const Duration(seconds: 120))
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
       // print("body" + paymentBody.toJson().toString());
@@ -389,7 +389,7 @@ Future<http.Response> reversalDamenCardApi(
         'ChargeStatus': chargeStatus,
       }),
       headers: header,
-    )
+    ).timeout(const Duration(seconds: 120))
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
       // print("body" + paymentBody.toJson().toString());

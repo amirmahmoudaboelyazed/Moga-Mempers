@@ -121,7 +121,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
                               DetailsPayTile(list[index]),
                         ),
                       ),
-                      paymentType == 1 || paymentType == 5
+                      /*paymentType == 1 || paymentType == 5
                           ? Container(
                               margin: const EdgeInsets.fromLTRB(0, 20, 0, 5),
                               child: Row(
@@ -191,13 +191,15 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
                                 ],
                               ),
                             )
-                          : Container(
+                          : */
+                      Container(
                               margin: const EdgeInsets.fromLTRB(0, 20, 0, 5),
                               child: RoundedButton(
                                 Translations.of(context)!.pay,
                                 () {
-                                  validate(data.amount.toString(),
-                                      data.billDetailes!);
+                                  // validate(data.amount.toString(),
+                                  //     data.billDetailes!);
+                                  _showDialogUpdate(context);
                                 },
                                 GeneralColor.appColor,
                                 GeneralColor.white,
@@ -254,7 +256,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
     return list;
   }
 
-  validate(String amount, List<BillDetailes> billDetails) {
+  validate(String amount) {
 
     double currentAmount=double.parse(amount);
 
@@ -279,49 +281,6 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
       UtilsFunctions.createToast("قيمة غير متاحة");
     }
 
-  /*  String minAmount = "";
-    for (int i = 0; i < billDetails.length; i++) {
-      if (billDetails[i].key == "اقل قيمة") {
-        minAmount = billDetails[i].value!;
-      }
-    }
-    if (minAmount.isNotEmpty) {
-      if (double.parse(amount) < double.parse(minAmount)) {
-        UtilsFunctions.createToast(" اقل قيمة للشحن هي $minAmount");
-        Common.speak("amount_less_demand");
-      } else {
-        KhalesPaymentBody khalesPaymentBody = KhalesPaymentBody(
-            amount: double.parse(amount),
-            serviceId: serviceID,
-            // currentServiceProviderId: currentServiceProviderId,
-            currentServiceProviderId: 0,
-            // fields: listNewFiled,
-            paymentBillInfo: data.paymentBillInfo,
-            khalesCard: widget.khalesCard,
-            inqueryAmount: "0",
-            CardCount: CardCount,
-            serviceVersion: serviceVersion);
-
-        BlocProvider.of<ServicesCubit>(context).payKhalesServices(context, "V1",
-            khalesPaymentBody, serviceID, serviceName, widget.cardType);
-      }
-    } else {
-      KhalesPaymentBody khalesPaymentBody = KhalesPaymentBody(
-          amount: double.parse(amount),
-          serviceId: serviceID,
-          // currentServiceProviderId: currentServiceProviderId,
-          currentServiceProviderId: 0,
-          // fields: listNewFiled,
-          paymentBillInfo: data.paymentBillInfo,
-          khalesCard: widget.khalesCard,
-          inqueryAmount: "0",
-          CardCount: CardCount,
-          serviceVersion: serviceVersion);
-
-      BlocProvider.of<ServicesCubit>(context).payKhalesServices(context, "V1",
-          khalesPaymentBody, serviceID, serviceName, widget.cardType);
-    }*/
-
   }
 
   _showDialogUpdate(BuildContext context2) {
@@ -345,6 +304,16 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
                   children: [
                     Container(
                       margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+                      child: Text('أقل قيمة للدفع: ${data.minAmount!} وأقصي قيمة للدفع: ${data.maxAmount!}',
+                          style: TextStyle(
+                            color: GeneralColor.appColor,
+                            fontSize:
+                            FontSizeFile.xxs_size,
+                            fontWeight: FontWeight.w700,
+                          )),
+                    ),
+                    Container(
+                      margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
                       child: GeneralInputField(
                           text: Translations.of(context2)!.amount,
                           controller: newValueController,
@@ -354,33 +323,41 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
                       margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
                       child: RoundedButton(
                         Translations.of(context2)!.pay,
-                        () {
-                          Navigator.pop(context);
-                          Progress.show(context2);
-                          CalculateFeesApi(newValueController.text, serviceID,
-                                  paymentBillInfo)
-                              .then((value) {
-                            Progress.dismiss();
-                            if (value.code == 200) {
-                              _showDialogConfirmUpdate(context2, value.data!,
-                                  newValueController.text);
-                            } else {
-                              UtilsFunctions.createToast(value.message!);
-                              if (value.message!
-                                      .contains("يجب أن تكون القيمة بين") ||
-                                  value.message!.contains(
-                                      "Payment Amount validation Error")) {
-                                Common.speak("amount_less_demand");
+                            () {
+                          double currentAmount =
+                          double.parse(newValueController.text);
+                          if (currentAmount >= data.minAmount! &&
+                              currentAmount <= data.maxAmount!) {
+                            Navigator.pop(context);
+                            Progress.show(context2);
+                            CalculateFeesApi(newValueController.text, serviceID,
+                                paymentBillInfo)
+                                .then((value) {
+                              Progress.dismiss();
+                              if (value.code == 200) {
+                                _showDialogConfirmUpdate(context2, value.data!,
+                                    newValueController.text);
+                              } else {
+                                UtilsFunctions.createToast(value.message!);
+                                if (value.message!
+                                    .contains("يجب أن تكون القيمة بين") ||
+                                    value.message!.contains(
+                                        "Payment Amount validation Error")) {
+                                  Common.speak("pay_amount_not_avail");
+                                }
+                                // else{
+                                //    UtilsFunctions.createToast(value.message!);
+                                //  }
                               }
-                              // else{
-                              //    UtilsFunctions.createToast(value.message!);
-                              //  }
-                            }
-                          }).catchError((onError) {
-                            print(onError);
-                            Progress.dismiss();
-                            UtilsFunctions.createToast("يوجد خطا");
-                          });
+                            }).catchError((onError) {
+                              print(onError);
+                              Progress.dismiss();
+                              UtilsFunctions.createToast("يوجد خطا");
+                            });
+                          } else {
+                            Common.speak("pay_amount_not_avail");
+                          }
+
                           // validate(newValueController.text);
                         },
                         GeneralColor.appColor,
@@ -395,8 +372,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
         });
   }
 
-  _showDialogConfirmUpdate(
-      BuildContext context2, calculateFees.Data data, amount) {
+  _showDialogConfirmUpdate(BuildContext context2, calculateFees.Data data, amount) {
     TextEditingController newValueController = TextEditingController();
     showDialog(
         context: context,
@@ -443,9 +419,9 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
                       margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
                       child: RoundedButton(
                         Translations.of(context2)!.confirm,
-                        () {
+                            () {
                           Navigator.pop(context);
-                          validate(amount, widget.data.billDetailes!);
+                          validate(amount);
                         },
                         GeneralColor.appColor,
                         GeneralColor.white,
