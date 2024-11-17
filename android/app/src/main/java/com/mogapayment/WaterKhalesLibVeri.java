@@ -40,92 +40,86 @@ public class WaterKhalesLibVeri {
 
             prePaidCard = WPrePaidCard.WcreateCardObject();
 
-            if (prePaidCard != null) {
-                com.efinance.eppclibwater.cardHandlers.CardResponse cardResponse = new com.efinance.eppclibwater.cardHandlers.CardResponse();
+            CardResponse cardResponse;
 
-                cardResponse = prePaidCard.WcheckCardExists();
+            cardResponse = prePaidCard.WcheckCardExists();
 
-                if (cardResponse.responseCode == 0) {
+            if (cardResponse.responseCode == 0) {
 
-                    //region Reading Card Id
-                    cardResponse = prePaidCard.WgetCardID();
-                    cardId = cardResponse.responseData;
-                    responseCodeResult = cardResponse.responseCode;
-                    Log.d("EFinanceSteps", "region Reading Card Id : " + cardId);
+                //region Reading Card Id
+                cardResponse = prePaidCard.WgetCardID();
+                cardId = cardResponse.responseData;
+                responseCodeResult = cardResponse.responseCode;
+                Log.d("EFinanceSteps", "region Reading Card Id : " + cardId);
 //                    Log.d("Efinance", "CardID Response Code : " + cardResponse.responseCode);
-                    if (responseCodeResult != 0) {
-                        System.out.println("responseCodeResult");
-                        System.out.println(responseCodeResult);
-                        Log.d("Response Code", "region Reading Data : " + responseCodeResult);
-                        if (responseCodeResult == 200) {
-                            //charge exist
-                            err = "charge_exist";
-                        } else if (responseCodeResult == 18) {
-                            //serial not exist
-                            err = "serial_not_exist";
-                        } else {
+                if (responseCodeResult != 0) {
+                    System.out.println("responseCodeResult");
+                    System.out.println(responseCodeResult);
+                    Log.d("Response Code", "region Reading Data : " + responseCodeResult);
+                    if (responseCodeResult == 200) {
+                        //charge exist
+                        err = "charge_exist";
+                    } else if (responseCodeResult == 18) {
+                        //serial not exist
+                        err = "serial_not_exist";
+                    } else {
 
-                            err = "companyId : " + companyId
-                                    + "\nResponse Code : " + responseCodeResult
-                                    + "\nMSG : " + cardResponse.responseMessage;
-                        }
-                        handleMagneticCardError(err);
-                        return;
+                        err = "companyId : " + companyId
+                                + "\nResponse Code : " + responseCodeResult
+                                + "\nMSG : " + cardResponse.responseMessage;
                     }
-                    //endregion
-                    //region Reading Vendor
-                    cardResponse = prePaidCard.WgetCompanyID();
-                    companyId = cardResponse.responseData;
-                    //endregion
-                    Log.d("EFinanceSteps", "region Reading companyId : " + companyId);
-                    //region Reading Data
-                    cardResponse = prePaidCard.WreadCardData();
-                    cardData = cardResponse.responseData;
-                    responseCodeResult = cardResponse.responseCode;
-                    Log.d("EFinanceSteps", "region Reading Data : " + cardData);
-
-                    if (responseCodeResult != 0) {
-                        System.out.println("responseCodeResult");
-                        System.out.println(responseCodeResult);
-                        Log.d("Response Code", "region Reading Data : " + responseCodeResult);
-                        if (responseCodeResult == 200) {
-                            //charge exist
-                            err = "charge_exist";
-                        } else if (responseCodeResult == 18) {
-                            //serial not exist
-                            err = "serial_not_exist";
-                        } else {
-                            err = "companyId : " + companyId
-                                    + "\nResponse Code : " + responseCodeResult
-                                    + "\nMSG : " + cardResponse.responseMessage;
-
-
-                        }
-                        handleMagneticCardError(err);
-                        return;
-                    }
-                    //endregion
-
-
-                    //read success
-//                    operation.afterReadSuccessEleCard(cardId, cardData);
-
-                } else {
-                    //Check Any Errors While Reading Card Data
-                    //show error dialog
-                    handleMagneticCardError(cardResponse.responseCode + cardResponse.responseMessage);
+                    handleMagneticCardError(err);
                     return;
                 }
+                //endregion
+                //region Reading Vendor
+                cardResponse = prePaidCard.WgetCompanyID();
+                companyId = cardResponse.responseData;
+                //endregion
+                Log.d("EFinanceSteps", "region Reading companyId : " + companyId);
+                //region Reading Data
+                cardResponse = prePaidCard.WreadCardData();
+                cardData = cardResponse.responseData;
+                responseCodeResult = cardResponse.responseCode;
+                Log.d("EFinanceSteps", "region Reading Data : " + cardData);
 
-                //Start Inquiry
-//                makeElectricityInquiry(cardId, cardData, prePaidCard, cardResponse);
-                session = true;
-                operation.afterReadSuccessEleCard(cardId, cardData,companyId);
+                if (responseCodeResult != 0) {
+                    System.out.println("responseCodeResult");
+                    System.out.println(responseCodeResult);
+                    Log.d("Response Code", "region Reading Data : " + responseCodeResult);
+                    if (responseCodeResult == 200) {
+                        //charge exist
+                        err = "charge_exist";
+                    } else if (responseCodeResult == 18) {
+                        //serial not exist
+                        err = "serial_not_exist";
+                    } else {
+                        err = "companyId : " + companyId
+                                + "\nResponse Code : " + responseCodeResult
+                                + "\nMSG : " + cardResponse.responseMessage;
+
+
+                    }
+                    handleMagneticCardError(err);
+                    return;
+                }
+                //endregion
+
+
+                //read success
+//                    operation.afterReadSuccessEleCard(cardId, cardData);
+
             } else {
+                //Check Any Errors While Reading Card Data
                 //show error dialog
-                handleMagneticCardError("error createCardObject");
-
+                handleMagneticCardError(cardResponse.responseCode + cardResponse.responseMessage);
+                return;
             }
+
+            //Start Inquiry
+//                makeElectricityInquiry(cardId, cardData, prePaidCard, cardResponse);
+            session = true;
+            operation.afterReadSuccessEleCard(cardId, cardData,companyId);
 
             // result 0 is success another result is failed
         } catch (Exception ex) {

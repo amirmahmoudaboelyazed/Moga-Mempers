@@ -149,11 +149,23 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                             } else if (call.method.contains("readWater")) {
                                 handleElecLib = new HandleElecLib();
-                                if (call.method.contains("Verifone")) {
-                                    waterKhalesLibVeri.inquiryEFinanceWater();
-                                } else if (call.method.contains("SUNMI")) {
-                                    waterKhalesLib.inquiryEFinanceWater();
+                                if (call.method.contains(Constants.Khales)){
+                                    Log.e("KhalesReadWater: ", "Khales");
+                                    if (call.method.contains("Verifone")) {
+                                        waterKhalesLibVeri.inquiryEFinanceWater();
+                                    } else if (call.method.contains("SUNMI")) {
+                                        waterKhalesLib.inquiryEFinanceWater();
+                                    }
+
+                                } else if (call.method.contains(Constants.Damen)) {
+                                    Log.e("DamenReadWater: ", "Damen");
+                                    if (call.method.contains("Verifone")) {
+
+                                    } else if (call.method.contains("SUNMI")) {
+
+                                    }
                                 }
+
 
                             } else if (call.method.contains("writeWater")) {
                                 handleElecLib = new HandleElecLib();
@@ -162,14 +174,31 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 String cardId = list.get(1);
                                 String cardData = list.get(2);
                                 Log.d("writeWater : ", charge + cardId + cardData);
-                                if (call.method.contains("Verifone")) {
-                                    CurrentData.getInstance().setUnifiedCardcharge(charge);
-//                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_WATER_CARD_CMD, charge);
-                                    waterKhalesLibVeri.writeWaterCharge(cardId,charge);
-                                } else if (call.method.contains("SUNMI")) {
-                                    waterKhalesLib.writeWaterCharge(cardId, charge);
+                                if (call.method.contains(Constants.Khales)){
+                                    Log.e("KhalesReadWater: ", "Khales");
+                                    if (call.method.contains("Verifone")) {
+                                        CurrentData.getInstance().setUnifiedCardcharge(charge);
+                                        waterKhalesLibVeri.writeWaterCharge(cardId,charge);
+                                    } else if (call.method.contains("SUNMI")) {
+                                        waterKhalesLib.writeWaterCharge(cardId, charge);
+                                    }
 
+                                } else if (call.method.contains(Constants.Damen)) {
+                                    Log.e("DamenReadWater: ", "Damen");
+                                    if (call.method.contains("Verifone")) {
+
+                                    } else if (call.method.contains("SUNMI")) {
+
+                                    }
                                 }
+//                                if (call.method.contains("Verifone")) {
+//                                    CurrentData.getInstance().setUnifiedCardcharge(charge);
+////                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_WATER_CARD_CMD, charge);
+//                                    waterKhalesLibVeri.writeWaterCharge(cardId,charge);
+//                                } else if (call.method.contains("SUNMI")) {
+//                                    waterKhalesLib.writeWaterCharge(cardId, charge);
+//
+//                                }
 
 //                                Map<String, Object> map = new HashMap<>();
 //                                map.put("statusCode", returnedStatusCode);

@@ -239,7 +239,11 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
         key: Translations.of(context)!.minAmount, value: data.minAmount.toString());
     list.add(detailsPayModel);
      detailsPayModel = DetailsPayModel(
-        key: Translations.of(context)!.maxAmount, value: data.amount.toString());
+        key: Translations.of(context)!.maxAmount, value: data.maxAmount.toString());
+    list.add(detailsPayModel);
+    detailsPayModel = DetailsPayModel(
+        key: Translations.of(context)!.chargeAmount,
+        value: data.minAmount.toString());
     list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.serviceCost,
@@ -315,7 +319,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
                     Container(
                       margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
                       child: GeneralInputField(
-                          text: Translations.of(context2)!.amount,
+                          text: Translations.of(context2)!.chargeAmount,
                           controller: newValueController,
                           textInputType: TextInputType.number),
                     ),
@@ -388,7 +392,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                        "${Translations.of(context2)!.amount} : ${data.amount}",
+                        "${Translations.of(context2)!.chargeAmount} : ${data.amount}",
                         style: TextStyle(
                           color: GeneralColor.black,
                           fontSize: FontSizeFile.s_size,

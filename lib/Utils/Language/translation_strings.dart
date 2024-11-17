@@ -716,6 +716,13 @@ class Translations {
     );
   }
 
+  String get chargeAmount {
+    return Intl.message(
+      'chargeAmount',
+      name: 'chargeAmount',
+    );
+  }
+
   String get minAmount {
     return Intl.message(
       'minAmount',

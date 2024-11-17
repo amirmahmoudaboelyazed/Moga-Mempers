@@ -122,6 +122,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "airChargeWe": MessageLookupByLibrary.simpleMessage("airChargeWe"),
         "enquiry": MessageLookupByLibrary.simpleMessage("Show details"),
         "amount": MessageLookupByLibrary.simpleMessage("Amount"),
+        "chargeAmount": MessageLookupByLibrary.simpleMessage("Charge Amount"),
         "minAmount": MessageLookupByLibrary.simpleMessage("Min Amount"),
         "maxAmount": MessageLookupByLibrary.simpleMessage("Max Amount"),
         "oldPass": MessageLookupByLibrary.simpleMessage("Old password"),
