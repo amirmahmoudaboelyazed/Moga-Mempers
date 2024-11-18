@@ -954,7 +954,7 @@ class _CreditMovementsReportDetails
 
     RenderRepaintBoundary bound = _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
 
-    ui.Image image = await bound.toImage(pixelRatio: 10.0);
+    ui.Image image = await bound.toImage(pixelRatio: 4.0);
     ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.png);
     Uint8List pngBytes = byteData!.buffer.asUint8List();
     // final bytes =
