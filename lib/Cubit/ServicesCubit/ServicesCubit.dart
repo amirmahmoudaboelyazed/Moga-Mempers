@@ -571,16 +571,16 @@ class ServicesCubit extends Cubit<ServicesState> {
             reversalCardElectricity(
                 context, khalesPaymentBody.paymentBillInfo);
           } else {
-            print("Enter DamenCardData length" +
+            print("Enter KhalesData length: " +
                 "${paymentResponse.data!.khalesCardData!.length}");
-            print("Enter DamenCardData[0]" +
+            print("Enter KhalesData[0]" +
                 "${paymentResponse.data!.khalesCardData![0]}");
             await Common.platform.invokeMethod('write${cardType}' + type+ Common.Khales, [
               paymentResponse.data!.khalesCardData![0],
               khalesPaymentBody.khalesCard.billingAcct,
               khalesPaymentBody.khalesCard.cardData
             ]).then((value) {
-              print("Enter writeElectricity Response **** statusCode" +
+              print("Enter writeElectricity Response **** statusCode: " +
                   "${value["statusCode"]}");
 
               switch (value["statusCode"]) {

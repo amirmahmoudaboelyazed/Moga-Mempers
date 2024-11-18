@@ -260,7 +260,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
     return list;
   }
 
-  validate(String amount, List<BillDetailes> billDetails) {
+  validate(String amount) {
      KhalesPaymentBody khalesPaymentBody = KhalesPaymentBody(
           amount: double.parse(amount),
           serviceId: serviceID,
@@ -384,7 +384,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                        "${Translations.of(context2)!.chargeAmount} : ${data.amount}",
+                        "${Translations.of(context2)!.chargeAmount} : ${amount}",
                         style: TextStyle(
                           color: GeneralColor.black,
                           fontSize: FontSizeFile.s_size,
@@ -417,7 +417,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
                         Translations.of(context2)!.confirm,
                             () {
                           Navigator.pop(context);
-                          validate(data.amount, widget.data.billDetailes!);
+                          validate(amount);
                         },
                         GeneralColor.appColor,
                         GeneralColor.white,
