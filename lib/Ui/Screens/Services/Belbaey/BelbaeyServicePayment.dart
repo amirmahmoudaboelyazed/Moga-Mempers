@@ -297,6 +297,12 @@ class _BelbaeyServicePayment extends State<BelbaeyServicePayment> {
 
 
       }
+      for (int i = 0; i < listNewFiled.length; i++) {
+
+          print("listNewFiled: ${listNewFiled[i].key } - ${listNewFiled[i].value }");
+
+
+      }
 
       PaymentBody paymentBody = PaymentBody(
           amount: amount,

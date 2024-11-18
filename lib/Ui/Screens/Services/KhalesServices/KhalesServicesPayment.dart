@@ -261,11 +261,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
   }
 
   validate(String amount, List<BillDetailes> billDetails) {
-
-    double currentAmount=double.parse(amount);
-
-    if(currentAmount >= data.minAmount!  &&  currentAmount <= data.maxAmount!){
-      KhalesPaymentBody khalesPaymentBody = KhalesPaymentBody(
+     KhalesPaymentBody khalesPaymentBody = KhalesPaymentBody(
           amount: double.parse(amount),
           serviceId: serviceID,
           // currentServiceProviderId: currentServiceProviderId,
@@ -277,13 +273,9 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
           CardCount: CardCount,
           serviceVersion: serviceVersion
       );
-
       BlocProvider.of<ServicesCubit>(context).payKhalesServices(context, "V1",
           khalesPaymentBody, serviceID, serviceName, widget.cardType);
 
-    }else{
-      UtilsFunctions.createToast("قيمة غير متاحة");
-    }
 
   }
 
