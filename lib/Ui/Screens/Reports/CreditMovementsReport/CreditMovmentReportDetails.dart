@@ -229,6 +229,102 @@ class _CreditMovementsReportDetails
           });
     await Common.platform.invokeMethod('print' + type, printCardList);
   }
+  Future<void> _printToGasPos() async {
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    String s1 = "";
+    String s2 = "";
+    String discounts="";
+    String pensions="";
+    String payment="";
+    double chargeNetValue=0;
+    String type = androidInfo.brand;
+    print(type);
+    List<List<String>> printCardList = [];
+    List<String> printList = [];
+    printList.add("/center/" + "كود التاجر: ${data.userCode}");
+    printList.add("/line/");
+    printList.add("/center/" + "عملية ناحجة");
+    printList.add("نوع العملية: " + "${data.serviceName}");
+    printList.add("/line/");
+    printList.add("/center/" + "بيانات اضافية");
+    if (data.printServiceDetailes != null &&
+        data.printServiceDetailes!.isNotEmpty) {
+      for (int i = 0; i < data.printServiceDetailes!.length; i++) {
+        if (!data.printServiceDetailes!.elementAt(i).isSeperator!) {
+          printList.add(
+              "${data.printServiceDetailes!.elementAt(i).key} : ${data.printServiceDetailes!.elementAt(i).value}");
+          if (data.printServiceDetailes!.elementAt(i).key!.contains("الخصومات") ){
+            discounts=data.printServiceDetailes!.elementAt(i).value!;
+
+
+          }else if(data.printServiceDetailes!.elementAt(i).key!.contains("الدفعات")){
+            payment=data.printServiceDetailes!.elementAt(i).value!;
+
+
+          }else if(data.printServiceDetailes!.elementAt(i).key!.contains("الغرامات")){
+            pensions=data.printServiceDetailes!.elementAt(i).value!;
+
+          }
+        }
+      }
+    }
+    chargeNetValue=data.amount!-double.parse(discounts)-double.parse(pensions)+double.parse(payment);
+    printList.add("/line/");
+    printList.add(
+        "${Translations.of(context)!.refNumber} : ${data.refNumber.toString()}");
+    printList.add(
+      "${"التوقيت"} : ${data.date!} ${data.time!}",
+    );
+    printList.add("/line/");
+    printList.add("${Translations.of(context)!.operNumber} : ${data.transactionId}");
+    printList.add("${"صافي رصيد الكارت"} : ${chargeNetValue}");
+
+    printList.add("/line/");
+    printList.add("${"قيمة الشحن"} : ${data.amount!}");
+    printList.add("${"تكلفة الخدمة"} : ${data.serviceCost!}");
+    printList.add("${"المبلغ الكلي"} : ${data.amount! + data.serviceCost!}");
+    /* printList.add("/line/");
+    if (data.descriptionAr!.length <= 25) {
+      printList.add("/center/" + data.descriptionAr!);
+    } else {
+      for (int x = 0; x < data.descriptionAr!.length; x++) {
+        if (x >= 25 &&
+            data.descriptionAr!.substring(0, x).endsWith(" ")) {
+          s1 = data.descriptionAr!.substring(0, x);
+          s2 = data.descriptionAr!.substring(x);
+          printList.add("/center/" + s1);
+          printList.add("/center/" + s2);
+          break;
+        }
+      }
+    }
+    s1.isEmpty
+        ? printList.add("/center/" + data.descriptionAr!)
+        : null;*/
+
+    if (data.descriptionAr!.isNotEmpty) {
+      printList.add("/line/");
+      printList.add("/center/" + data.descriptionAr!);
+    }
+    printList.add("/line/");
+    printList.add(
+        "/Network/" + "عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
+
+    printList.add("/center/" + "Powered by " + data.poweredByAr!);
+
+    /* data.QRCodeValue == null ||  data.QRCodeValue!.isEmpty
+        ? null
+        : await Common.toQrImageData(
+        data.QRCodeValue.toString())
+        .then((value) async {
+      printList.add("/base64Qr/" + value);
+    });*/
+    printCardList.add(printList);
+
+    await Common.platform.invokeMethod('print' + type, printCardList);
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -256,9 +352,22 @@ class _CreditMovementsReportDetails
               physics: const ClampingScrollPhysics(),
               child: Column(
                 children: [
+                  Image.asset(
+                    'assets/images/app_logo.png',
+                    height: 100,
+                    width: 200,
+                  ),
                   Container(
-                    margin: const EdgeInsets.fromLTRB(15, 15, 15, 15),
+                    margin: const EdgeInsets.fromLTRB(15, 0, 15, 15),
                     child: showDetails(),
+                  ),
+                  Text(
+                    "Powered by ${data.poweredByAr!}",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.w700,
+                        fontSize: FontSizeFile.s_size),
                   ),
                   Container(
                     margin: const EdgeInsets.fromLTRB(15, 10, 15, 0),
@@ -281,8 +390,16 @@ class _CreditMovementsReportDetails
                                     value == "bluetooth"
                                         ? getBluetooth()
                                         : data.serviceName!.contains("كهرباء")
-                                            ? _printToElecPos()
-                                            : _printToPos();
+                                        ? _printToElecPos()
+                                        : data.serviceName!.contains("غاز") ||
+                                        data.serviceName!.contains("طاقة") ||
+                                        data.serviceName!.contains("طاقه") ||
+                                        data.serviceName!.contains("ناتجاس") ||
+                                        data.serviceName!.contains("كارت الفيوم") ||
+                                        data.serviceName!.contains("بتروتريد") ||
+                                        data.serviceName!.contains("Gas")
+                                        ? _printToGasPos()
+                                        : _printToPos();
                                   });
                                 },
                                 child: Center(
@@ -302,7 +419,7 @@ class _CreditMovementsReportDetails
                             height: 45,
                             width: (screenWidth / 3) - 30,
                             decoration: BoxDecoration(
-                              color: GeneralColor.white,
+                              color: GeneralColor.blue,
                               borderRadius: BorderRadius.circular(10.0),
                             ),
                             child: Material(
@@ -314,7 +431,7 @@ class _CreditMovementsReportDetails
                                 child: Center(
                                   child: Text(Translations.of(context)!.share,
                                       style: TextStyle(
-                                        color: GeneralColor.appColor,
+                                        color: GeneralColor.white,
                                         fontSize: FontSizeFile.xs_size,
                                         fontWeight: FontWeight.w700,
                                       )),
@@ -328,7 +445,7 @@ class _CreditMovementsReportDetails
                             height: 45,
                             width: (screenWidth / 3) - 30,
                             decoration: BoxDecoration(
-                              color: GeneralColor.white,
+                              color: Colors.red,
                               borderRadius: BorderRadius.circular(10.0),
                             ),
                             child: Material(
@@ -344,7 +461,7 @@ class _CreditMovementsReportDetails
                                   child:
                                       Text(Translations.of(context)!.addTicket,
                                           style: TextStyle(
-                                            color: GeneralColor.appColor,
+                                            color: GeneralColor.white,
                                             fontSize: FontSizeFile.xs_size,
                                             fontWeight: FontWeight.w700,
                                           )),
@@ -382,8 +499,8 @@ class _CreditMovementsReportDetails
                   children: [
                     Image.asset(
                       'assets/images/app_logo.png',
-                      width: 120,
-                      height: 40,
+                      width: 200,
+                      height: 100,
                     ),
 
                     SizedBox(
@@ -601,6 +718,13 @@ class _CreditMovementsReportDetails
           value: data.transactionId.toString(),
           isSeperator: false);
       list.add(detailsPayModel);
+
+      detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.refNumber,
+          value: data.refNumber.toString(),
+          isSeperator: false);
+      list.add(detailsPayModel);
+
       detailsPayModel =
           DetailsPayModel(key: "--", value: "", isSeperator: true);
       list.add(detailsPayModel);
@@ -671,6 +795,12 @@ class _CreditMovementsReportDetails
     detailsPayModel = DetailsPayModel(
           key: Translations.of(context)!.operDate,
           value: "${data.date}" ,
+          isSeperator: false);
+      list.add(detailsPayModel);
+
+      detailsPayModel = DetailsPayModel(
+          key: Translations.of(context)!.refNumber,
+          value: data.refNumber.toString(),
           isSeperator: false);
       list.add(detailsPayModel);
     }
@@ -821,10 +951,10 @@ class _CreditMovementsReportDetails
     await Permission.storage.request();
     await Permission.accessMediaLocation.request();
     // await Permission.manageExternalStorage.request();
-    RenderRepaintBoundary bound =
-        _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
 
-    ui.Image image = await bound.toImage();
+    RenderRepaintBoundary bound = _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
+
+    ui.Image image = await bound.toImage(pixelRatio: 10.0);
     ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.png);
     Uint8List pngBytes = byteData!.buffer.asUint8List();
     // final bytes =
@@ -832,9 +962,9 @@ class _CreditMovementsReportDetails
     // if (bytes == null) return;
 
     var directory = '/storage/emulated/0/Download';
-    File imagePath = File('$directory/transaction.png');
+    File imagePath = File('$directory/${data.serviceName!}.png');
     print(imagePath);
-    imagePath.writeAsBytesSync(pngBytes);
+    imagePath.writeAsBytes(pngBytes);
 
     await Share.shareFiles([imagePath.path]);
   }

@@ -572,8 +572,8 @@ class _PaymentDetails extends State<PaymentDetails> {
                 children: [
                   Image.asset(
                     'assets/images/app_logo.png',
-                    width: 120,
-                    height: 40,
+                    width: 200,
+                    height: 100,
                   ),
                   SizedBox(
                     height: 25,
@@ -1846,10 +1846,10 @@ class _PaymentDetails extends State<PaymentDetails> {
     await Permission.storage.request();
     await Permission.accessMediaLocation.request();
     // await Permission.manageExternalStorage.request();
-    RenderRepaintBoundary bound =
-        _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
 
-    ui.Image image = await bound.toImage();
+    RenderRepaintBoundary bound = _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
+
+    ui.Image image = await bound.toImage(pixelRatio: 4.0);
     ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.png);
     Uint8List pngBytes = byteData!.buffer.asUint8List();
     // final bytes =
@@ -1857,9 +1857,9 @@ class _PaymentDetails extends State<PaymentDetails> {
     // if (bytes == null) return;
 
     var directory = '/storage/emulated/0/Download';
-    File imagePath = File('$directory/transaction.png');
+    File imagePath = File('$directory/$serviceName.png');
     print(imagePath);
-    imagePath.writeAsBytesSync(pngBytes);
+    imagePath.writeAsBytes(pngBytes);
 
     await Share.shareFiles([imagePath.path]);
   }
