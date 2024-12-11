@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:mogapayment/Model/Body/AuthorizationBody/LoginBody.dart';
 import 'package:mogapayment/Model/Body/DamenBody/DamenEnquiryBody.dart';
@@ -34,7 +36,6 @@ Future<ServicesListResponse> getServicesListApi() async {
 
       print("statusCode" + statusCode.toString());
 
-
       ServicesListResponse servicesListResponse =
           ServicesListResponse.fromJson(json.decode(response.body));
 
@@ -45,7 +46,6 @@ Future<ServicesListResponse> getServicesListApi() async {
   }
 }
 
-
 Future<ServicesListResponse> getServiceDetailsListApi(String serviceId) async {
   try {
     var header = await Common.requestHeaderWithToken();
@@ -55,7 +55,6 @@ Future<ServicesListResponse> getServiceDetailsListApi(String serviceId) async {
           scheme: "https",
           host: AppUrl.AppDomain,
           path: "api/Services/GetPartialServiceList/ServiceId/$serviceId"),
-
       headers: header,
     )
         .then((http.Response response) async {
@@ -74,8 +73,8 @@ Future<ServicesListResponse> getServiceDetailsListApi(String serviceId) async {
   }
 }
 
-
-Future<ServicesListResponse> getPartialServicesListApi(String serviceId, bool isBulk) async {
+Future<ServicesListResponse> getPartialServicesListApi(
+    String serviceId, bool isBulk) async {
   try {
     var header = await Common.requestHeaderWithToken();
     return http
@@ -83,7 +82,8 @@ Future<ServicesListResponse> getPartialServicesListApi(String serviceId, bool is
       Uri(
           scheme: "https",
           host: AppUrl.AppDomain,
-          path: "api/Services/GetPartialServiceList/ServiceId/$serviceId/ISBulk/$isBulk"),
+          path:
+              "api/Services/GetPartialServiceList/ServiceId/$serviceId/ISBulk/$isBulk"),
       //"GetPartialServiceList/ItemId/{ItemId}/Type/{Type}"
 
       headers: header,
@@ -104,7 +104,6 @@ Future<ServicesListResponse> getPartialServicesListApi(String serviceId, bool is
   }
 }
 
-
 Future<ServicesListResponse> getUnsavedItemsApi(String itemId, int type) async {
   // type 1 send category id to get providers, 2 send provider id to get services
   try {
@@ -115,8 +114,6 @@ Future<ServicesListResponse> getUnsavedItemsApi(String itemId, int type) async {
           scheme: "https",
           host: AppUrl.AppDomain,
           path: "api/Services/GetPartialServiceList/ItemId/$itemId/Type/$type"),
-
-
       headers: header,
     )
         .then((http.Response response) async {
@@ -126,7 +123,7 @@ Future<ServicesListResponse> getUnsavedItemsApi(String itemId, int type) async {
       print("resUnsavedItems**: " + response.body.toString());
 
       ServicesListResponse servicesListResponse =
-      ServicesListResponse.fromJson(json.decode(response.body));
+          ServicesListResponse.fromJson(json.decode(response.body));
 
       return servicesListResponse;
     });
@@ -134,7 +131,6 @@ Future<ServicesListResponse> getUnsavedItemsApi(String itemId, int type) async {
     throw Exception("UnsavedItemsEx**: ${e.toString()}");
   }
 }
-
 
 /// general Services Enquiry and Payment
 Future<http.Response> enquiryServicesApi(
@@ -150,8 +146,10 @@ Future<http.Response> enquiryServicesApi(
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(enquiryBody),
       headers: header,
-    ).timeout(const Duration(seconds: 120))
-        .then((http.Response response) async {
+    )
+        .timeout(const Duration(seconds: 120), onTimeout: () {
+      return http.Response("Request Time Out", 408);
+    }).then((http.Response response) async {
       final int statusCode = response.statusCode;
       // print("body" + enquiryBody.toJson().toString());
       //
@@ -179,13 +177,15 @@ Future<http.Response> payServicesApi(
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(paymentBody),
       headers: header,
-    ).timeout(const Duration(seconds: 120))
-        .then((http.Response response) async {
+    )
+        .timeout(const Duration(seconds: 120), onTimeout: () {
+      return http.Response("Request Time Out", 408);
+    }).then((http.Response response) async {
       final int statusCode = response.statusCode;
       print("body" + paymentBody.toJson().toString());
       //
       print("statusCode" + statusCode.toString());
-     log("payServicesApi" + response.body.toString());
+      log("payServicesApi" + response.body.toString());
 
       return response;
     });
@@ -208,8 +208,10 @@ Future<http.Response> enquiryKhalesServicesApi(
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(enquiryBody),
       headers: header,
-    ).timeout(const Duration(seconds: 120))
-        .then((http.Response response) async {
+    )
+        .timeout(const Duration(seconds: 120), onTimeout: () {
+      return http.Response("Request Time Out", 408);
+    }).then((http.Response response) async {
       final int statusCode = response.statusCode;
       // print("body" + enquiryBody.toJson().toString());
       //
@@ -237,8 +239,10 @@ Future<http.Response> payKhalesServicesApi(
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(paymentBody),
       headers: header,
-    ).timeout(const Duration(seconds: 120))
-        .then((http.Response response) async {
+    )
+        .timeout(const Duration(seconds: 120), onTimeout: () {
+      return http.Response("Request Time Out", 408);
+    }).then((http.Response response) async {
       final int statusCode = response.statusCode;
       // print("body" + paymentBody.toJson().toString());
       //
@@ -251,8 +255,6 @@ Future<http.Response> payKhalesServicesApi(
     throw Exception("Error while fetching data");
   }
 }
-
-
 
 /// Damen Services Enquiry and Payment
 Future<http.Response> enquiryDamenServicesApi(
@@ -268,8 +270,10 @@ Future<http.Response> enquiryDamenServicesApi(
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(enquiryBody),
       headers: header,
-    ).timeout(const Duration(seconds: 120))
-        .then((http.Response response) async {
+    )
+        .timeout(const Duration(seconds: 120), onTimeout: () {
+      return http.Response("Request Time Out", 408);
+    }).then((http.Response response) async {
       final int statusCode = response.statusCode;
       // print("body" + enquiryBody.toJson().toString());
       //
@@ -287,9 +291,7 @@ Future<http.Response> enquiryDamenServicesApi(
 Future<http.Response> payDamenServicesApi(
     String version, DamenPaymentBody paymentBody) async {
   try {
-    // print(paymentBody);
-    // SharedPreferences prefs = await SharedPreferences.getInstance();
-    // String version = prefs.getString(Common.Version) ?? "V1";
+    print("Pay Damen To Time Out");
     var url = "api/V1/Transactions/Payment";
     var header = await Common.requestHeaderWithToken();
     return http
@@ -297,27 +299,29 @@ Future<http.Response> payDamenServicesApi(
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(paymentBody),
       headers: header,
-    ).timeout(const Duration(seconds: 120))
-        .then((http.Response response) async {
+    ).timeout(const Duration(seconds: 120), onTimeout: () {
+      return http.Response("Request Time Out", 408);
+    }).then((http.Response response) async {
       final int statusCode = response.statusCode;
-      // print("body" + paymentBody.toJson().toString());
-      //
-      // print("statusCode" + statusCode.toString());
+      print("statusCode" + statusCode.toString());
       log("payServicesApi" + response.body.toString());
 
       return response;
     });
-  } catch (e) {
+  } on TimeoutException catch (_) {
+    throw Exception("Request Time Out");
+  } on SocketException catch (_) {
+    throw Exception("Socket Time Out");
+  }catch (e) {
     throw Exception("Error while fetching data");
   }
 }
 
-
 Future<CalculateFessResponse> CalculateFeesApi(
-    String Amount,String ServiceId,String PaymentBillInfo) async {
+    String Amount, String ServiceId, String PaymentBillInfo) async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-  print(ServiceId);
+    print(ServiceId);
     var url = "/api/V1/Transactions/CalculateFess";
     var header = await Common.requestHeaderWithToken();
     return http
@@ -332,11 +336,11 @@ Future<CalculateFessResponse> CalculateFeesApi(
     )
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
-     print("statusCode" + statusCode.toString());
-     print("res" + response.body.toString());
+      print("statusCode" + statusCode.toString());
+      print("res" + response.body.toString());
 
       CalculateFessResponse calculateFessResponse =
-      CalculateFessResponse.fromJson(json.decode(response.body));
+          CalculateFessResponse.fromJson(json.decode(response.body));
 
       return calculateFessResponse;
     });
@@ -359,8 +363,10 @@ Future<http.Response> reversalCardEelectricityApi(
         'PaymentBillInfo': PaymentBillInfo,
       }),
       headers: header,
-    ).timeout(const Duration(seconds: 120))
-        .then((http.Response response) async {
+    )
+        .timeout(const Duration(seconds: 120), onTimeout: () {
+      return http.Response("Request Time Out", 408);
+    }).then((http.Response response) async {
       final int statusCode = response.statusCode;
       // print("body" + paymentBody.toJson().toString());
       //
@@ -389,8 +395,10 @@ Future<http.Response> reversalDamenCardApi(
         'ChargeStatus': chargeStatus,
       }),
       headers: header,
-    ).timeout(const Duration(seconds: 120))
-        .then((http.Response response) async {
+    )
+        .timeout(const Duration(seconds: 120), onTimeout: () {
+      return http.Response("Request Time Out", 408);
+    }).then((http.Response response) async {
       final int statusCode = response.statusCode;
       // print("body" + paymentBody.toJson().toString());
       //

@@ -302,6 +302,7 @@ class _PaymentDetails extends State<PaymentDetails> {
     double chargeNetValue=0;
     String type = androidInfo.brand;
     print(type);
+
     // UtilsFunctions.createToast(type);
     List<List<String>> printCardList = [];
     List<String> printList = [];
@@ -344,7 +345,7 @@ class _PaymentDetails extends State<PaymentDetails> {
     );
     printList.add("/line/");
     printList.add("${Translations.of(context)!.operNumber} : ${data.printBill!.transactionId}");
-    printList.add("${"صافي رصيد الكارت"} : ${chargeNetValue}");
+    printList.add("${"صافي رصيد الكارت"} : ${chargeNetValue.toStringAsFixed(3)}");
 
     printList.add("/line/");
 
