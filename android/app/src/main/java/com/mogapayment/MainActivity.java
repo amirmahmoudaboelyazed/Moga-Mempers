@@ -149,7 +149,7 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                             } else if (call.method.contains("readWater")) {
                                 handleElecLib = new HandleElecLib();
-                                if (call.method.contains(Constants.Khales)){
+//                                if (call.method.contains(Constants.Khales)){
                                     Log.e("KhalesReadWater: ", "Khales");
                                     if (call.method.contains("Verifone")) {
                                         waterKhalesLibVeri.inquiryEFinanceWater();
@@ -157,14 +157,14 @@ public class MainActivity extends FlutterActivity implements Operations {
                                         waterKhalesLib.inquiryEFinanceWater();
                                     }
 
-                                } else if (call.method.contains(Constants.Damen)) {
-                                    Log.e("DamenReadWater: ", "Damen");
-                                    if (call.method.contains("Verifone")) {
-
-                                    } else if (call.method.contains("SUNMI")) {
-
-                                    }
-                                }
+//                                } else if (call.method.contains(Constants.Damen)) {
+//                                    Log.e("DamenReadWater: ", "Damen");
+//                                    if (call.method.contains("Verifone")) {
+//
+//                                    } else if (call.method.contains("SUNMI")) {
+//
+//                                    }
+//                                }
 
 
                             } else if (call.method.contains("writeWater")) {
@@ -174,7 +174,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 String cardId = list.get(1);
                                 String cardData = list.get(2);
                                 Log.d("writeWater : ", charge + cardId + cardData);
-                                if (call.method.contains(Constants.Khales)){
+//                                if (call.method.contains(Constants.Khales)){
                                     Log.e("KhalesReadWater: ", "Khales");
                                     if (call.method.contains("Verifone")) {
                                         CurrentData.getInstance().setUnifiedCardcharge(charge);
@@ -183,14 +183,14 @@ public class MainActivity extends FlutterActivity implements Operations {
                                         waterKhalesLib.writeWaterCharge(cardId, charge);
                                     }
 
-                                } else if (call.method.contains(Constants.Damen)) {
-                                    Log.e("DamenReadWater: ", "Damen");
-                                    if (call.method.contains("Verifone")) {
-
-                                    } else if (call.method.contains("SUNMI")) {
-
-                                    }
-                                }
+//                                } else if (call.method.contains(Constants.Damen)) {
+//                                    Log.e("DamenReadWater: ", "Damen");
+//                                    if (call.method.contains("Verifone")) {
+//
+//                                    } else if (call.method.contains("SUNMI")) {
+//
+//                                    }
+//                                }
 //                                if (call.method.contains("Verifone")) {
 //                                    CurrentData.getInstance().setUnifiedCardcharge(charge);
 ////                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_WATER_CARD_CMD, charge);

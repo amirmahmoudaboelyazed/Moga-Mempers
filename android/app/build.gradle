@@ -114,7 +114,7 @@ dependencies {
     // Sunmi Electricity
     implementation files('libs/eppclib-release.aar')
 
-    // Sunmi Water
+    // Khales Sunmi Water
     implementation files('libs/IS_Water_unified.aar')
     implementation files('libs/Kh_Water_unified.aar')
     implementation files('libs/SW_Lib.aar')
@@ -131,6 +131,8 @@ dependencies {
 //    implementation 'com.sunmi:sunmiui:1.1.27'
 //    implementation 'com.sunmi:printerlibrary:1.0.13'
 
+      //Damen water
+//    implementation files('libs/damen_water_handheld.aar')
 
 }
 

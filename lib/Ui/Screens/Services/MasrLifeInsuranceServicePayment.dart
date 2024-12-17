@@ -4,11 +4,15 @@ import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:mogapayment/Model/Body/ServicesBody/EnquiryBody.dart' as c1;
 import 'package:mogapayment/Model/Body/ServicesBody/PaymentBody.dart';
 import 'package:mogapayment/Model/Response/ServicesResponse/EnquiryResponse.dart';
+import 'package:mogapayment/Repositry/ServicesRepositry.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
+import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
+
+import '../../Utils/Progress.dart';
 
 class MasrLifeInsuranceServicePayment extends StatefulWidget {
   String serviceID;
@@ -57,6 +61,7 @@ class _MasrLifeInsuranceServicePayment
 
   String? selectedValue;
   List<String> bilRefNumbers = [];
+  String? amount;
 
   _MasrLifeInsuranceServicePayment(
       this.serviceID,
@@ -73,6 +78,7 @@ class _MasrLifeInsuranceServicePayment
     // TODO: implement initState
     super.initState();
     selectedValue = data.bIL![0].billRefNumber;
+    amount=data.bIL![0].aVSA!;
   }
 
   @override
@@ -159,6 +165,7 @@ class _MasrLifeInsuranceServicePayment
                                 onChanged: (value) {
                                   setState(() {
                                     selectedValue = value;
+                                    amount=data.bIL![index].aVSA!;
                                   });
                                 },
                               );
@@ -169,6 +176,7 @@ class _MasrLifeInsuranceServicePayment
                         child: RoundedButton(
                           Translations.of(context)!.pay,
                           () {
+
                             validate();
                           },
                           GeneralColor.appColor,
@@ -187,11 +195,15 @@ class _MasrLifeInsuranceServicePayment
   }
 
   validate() {
+    print("selectedValue: $selectedValue");
+    print("selectedAmount: ${amount}");
     bilRefNumbers.add(selectedValue!);
     List<Fields> listNewFiled = [];
-
+    for (int i = 0; i < fields.length; i++) {
+      listNewFiled.add(Fields(key: fields[i].key, value: fields[i].value));
+    }
     PaymentBody paymentBody = PaymentBody(
-        amount: "",
+        amount: amount,
         serviceId: serviceID,
         currentServiceProviderId: 0,
         fields: listNewFiled,

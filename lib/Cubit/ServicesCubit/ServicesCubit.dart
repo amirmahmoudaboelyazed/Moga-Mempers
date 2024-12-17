@@ -236,6 +236,7 @@ class ServicesCubit extends Cubit<ServicesState> {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String type = androidInfo.brand;
+
     /*if (paymentBody.khalesElectricityCard.billingAcct.isNotEmpty) {
       insertIntoTransactionsDB(paymentBody.paymentBillInfo, "Pending");
       Progress.show(context);
@@ -371,6 +372,7 @@ class ServicesCubit extends Cubit<ServicesState> {
       }
     }
     else {*/
+
     try {
       Progress.show(context);
       http.Response response = await payServicesApi(version, paymentBody);

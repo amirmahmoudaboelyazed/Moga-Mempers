@@ -36,7 +36,6 @@ public class KhalesSunmiGasOperations {
         companyId = "";
         cardData = "";
 
-
     }
 
     /**

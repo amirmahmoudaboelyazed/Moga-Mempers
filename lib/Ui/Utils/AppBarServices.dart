@@ -63,7 +63,7 @@ class _AppBarServices extends State<AppBarServices> {
                   title,
                   style: TextStyle(
                       color: Colors.white,
-                      fontSize: FontSizeFile.m_size,
+                      fontSize: FontSizeFile.xs_size,
                       fontWeight: FontWeight.bold),
                 ),
               )
