@@ -21,6 +21,7 @@ import androidx.core.content.ContextCompat;
 
 import com.mogapayment.DamenGas.DamenSunmiGasOperations;
 import com.mogapayment.DamenGas.DamenVerifoneGasOperations;
+import com.mogapayment.FawryServices.FawryServices;
 import com.mogapayment.KhalesGas.KhalesSunmiGasOperations;
 import com.mogapayment.KhalesGas.SunmiP2Application;
 import com.sunmi.pay.hardware.aidlv2.readcard.ReadCardOptV2;
@@ -40,6 +41,7 @@ public class MainActivity extends FlutterActivity implements Operations {
     private static final String TAG = "MogaMainActivity";
     static int REQUEST_PHONE_STATE = 1;
     HandleElecLib handleElecLib;
+    HandleFawryLib handleFawryLib;
     int returnedStatusCode = 0;
     MethodChannel.Result result;
     private static final String CHANNEL = "mogapay.flutter.dev/print";
@@ -57,6 +59,9 @@ public class MainActivity extends FlutterActivity implements Operations {
     // gas khales initialization
     KhalesSunmiGasOperations khalesSunmiGasOperations;
 
+    // Fawry services initialization
+    FawryServices fawryServices;
+
     @Override
     public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
         super.configureFlutterEngine(flutterEngine);
@@ -68,6 +73,7 @@ public class MainActivity extends FlutterActivity implements Operations {
         damenSunmiGasOperations=new DamenSunmiGasOperations(this);
 
         khalesSunmiGasOperations=new KhalesSunmiGasOperations(this);
+
         handleElecLib = new HandleElecLib();
 
 
@@ -76,11 +82,22 @@ public class MainActivity extends FlutterActivity implements Operations {
                         (call, result) -> {
                             this.result = result;
                             if (call.method.contains("readElectricity")) {
-                                handleElecLib = new HandleElecLib();
+
                                 if (call.method.contains("Verifone")) {
-                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_ELEC_CARD_CMD, "");
+                                    if (call.method.contains(Constants.Khales)){
+                                        handleElecLib = new HandleElecLib();
+                                        Log.e("VeriReadKhalesElec: ", "Khales");
+                                        electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_ELEC_CARD_CMD, "");
+                                    } else if (call.method.contains(Constants.Fawry)) {
+                                        handleFawryLib= new HandleFawryLib();
+                                        fawryServices=new FawryServices(this,0);
+                                        Log.e("VeriReadFawryElec: ", "Fawry");
+                                        fawryServices.readCardMetaData();
+                                    }
+
 //                                    call.method.contains("Ciontek") ||
                                 } else if ( call.method.contains("SUNMI")) {
+                                    handleElecLib = new HandleElecLib();
                                     electricityKhalesLib.inquiryEFinanceElectricity();
                                 }
 
@@ -93,8 +110,16 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 Log.d("writeElectricity : ", charge + cardId + cardData);
 
                                 if (call.method.contains("Verifone")) {
-                                    CurrentData.getInstance().setUnifiedCardcharge(charge);
-                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_ELEC_CARD_CMD, charge);
+
+                                    if (call.method.contains(Constants.Khales)){
+                                        CurrentData.getInstance().setUnifiedCardcharge(charge);
+                                        electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_ELEC_CARD_CMD, charge);
+                                    } else if (call.method.contains(Constants.Fawry)) {
+                                        handleFawryLib= new HandleFawryLib();
+                                        fawryServices=new FawryServices(this,0);
+                                        Log.e("VeriReadFawryElec: ", "Fawry");
+                                        fawryServices.writeCardCharge(charge,cardData);
+                                    }
                                 } else if ( call.method.contains("SUNMI")) {
                                     electricityKhalesLib.writeElectricityCharge(cardId, charge);
                                 }
@@ -211,7 +236,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 intent.setData(Uri.parse("package:" + app_pkg_name));
                                 intent.putExtra(Intent.EXTRA_RETURN_RESULT, true);
                                 startActivityForResult(intent, 10);
-                            } else if (call.method.contains("getSerial")) {
+                            }
+                            else if (call.method.contains("getSerial")) {
                                 String brand = Build.BRAND;
 //                                String serial = "";
                                 String fullSerial = "";
@@ -255,7 +281,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 System.out.println(fullSerial);
                                 System.out.println(brand);
 
-                            } else {
+                            }
+                            else {
                                 // This method is invoked on the main thread.
                                 if (call.method.contains("print")) {
                                     String type = "";
@@ -444,6 +471,33 @@ public class MainActivity extends FlutterActivity implements Operations {
     }
 
     @Override
+    public void afterReadSuccessFawryCard(String cardID, String clientId, String companyId, String vendor, String cardData, String sectorId, String meterId, String meterFeedback) {
+        handleFawryLib.setStatusCode(200);
+        handleFawryLib.setCardId(cardID);
+        handleFawryLib.setClientId(clientId);
+        handleFawryLib.setCompanyId(companyId);
+        handleFawryLib.setVendor(vendor);
+        handleFawryLib.setCardData(cardData);
+        handleFawryLib.setSectorId(sectorId);
+        handleFawryLib.setMeterId(meterId);
+        handleFawryLib.setMeterFeedback(meterFeedback);
+
+        Map<String, Object> map = new HashMap<>();
+        map.put("statusCode", handleFawryLib.statusCode);
+        map.put("cardId", handleFawryLib.cardId);
+        map.put("clientId", handleFawryLib.clientId);
+        map.put("companyId", handleFawryLib.companyId == null ? "" : handleFawryLib.companyId);
+        map.put("vendor", handleFawryLib.vendor);
+        map.put("cardData", handleFawryLib.cardData);
+        map.put("sectorId", handleFawryLib.sectorId);
+        map.put("meterId", handleFawryLib.meterId);
+        map.put("meterFeedback", handleFawryLib.meterFeedback);
+
+        map.put("message", handleFawryLib.message);
+        result.success(map);
+    }
+
+    @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == 10) {
@@ -487,5 +541,15 @@ public class MainActivity extends FlutterActivity implements Operations {
         return serialNumber;
     }
 
+//    @Override
+//    protected void onStop() {
+//        super.onStop();
+//        fawryServices.closeConnection();
+//    }
 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        fawryServices.closeConnection();
+    }
 }

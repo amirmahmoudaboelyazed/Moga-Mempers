@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:mogapayment/Model/Body/AuthorizationBody/LoginBody.dart';
 import 'package:mogapayment/Model/Body/DamenBody/DamenEnquiryBody.dart';
 import 'package:mogapayment/Model/Body/DamenBody/DamenPaymentBody.dart';
+import 'package:mogapayment/Model/Body/FawryBody/FawryRequestModel.dart';
 import 'package:mogapayment/Model/Body/KhalesBody/KhalesEnquiryBody.dart';
 import 'package:mogapayment/Model/Body/KhalesBody/KhalesPaymentBody.dart';
 import 'package:mogapayment/Model/Body/ServicesBody/EnquiryBody.dart';
@@ -257,8 +258,7 @@ Future<http.Response> payKhalesServicesApi(
 }
 
 /// Damen Services Enquiry and Payment
-Future<http.Response> enquiryDamenServicesApi(
-    String version, DamenEnquiryBody enquiryBody) async {
+Future<http.Response> enquiryDamenServicesApi(String version, DamenEnquiryBody enquiryBody) async {
   try {
     // print(enquiryBody.currentServiceProviderId);
     // SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -288,8 +288,7 @@ Future<http.Response> enquiryDamenServicesApi(
   }
 }
 
-Future<http.Response> payDamenServicesApi(
-    String version, DamenPaymentBody paymentBody) async {
+Future<http.Response> payDamenServicesApi(String version, DamenPaymentBody paymentBody) async {
   try {
     print("Pay Damen To Time Out");
     var url = "api/V1/Transactions/Payment";
@@ -317,6 +316,57 @@ Future<http.Response> payDamenServicesApi(
   }
 }
 
+/// Fawry Services Enquiry and Payment
+Future<http.Response> enquiryFawryServicesApi(String version, FawryRequestModel enquiryBody) async {
+  try {
+
+    var url = "api/V1/Transactions/Inquiry";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(enquiryBody),
+      headers: header,
+    )
+        .timeout(const Duration(seconds: 120), onTimeout: () {
+      return http.Response("Request Time Out", 408);
+    }).then((http.Response response) async {
+      final int statusCode = response.statusCode;
+
+      print(response.body);
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> payFawryServicesApi(String version, FawryRequestModel paymentBody) async {
+  try {
+    var url = "api/V1/Transactions/Payment";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(paymentBody),
+      headers: header,
+    ).timeout(const Duration(seconds: 120), onTimeout: () {
+      return http.Response("Request Time Out", 408);
+    }).then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      print("statusCode" + statusCode.toString());
+      log("payServicesApi" + response.body.toString());
+
+      return response;
+    });
+  } on TimeoutException catch (_) {
+    throw Exception("Request Time Out");
+  } on SocketException catch (_) {
+    throw Exception("Socket Time Out");
+  }catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
 Future<CalculateFessResponse> CalculateFeesApi(
     String Amount, String ServiceId, String PaymentBillInfo) async {
   try {
