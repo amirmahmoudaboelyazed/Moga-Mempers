@@ -89,9 +89,11 @@ public class MainActivity extends FlutterActivity implements Operations {
                                         Log.e("VeriReadKhalesElec: ", "Khales");
                                         electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_ELEC_CARD_CMD, "");
                                     } else if (call.method.contains(Constants.Fawry)) {
+                                        Log.e("VeriReadFawryElec: ", "Fawry");
                                         handleFawryLib= new HandleFawryLib();
                                         fawryServices=new FawryServices(this,0);
-                                        Log.e("VeriReadFawryElec: ", "Fawry");
+                                        CountDownLatch countDownLatch = new CountDownLatch(3);
+                                        fawryServices.initializeFawryUtilities(countDownLatch);
                                         fawryServices.readCardMetaData();
                                     }
 
@@ -115,9 +117,11 @@ public class MainActivity extends FlutterActivity implements Operations {
                                         CurrentData.getInstance().setUnifiedCardcharge(charge);
                                         electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_ELEC_CARD_CMD, charge);
                                     } else if (call.method.contains(Constants.Fawry)) {
+                                        Log.e("VeriReadFawryElec: ", "Fawry");
                                         handleFawryLib= new HandleFawryLib();
                                         fawryServices=new FawryServices(this,0);
-                                        Log.e("VeriReadFawryElec: ", "Fawry");
+                                        CountDownLatch countDownLatch = new CountDownLatch(3);
+                                        fawryServices.initializeFawryUtilities(countDownLatch);
                                         fawryServices.writeCardCharge(charge,cardData);
                                     }
                                 } else if ( call.method.contains("SUNMI")) {
@@ -546,6 +550,13 @@ public class MainActivity extends FlutterActivity implements Operations {
 //        super.onStop();
 //        fawryServices.closeConnection();
 //    }
+
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        fawryServices.initializeAppVerifone();
+    }
 
     @Override
     protected void onDestroy() {

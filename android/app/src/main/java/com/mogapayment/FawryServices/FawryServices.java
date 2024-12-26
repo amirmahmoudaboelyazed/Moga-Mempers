@@ -1,5 +1,6 @@
 package com.mogapayment.FawryServices;
 
+import android.app.Activity;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -14,6 +15,8 @@ import android.util.Log;
 
 import com.mogapayment.Operations;
 
+import java.util.concurrent.CountDownLatch;
+
 public class FawryServices {
     private static final String TAG = "FawryServices";
     static final int INITIALIZE_ELEC_UTILS = 1;
@@ -27,21 +30,19 @@ public class FawryServices {
     int currentState = 0, serviceType;
     private Context fawryContext;
     Operations operations;
+    private Activity activity;
 
     public FawryServices(Context context, int serviceType) {
         this.serviceType = serviceType;
         this.currentState = serviceType;
         this.fawryContext = context;
+        this.activity = (Activity) context;
         this.operations = (Operations) context;
 
-        initializeAppVerifone();
-
-        new Handler().postDelayed(() ->
-                initializeFawryUtilities(), 2000);
 
     }
 
-    void initializeAppVerifone() {
+    public void initializeAppVerifone() {
         Intent intent = new Intent();
         intent.setComponent(new ComponentName("com.seegypt.mogafawryservice", "com.seegypt.mogafawryservice.MogaService"));
         fawryContext.bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE);
@@ -77,18 +78,27 @@ public class FawryServices {
         }
     }
 
-    private void initializeFawryUtilities() {
-        Message message = new Message();
-
-        message.what = serviceType;
-        message.replyTo = myAppMessenger;
+    public void initializeFawryUtilities(CountDownLatch countDownLatch) {
         try {
-            if (serviceMessenger != null)
-                serviceMessenger.send(message);
-            else
-                Log.e(TAG, "handleMessage: " + message);
-        } catch (RemoteException e) {
-            Log.e(TAG, "initializeFawryUtilities: " + e.getMessage());
+            activity.runOnUiThread(() -> {
+                Message message = new Message();
+
+                message.what = serviceType;
+                message.replyTo = myAppMessenger;
+                try {
+                    if (serviceMessenger != null)
+                        serviceMessenger.send(message);
+                    else
+                        Log.e(TAG, "handleMessage: " + message);
+                } catch (RemoteException e) {
+                    Log.e(TAG, "initializeFawryUtilities: " + e.getMessage());
+                }
+            });
+        } catch (Exception e) {
+            Log.e("SunmiDamen Exception : ", "error" + e.getMessage());
+            e.printStackTrace();
+            countDownLatch.countDown();
+
         }
     }
 
@@ -148,7 +158,7 @@ public class FawryServices {
             Log.e(TAG, "sectorId= " + sectorId);
             Log.e(TAG, "meterId= " + meterId);
             Log.e(TAG, "meterFeedback= " + meterFeedback);
-            operations.afterReadSuccessFawryCard(cardId,clientId,companyId,vendor, metadata,sectorId ,meterId,meterFeedback);
+            operations.afterReadSuccessFawryCard(cardId, clientId, companyId, vendor, metadata, sectorId, meterId, meterFeedback);
 
         } else {
             operations.afterReadFailEleCard("حدث خطأ في قراءة الكارت" + "\n" + "RESPONSE_CODE : " +
