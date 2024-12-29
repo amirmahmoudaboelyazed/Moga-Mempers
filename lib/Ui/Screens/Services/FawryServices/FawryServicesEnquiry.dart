@@ -15,6 +15,7 @@ import 'package:platform_device_id/platform_device_id.dart';
 import '../../../../Utils/Common.dart';
 
 class FawryServicesEnquiry extends StatefulWidget {
+
   String serviceID;
   String serviceName;
   String currentProviderID;
@@ -81,6 +82,7 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
   String meterFeedback = "";
   bool isRead = false;
   int serviceVersion;
+  List<ESCFBTList>? eSCFBTList;
 
   _FawryServicesEnquiry(
       this.serviceID,
@@ -101,8 +103,13 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
     // TODO: implement initState
     super.initState();
     Common.speak("insert_card");
+    initVerifone();
   }
 
+  void initVerifone ()async{
+    await Common.platform
+        .invokeMethod('Init'+ Common.Fawry,[widget.cardType]);
+        }
   @override
   Widget build(BuildContext context) {
     // print("inside Damen Services");
@@ -158,22 +165,6 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
                             () async {
                           String? deviceId =
                           await PlatformDeviceId.getDeviceId;
-
-                          // DamenEnquiryBody damenEnquiryBody =
-                          // DamenEnquiryBody(
-                          //     currentServiceProviderId:
-                          //     int.parse(currentProviderID),
-                          //     inqueryAmount: "0",
-                          //     MachineSerial: deviceId ?? "0000",
-                          //     CardCount: '1',
-                          //     serviceId: serviceID,
-                          //     damenCard: DamenCard(
-                          //       gasData: GasData(
-                          //           CARD_ID: cardId,
-                          //           COMPANY_ID: companyId,
-                          //           CARD_BUFFER: cardData),
-                          //     ),
-                          //     serviceVersion: serviceVersion);
                           FawryRequestModel fawryRequestModel=
                           FawryRequestModel(
                             amount: "",
@@ -181,15 +172,15 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
                             paymentBillInfo: "",
                             serviceId: serviceID,
                              cardData: CardData(
-                               billingAcct:companyId ,
+                               billingAcct:cardId ,
                                cardMetadata:cardData ,
-                               clientIdentifier:cardId ,
-                               electrictyCompany: vendor,
-                               eSCFBTList: [] ,
+                               clientIdentifier:clientId ,
+                               electrictyCompany: companyId,
+                               eSCFBTList: checkMeterFeedback(meterFeedback) ,
                                fawryExtraBillingAcctKey: FawryExtraBillingAcctKey(
-                                 key1: sectorId,
-                                 key2:meterId ,
-                                 key3:meterFeedback
+                                 key1: vendor,
+                                 key2: sectorId,
+                                 key3:meterId
                                ),
 
                              ),
@@ -218,7 +209,33 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
       ),
     );
   }
+  List<ESCFBTList>? checkMeterFeedback(String feedback) {
+    // Log feedback
+    debugPrint("** Feedback: $feedback");
 
+    if (feedback.length < 1024) {
+      eSCFBTList?.add(ESCFBTList(key: "ESCFBT01", value: feedback));
+      debugPrint("** Feedb length 1024: $feedback");
+    } else {
+      int chunksNum = (feedback.length / 1024).ceil();
+
+      for (int i = 1; i <= chunksNum; i++) {
+        String meterFeedbackKey = "ESCFBT0$i";
+        int chunkLength = i * 1024;
+        int previousChunkLength = (i - 1) * 1024;
+
+        if (chunkLength > feedback.length) {
+          chunkLength = feedback.length;
+        }
+
+        String chunkData = feedback.substring(previousChunkLength, chunkLength);
+        debugPrint("** Feedback: $meterFeedbackKey$chunkData");
+
+        eSCFBTList?.add(ESCFBTList(key:meterFeedbackKey,value: chunkData));
+      }
+    }
+    return eSCFBTList;
+  }
   validate() async {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
@@ -246,7 +263,6 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
             sectorId = value["sectorId"];
             meterId = value["meterId"];
             meterFeedback = value["meterFeedback"];
-
             isRead = false;
           });
 

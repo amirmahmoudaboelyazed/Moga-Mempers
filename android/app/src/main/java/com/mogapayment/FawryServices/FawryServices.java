@@ -1,13 +1,9 @@
 package com.mogapayment.FawryServices;
 
 import android.app.Activity;
-import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
 import android.os.Bundle;
 import android.os.Handler;
-import android.os.IBinder;
 import android.os.Message;
 import android.os.Messenger;
 import android.os.RemoteException;
@@ -16,6 +12,7 @@ import android.util.Log;
 import com.mogapayment.Operations;
 
 import java.util.concurrent.CountDownLatch;
+import com.mogapayment.FawryServices.InitBindServiceFawry;
 
 public class FawryServices {
     private static final String TAG = "FawryServices";
@@ -26,15 +23,15 @@ public class FawryServices {
     static final int WRITE_CARD_CMD = 5;
     static final int FAIL = 6;
 
+    private Messenger serviceMessenger = InitBindServiceFawry.getBoundServiceMessenger();
 
-    int currentState = 0, serviceType;
+    int currentState , serviceType;
     private Context fawryContext;
     Operations operations;
     private Activity activity;
 
     public FawryServices(Context context, int serviceType) {
         this.serviceType = serviceType;
-        this.currentState = serviceType;
         this.fawryContext = context;
         this.activity = (Activity) context;
         this.operations = (Operations) context;
@@ -42,48 +39,18 @@ public class FawryServices {
 
     }
 
-    public void initializeAppVerifone() {
-        Intent intent = new Intent();
-        intent.setComponent(new ComponentName("com.seegypt.mogafawryservice", "com.seegypt.mogafawryservice.MogaService"));
-        fawryContext.bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE);
-    }
-
-    private Messenger serviceMessenger = null;
-    private boolean isBound = false;
-
-    private final Messenger myAppMessenger = new Messenger(new IncomingHandler());
-
-    // Service connection to manage the connection to the service
-    private ServiceConnection serviceConnection = new ServiceConnection() {
-        @Override
-        public void onServiceConnected(ComponentName name, IBinder service) {
-            serviceMessenger = new Messenger(service);
-            isBound = true;
-
-//            // Send data to the service
-//            sendDataToService("Hello from Client!");
-        }
-
-        @Override
-        public void onServiceDisconnected(ComponentName name) {
-            serviceMessenger = null;
-            isBound = false;
-        }
-    };
-
-    public void closeConnection() {
-        if (isBound) {
-            fawryContext.unbindService(serviceConnection);
-            isBound = false;
-        }
-    }
+//    public void initializeAppVerifone() {
+//        Intent intent = new Intent();
+//        intent.setComponent(new ComponentName("com.seegypt.mogafawryservice", "com.seegypt.mogafawryservice.MogaService"));
+//        fawryContext.bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE);
+//    }
 
     public void initializeFawryUtilities(CountDownLatch countDownLatch) {
         try {
             activity.runOnUiThread(() -> {
                 Message message = new Message();
 
-                message.what = serviceType;
+                message.what = determineInitializeType();
                 message.replyTo = myAppMessenger;
                 try {
                     if (serviceMessenger != null)
@@ -100,7 +67,37 @@ public class FawryServices {
             countDownLatch.countDown();
 
         }
+
     }
+
+    private final Messenger myAppMessenger = new Messenger(new IncomingHandler());
+
+    // Service connection to manage the connection to the service
+//    private ServiceConnection serviceConnection = new ServiceConnection() {
+//        @Override
+//        public void onServiceConnected(ComponentName name, IBinder service) {
+//            serviceMessenger = new Messenger(service);
+////            isBound = true;
+//
+////            // Send data to the service
+////            sendDataToService("Hello from Client!");
+//        }
+//
+//        @Override
+//        public void onServiceDisconnected(ComponentName name) {
+//            serviceMessenger = null;
+////            isBound = false;
+//        }
+//    };
+
+//    public void closeConnection() {
+//        if (isBound) {
+//            fawryContext.unbindService(serviceConnection);
+//            isBound = false;
+//        }
+//    }
+
+
 
     public void readCardMetaData() {
         Message message = new Message();
@@ -110,6 +107,7 @@ public class FawryServices {
         try {
             if (serviceMessenger != null)
                 serviceMessenger.send(message);
+
             else
                 Log.e(TAG, "handleMessage: " + message);
             operations.afterReadFailEleCard("Confirm On Library Service");
@@ -151,13 +149,22 @@ public class FawryServices {
             String meterId = cardData.getString(Keys.meterId);
             String meterFeedback = cardData.getString(Keys.meterFeedback);
             Log.e(TAG, "cardId= " + cardId);
-            Log.e(TAG, "clientId= " + clientId);
-            Log.e(TAG, "companyId= " + companyId);
-            Log.e(TAG, "vendor= " + vendor);
-            Log.e(TAG, "metadata= " + metadata);
-            Log.e(TAG, "sectorId= " + sectorId);
-            Log.e(TAG, "meterId= " + meterId);
+            Log.e(TAG, "metadata= " + metadata);//CardMetadata
+
+            Log.e(TAG, "clientId= " + clientId);//ClientIdentifier
+
+            Log.e(TAG, "companyId= " + companyId);//ElectrictyCompany
+
+            Log.e(TAG, "vendor= " + vendor);//Key1
+            Log.e(TAG, "sectorId= " + sectorId);//Key2
+            Log.e(TAG, "meterId= " + meterId);//Key3
             Log.e(TAG, "meterFeedback= " + meterFeedback);
+            // if(Integer.parseInt(serviceFlag)==2){ send KEEEEYYYY CustomPropertiesItem("WaterCompany", electrictyCompany));
+            //                }
+            //                else {
+            //                    customProperties.add(new CustomPropertiesItem("ElectrictyCompany", electrictyCompany));
+            //
+            //                }
             operations.afterReadSuccessFawryCard(cardId, clientId, companyId, vendor, metadata, sectorId, meterId, meterFeedback);
 
         } else {
@@ -224,4 +231,48 @@ public class FawryServices {
             }
         }
     }
+
+    private int determineInitializeType() {
+        if (serviceType == UtilitiesType.ELECTRICITY.ordinal())
+            return INITIALIZE_ELEC_UTILS;
+        else if (serviceType == UtilitiesType.WATER.ordinal())
+            return INITIALIZE_WATER_UTILS;
+        else
+            return INITIALIZE_GAS_UTILS;
+    }
+    //handle data of meter
+/*
+    private void checkMeterFeedback(String feedback) {
+//ESCFBTList
+        Log.e("** Feedback", feedback);
+        if (feedback.length() < 1024) {
+            customProperties.add(new CustomPropertiesItem("ESCFBT01", feedback));
+            Log.e("** Feedb length 1024 ", feedback);
+        } else {
+            Log.e("** Feedback", feedback);
+            int chunksNum;
+            if (feedback.length() % 1024 == 0)
+                chunksNum = feedback.length() / 1024;
+            else {
+                chunksNum = (feedback.length() / 1024) + 1;
+            }
+            for (int i = 1; i <= chunksNum; i++) {
+                String meterFeedbackKey = "ESCFBT0";
+                meterFeedbackKey += i;
+                int chunkLength = i * 1024;
+                int previousChunkLength = (i - 1) * 1024;
+                if (chunkLength > feedback.length())
+                    chunkLength = feedback.length();
+
+                String chunkData = feedback.substring(previousChunkLength, chunkLength);
+                Log.e("** Feedback", meterFeedbackKey + chunkData);
+
+                customProperties.add(new CustomPropertiesItem(meterFeedbackKey, chunkData));
+            }
+        }
+
+
+    }
+*/
+
 }

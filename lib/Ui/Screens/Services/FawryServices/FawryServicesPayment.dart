@@ -1,10 +1,6 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
-import 'package:mogapayment/Model/Body/DamenBody/DamenEnquiryBody.dart';
-import 'package:mogapayment/Model/Body/DamenBody/DamenPaymentBody.dart';
 import 'package:mogapayment/Model/Body/FawryBody/FawryRequestModel.dart';
 import 'package:mogapayment/Model/General/DetailsPayModel.dart';
 import 'package:mogapayment/Model/Response/ServicesResponse/CalculateFessResponse.dart'
@@ -27,18 +23,16 @@ class FawryServicesPayment extends StatefulWidget {
   String serviceName;
   Data data;
   int paymentType;
-  DamenCard damenCard;
-  String CardCount;
+  FawryRequestModel fawryModel;
   String cardType;
-  int serviceVersion;
+  int? serviceVersion;
 
   FawryServicesPayment(
       this.serviceID,
       this.serviceName,
       this.data,
       this.paymentType,
-      this.damenCard,
-      this.CardCount,
+      this.fawryModel,
       this.cardType,
       this.serviceVersion,
       );
@@ -49,9 +43,9 @@ class FawryServicesPayment extends StatefulWidget {
       serviceName,
       data,
       paymentType,
-      CardCount,
       serviceVersion);
 }
+
 
 class _FawryServicesPayment extends State<FawryServicesPayment> {
   String serviceID;
@@ -59,15 +53,13 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
   Data data;
   bool enabled = true;
   int paymentType;
-  String CardCount;
-  int serviceVersion;
+  int? serviceVersion;
 
   _FawryServicesPayment(
       this.serviceID,
       this.serviceName,
       this.data,
       this.paymentType,
-      this.CardCount,
       this.serviceVersion);
 
   @override
@@ -212,7 +204,7 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
   List<DetailsPayModel> getListDetailsPay() {
     List<DetailsPayModel> list = [];
 
-    double total = (data.amount! + data.serviceCost!) * double.parse(CardCount);
+    double total = (data.amount! + data.serviceCost!) ;
     if (data.billDetailes != null) {
       for (int i = 0; i < data.billDetailes!.length; i++) {
         if (!data.billDetailes!.elementAt(i).isSeperator!) {
@@ -223,11 +215,6 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
         }
       }
     }
-    if (paymentType == 4) {
-      DetailsPayModel detailsPayModel =
-      DetailsPayModel(key: Translations.of(context)!.num, value: CardCount);
-      list.add(detailsPayModel);
-    } else {}
     DetailsPayModel detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.minAmount,
         value: data.minAmount.toString());
@@ -256,23 +243,19 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
     double currentAmount = double.parse(amount);
 
     if (currentAmount >= data.minAmount! && currentAmount <= data.maxAmount!) {
-      FawryRequestModel fawryRequestModel = FawryRequestModel(
-          amount: "",
-          inqueryAmount: "",
-          paymentBillInfo: "",
+      FawryRequestModel fawryRequestModel=
+      FawryRequestModel(
+          amount: amount,
+          inqueryAmount: amount,
+          paymentBillInfo: data.paymentBillInfo,
           serviceId: serviceID,
           cardData: CardData(
-            billingAcct:"companyId" ,
-            cardMetadata:"cardData" ,
-            clientIdentifier:"cardId" ,
-            electrictyCompany: "vendor",
-            eSCFBTList: [] ,
-            fawryExtraBillingAcctKey: FawryExtraBillingAcctKey(
-                key1: "sectorId",
-                key2:"meterId" ,
-                key3:"meterFeedback"
-            ),
-
+            billingAcct:widget.fawryModel.cardData!.billingAcct ,
+            cardMetadata:widget.fawryModel.cardData!.cardMetadata ,
+            clientIdentifier:widget.fawryModel.cardData!.clientIdentifier ,
+            electrictyCompany: widget.fawryModel.cardData!.electrictyCompany,
+            eSCFBTList: widget.fawryModel.cardData!.eSCFBTList ,
+            fawryExtraBillingAcctKey:widget.fawryModel.cardData!.fawryExtraBillingAcctKey,
           ),
           serviceVersion: serviceVersion
       );
