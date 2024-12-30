@@ -103,13 +103,9 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
     // TODO: implement initState
     super.initState();
     Common.speak("insert_card");
-    initVerifone();
   }
 
-  void initVerifone ()async{
-    await Common.platform
-        .invokeMethod('Init'+ Common.Fawry,[widget.cardType]);
-        }
+
   @override
   Widget build(BuildContext context) {
     // print("inside Damen Services");
@@ -240,7 +236,7 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String type = androidInfo.brand;
-    print('DamenServices: read${widget.cardType}' + type+ Common.Fawry);
+    print('FawryServices: read${widget.cardType}' + type+ Common.Fawry);
     await Common.platform
         .invokeMethod('read${widget.cardType}' + type+ Common.Fawry)
         .then((value) {

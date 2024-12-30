@@ -105,12 +105,23 @@ public class MainActivity extends FlutterActivity implements Operations {
                                         // service type 1 elec, 2 water, 3 gas
                                         CountDownLatch countDownLatch = new CountDownLatch(1);
                                         fawryServices.initializeFawryUtilities(countDownLatch);
-                                        try {
-                                            countDownLatch.await();
-                                        } catch (InterruptedException e) {
-                                            throw new RuntimeException(e);
-                                        }
-                                        fawryServices.readCardMetaData();
+//                                        try {
+//                                            countDownLatch.await();
+//                                        } catch (InterruptedException e) {
+//                                            throw new RuntimeException(e);
+//                                        }
+                                        new Handler().postDelayed(() -> {
+                                            try {
+                                                Log.i("VerifoneElec :", "readCardMetadata");
+                                                fawryServices.readCardMetaData();
+
+                                            } catch (Exception e) {
+                                                e.printStackTrace();
+                                                Log.i("VerifoneElec :", e.getMessage());
+                                            }
+
+                                        }, 5000);
+
                                     }
 
 //                                    call.method.contains("Ciontek") ||
@@ -139,12 +150,20 @@ public class MainActivity extends FlutterActivity implements Operations {
                                         // count down try with one and try read
                                         CountDownLatch countDownLatch = new CountDownLatch(1);
                                         fawryServices.initializeFawryUtilities(countDownLatch);
-                                        try {
-                                            countDownLatch.await();
-                                        } catch (InterruptedException e) {
-                                            throw new RuntimeException(e);
-                                        }
-                                        fawryServices.writeCardCharge(charge, cardData);
+
+                                        new Handler().postDelayed(() -> {
+                                            try {
+                                                Log.i("VerifoneElec :", "WriteCardMetadata");
+                                                fawryServices.writeCardCharge(charge, cardData);
+
+                                            } catch (Exception e) {
+                                                e.printStackTrace();
+                                                Log.i("VerifoneElec :", e.getMessage());
+                                            }
+
+                                        }, 5000);
+
+
 
 
                                     }

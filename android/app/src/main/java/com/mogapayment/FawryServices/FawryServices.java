@@ -29,9 +29,9 @@ public class FawryServices {
     private Context fawryContext;
     Operations operations;
     private Activity activity;
-
     public FawryServices(Context context, int serviceType) {
         this.serviceType = serviceType;
+        this.currentState = currentState;
         this.fawryContext = context;
         this.activity = (Activity) context;
         this.operations = (Operations) context;
@@ -46,11 +46,13 @@ public class FawryServices {
 //    }
 
     public void initializeFawryUtilities(CountDownLatch countDownLatch) {
+        Log.e(TAG, "Inside initializeFawryUtilities: " );
+        Log.e(TAG, "Inside serviceType: " +serviceType);
         try {
             activity.runOnUiThread(() -> {
                 Message message = new Message();
 
-                message.what = determineInitializeType();
+                message.what =  serviceType;
                 message.replyTo = myAppMessenger;
                 try {
                     if (serviceMessenger != null)
@@ -60,9 +62,10 @@ public class FawryServices {
                 } catch (RemoteException e) {
                     Log.e(TAG, "initializeFawryUtilities: " + e.getMessage());
                 }
+                countDownLatch.countDown();
             });
         } catch (Exception e) {
-            Log.e("SunmiDamen Exception : ", "error" + e.getMessage());
+            Log.e("VeriFawry Exception : ", "error" + e.getMessage());
             e.printStackTrace();
             countDownLatch.countDown();
 
@@ -97,9 +100,8 @@ public class FawryServices {
 //        }
 //    }
 
-
-
     public void readCardMetaData() {
+        Log.e(TAG, "Inside readCardMetaData: " );
         Message message = new Message();
         message.what = READ_CARD_CMD;
         currentState = READ_CARD_CMD;
@@ -110,7 +112,7 @@ public class FawryServices {
 
             else
                 Log.e(TAG, "handleMessage: " + message);
-            operations.afterReadFailEleCard("Confirm On Library Service");
+            operations.afterReadFailEleCard("handleMessage: " + message);
 
         } catch (RemoteException e) {
             Log.e(TAG, "readCardMetaData: " + e.getMessage());
@@ -131,6 +133,7 @@ public class FawryServices {
                 serviceMessenger.send(message);
             else
                 Log.e(TAG, "handleMessage: " + message);
+
         } catch (RemoteException e) {
             Log.e(TAG, "readCardMetaData: " + e.getMessage());
         }
