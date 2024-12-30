@@ -31,7 +31,6 @@ public class FawryServices {
     private Activity activity;
     public FawryServices(Context context, int serviceType) {
         this.serviceType = serviceType;
-        this.currentState = currentState;
         this.fawryContext = context;
         this.activity = (Activity) context;
         this.operations = (Operations) context;
@@ -213,9 +212,10 @@ public class FawryServices {
                 case INITIALIZE_ELEC_UTILS:
                 case INITIALIZE_WATER_UTILS:
                 case INITIALIZE_GAS_UTILS: {
-                    if (msg.getData().getBoolean(Keys.isInitialized))
+                    if (msg.getData().getBoolean(Keys.isInitialized)){
                         Log.e(TAG, "handleMessage: " + "Initialized Successful");
-                    else
+                        readCardMetaData();
+                    } else
                         Log.e(TAG, "handleMessage: " + "Initialized Failure");
 
                     break;

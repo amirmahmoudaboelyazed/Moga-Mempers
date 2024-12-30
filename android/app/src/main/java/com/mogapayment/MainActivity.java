@@ -110,17 +110,17 @@ public class MainActivity extends FlutterActivity implements Operations {
 //                                        } catch (InterruptedException e) {
 //                                            throw new RuntimeException(e);
 //                                        }
-                                        new Handler().postDelayed(() -> {
-                                            try {
-                                                Log.i("VerifoneElec :", "readCardMetadata");
-                                                fawryServices.readCardMetaData();
-
-                                            } catch (Exception e) {
-                                                e.printStackTrace();
-                                                Log.i("VerifoneElec :", e.getMessage());
-                                            }
-
-                                        }, 5000);
+//                                        new Handler().postDelayed(() -> {
+//                                            try {
+//                                                Log.i("VerifoneElec :", "readCardMetadata");
+//                                                fawryServices.readCardMetaData();
+//
+//                                            } catch (Exception e) {
+//                                                e.printStackTrace();
+//                                                Log.i("VerifoneElec :", e.getMessage());
+//                                            }
+//
+//                                        }, 5000);
 
                                     }
 
@@ -146,22 +146,13 @@ public class MainActivity extends FlutterActivity implements Operations {
                                     } else if (call.method.contains(Constants.Fawry)) {
                                         Log.e("VeriReadFawryElec: ", "Fawry");
                                         handleFawryLib = new HandleFawryLib();
-                                        fawryServices = new FawryServices(this, 0);
+                                        fawryServices = new FawryServices(this, 5);
                                         // count down try with one and try read
-                                        CountDownLatch countDownLatch = new CountDownLatch(1);
-                                        fawryServices.initializeFawryUtilities(countDownLatch);
+//                                        CountDownLatch countDownLatch = new CountDownLatch(1);
+//                                        fawryServices.initializeFawryUtilities(countDownLatch);
 
-                                        new Handler().postDelayed(() -> {
-                                            try {
-                                                Log.i("VerifoneElec :", "WriteCardMetadata");
-                                                fawryServices.writeCardCharge(charge, cardData);
+                                        fawryServices.writeCardCharge(charge, cardData);
 
-                                            } catch (Exception e) {
-                                                e.printStackTrace();
-                                                Log.i("VerifoneElec :", e.getMessage());
-                                            }
-
-                                        }, 5000);
 
 
 
