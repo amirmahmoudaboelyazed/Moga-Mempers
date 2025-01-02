@@ -176,15 +176,20 @@ class DataBaseRepositry {
 
   ///// Store Partial Data
 
-  static storePartialData(Data data, BuildContext context) async {
+  static Future<bool> storePartialData(Data data, BuildContext context) async {
+    bool isCat=false, isPro=false, isSer=false, isPara=false, isSuccess=false;
     try {
-      await storeOneCategory(data.item!.categories!);
-      await storeOneProvider(data.item!.providers!);
-      await storeOneService(data.item!.services!);
-      await storeNewParameter(data.item!.parameters!);
+      isCat= await storeOneCategory(data.item!.categories!);
+      isPro= await storeOneProvider(data.item!.providers!);
+      isSer = await storeOneService(data.item!.services!);
+      isPara =await storeNewParameter(data.item!.parameters!);
     } catch (e) {
       print("storePartialDataEX : $e");
     }
+    if (isCat && isPro&& isSer&& isPara){
+      isSuccess=true;
+    }
+    return isSuccess;
   } ///// Store Unsaved Data
 
   static storeUnsavedData(Data data, BuildContext context) async {
@@ -198,11 +203,11 @@ class DataBaseRepositry {
   }
 
   ///// Store Category
-  static storeOneCategory(List<Categories> categories) async {
+  static Future<bool> storeOneCategory(List<Categories> categories) async {
+    bool isSaved = false;
     final database =
         await $FloorAppDatabase.databaseBuilder('app_database.db').build();
     final categoriesDao = database.categoryDao;
-    List<Category> list = [];
     for (int i = 0; i < categories.length; i++) {
       try {
         Categories item = categories.elementAt(i);
@@ -223,23 +228,26 @@ class DataBaseRepositry {
           category = Category(
               item.id!, item.nameAr!, item.descriptionAr!, icon, item.sort!);
 
-          list.add(category);
           await categoriesDao.insertCategory(category);
+          isSaved = true;
         } else {
           print("No Category Stored: ${response.id}");
+          isSaved = false;
         }
       } catch (e) {
         print("storeOneCategory: ${e.toString()}");
+        isSaved = false;
       }
     }
+    return isSaved ;
   }
 
 ///// Store Provider
-  static storeOneProvider(List<Providers> providers) async {
+  static Future<bool> storeOneProvider(List<Providers> providers) async {
+    bool isSaved = false;
     final database =
         await $FloorAppDatabase.databaseBuilder('app_database.db').build();
     final providersDao = database.providerDao;
-    List<Provider> list = [];
     for (int i = 0; i < providers.length; i++) {
       try {
         Providers item = providers.elementAt(i);
@@ -262,60 +270,71 @@ class DataBaseRepositry {
               icon,
               item.sort ?? 0,
               item.categoryId ?? 0);
-          list.add(provider);
           await providersDao.insertProvider(provider);
+          isSaved = true;
         } else {
           print("No Provider Stored: ${response.id}");
+          isSaved = false;
         }
       } catch (e) {
         print("storeOneProviderEx: ${e.toString()}");
+        isSaved = false;
       }
     }
+    return isSaved;
   }
 
   ///// update one service
-  static storeOneService(List<Services> services) async {
+  static Future<bool> storeOneService(List<Services> services) async {
+    bool isSaved = false;
     final database =
         await $FloorAppDatabase.databaseBuilder('app_database.db').build();
     final servicesDao = database.serviceDao;
-    try {
-      Services item = services.elementAt(0);
-      Service? service = await servicesDao.isFavService(item.id.toString());
-      if (service == null) {
-        Service service = Service(
-          item.id ?? 0,
-          item.nameAr ?? "",
-          item.icon ?? "",
-          item.sort ?? 0,
-          item.providerId ?? 0,
-          item.currentServiceProviderId ?? 0,
-          item.serviceConfig!.descriptionAr ?? "",
-          item.serviceConfig!.poweredByAr ?? "",
-          item.serviceConfig!.priceValue ?? 0,
-          item.serviceConfig!.priceMinValue ?? 0,
-          item.serviceConfig!.priceMaxValue ?? 0,
-          item.serviceConfig!.paymentType ?? 0,
-          item.isFav ?? false,
-          item.serviceConfig!.ExceptionCase ?? 0,
-          item.serviceVersion ?? 0,
-          item.fawryCode ?? "",
-        );
-        try {
-          await servicesDao.insertService(service);
-        } catch (ex) {
-          print("storeServicesEx1: ${ex.toString()}");
+    for (int i = 0; i < services.length; i++) {
+      try {
+        Services item = services.elementAt(i);
+        Service? service = await servicesDao.isFavService(item.id.toString());
+        if (service == null) {
+          Service service = Service(
+            item.id ?? 0,
+            item.nameAr ?? "",
+            item.icon ?? "",
+            item.sort ?? 0,
+            item.providerId ?? 0,
+            item.currentServiceProviderId ?? 0,
+            item.serviceConfig!.descriptionAr ?? "",
+            item.serviceConfig!.poweredByAr ?? "",
+            item.serviceConfig!.priceValue ?? 0,
+            item.serviceConfig!.priceMinValue ?? 0,
+            item.serviceConfig!.priceMaxValue ?? 0,
+            item.serviceConfig!.paymentType ?? 0,
+            item.isFav ?? false,
+            item.serviceConfig!.ExceptionCase ?? 0,
+            item.serviceVersion ?? 0,
+            item.fawryCode ?? "",
+          );
+          try {
+            await servicesDao.insertService(service);
+            isSaved = true;
+          } catch (ex) {
+            print("storeServicesEx1: ${ex.toString()}");
+            isSaved = false;
+          }
+        } else {
+          print("No Service Stored: ${service.id}");
         }
-      } else {
-        print("No Service Stored: ${service.id}");
+      } catch (e) {
+        isSaved = false;
       }
-    } catch (e) {}
+    }
+    return isSaved;
   }
 
-  static storeNewParameter(List<Parameters> parameters) async {
+  static Future<bool> storeNewParameter(List<Parameters> parameters) async {
+    bool isSaved = false;
     final database =
         await $FloorAppDatabase.databaseBuilder('app_database.db').build();
     final parametersDao = database.parameterDao;
-    List<Parameter> list = [];
     for (int i = 0; i < parameters.length; i++) {
       try {
         Parameters item = parameters.elementAt(i);
@@ -331,25 +350,21 @@ class DataBaseRepositry {
               item.key ?? "");
           // print("item.key: ${item.key}");
           try {
-            list.add(parameter);
-          } catch (ex) {
-            print("ParametersEx: ${ex.toString()}");
-            continue;
-          }
-          try {
             await parametersDao.insertParameter(parameter);
+            isSaved = true;
           } catch (ex) {
             print("ParametersEx1: ${ex.toString()}");
-            continue;
+            isSaved = false;
           }
-        } else {
-          print("No Parameter Stored: : ${parameter.id}");
         }
       } catch (e) {
         print("ParametersEx2: ${e.toString()}");
+        isSaved = false;
       }
     }
+
     UtilsFunctions.createToast("Done");
+    return isSaved;
   }
 
   static Future<Category?> isCategoryExist(String categoryId) async {
@@ -575,8 +590,8 @@ class DataBaseRepositry {
     }
   }
 
-
-  static Future<bool> removeCategoriesIfExistFromDateBase(String categoryId) async {
+  static Future<bool> removeCategoriesIfExistFromDateBase(
+      String categoryId) async {
     final database =
         await $FloorAppDatabase.databaseBuilder('app_database.db').build();
     final categoryDao = database.categoryDao;
@@ -593,7 +608,8 @@ class DataBaseRepositry {
     }
   }
 
-  static Future<bool> removeProvidersIfExistFromDateBase(String providerID) async {
+  static Future<bool> removeProvidersIfExistFromDateBase(
+      String providerID) async {
     final database =
         await $FloorAppDatabase.databaseBuilder('app_database.db').build();
     final providerDao = database.providerDao;

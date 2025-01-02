@@ -141,9 +141,7 @@ class HomeCubit extends Cubit<HomeState> {
       var response = await getServiceDetailsListApi(serviceID);
       print("response.code: ${response.code}");
       if (response.code == 200) {
-
         updateOneServiceInApp(context, response.data!, serviceID);
-
       } else if (response.code == 401) {
         ServicesProgress.dismiss();
         UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
@@ -171,8 +169,8 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-
-  getPartialServices(BuildContext context, String serviceID, bool isBulk) async {
+  getPartialServices(
+      BuildContext context, String serviceID, bool isBulk) async {
     try {
       var response = await getPartialServicesListApi(serviceID, isBulk);
       print("response.code: ${response.code}");
@@ -223,7 +221,6 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-
   getUnsavedItems(BuildContext context, String itemId, int type) async {
     ServicesProgress.show(context);
     Common.speak("services_update_wait");
@@ -268,7 +265,8 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  updateOneServiceInApp(BuildContext context, serviceListResponse.Data data, String serviceId) async {
+  updateOneServiceInApp(BuildContext context, serviceListResponse.Data data,
+      String serviceId) async {
     bool isDeleted = await removeOneServiceData(context, serviceId);
     if (isDeleted) {
       updateOneService(context, data);
@@ -277,7 +275,8 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  removeServicesIfExistInApp(BuildContext context, serviceListResponse.Data data) async {
+  removeServicesIfExistInApp(
+      BuildContext context, serviceListResponse.Data data) async {
     var servicesId = data.removedServices!;
     if (servicesId.isNotEmpty) {
       servicesId.forEach((element) async {
@@ -299,7 +298,8 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  removeCategoriesIfExistInApp(BuildContext context, serviceListResponse.Data data) async {
+  removeCategoriesIfExistInApp(
+      BuildContext context, serviceListResponse.Data data) async {
     var categoriesId = data.removedCategories!;
 
     if (categoriesId.isNotEmpty) {
@@ -316,7 +316,8 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  removeProvidersIfExistInApp(BuildContext context, serviceListResponse.Data data) async {
+  removeProvidersIfExistInApp(
+      BuildContext context, serviceListResponse.Data data) async {
     var providerId = data.removedProviders!;
     if (providerId.isNotEmpty) {
       providerId.forEach((element) async {
@@ -369,7 +370,8 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  Future<bool> removeOneServiceData(BuildContext context, String serviceId) async {
+  Future<bool> removeOneServiceData(
+      BuildContext context, String serviceId) async {
     try {
       bool deleteParameters = false;
       try {
@@ -401,14 +403,17 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  updateServices(BuildContext context, serviceListResponse.Data servicesData) async {
+  updateServices(
+      BuildContext context, serviceListResponse.Data servicesData) async {
     try {
       await DataBaseRepositry.storePartialData(servicesData, context);
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString(Common.Version, servicesData.version!.api!);
       prefs.setBool(Common.isNewServices, false);
+
       prefs.setInt(Common.LastServiceID, servicesData.lastServiceID!);
       print(" data.lastServiceID: ${servicesData.lastServiceID!}");
+
       // runIsolate(servicesData);
       ServicesProgress.dismiss();
       Common.speak("update_done");

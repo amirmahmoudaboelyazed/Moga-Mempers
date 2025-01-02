@@ -127,8 +127,7 @@ class ServicesCubit extends Cubit<ServicesState> {
               prefs.getInt(Common.ServiceListVersion) == null
                   ? 0
                   : prefs.getInt(Common.ServiceListVersion)!;
-          print(
-              "serviceListVersion: ${enquiryResponse.data!.serviceListVersion!}");
+          print("serviceListVersion: ${enquiryResponse.data!.serviceListVersion!}");
           print("serviceListVersion2: $currentServiceListVersion");
           if (enquiryResponse.data!.serviceListVersion! >
               currentServiceListVersion) {
