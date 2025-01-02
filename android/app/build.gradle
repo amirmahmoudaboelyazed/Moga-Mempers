@@ -14,6 +14,7 @@ if (flutterRoot == null) {
 def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
 if (flutterVersionCode == null) {
     flutterVersionCode = '1'
+    // sunmi version next 3
 }
 
 def flutterVersionName = localProperties.getProperty('flutter.versionName')
