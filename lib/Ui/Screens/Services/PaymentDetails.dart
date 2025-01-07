@@ -207,6 +207,7 @@ class _PaymentDetails extends State<PaymentDetails> {
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String s1 = "";
     String s2 = "";
+    double chargeNetValue=0;
     String type = androidInfo.brand;
     print(type);
     // UtilsFunctions.createToast(type);
@@ -245,11 +246,12 @@ class _PaymentDetails extends State<PaymentDetails> {
         }
       }
     }
+    chargeNetValue=data.amount!-double.parse(data.amount!)+double.parse(data.serviceCost!);
     printList.add("${"رقم الكارت"} : ${widget.CardID}");
     printList.add("${"مبلغ الفاتورة"} : ${data.amount!}");
     printList.add("${"مصاريف الخدمة"} : ${data.serviceCost!}");
     printList.add("${"صافي الشحن"} : ${data.amount!}");
-    printList.add("${"المبلغ الكلي"} : ${data.amount! + data.serviceCost!}");
+    printList.add("${"المبلغ الكلي"} : ${chargeNetValue.toStringAsFixed(3)}");
     /* printList.add("/line/");
     if (data.printBill!.descriptionAr!.length <= 25) {
       printList.add("/center/" + data.printBill!.descriptionAr!);
@@ -1073,8 +1075,7 @@ class _PaymentDetails extends State<PaymentDetails> {
                                         fontWeight: FontWeight.w700,
                                         fontSize: FontSizeFile.xs_size),
                                   ),
-                                  Text(
-                                    data.date!,
+                                  Text(data.date!,
                                     style: TextStyle(
                                         color: GeneralColor.black,
                                         fontWeight: FontWeight.w700,
@@ -1096,8 +1097,7 @@ class _PaymentDetails extends State<PaymentDetails> {
                                         fontWeight: FontWeight.w700,
                                         fontSize: FontSizeFile.xs_size),
                                   ),
-                                  Text(
-                                    data.time!,
+                                  Text(data.time!,
                                     style: TextStyle(
                                         color: GeneralColor.black,
                                         fontWeight: FontWeight.w700,
@@ -1618,7 +1618,7 @@ class _PaymentDetails extends State<PaymentDetails> {
     }
 
     double total = data.amount! + data.serviceCost!;
-    String number = total.toStringAsFixed(2);
+    String number = total.toStringAsFixed(3);
     if (!isCard) {
       if (data.printBill!.printServiceDetailes!.isNotEmpty) {
         for (int i = 0; i < data.printBill!.printServiceDetailes!.length; i++) {
@@ -1653,7 +1653,7 @@ class _PaymentDetails extends State<PaymentDetails> {
     list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.totalAmount,
-        value: total.toString(),
+        value: number,
         isSeperator: false);
     list.add(detailsPayModel);
 
