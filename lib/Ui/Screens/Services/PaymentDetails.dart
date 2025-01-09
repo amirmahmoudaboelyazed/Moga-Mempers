@@ -207,7 +207,7 @@ class _PaymentDetails extends State<PaymentDetails> {
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String s1 = "";
     String s2 = "";
-    double chargeNetValue=0;
+    double chargeNetValue = 0;
     String type = androidInfo.brand;
     print(type);
     // UtilsFunctions.createToast(type);
@@ -246,7 +246,9 @@ class _PaymentDetails extends State<PaymentDetails> {
         }
       }
     }
-    chargeNetValue=data.amount!-double.parse(data.amount!)+double.parse(data.serviceCost!);
+    chargeNetValue = data.amount! -
+        double.parse(data.amount!) +
+        double.parse(data.serviceCost!);
     printList.add("${"رقم الكارت"} : ${widget.CardID}");
     printList.add("${"مبلغ الفاتورة"} : ${data.amount!}");
     printList.add("${"مصاريف الخدمة"} : ${data.serviceCost!}");
@@ -298,10 +300,10 @@ class _PaymentDetails extends State<PaymentDetails> {
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String s1 = "";
     String s2 = "";
-    String discounts="";
-    String pensions="";
-    String payment="";
-    double chargeNetValue=0;
+    String discounts = "";
+    String pensions = "";
+    String payment = "";
+    double chargeNetValue = 0;
     String type = androidInfo.brand;
     print(type);
 
@@ -318,26 +320,35 @@ class _PaymentDetails extends State<PaymentDetails> {
         data.printBill!.printServiceDetailes!.isNotEmpty) {
       for (int i = 0; i < data.printBill!.printServiceDetailes!.length; i++) {
         if (!data.printBill!.printServiceDetailes!.elementAt(i).isSeperator!) {
-        //    else {
-            printList.add(
-                "${data.printBill!.printServiceDetailes!.elementAt(i).key} : ${data.printBill!.printServiceDetailes!.elementAt(i).value}");
-            if (data.printBill!.printServiceDetailes!.elementAt(i).key!.contains("الخصومات") ){
-              discounts=data.printBill!.printServiceDetailes!.elementAt(i).value!;
-
-
-            }else if(data.printBill!.printServiceDetailes!.elementAt(i).key!.contains("الدفعات")){
-              payment=data.printBill!.printServiceDetailes!.elementAt(i).value!;
-
-
-            }else if(data.printBill!.printServiceDetailes!.elementAt(i).key!.contains("الغرامات")){
-              pensions=data.printBill!.printServiceDetailes!.elementAt(i).value!;
-
-            }
-           }
+          //    else {
+          printList.add(
+              "${data.printBill!.printServiceDetailes!.elementAt(i).key} : ${data.printBill!.printServiceDetailes!.elementAt(i).value}");
+          if (data.printBill!.printServiceDetailes!
+              .elementAt(i)
+              .key!
+              .contains("الخصومات")) {
+            discounts =
+                data.printBill!.printServiceDetailes!.elementAt(i).value!;
+          } else if (data.printBill!.printServiceDetailes!
+              .elementAt(i)
+              .key!
+              .contains("الدفعات")) {
+            payment = data.printBill!.printServiceDetailes!.elementAt(i).value!;
+          } else if (data.printBill!.printServiceDetailes!
+              .elementAt(i)
+              .key!
+              .contains("الغرامات")) {
+            pensions =
+                data.printBill!.printServiceDetailes!.elementAt(i).value!;
+          }
+        }
         // }
       }
     }
-    chargeNetValue=data.amount!-double.parse(discounts)-double.parse(pensions)+double.parse(payment);
+    chargeNetValue = data.amount! -
+        double.parse(discounts) -
+        double.parse(pensions) +
+        double.parse(payment);
     printList.add("/line/");
     printList.add(
         "${Translations.of(context)!.refNumber} : ${data.printBill!.refNumber.toString()}");
@@ -346,8 +357,10 @@ class _PaymentDetails extends State<PaymentDetails> {
       "${"التوقيت"} : ${data.date!} ${data.time!}",
     );
     printList.add("/line/");
-    printList.add("${Translations.of(context)!.operNumber} : ${data.printBill!.transactionId}");
-    printList.add("${"صافي رصيد الكارت"} : ${chargeNetValue.toStringAsFixed(3)}");
+    printList.add(
+        "${Translations.of(context)!.operNumber} : ${data.printBill!.transactionId}");
+    printList
+        .add("${"صافي رصيد الكارت"} : ${chargeNetValue.toStringAsFixed(3)}");
 
     printList.add("/line/");
 
@@ -465,7 +478,12 @@ class _PaymentDetails extends State<PaymentDetails> {
                                     ? getBluetooth()
                                     : serviceName.contains("كهرباء")
                                         ? _printToElecPos()
-                                        : serviceName.contains("كروت غاز")
+                                        : serviceName.contains("كروت غاز") ||
+                                                serviceID == "752"||
+                                                serviceID == "753"||
+                                                serviceID == "754"||
+                                                serviceID == "2559"||
+                                                serviceID == "2560"
                                             ? _printToGasPos()
                                             : _printToPos();
                               });
@@ -529,7 +547,6 @@ class _PaymentDetails extends State<PaymentDetails> {
                           color: Colors.transparent,
                           child: InkWell(
                             onTap: () {
-
                               Navigator.pop(context);
                               // Navigator.pop(context);
                             },
@@ -1069,7 +1086,8 @@ class _PaymentDetails extends State<PaymentDetails> {
                                         fontWeight: FontWeight.w700,
                                         fontSize: FontSizeFile.xs_size),
                                   ),
-                                  Text(data.date!,
+                                  Text(
+                                    data.date!,
                                     style: TextStyle(
                                         color: GeneralColor.black,
                                         fontWeight: FontWeight.w700,
@@ -1091,7 +1109,8 @@ class _PaymentDetails extends State<PaymentDetails> {
                                         fontWeight: FontWeight.w700,
                                         fontSize: FontSizeFile.xs_size),
                                   ),
-                                  Text(data.time!,
+                                  Text(
+                                    data.time!,
                                     style: TextStyle(
                                         color: GeneralColor.black,
                                         fontWeight: FontWeight.w700,
@@ -1821,7 +1840,8 @@ class _PaymentDetails extends State<PaymentDetails> {
     await Permission.accessMediaLocation.request();
     // await Permission.manageExternalStorage.request();
 
-    RenderRepaintBoundary bound = _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
+    RenderRepaintBoundary bound =
+        _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
 
     ui.Image image = await bound.toImage(pixelRatio: 4.0);
     ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.png);

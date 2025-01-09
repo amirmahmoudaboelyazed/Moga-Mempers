@@ -391,7 +391,12 @@ class _CreditMovementsReportDetails
                                         ? getBluetooth()
                                         : data.serviceName!.contains("كهرباء")
                                         ? _printToElecPos()
-                                        : data.serviceName!.contains("كروت غاز")
+                                        : data.serviceName!.contains("كروت غاز")||
+                                        data.serviceId! == "752"||
+                                        data.serviceId! == "753"||
+                                        data.serviceId! == "754"||
+                                        data.serviceId! == "2559"||
+                                        data.serviceId! == "2560"
                                         ? _printToGasPos()
                                         : _printToPos();
                                   });

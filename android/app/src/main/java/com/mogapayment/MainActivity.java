@@ -89,7 +89,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 fawryServices = new FawryServices(this,serviceType );
                                 fawryServices.initializeAppVerifone();
                             }
-                            else */if (call.method.contains("readElectricity")) {
+                            else */
+                            if (call.method.contains("readElectricity")) {
 
                                 if (call.method.contains("Verifone")) {
                                     if (call.method.contains(Constants.Khales)) {
