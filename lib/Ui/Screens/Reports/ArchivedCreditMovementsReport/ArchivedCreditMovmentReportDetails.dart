@@ -388,13 +388,8 @@ class _ArchivedCreditMovmentReportDetails
                                         ? getBluetooth()
                                         : data.serviceName!.contains("كهرباء")
                                         ? _printToElecPos()
-                                        : data.serviceName!.contains("غاز") ||
-                                        data.serviceName!.contains("طاقة") ||
-                                        data.serviceName!.contains("طاقه") ||
-                                        data.serviceName!.contains("ناتجاس") ||
-                                        data.serviceName!.contains("كارت الفيوم") ||
-                                        data.serviceName!.contains("بتروتريد") ||
-                                        data.serviceName!.contains("Gas")
+                                        : data.serviceName!.contains("كروت غاز")
+
                                         ? _printToGasPos()
                                         : _printToPos();
                                   });

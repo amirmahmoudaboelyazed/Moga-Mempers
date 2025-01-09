@@ -465,13 +465,7 @@ class _PaymentDetails extends State<PaymentDetails> {
                                     ? getBluetooth()
                                     : serviceName.contains("كهرباء")
                                         ? _printToElecPos()
-                                        : serviceName.contains("غاز") ||
-                                                serviceName.contains("طاقة") ||
-                                                serviceName.contains("طاقه") ||
-                                                serviceName.contains("ناتجاس") ||
-                                                serviceName.contains("كارت الفيوم") ||
-                                                serviceName.contains("بتروتريد") ||
-                                                serviceName.contains("Gas")
+                                        : serviceName.contains("كروت غاز")
                                             ? _printToGasPos()
                                             : _printToPos();
                               });
