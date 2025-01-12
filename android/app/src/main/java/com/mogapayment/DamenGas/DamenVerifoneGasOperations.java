@@ -39,6 +39,7 @@ public class DamenVerifoneGasOperations {
         initVariables();
         SewedyElectrometerModel sewedyElectrometerModel = electrometerVerifoneGas.readCardData();
         int code = sewedyElectrometerModel.getStatusCode();
+        Log.e( "inquiryDamenGas: ", code+"");
         if (code == 0) {
             CardProperties cardProperties = sewedyElectrometerModel.getCardProperties();
             cardId = cardProperties.getCardId();

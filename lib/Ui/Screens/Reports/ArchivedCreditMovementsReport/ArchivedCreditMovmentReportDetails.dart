@@ -255,14 +255,21 @@ class _ArchivedCreditMovmentReportDetails
           if (data.printServiceDetailes!.elementAt(i).key!.contains("الخصومات") ){
             discounts=data.printServiceDetailes!.elementAt(i).value!;
 
-
-          }else if(data.printServiceDetailes!.elementAt(i).key!.contains("الدفعات")){
+          }else {
+            discounts="0.0";
+          }
+          if(data.printServiceDetailes!.elementAt(i).key!.contains("الدفعات")){
             payment=data.printServiceDetailes!.elementAt(i).value!;
 
 
-          }else if(data.printServiceDetailes!.elementAt(i).key!.contains("الغرامات")){
+          }else {
+            payment="0.0";
+          }
+          if(data.printServiceDetailes!.elementAt(i).key!.contains("الغرامات")){
             pensions=data.printServiceDetailes!.elementAt(i).value!;
 
+          }else {
+            pensions="0.0";
           }
         }
       }

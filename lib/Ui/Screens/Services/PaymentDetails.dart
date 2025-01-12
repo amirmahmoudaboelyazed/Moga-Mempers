@@ -323,32 +323,30 @@ class _PaymentDetails extends State<PaymentDetails> {
           //    else {
           printList.add(
               "${data.printBill!.printServiceDetailes!.elementAt(i).key} : ${data.printBill!.printServiceDetailes!.elementAt(i).value}");
-          if (data.printBill!.printServiceDetailes!
-              .elementAt(i)
-              .key!
-              .contains("الخصومات")) {
-            discounts =
-                data.printBill!.printServiceDetailes!.elementAt(i).value!;
-          } else if (data.printBill!.printServiceDetailes!
-              .elementAt(i)
-              .key!
-              .contains("الدفعات")) {
-            payment = data.printBill!.printServiceDetailes!.elementAt(i).value!;
-          } else if (data.printBill!.printServiceDetailes!
-              .elementAt(i)
-              .key!
-              .contains("الغرامات")) {
-            pensions =
-                data.printBill!.printServiceDetailes!.elementAt(i).value!;
+          if (data.printBill!.printServiceDetailes!.elementAt(i).key!.contains("الخصومات") ){
+            discounts=data.printBill!.printServiceDetailes!.elementAt(i).value!;
+
+          }else {
+            discounts="0.0";
+          }
+          if(data.printBill!.printServiceDetailes!.elementAt(i).key!.contains("الدفعات")){
+            payment=data.printBill!.printServiceDetailes!.elementAt(i).value!;
+
+
+          }else {
+            payment="0.0";
+          }
+          if(data.printBill!.printServiceDetailes!.elementAt(i).key!.contains("الغرامات")){
+            pensions=data.printBill!.printServiceDetailes!.elementAt(i).value!;
+
+          }else {
+            pensions="0.0";
           }
         }
         // }
       }
     }
-    chargeNetValue = data.amount! -
-        double.parse(discounts) -
-        double.parse(pensions) +
-        double.parse(payment);
+    chargeNetValue = data.amount! - double.parse(discounts) - double.parse(pensions) + double.parse(payment);
     printList.add("/line/");
     printList.add(
         "${Translations.of(context)!.refNumber} : ${data.printBill!.refNumber.toString()}");
@@ -408,7 +406,7 @@ class _PaymentDetails extends State<PaymentDetails> {
       printList.add("/base64Qr/" + value);
     });*/
     printCardList.add(printList);
-
+    print("Calling Printer");
     await Common.platform.invokeMethod('print' + type, printCardList);
   }
 

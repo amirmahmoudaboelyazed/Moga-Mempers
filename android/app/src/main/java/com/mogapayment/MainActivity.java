@@ -104,8 +104,7 @@ public class MainActivity extends FlutterActivity implements Operations {
 //                                        fawryServices.initializeAppVerifone();
                                         // count down try with one and try read
                                         // service type 1 elec, 2 water, 3 gas
-                                        CountDownLatch countDownLatch = new CountDownLatch(1);
-                                        fawryServices.initializeFawryUtilities(countDownLatch);
+                                        fawryServices.initializeFawryUtilities();
 //                                        try {
 //                                            countDownLatch.await();
 //                                        } catch (InterruptedException e) {
@@ -331,6 +330,7 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                                     } else if (call.method.contains("SUNMI")) {
                                         type = "Sunmi";
+                                        Log.e( "Sunmi Printer Call: ", "Sunmi");
                                         startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
 
                                     } else if (call.method.contains("PAX") || call.method.contains("qcom")) {

@@ -257,18 +257,27 @@ class _CreditMovementsReportDetails
           if (data.printServiceDetailes!.elementAt(i).key!.contains("الخصومات") ){
             discounts=data.printServiceDetailes!.elementAt(i).value!;
 
-
-          }else if(data.printServiceDetailes!.elementAt(i).key!.contains("الدفعات")){
-            payment=data.printServiceDetailes!.elementAt(i).value!;
-
-
-          }else if(data.printServiceDetailes!.elementAt(i).key!.contains("الغرامات")){
-            pensions=data.printServiceDetailes!.elementAt(i).value!;
-
+          }else {
+            discounts="0.0";
           }
+            if(data.printServiceDetailes!.elementAt(i).key!.contains("الدفعات")){
+              payment=data.printServiceDetailes!.elementAt(i).value!;
+
+
+            }else {
+              payment="0.0";
+            }
+            if(data.printServiceDetailes!.elementAt(i).key!.contains("الغرامات")){
+              pensions=data.printServiceDetailes!.elementAt(i).value!;
+
+            }else {
+              pensions="0.0";
+            }
+
         }
       }
     }
+
     chargeNetValue=data.amount!-double.parse(discounts)-double.parse(pensions)+double.parse(payment);
     printList.add("/line/");
     printList.add(
@@ -321,7 +330,7 @@ class _CreditMovementsReportDetails
       printList.add("/base64Qr/" + value);
     });*/
     printCardList.add(printList);
-
+    print("Calling Printer: ${data.serviceId!}");
     await Common.platform.invokeMethod('print' + type, printCardList);
   }
 
@@ -386,6 +395,7 @@ class _CreditMovementsReportDetails
                               color: Colors.transparent,
                               child: InkWell(
                                 onTap: () {
+                                  print("Prepare Print: ${data.serviceName} - ${data.serviceId}");
                                   getPrinterType().then((value) {
                                     value == "bluetooth"
                                         ? getBluetooth()

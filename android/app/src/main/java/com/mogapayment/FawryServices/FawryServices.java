@@ -44,11 +44,11 @@ public class FawryServices {
 //        fawryContext.bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE);
 //    }
 
-    public void initializeFawryUtilities(CountDownLatch countDownLatch) {
+    public void initializeFawryUtilities() {
         Log.e(TAG, "Inside initializeFawryUtilities: " );
         Log.e(TAG, "Inside serviceType: " +serviceType);
-        try {
-            activity.runOnUiThread(() -> {
+//        try {
+//            activity.runOnUiThread(() -> {
                 Message message = new Message();
 
                 message.what =  serviceType;
@@ -61,14 +61,14 @@ public class FawryServices {
                 } catch (RemoteException e) {
                     Log.e(TAG, "initializeFawryUtilities: " + e.getMessage());
                 }
-                countDownLatch.countDown();
-            });
-        } catch (Exception e) {
-            Log.e("VeriFawry Exception : ", "error" + e.getMessage());
-            e.printStackTrace();
-            countDownLatch.countDown();
-
-        }
+//                countDownLatch.countDown();
+//            });
+//        } catch (Exception e) {
+//            Log.e("VeriFawry Exception : ", "error" + e.getMessage());
+//            e.printStackTrace();
+//            countDownLatch.countDown();
+//
+//        }
 
     }
 

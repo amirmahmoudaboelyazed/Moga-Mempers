@@ -885,8 +885,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
             insertIntoTransactionsDB(
                 damenPaymentBody.paymentBillInfo, "PaySuccess", "Gas");
-            print(
-                "Enter Pay Response **** ${damenPaymentBody.paymentBillInfo} : PaySuccess");
+            print("Enter Pay Response **** ${damenPaymentBody.paymentBillInfo} : PaySuccess");
 
             if (paymentResponse.data!.damenCardData == null ||
                 paymentResponse.data!.damenCardData!.isEmpty) {
@@ -897,13 +896,10 @@ class ServicesCubit extends Cubit<ServicesState> {
               reversalDamenCard(
                   context, damenPaymentBody.paymentBillInfo, false);
             } else {
-              print("Enter DamenCardData" +
-                  "${paymentResponse.data!.damenCardData}");
-              await Common.platform.invokeMethod(
-                  'write${cardType}' + type + Common.Damen, [
-                damenPaymentBody.damenCard.gasData.CARD_ID,
-                paymentResponse.data!.damenCardData
-              ]).then((value) {
+              print("Enter DamenCardData" + "${paymentResponse.data!.damenCardData}");
+
+              await Common.platform.invokeMethod('write${cardType}' + type + Common.Damen, [damenPaymentBody.damenCard.gasData.CARD_ID, paymentResponse.data!.damenCardData])
+                  .then((value) {
                 print("write  Lib Response **** statusCode: " +
                     "${value["statusCode"]}");
 
