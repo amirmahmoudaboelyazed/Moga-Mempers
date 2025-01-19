@@ -246,9 +246,7 @@ class _PaymentDetails extends State<PaymentDetails> {
         }
       }
     }
-    chargeNetValue = data.amount! -
-        double.parse(data.amount!) +
-        double.parse(data.serviceCost!);
+    chargeNetValue =  data.amount! + data.serviceCost!;
     printList.add("${"رقم الكارت"} : ${widget.CardID}");
     printList.add("${"مبلغ الفاتورة"} : ${data.amount!}");
     printList.add("${"مصاريف الخدمة"} : ${data.serviceCost!}");
