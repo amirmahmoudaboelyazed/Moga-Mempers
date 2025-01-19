@@ -252,6 +252,7 @@ class _ArchivedCreditMovmentReportDetails
         if (!data.printServiceDetailes!.elementAt(i).isSeperator!) {
           printList.add(
               "${data.printServiceDetailes!.elementAt(i).key} : ${data.printServiceDetailes!.elementAt(i).value}");
+
           if (data.printServiceDetailes!.elementAt(i).key!.contains("الخصومات") ){
             discounts=data.printServiceDetailes!.elementAt(i).value!;
 
@@ -289,6 +290,7 @@ class _ArchivedCreditMovmentReportDetails
     printList.add("${"قيمة الشحن"} : ${data.amount!}");
     printList.add("${"تكلفة الخدمة"} : ${data.serviceCost!}");
     printList.add("${"المبلغ الكلي"} : ${data.amount! + data.serviceCost!}");
+
     /* printList.add("/line/");
     if (data.descriptionAr!.length <= 25) {
       printList.add("/center/" + data.descriptionAr!);
@@ -325,6 +327,7 @@ class _ArchivedCreditMovmentReportDetails
         .then((value) async {
       printList.add("/base64Qr/" + value);
     });*/
+
     printCardList.add(printList);
 
     await Common.platform.invokeMethod('print' + type, printCardList);

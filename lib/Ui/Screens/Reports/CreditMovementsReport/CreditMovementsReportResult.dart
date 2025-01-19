@@ -49,9 +49,11 @@ class _CreditMovementsReportResult extends State<CreditMovementsReportResult> {
 
   searchByTransactionId(String transactionId) {
     setState(() {
+
       // if(transactionId.isNotEmpty){
       //   searchedOperationList = operationIDList.where((item) => "${item.transactionId}".contains(transactionId)||"${item.phoneNumber}".contains(transactionId)).toList() ;
       // }
+
       transactionId.isNotEmpty
           ? searchedOperationList = operationIDList.where((item) => "${item.transactionId}".contains(transactionId)
           || "${item.phoneNumber}".contains(transactionId)).toList() : searchedOperationList = operationIDList;

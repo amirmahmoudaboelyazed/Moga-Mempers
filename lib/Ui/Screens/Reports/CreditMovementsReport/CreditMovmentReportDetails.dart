@@ -293,6 +293,7 @@ class _CreditMovementsReportDetails
     printList.add("${"قيمة الشحن"} : ${data.amount!}");
     printList.add("${"تكلفة الخدمة"} : ${data.serviceCost!}");
     printList.add("${"المبلغ الكلي"} : ${data.amount! + data.serviceCost!}");
+
     /* printList.add("/line/");
     if (data.descriptionAr!.length <= 25) {
       printList.add("/center/" + data.descriptionAr!);
@@ -329,6 +330,7 @@ class _CreditMovementsReportDetails
         .then((value) async {
       printList.add("/base64Qr/" + value);
     });*/
+
     printCardList.add(printList);
     print("Calling Printer: ${data.serviceId!}");
     await Common.platform.invokeMethod('print' + type, printCardList);

@@ -343,7 +343,7 @@ class _PaymentDetails extends State<PaymentDetails> {
             pensions="0.0";
           }
         }
-        // }
+
       }
     }
     chargeNetValue = data.amount! - double.parse(discounts) - double.parse(pensions) + double.parse(payment);
