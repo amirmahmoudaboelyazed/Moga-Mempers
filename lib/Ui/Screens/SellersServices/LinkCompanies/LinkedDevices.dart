@@ -3,12 +3,9 @@ import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/GetLogged
 import 'package:mogapayment/Repositry/SellersRepositry.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/LinkCompanies/LinkNewDevice.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
-import 'package:mogapayment/Ui/Utils/AppBarServices.dart';
-import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
 import 'package:mogapayment/Ui/Widgets/SellersServices/LinkedDevicesTile.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
-import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 class LinkedDevices extends StatefulWidget {
@@ -66,7 +63,8 @@ class _LinkedDevices extends State<LinkedDevices> {
                         Container(
                           margin: const EdgeInsets.fromLTRB(10, 30, 10, 15),
                           child: RoundedButton(
-                              Translations.of(context)!.linkNewDevice, () async {
+                              Translations.of(context)!.linkNewDevice,
+                              () async {
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
@@ -76,12 +74,14 @@ class _LinkedDevices extends State<LinkedDevices> {
                         Container(
                           child: Center(
                             child: getLoggedSessionsResponse == null
-                                ? Container()
+                                ? Center(
+                              child: CircularProgressIndicator(),
+                            )
                                 : SingleChildScrollView(
                                     physics: const ClampingScrollPhysics(),
                                     child: Container(
-                                      margin:
-                                          const EdgeInsets.symmetric(vertical: 5,horizontal: 5),
+                                      margin: const EdgeInsets.symmetric(
+                                          vertical: 5, horizontal: 5),
                                       child: MediaQuery.removePadding(
                                         context: context,
                                         removeTop: true,

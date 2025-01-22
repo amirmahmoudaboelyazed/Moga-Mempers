@@ -138,12 +138,11 @@ dependencies {
 //    implementation files('libs/damen_water_handheld.aar')
 
 // zxing
-    implementation 'com.journeyapps:zxing-android-embedded:3.6.0' // Supports SDK 16+
-    configurations.all {
-        resolutionStrategy {
-            force("com.journeyapps:zxing-android-embedded:3.6.0") // Force 3.3.2
-        }
+    implementation("com.journeyapps:zxing-android-embedded:3.6.0") {
+        exclude group: "com.google.zxing", module: "core"  // Exclude duplicate ZXing core
     }
+
+
 }
 
 

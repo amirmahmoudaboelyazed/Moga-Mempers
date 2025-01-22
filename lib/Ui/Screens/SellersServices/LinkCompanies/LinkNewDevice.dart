@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/GetLoggedSessionsResponse.dart';
+import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/LinkWebDeviceResponse.dart';
 import 'package:mogapayment/Repositry/SellersRepositry.dart';
 import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
 import 'package:mogapayment/Ui/Screens/Home/MainHome.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
+import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Common.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
@@ -16,7 +19,7 @@ class LinkNewDevice extends StatefulWidget {
 
 class _LinkNewDeviceState extends State<LinkNewDevice> {
   String scannedData = "";
-  GetLoggedSessionsResponse? getLoggedSessionsResponse;
+  LinkWebDeviceResponse? linkWebDeviceResponse;
 
   @override
   void initState() {
@@ -44,12 +47,26 @@ class _LinkNewDeviceState extends State<LinkNewDevice> {
           Expanded(
             flex: 1,
             child: Center(
-              child: Text(
-                scannedData.isEmpty
-                    ? "Scan a QR Code"
-                    : "Scanned: $scannedData",
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-              ),
+              child: scannedData.isEmpty
+                  ? Container(
+                      margin: const EdgeInsets.fromLTRB(10, 30, 10, 15),
+                      child: Column(
+                        children: [
+                          Text(
+                            "برجاء مسح الرمز مرة اخري",
+                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                          ),
+                          RoundedButton("مسح الرمز", ()  {
+                          _scanQRCode();
+                          }, GeneralColor.appColor, GeneralColor.white),
+                        ],
+                      ),
+                    )
+                  : Text(
+                      " $scannedData",
+                      style:
+                          TextStyle(fontSize: 16, fontWeight: FontWeight.normal),
+                    ),
             ),
           ),
         ],
@@ -62,6 +79,7 @@ class _LinkNewDeviceState extends State<LinkNewDevice> {
       final String result = await Common.platform.invokeMethod("scanQRCode");
       setState(() {
         scannedData = result;
+        print("QR: $scannedData");
         _sendDataToApi(scannedData);
       });
     } on PlatformException catch (e) {
@@ -74,7 +92,10 @@ class _LinkNewDeviceState extends State<LinkNewDevice> {
   Future<void> _sendDataToApi(String qrData) async {
     try {
       final response = await linkNewDeviceApi(qrData)
-          .then((value) => getLoggedSessionsResponse = value);
+          .then((value) => linkWebDeviceResponse = value);
+      setState(() {
+        scannedData = linkWebDeviceResponse!.message!.toString();
+      });
       if (response.code == 200) {
         UtilsFunctions.createToast("تم الربط بنجاح");
         Navigator.pushAndRemoveUntil<dynamic>(
@@ -95,7 +116,7 @@ class _LinkNewDeviceState extends State<LinkNewDevice> {
         );
         UtilsFunctions.createToast("يجب تسجيل الدخول اولا");
       } else {
-        UtilsFunctions.createToast("حدث خطأ في الربط برجاء المحاولة مرة اخري");
+        UtilsFunctions.createToast(linkWebDeviceResponse!.message!);
       }
     } catch (e) {
       UtilsFunctions.createToast(e.toString());

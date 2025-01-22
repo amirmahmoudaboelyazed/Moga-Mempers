@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/GetLoggedSessionsResponse.dart';
+import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/LinkWebDeviceResponse.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -379,7 +380,7 @@ Future<ResellerAssignMachineDetails> getMachineDetailsApi(id) async {
       throw Exception("Error while fetching data");
     }
   }
-    Future<GetLoggedSessionsResponse> linkNewDeviceApi(String QrCode) async {
+    Future<LinkWebDeviceResponse> linkNewDeviceApi(String QrCode) async {
       try {
         var body = {
           "QRCodeValue": QrCode
@@ -395,8 +396,8 @@ Future<ResellerAssignMachineDetails> getMachineDetailsApi(id) async {
         )
             .then((http.Response response) async {
           final int statusCode = response.statusCode;
-          GetLoggedSessionsResponse details =
-          GetLoggedSessionsResponse.fromJson(json.decode(response.body));
+          LinkWebDeviceResponse details =
+          LinkWebDeviceResponse.fromJson(json.decode(response.body));
           return details;
 
         });
