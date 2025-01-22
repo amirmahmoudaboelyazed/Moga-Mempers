@@ -3,6 +3,8 @@ import 'dart:developer';
 import 'package:http/http.dart' as http;
 import 'package:mogapayment/Model/Body/ReportsBody/BillsReportsBody.dart';
 import 'package:mogapayment/Model/Body/ReportsBody/CreditMovementsReportBody.dart';
+import 'package:mogapayment/Model/Body/ReportsBody/NewReports/BillsReportsNewBody.dart';
+import 'package:mogapayment/Model/Body/ReportsBody/NewReports/CreditMovementsReportNewBody.dart';
 import 'package:mogapayment/Model/Body/ReportsBody/PrintBody.dart';
 import 'package:mogapayment/Utils/AppUrl.dart';
 import 'package:mogapayment/Utils/Common.dart';
@@ -11,8 +13,49 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../Model/Body/ReportsBody/DailyCreditBody.dart';
 import '../Model/Body/ReportsBody/DetailedReportBody.dart';
 
-Future<http.Response> getBillsReportsApi(
-    String version, BillsReportsBody billsReportsBody) async {
+
+/// Moga New Reports With Paging ///
+
+Future<http.Response> getBillsReportsNewApi( BillsReportsNewBody billsReportsBody) async {
+  try {
+
+    var url = "api/V2/Reports/GetBills";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(billsReportsBody),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> getCreditMovementsReportNewApi( CreditMovementsReportNewBody body) async {
+  try {
+    var url = "api/V2/Reports/GetCreditMovementsReport";
+
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+/// End ///
+Future<http.Response> getBillsReportsApi(String version, BillsReportsBody billsReportsBody) async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version=   prefs.getString(Common.Version)??"V1";
@@ -57,8 +100,7 @@ Future<http.Response> getArchivedBillsReportsApi(
   }
 }
 
-Future<http.Response> getCreditMovementsReportApi(
-    String version, CreditMovementsReportBody body) async {
+Future<http.Response> getCreditMovementsReportApi(String version, CreditMovementsReportBody body) async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version=   prefs.getString(Common.Version)??"V1";

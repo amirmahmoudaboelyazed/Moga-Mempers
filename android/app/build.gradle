@@ -120,6 +120,8 @@ dependencies {
     implementation files('libs/Kh_Water_unified.aar')
     implementation files('libs/SW_Lib.aar')
 
+
+
     // Sunmi Gas
 //    implementation files('libs/gas_sunmi_damen.aar')
 
@@ -135,6 +137,13 @@ dependencies {
       //Damen water
 //    implementation files('libs/damen_water_handheld.aar')
 
+// zxing
+    implementation 'com.journeyapps:zxing-android-embedded:3.6.0' // Supports SDK 16+
+    configurations.all {
+        resolutionStrategy {
+            force("com.journeyapps:zxing-android-embedded:3.6.0") // Force 3.3.2
+        }
+    }
 }
 
 

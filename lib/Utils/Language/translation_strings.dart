@@ -107,6 +107,33 @@ class Translations {
     );
   }
 
+  String get linkNewDevice {
+    return Intl.message(
+      'linkNewDevice',
+      name: 'linkNewDevice',
+    );
+  }
+
+  String get linkedDevices {
+    return Intl.message(
+      'linkedDevices',
+      name: 'linkedDevices',
+    );
+  }
+  String get linkApiCompany {
+    return Intl.message(
+      'linkApiCompany',
+      name: 'linkApiCompany',
+    );
+  }
+
+  String get lastSeen {
+    return Intl.message(
+      'lastSeen',
+      name: 'lastSeen',
+    );
+  }
+
   String get updateApp {
     return Intl.message(
       'updateApp',

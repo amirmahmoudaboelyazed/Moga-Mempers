@@ -26,6 +26,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "saveData": MessageLookupByLibrary.simpleMessage("حفظ البيانات"),
         "help": MessageLookupByLibrary.simpleMessage("للمساعدة وطلب الرصيد"),
         "createAcc": MessageLookupByLibrary.simpleMessage("انشاء حساب"),
+        "linkNewDevice": MessageLookupByLibrary.simpleMessage("ربط جهاز جديد"),
+        "linkedDevices": MessageLookupByLibrary.simpleMessage("الأجهزة المتصلة"),
+        "linkApiCompany": MessageLookupByLibrary.simpleMessage("ربط الشركات"),
+        "lastSeen": MessageLookupByLibrary.simpleMessage("آخر ظهور"),
         "forgetPass":
             MessageLookupByLibrary.simpleMessage("هل نسيت كلمة المرور ؟"),
         "showAndroidID":

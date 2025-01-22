@@ -28,7 +28,11 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Contact information"),
         "help": MessageLookupByLibrary.simpleMessage(
             "For help and balance request"),
-        "createAcc": MessageLookupByLibrary.simpleMessage("Create new acount"),
+        "createAcc": MessageLookupByLibrary.simpleMessage("Create new account"),
+        "linkNewDevice": MessageLookupByLibrary.simpleMessage("Link A Device"),
+        "linkedDevices": MessageLookupByLibrary.simpleMessage("Linked Devices"),
+        "linkApiCompany": MessageLookupByLibrary.simpleMessage("Link Companies"),
+        "lastSeen": MessageLookupByLibrary.simpleMessage("Last Seen"),
         "forgetPass": MessageLookupByLibrary.simpleMessage("Forget password ?"),
         "creditType": MessageLookupByLibrary.simpleMessage("Credit type"),
         "orderNumber2": MessageLookupByLibrary.simpleMessage("order Number"),

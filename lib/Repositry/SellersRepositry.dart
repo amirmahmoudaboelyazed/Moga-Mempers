@@ -1,5 +1,8 @@
 import 'dart:convert';
+import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/GetLoggedSessionsResponse.dart';
+import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../Model/Body/SellersBody/CreateNewAgentUnderAgentBody.dart';
@@ -346,7 +349,76 @@ Future<ResellerAssignMachineDetails> getMachineDetailsApi(id) async {
       final int statusCode = response.statusCode;
 
       ResellerAssignMachineDetails details =
-          ResellerAssignMachineDetails.fromJson(json.decode(response.body));
+      ResellerAssignMachineDetails.fromJson(json.decode(response.body));
+      return details;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+  /// Link Api Companies With QR ///
+
+  Future<GetLoggedSessionsResponse> getLinkedDevicesApi() async {
+    try {
+      var url = "api/account/GetLoggedSessions";
+      var header = await Common.requestHeaderWithToken();
+      return http
+          .get(
+        Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+        headers: header,
+      )
+          .then((http.Response response) async {
+        final int statusCode = response.statusCode;
+
+        GetLoggedSessionsResponse details =
+        GetLoggedSessionsResponse.fromJson(json.decode(response.body));
+        return details;
+      });
+    } catch (e) {
+      throw Exception("Error while fetching data");
+    }
+  }
+    Future<GetLoggedSessionsResponse> linkNewDeviceApi(String QrCode) async {
+      try {
+        var body = {
+          "QRCodeValue": QrCode
+
+        };
+        var url = "api/account/LinkWebDevice";
+        var header = await Common.requestHeaderWithToken();
+        return http
+            .post(
+          Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+          body: json.encode(body),
+          headers: header,
+        )
+            .then((http.Response response) async {
+          final int statusCode = response.statusCode;
+          GetLoggedSessionsResponse details =
+          GetLoggedSessionsResponse.fromJson(json.decode(response.body));
+          return details;
+
+        });
+      } catch (e) {
+        throw Exception("Error while fetching data");
+      }
+    }
+
+Future<GetLoggedSessionsResponse> logoutDeviceApi(int id) async {
+  try {
+    var url = "api/account/LogoutWebSession/id/$id";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+
+      GetLoggedSessionsResponse details =
+      GetLoggedSessionsResponse.fromJson(json.decode(response.body));
       return details;
     });
   } catch (e) {

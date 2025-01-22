@@ -19,6 +19,7 @@ import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
+import com.journeyapps.barcodescanner.CaptureActivity;
 import com.mogapayment.DamenGas.DamenSunmiGasOperations;
 import com.mogapayment.DamenGas.DamenVerifoneGasOperations;
 import com.mogapayment.FawryServices.FawryServices;
@@ -37,6 +38,7 @@ import io.flutter.plugin.common.MethodChannel;
 public class MainActivity extends FlutterActivity implements Operations {
     private static final String TAG = "MogaMainActivity";
     static int REQUEST_PHONE_STATE = 1;
+    private static final int QR_REQUEST_CODE = 101;
     HandleElecLib handleElecLib;
     HandleFawryLib handleFawryLib;
     int returnedStatusCode = 0;
@@ -130,7 +132,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                                     electricityKhalesLib.inquiryEFinanceElectricity();
                                 }
 
-                            } else if (call.method.contains("writeElectricity")) {
+                            }
+                            else if (call.method.contains("writeElectricity")) {
                                 handleElecLib = new HandleElecLib();
                                 ArrayList<String> list = (ArrayList<String>) call.arguments;
                                 String charge = list.get(0);
@@ -162,7 +165,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                                     electricityKhalesLib.writeElectricityCharge(cardId, charge);
                                 }
 
-                            } else if (call.method.contains("readGas")) {
+                            }
+                            else if (call.method.contains("readGas")) {
                                 handleElecLib = new HandleElecLib();
                                 if (call.method.contains("SUNMI")) {
                                     CountDownLatch countDownLatch = new CountDownLatch(3);
@@ -188,7 +192,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                                         damenVerifoneGasOperations.inquiryDamenGas();
                                     }
                                 }
-                            } else if (call.method.contains("writeGas")) {
+                            }
+                            else if (call.method.contains("writeGas")) {
                                 handleElecLib = new HandleElecLib();
                                 ArrayList<String> list = (ArrayList<String>) call.arguments;
                                 String cardId = list.get(0);
@@ -209,7 +214,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                                     }
                                 }
 
-                            } else if (call.method.contains("readWater")) {
+                            }
+                            else if (call.method.contains("readWater")) {
                                 handleElecLib = new HandleElecLib();
 //                                if (call.method.contains(Constants.Khales)){
                                 Log.e("KhalesReadWater: ", "Khales");
@@ -229,7 +235,8 @@ public class MainActivity extends FlutterActivity implements Operations {
 //                                }
 
 
-                            } else if (call.method.contains("writeWater")) {
+                            }
+                            else if (call.method.contains("writeWater")) {
                                 handleElecLib = new HandleElecLib();
                                 ArrayList<String> list = (ArrayList<String>) call.arguments;
                                 String charge = list.get(0);
@@ -265,7 +272,8 @@ public class MainActivity extends FlutterActivity implements Operations {
 //                                Map<String, Object> map = new HashMap<>();
 //                                map.put("statusCode", returnedStatusCode);
 //                                result.success(map);
-                            } else if (call.method.contains("uninstall")) {
+                            }
+                            else if (call.method.contains("uninstall")) {
                                 String app_pkg_name = "com.updateprintmoga";
 
 
@@ -273,7 +281,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 intent.setData(Uri.parse("package:" + app_pkg_name));
                                 intent.putExtra(Intent.EXTRA_RETURN_RESULT, true);
                                 startActivityForResult(intent, 10);
-                            } else if (call.method.contains("getSerial")) {
+                            }
+                            else if (call.method.contains("getSerial")) {
                                 String brand = Build.BRAND;
 //                                String serial = "";
                                 String fullSerial = "";
@@ -317,7 +326,11 @@ public class MainActivity extends FlutterActivity implements Operations {
                                 System.out.println(fullSerial);
                                 System.out.println(brand);
 
-                            } else {
+                            }
+                            else if (call.method.contains("scanQRCode")) {
+                                startQRScanner();
+                            }
+                            else {
                                 // This method is invoked on the main thread.
                                 if (call.method.contains("print")) {
                                     String type = "";
@@ -405,6 +418,12 @@ public class MainActivity extends FlutterActivity implements Operations {
                         }
                 );
 
+    }
+
+
+    private void startQRScanner() {
+        Intent intent = new Intent(this, CaptureActivity.class);
+        startActivityForResult(intent, QR_REQUEST_CODE);
     }
 
     public static void startUpdatePrintApp(@NonNull Activity activity, String flagType, ArrayList<ArrayList<String>> list, String appName, String posType) {
@@ -543,6 +562,13 @@ public class MainActivity extends FlutterActivity implements Operations {
                 Log.d("TAG", "onActivityResult: user canceled the (un)install");
             } else if (resultCode == RESULT_FIRST_USER) {
                 Log.d("TAG", "onActivityResult: failed to (un)install");
+            }
+        }else if (requestCode == QR_REQUEST_CODE && data != null) {
+            String qrCode = data.getStringExtra("SCAN_RESULT");
+
+            if (this.result != null) {
+                this.result.success(qrCode != null ? qrCode : "No QR code found");
+                this.result = null;
             }
         }
     }

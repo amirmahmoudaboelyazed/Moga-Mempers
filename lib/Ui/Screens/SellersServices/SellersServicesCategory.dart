@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/CreditTransfer.dart';
+import 'package:mogapayment/Ui/Screens/SellersServices/LinkCompanies/LinkedDevices.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/Tickets/AddTicket.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/UploadReceipt.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
@@ -392,6 +393,32 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                     ),
                     onTap: () async {
                       await Common.platform.invokeMethod('uninstall', []);
+                    },
+                  ),
+                  InkWell(
+                    child: Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15.0),
+                      ),
+                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                      child: Container(
+                        padding: const EdgeInsets.all(15),
+                        child: Center(
+                          child: Text(
+                            Translations.of(context)!.linkApiCompany,
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.s_size),
+                          ),
+                        ),
+                      ),
+                    ),
+                    onTap: ()  {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => LinkedDevices()));
                     },
                   ),
                   /*InkWell(
