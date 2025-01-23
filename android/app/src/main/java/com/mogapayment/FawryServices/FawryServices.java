@@ -12,6 +12,7 @@ import android.util.Log;
 import com.mogapayment.Operations;
 
 import java.util.concurrent.CountDownLatch;
+
 import com.mogapayment.FawryServices.InitBindServiceFawry;
 
 public class FawryServices {
@@ -25,10 +26,11 @@ public class FawryServices {
 
     private Messenger serviceMessenger = InitBindServiceFawry.getBoundServiceMessenger();
 
-    int currentState , serviceType;
+    int currentState = 0, serviceType;
     private Context fawryContext;
     Operations operations;
     private Activity activity;
+
     public FawryServices(Context context, int serviceType) {
         this.serviceType = serviceType;
         this.fawryContext = context;
@@ -45,22 +47,24 @@ public class FawryServices {
 //    }
 
     public void initializeFawryUtilities() {
-        Log.e(TAG, "Inside initializeFawryUtilities: " );
-        Log.e(TAG, "Inside serviceType: " +serviceType);
+        Log.e(TAG, "Inside initializeFawryUtilities: ");
+        Log.e(TAG, "Inside serviceType: " + serviceType);
 //        try {
 //            activity.runOnUiThread(() -> {
-                Message message = new Message();
+        Message message = new Message();
 
-                message.what =  serviceType;
-                message.replyTo = myAppMessenger;
-                try {
-                    if (serviceMessenger != null)
-                        serviceMessenger.send(message);
-                    else
-                        Log.e(TAG, "handleMessage: " + message);
-                } catch (RemoteException e) {
-                    Log.e(TAG, "initializeFawryUtilities: " + e.getMessage());
-                }
+        message.what = serviceType;
+        currentState = serviceType;
+        message.replyTo = myAppMessenger;
+        try {
+            if (serviceMessenger != null)
+                serviceMessenger.send(message);
+            else
+                Log.e(TAG, "handleMessageError: " + message);
+        } catch (RemoteException e) {
+            Log.e(TAG, "FawryUtilitiesRemoteException: " + e.getMessage());
+        }
+
 //                countDownLatch.countDown();
 //            });
 //        } catch (Exception e) {
@@ -100,21 +104,17 @@ public class FawryServices {
 //    }
 
     public void readCardMetaData() {
-        Log.e(TAG, "Inside readCardMetaData: " );
+        Log.e(TAG, "Inside readCardMetaData: ");
         Message message = new Message();
         message.what = READ_CARD_CMD;
         currentState = READ_CARD_CMD;
         message.replyTo = myAppMessenger;
-        try {
-            if (serviceMessenger != null)
-                serviceMessenger.send(message);
-
-            else
-                Log.e(TAG, "handleMessage: " + message);
+        if (serviceMessenger != null){
+//                serviceMessenger.send(message);
+            handleReadCardResponse(message);
+        } else {
+            Log.e(TAG, "handleMessage: " + message);
             operations.afterReadFailEleCard("handleMessage: " + message);
-
-        } catch (RemoteException e) {
-            Log.e(TAG, "readCardMetaData: " + e.getMessage());
         }
     }
 
@@ -128,13 +128,15 @@ public class FawryServices {
         currentState = WRITE_CARD_CMD;
         message.replyTo = myAppMessenger;
         try {
-            if (serviceMessenger != null)
+            if (serviceMessenger != null){
                 serviceMessenger.send(message);
-            else
-                Log.e(TAG, "handleMessage: " + message);
+            } else{
+                Log.e(TAG, "handleMessageWriteFail: " + message);
+            }
+
 
         } catch (RemoteException e) {
-            Log.e(TAG, "readCardMetaData: " + e.getMessage());
+            Log.e(TAG, "readCardMetaDataWriteException: " + e.getMessage());
         }
     }
 
@@ -161,12 +163,7 @@ public class FawryServices {
             Log.e(TAG, "sectorId= " + sectorId);//Key2
             Log.e(TAG, "meterId= " + meterId);//Key3
             Log.e(TAG, "meterFeedback= " + meterFeedback);
-            // if(Integer.parseInt(serviceFlag)==2){ send KEEEEYYYY CustomPropertiesItem("WaterCompany", electrictyCompany));
-            //                }
-            //                else {
-            //                    customProperties.add(new CustomPropertiesItem("ElectrictyCompany", electrictyCompany));
-            //
-            //                }
+
             operations.afterReadSuccessFawryCard(cardId, clientId, companyId, vendor, metadata, sectorId, meterId, meterFeedback);
 
         } else {
@@ -199,8 +196,8 @@ public class FawryServices {
         @Override
         public void handleMessage(Message msg) {
 
-            Log.e(TAG, "handleMessage: " + msg.toString());
-            Log.e(TAG, "handleMessage: " + msg.getData().toString());
+            Log.e(TAG, "handleMessageString: " + msg.toString());
+            Log.e(TAG, "handleMessageData: " + msg.getData().toString());
             // in case of exception occurred
             if (msg.what == FAIL) {
                 String failMsg = msg.getData().getString(Keys.failMsg);
@@ -212,11 +209,11 @@ public class FawryServices {
                 case INITIALIZE_ELEC_UTILS:
                 case INITIALIZE_WATER_UTILS:
                 case INITIALIZE_GAS_UTILS: {
-                    if (msg.getData().getBoolean(Keys.isInitialized)){
-                        Log.e(TAG, "handleMessage: " + "Initialized Successful");
+                    if (msg.getData().getBoolean(Keys.isInitialized)) {
+                        Log.e(TAG, "handleMessageisInitialized: " + "Initialized Successful");
                         readCardMetaData();
                     } else
-                        Log.e(TAG, "handleMessage: " + "Initialized Failure");
+                        Log.e(TAG, "handleMessageisInitialized: " + "Initialized Failure");
 
                     break;
 
@@ -230,7 +227,7 @@ public class FawryServices {
                     break;
                 }
                 default:
-                    Log.e(TAG, "handleMessage: ");
+                    Log.e(TAG, "handleMessageisInitializedFalse: ");
             }
         }
     }

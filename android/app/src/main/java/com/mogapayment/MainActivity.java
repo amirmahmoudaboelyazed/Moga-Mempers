@@ -15,7 +15,6 @@ import android.util.Log;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
@@ -42,7 +41,7 @@ public class MainActivity extends FlutterActivity implements Operations {
     HandleElecLib handleElecLib;
     HandleFawryLib handleFawryLib;
     int returnedStatusCode = 0;
-    MethodChannel.Result result;
+    MethodChannel.Result pendingResult;
     private static final String CHANNEL = "mogapay.flutter.dev/print";
     ElectricityKhalesLib electricityKhalesLib;
     WaterKhalesLib waterKhalesLib;
@@ -80,18 +79,7 @@ public class MainActivity extends FlutterActivity implements Operations {
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), CHANNEL)
                 .setMethodCallHandler(
                         (call, result) -> {
-                            this.result = result;
-                         /*   if (call.method.contains("InitFAWRY")) {
-                                ArrayList<String> list = (ArrayList<String>) call.arguments;
-                                int serviceType=0;
-                                if (null!=list && !list.isEmpty()){
-                                    String type = list.get(0);
-                                    serviceType=Integer.parseInt(type);
-                                }
-                                fawryServices = new FawryServices(this,serviceType );
-                                fawryServices.initializeAppVerifone();
-                            }
-                            else */
+                            this.pendingResult = result;
                             if (call.method.contains("readElectricity")) {
 
                                 if (call.method.contains("Verifone")) {
@@ -103,30 +91,10 @@ public class MainActivity extends FlutterActivity implements Operations {
                                         Log.e("VeriReadFawryElec: ", "Fawry");
                                         handleFawryLib = new HandleFawryLib();
                                         fawryServices = new FawryServices(this, 1);
-//                                        fawryServices.initializeAppVerifone();
-                                        // count down try with one and try read
-                                        // service type 1 elec, 2 water, 3 gas
                                         fawryServices.initializeFawryUtilities();
-//                                        try {
-//                                            countDownLatch.await();
-//                                        } catch (InterruptedException e) {
-//                                            throw new RuntimeException(e);
-//                                        }
-//                                        new Handler().postDelayed(() -> {
-//                                            try {
-//                                                Log.i("VerifoneElec :", "readCardMetadata");
-//                                                fawryServices.readCardMetaData();
-//
-//                                            } catch (Exception e) {
-//                                                e.printStackTrace();
-//                                                Log.i("VerifoneElec :", e.getMessage());
-//                                            }
-//
-//                                        }, 5000);
 
                                     }
 
-//                                    call.method.contains("Ciontek") ||
                                 } else if (call.method.contains("SUNMI")) {
                                     handleElecLib = new HandleElecLib();
                                     electricityKhalesLib.inquiryEFinanceElectricity();
@@ -272,6 +240,7 @@ public class MainActivity extends FlutterActivity implements Operations {
 //                                Map<String, Object> map = new HashMap<>();
 //                                map.put("statusCode", returnedStatusCode);
 //                                result.success(map);
+
                             }
                             else if (call.method.contains("uninstall")) {
                                 String app_pkg_name = "com.updateprintmoga";
@@ -467,7 +436,7 @@ public class MainActivity extends FlutterActivity implements Operations {
         map.put("cardData", handleElecLib.cardData);
         map.put("companyId", handleElecLib.companyId == null ? "" : handleElecLib.companyId);
         map.put("message", handleElecLib.message);
-        result.success(map);
+        pendingResult.success(map);
     }
 
     @Override
@@ -499,7 +468,7 @@ public class MainActivity extends FlutterActivity implements Operations {
         Map<String, Object> map = new HashMap<>();
         map.put("statusCode", handleElecLib.statusCode);
         map.put("message", handleElecLib.message);
-        result.success(map);
+        pendingResult.success(map);
 
     }
 
@@ -508,7 +477,7 @@ public class MainActivity extends FlutterActivity implements Operations {
         returnedStatusCode = 100;
         Map<String, Object> map = new HashMap<>();
         map.put("statusCode", returnedStatusCode);
-        result.success(map);
+        pendingResult.success(map);
     }
 
     @Override
@@ -517,7 +486,7 @@ public class MainActivity extends FlutterActivity implements Operations {
         returnedStatusCode = res;
         Map<String, Object> map = new HashMap<>();
         map.put("statusCode", returnedStatusCode);
-        result.success(map);
+        pendingResult.success(map);
     }
 
     @Override
@@ -549,7 +518,7 @@ public class MainActivity extends FlutterActivity implements Operations {
         map.put("meterFeedback", handleFawryLib.meterFeedback);
 
         map.put("message", handleFawryLib.message);
-        result.success(map);
+        pendingResult.success(map);
     }
 
     @Override
@@ -566,9 +535,9 @@ public class MainActivity extends FlutterActivity implements Operations {
         }else if (requestCode == QR_REQUEST_CODE && data != null) {
             String qrCode = data.getStringExtra("SCAN_RESULT");
 
-            if (this.result != null) {
-                this.result.success(qrCode != null ? qrCode : "No QR code found");
-                this.result = null;
+            if (this.pendingResult != null) {
+                this.pendingResult.success(qrCode != null ? qrCode : "No QR code found");
+                this.pendingResult = null;
             }
         }
     }
