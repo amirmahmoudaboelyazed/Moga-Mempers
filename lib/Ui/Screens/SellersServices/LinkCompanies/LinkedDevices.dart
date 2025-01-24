@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/GetLoggedSessionsResponse.dart';
+import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/LinkWebDeviceResponse.dart';
 import 'package:mogapayment/Repositry/SellersRepositry.dart';
+import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/LinkCompanies/LinkNewDevice.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
+import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
+import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Ui/Widgets/SellersServices/LinkedDevicesTile.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/Common.dart';
+import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 class LinkedDevices extends StatefulWidget {
@@ -52,6 +59,7 @@ class _LinkedDevices extends State<LinkedDevices> {
                   Container(
                     margin: const EdgeInsets.all(20),
                     child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Container(
                           child: Image.asset(
@@ -60,15 +68,24 @@ class _LinkedDevices extends State<LinkedDevices> {
                             width: 250,
                           ),
                         ),
+                        Text(
+                          "يمكنك ربط تطبيق شركات API من خلال هذا اللينك",
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontSize: FontSizeFile.xs_size,
+                              fontWeight: FontWeight.bold),
+                          textAlign: TextAlign.center,
+                        ),
                         Container(
-                          margin: const EdgeInsets.fromLTRB(10, 30, 10, 15),
+                          margin: const EdgeInsets.fromLTRB(10, 20, 10, 15),
                           child: RoundedButton(
                               Translations.of(context)!.linkNewDevice,
                               () async {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => LinkNewDevice()));
+                                _scanQRCode();
+                            // Navigator.push(
+                            //     context,
+                            //     MaterialPageRoute(
+                            //         builder: (context) => LinkNewDevice()));
                           }, GeneralColor.green, GeneralColor.white),
                         ),
                         Container(
@@ -105,46 +122,6 @@ class _LinkedDevices extends State<LinkedDevices> {
                     ),
                   ),
 
-                  // Expanded(child: child)
-                  // Row(
-                  //   children: [
-                  //     Expanded(
-                  //       child: FittedBox(
-                  //         fit: BoxFit.scaleDown,
-                  //         child: Padding(
-                  //           padding: const EdgeInsets.all(8.0),
-                  //           child: Text(
-                  //             "جميع الحقوق محفوظة لشركة موجة لخدمات الدفع الالكترونى ",
-                  //             style: TextStyle(
-                  //               fontWeight: FontWeight.w700,
-                  //               color: GeneralColor.appColor,
-                  //               fontSize: FontSizeFile.m_size,
-                  //             ),
-                  //             textAlign: TextAlign.center,
-                  //           ),
-                  //         ),
-                  //       ),
-                  //     ),
-                  //   ],
-                  // ),
-                  // Row(
-                  //   children: [
-                  //     Expanded(
-                  //       child: FittedBox(
-                  //         fit: BoxFit.scaleDown,
-                  //         child: Text(
-                  //           " Powered By Mogapayment",
-                  //           style: TextStyle(
-                  //             fontWeight: FontWeight.w700,
-                  //             color: GeneralColor.appColor,
-                  //             fontSize: FontSizeFile.m_size,
-                  //           ),
-                  //           textAlign: TextAlign.center,
-                  //         ),
-                  //       ),
-                  //     ),
-                  //   ],
-                  // ),
                 ],
               ),
             ),
@@ -163,5 +140,53 @@ class _LinkedDevices extends State<LinkedDevices> {
       getLinkedDevices();
       print(onError);
     });
+  }
+
+  Future<void> _scanQRCode() async {
+    try {
+      final String result = await Common.platform.invokeMethod("scanQRCode");
+      setState(() {
+        print("QR: $result");
+        Progress.show(context);
+        _sendDataToApi(result);
+      });
+    } on PlatformException catch (e) {
+     print("Failed to scan: ${e.message}");
+    }
+  }
+
+  Future<void> _sendDataToApi(String qrData) async {
+    try {
+      LinkWebDeviceResponse? linkWebDeviceResponse;
+      final response = await linkNewDeviceApi(qrData)
+          .then((value) => linkWebDeviceResponse = value);
+      Progress.dismiss();
+      if (response.code == 200) {
+
+        UtilsFunctions.createToast("تم الربط بنجاح");
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => LinkedDevices(),
+          ),
+              (route) => false,
+        );
+      } else if (response.code == 401) {
+        Common.logout();
+        UtilsFunctions.createToast("يجب تسجيل الدخول اولا");
+
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+              (route) => false,
+        );
+      } else {
+        UtilsFunctions.createToast(linkWebDeviceResponse!.message!);
+      }
+    } catch (e) {
+      UtilsFunctions.createToast(e.toString());
+    }
   }
 }

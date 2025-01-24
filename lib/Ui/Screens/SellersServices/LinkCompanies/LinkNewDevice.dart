@@ -5,6 +5,7 @@ import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/LinkWebDe
 import 'package:mogapayment/Repositry/SellersRepositry.dart';
 import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
 import 'package:mogapayment/Ui/Screens/Home/MainHome.dart';
+import 'package:mogapayment/Ui/Screens/SellersServices/LinkCompanies/LinkedDevices.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
@@ -101,7 +102,7 @@ class _LinkNewDeviceState extends State<LinkNewDevice> {
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(),
+            builder: (BuildContext context) => LinkedDevices(),
           ),
           (route) => false,
         );

@@ -1,26 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mogapayment/Cubit/SellersCubit/sellers_cubit.dart';
 import 'package:mogapayment/Model/Body/AuthorizationBody/CreateNewAccountBody.dart';
-import 'package:mogapayment/Model/Body/SellersBody/CreateNewAgentUnderAgentBody.dart';
-import 'package:mogapayment/Ui/Screens/SellersServices/SellersServicesCategory.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Ui/Utils/GeneralInputField.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:provider/provider.dart';
-import '../../../Provider/ProviderAccount.dart';
 
 import '../../../Cubit/AuthorizationCubit/AuthCubit.dart';
+import '../../../Provider/ProviderAccount.dart';
 import '../../../Utils/FontSizeFile.dart';
 import '../../Utils/NetworkErrorWidget.dart';
 import '../../Utils/Progress.dart';
 import '../../Utils/UtilsFunctions.dart';
 import '../../Widgets/SellersServices/AddressSection.dart';
-
 import '../../Widgets/SellersServices/PhotosSection.dart';
-import 'Login.dart';
 
 class CreateNewAccount extends StatefulWidget {
   @override

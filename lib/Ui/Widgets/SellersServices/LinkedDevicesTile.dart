@@ -34,32 +34,66 @@ class _LinkedDevicesTile extends State<LinkedDevicesTile> {
           children: [
             Image.asset(
               "assets/images/app_logo.png",
-              height: 55,
-              width: 49,
-              fit: BoxFit.fill,
+              width: 55,
+              fit: BoxFit.fitHeight,
             ),
             Column(
-
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Center(
                   child: Container(
-                    margin: EdgeInsets.only(top: 10),
                     alignment: Alignment.center,
-                    child: Text(
-                      data!.name!,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: GeneralColor.appColor,
-                          fontSize: FontSizeFile.xxs_size,
-                          fontWeight: FontWeight.w700),
+                    child: Row(
+                      children: [
+                        Text(
+                          "المنصة : ",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              color: GeneralColor.appColor,
+                              fontSize: FontSizeFile.xxs_size,
+                              fontWeight: FontWeight.bold),
+                        ),
+                        Text(
+                          data!.platform!,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              color: GeneralColor.appColor,
+                              fontSize: FontSizeFile.xxs_size,
+                              fontWeight: FontWeight.bold),
+                        ),
+                      ],
                     ),
+                  ),
+                ),
+                Container(
+                  alignment: Alignment.center,
+                  child: Row(
+                    children: [
+                      Text(
+                        "المتصفح : ",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: GeneralColor.black,
+                            fontSize: FontSizeFile.xxs_size,
+                            fontWeight: FontWeight.bold),
+                      ),
+                      Text(
+                        data!.browserName!,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: GeneralColor.black,
+                            fontSize: FontSizeFile.xxs_size,
+                            fontWeight: FontWeight.normal),
+                      ),
+                    ],
                   ),
                 ),
                 Center(
                   child: Row(
                     children: [
                       Container(
-                        width: (screenWidth / 3) - 30,
+                        // width: (screenWidth / 3) - 30,
                         child: Text(
                           Translations.of(context)!.lastSeen,
                           style: TextStyle(
@@ -68,6 +102,9 @@ class _LinkedDevicesTile extends State<LinkedDevicesTile> {
                               fontWeight: FontWeight.normal),
                           textAlign: TextAlign.center,
                         ),
+                      ),
+                      SizedBox(
+                        width: 10,
                       ),
                       // Text(
                       //   ":",
@@ -80,7 +117,7 @@ class _LinkedDevicesTile extends State<LinkedDevicesTile> {
                       Container(
                         // width: (screenWidth / 2) - 40,
                         child: Text(
-                          "${data!.lastActive!.time} - ${data!.lastActive!.date}",
+                          "${data!.lastActive!}",
                           style: TextStyle(
                             color: GeneralColor.greyText,
                             fontSize: FontSizeFile.xs_size,
@@ -93,17 +130,15 @@ class _LinkedDevicesTile extends State<LinkedDevicesTile> {
                 ),
               ],
             )
-
-
           ],
         ),
       ),
       onTap: () {
-
         _onWillPop();
       },
     );
   }
+
   Future<void> _onWillPop() async {
     return (await showDialog(
       context: context,
@@ -118,7 +153,7 @@ class _LinkedDevicesTile extends State<LinkedDevicesTile> {
               fit: BoxFit.fill,
             ),
             Text(
-              data!.name!,
+              data!.platform!,
               style: TextStyle(color: Colors.red),
             ),
           ],
@@ -128,13 +163,13 @@ class _LinkedDevicesTile extends State<LinkedDevicesTile> {
           children: [
             Expanded(
                 child: Text(
-                  "هل انت متأكد من المغادرة",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      color: Colors.black,
-                      fontFamily: "Cairo",
-                      fontWeight: FontWeight.bold),
-                )),
+              "هل انت متأكد من المغادرة",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  color: Colors.black,
+                  fontFamily: "Cairo",
+                  fontWeight: FontWeight.bold),
+            )),
           ],
         ),
         actions: <Widget>[
@@ -143,9 +178,7 @@ class _LinkedDevicesTile extends State<LinkedDevicesTile> {
             child: Text("لا"),
           ),
           new TextButton(
-            onPressed: () {
-
-            },
+            onPressed: () {},
             child: Text("نعم"),
           ),
         ],

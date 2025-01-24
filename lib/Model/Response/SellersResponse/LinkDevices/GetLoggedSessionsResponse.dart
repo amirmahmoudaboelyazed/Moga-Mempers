@@ -29,45 +29,25 @@ class GetLoggedSessionsResponse {
 
 class LinkedDevicesData {
   int? id;
-  String? name;
-  LastActive? lastActive;
+  String? platform;
+  String? browserName;
+  String? lastActive;
 
-  LinkedDevicesData({this.id, this.name, this.lastActive});
+  LinkedDevicesData({this.id, this.platform, this.browserName, this.lastActive});
 
   LinkedDevicesData.fromJson(Map<String, dynamic> json) {
     id = json['Id'];
-    name = json['Name'];
-    lastActive = json['LastActive'] != null
-        ? new LastActive.fromJson(json['LastActive'])
-        : null;
+    platform = json['Platform'];
+    browserName = json['BrowserName'];
+    lastActive = json['LastActive'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['Id'] = this.id;
-    data['Name'] = this.name;
-    if (this.lastActive != null) {
-      data['LastActive'] = this.lastActive!.toJson();
-    }
-    return data;
-  }
-}
-
-class LastActive {
-  String? date;
-  String? time;
-
-  LastActive({this.date, this.time});
-
-  LastActive.fromJson(Map<String, dynamic> json) {
-    date = json['Date'];
-    time = json['Time'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['Date'] = this.date;
-    data['Time'] = this.time;
+    data['Platform'] = this.platform;
+    data['BrowserName'] = this.browserName;
+    data['LastActive'] = this.lastActive;
     return data;
   }
 }
