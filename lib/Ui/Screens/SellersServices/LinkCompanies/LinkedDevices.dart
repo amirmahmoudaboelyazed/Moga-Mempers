@@ -63,7 +63,7 @@ class _LinkedDevices extends State<LinkedDevices> {
                       children: [
                         Container(
                           child: Image.asset(
-                            "assets/images/app_logo.png",
+                            "assets/images/qr-scan.gif",
                             height: 150,
                             width: 250,
                           ),

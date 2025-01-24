@@ -33,7 +33,7 @@ class _LinkedDevicesTile extends State<LinkedDevicesTile> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Image.asset(
-              "assets/images/app_logo.png",
+              "assets/images/microsoft_icon.png",
               width: 55,
               fit: BoxFit.fitHeight,
             ),
