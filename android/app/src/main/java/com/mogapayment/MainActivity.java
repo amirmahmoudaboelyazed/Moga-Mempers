@@ -70,11 +70,7 @@ public class MainActivity extends FlutterActivity implements Operations {
         electricityKhalesLibVeri = new ElectricityKhalesLibVeri(this);
         damenVerifoneGasOperations = new DamenVerifoneGasOperations(this);
         damenSunmiGasOperations = new DamenSunmiGasOperations(this);
-
         khalesSunmiGasOperations = new KhalesSunmiGasOperations(this);
-
-        handleElecLib = new HandleElecLib();
-//        fawryServices=new FawryServices(this,0);
 
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), CHANNEL)
                 .setMethodCallHandler(
@@ -89,9 +85,10 @@ public class MainActivity extends FlutterActivity implements Operations {
                                         electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_ELEC_CARD_CMD, "");
                                     } else if (call.method.contains(Constants.Fawry)) {
                                         Log.e("VeriReadFawryElec: ", "Fawry");
+                                        CountDownLatch countDownLatch=new CountDownLatch(1);
                                         handleFawryLib = new HandleFawryLib();
                                         fawryServices = new FawryServices(this, 1);
-                                        fawryServices.initializeFawryUtilities();
+                                        fawryServices.initializeFawryUtilities(countDownLatch);
 
                                     }
 
@@ -116,7 +113,6 @@ public class MainActivity extends FlutterActivity implements Operations {
                                         electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_ELEC_CARD_CMD, charge);
                                     } else if (call.method.contains(Constants.Fawry)) {
                                         Log.e("VeriReadFawryElec: ", "Fawry");
-                                        handleFawryLib = new HandleFawryLib();
                                         fawryServices = new FawryServices(this, 5);
                                         // count down try with one and try read
 //                                        CountDownLatch countDownLatch = new CountDownLatch(1);

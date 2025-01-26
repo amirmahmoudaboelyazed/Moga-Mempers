@@ -46,11 +46,11 @@ public class FawryServices {
 //        fawryContext.bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE);
 //    }
 
-    public void initializeFawryUtilities() {
+    public void initializeFawryUtilities(CountDownLatch countDownLatch) {
         Log.e(TAG, "Inside initializeFawryUtilities: ");
         Log.e(TAG, "Inside serviceType: " + serviceType);
-//        try {
-//            activity.runOnUiThread(() -> {
+        try {
+            activity.runOnUiThread(() -> {
         Message message = new Message();
 
         message.what = serviceType;
@@ -65,14 +65,14 @@ public class FawryServices {
             Log.e(TAG, "FawryUtilitiesRemoteException: " + e.getMessage());
         }
 
-//                countDownLatch.countDown();
-//            });
-//        } catch (Exception e) {
-//            Log.e("VeriFawry Exception : ", "error" + e.getMessage());
-//            e.printStackTrace();
-//            countDownLatch.countDown();
-//
-//        }
+                countDownLatch.countDown();
+            });
+        } catch (Exception e) {
+            Log.e("VeriFawry Exception : ", "error" + e.getMessage());
+            e.printStackTrace();
+            countDownLatch.countDown();
+
+        }
 
     }
 
@@ -110,8 +110,12 @@ public class FawryServices {
         currentState = READ_CARD_CMD;
         message.replyTo = myAppMessenger;
         if (serviceMessenger != null){
-//                serviceMessenger.send(message);
-            handleReadCardResponse(message);
+            try {
+                serviceMessenger.send(message);
+            } catch (RemoteException e) {
+                throw new RuntimeException(e);
+            }
+//            handleReadCardResponse(message);
         } else {
             Log.e(TAG, "handleMessage: " + message);
             operations.afterReadFailEleCard("handleMessage: " + message);
@@ -165,7 +169,7 @@ public class FawryServices {
             Log.e(TAG, "meterFeedback= " + meterFeedback);
 
             operations.afterReadSuccessFawryCard(cardId, clientId, companyId, vendor, metadata, sectorId, meterId, meterFeedback);
-
+//            operations.afterReadSuccessEleCard(cardId,metadata,companyId);
         } else {
             operations.afterReadFailEleCard("حدث خطأ في قراءة الكارت" + "\n" + "RESPONSE_CODE : " +
                     msg.getData().getString(cardData.getString(Keys.status)) + "\n");

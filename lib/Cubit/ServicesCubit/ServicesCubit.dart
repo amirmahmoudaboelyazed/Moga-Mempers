@@ -1157,7 +1157,7 @@ class ServicesCubit extends Cubit<ServicesState> {
     try {
       if (fawryRequestModel.cardData!.cardMetadata!.isNotEmpty) {
         insertIntoTransactionsDB(
-            fawryRequestModel.paymentBillInfo, "Pending", "Gas");
+            fawryRequestModel.paymentBillInfo, "Pending", cardType);
         Progress.show(context);
         // UtilsFunctions.createToast("${paymentBody.paymentBillInfo} : Pending");
         print("FawryPaymentBody: ${fawryRequestModel.toString()}");
@@ -1178,7 +1178,7 @@ class ServicesCubit extends Cubit<ServicesState> {
             print("Enter Pay Response **** paymentResponse.code == 200");
 
             insertIntoTransactionsDB(
-                fawryRequestModel.paymentBillInfo, "PaySuccess", "Gas");
+                fawryRequestModel.paymentBillInfo, "PaySuccess", cardType);
             print(
                 "Enter Pay Response **** ${fawryRequestModel.paymentBillInfo} : PaySuccess");
 
@@ -1187,7 +1187,7 @@ class ServicesCubit extends Cubit<ServicesState> {
               print("Empty Data ${paymentResponse.data!.damenCardData}");
               Common.speak("retrieved_process");
               insertIntoTransactionsDB(
-                  fawryRequestModel.paymentBillInfo, "WriteFailed", "Gas");
+                  fawryRequestModel.paymentBillInfo, "WriteFailed", cardType);
               reversalDamenCard(
                   context, fawryRequestModel.paymentBillInfo, false);
             } else {
@@ -1203,7 +1203,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
                 if (value["statusCode"] == 100) {
                   insertIntoTransactionsDB(
-                      fawryRequestModel.paymentBillInfo, "WriteSuccess", "Gas");
+                      fawryRequestModel.paymentBillInfo, "WriteSuccess", cardType);
                   print(
                       "Insert Into DB: **** ${fawryRequestModel.paymentBillInfo} : WriteSuccess");
                   // write success confirmation
@@ -1223,7 +1223,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                   });
                 } else {
                   insertIntoTransactionsDB(
-                      fawryRequestModel.paymentBillInfo, "WriteFailed", "Gas");
+                      fawryRequestModel.paymentBillInfo, "WriteFailed", cardType);
                   Progress.dismiss();
                   print(
                       "Enter writeElectricity Response **** ${fawryRequestModel.paymentBillInfo} : WriteFailed");
@@ -1247,14 +1247,14 @@ class ServicesCubit extends Cubit<ServicesState> {
               Common.speak("not_enough_balance");
             }
             insertIntoTransactionsDB(
-                fawryRequestModel.paymentBillInfo, "PayFailed", "Gas");
+                fawryRequestModel.paymentBillInfo, "PayFailed", cardType);
           }
         } else if (statusCode == 401) {
           Progress.dismiss();
           print("Enter Pay Response **** statusCode == 401");
 
           insertIntoTransactionsDB(
-              fawryRequestModel.paymentBillInfo, "PayFailed", "Gas");
+              fawryRequestModel.paymentBillInfo, "PayFailed", cardType);
           reversalDamenCard(context, fawryRequestModel.paymentBillInfo, false);
           print(
               "Enter Pay Response failed 2 **** ${fawryRequestModel.paymentBillInfo} : PayFailed");
@@ -1272,7 +1272,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         } else {
           Progress.dismiss();
           insertIntoTransactionsDB(
-              fawryRequestModel.paymentBillInfo, "PayFailed", "Gas");
+              fawryRequestModel.paymentBillInfo, "PayFailed", cardType);
           print(
               "Enter Pay Response failed 3 **** ${fawryRequestModel.paymentBillInfo} : PayFailed");
           reversalDamenCard(context, fawryRequestModel.paymentBillInfo, false);

@@ -70,7 +70,7 @@ class _MainHome extends State<MainHome> {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     Future.delayed(Duration(seconds: 1), ()  {
       int lastServiceId=prefs.getInt(Common.LastServiceID)! ;
-      isUpdate=prefs.getBool(Common.isNewServices)!;
+      isUpdate=prefs.getBool(Common.isNewServices) == null ? false : prefs.getBool(Common.isNewServices)!;
       print("isUpdate: $isUpdate");
       // print("LastServiceID: ${prefs.getInt(Common.LastServiceID)}");
       print("LastServiceID2: $lastServiceId");
