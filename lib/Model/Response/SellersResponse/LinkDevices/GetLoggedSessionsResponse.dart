@@ -1,3 +1,12 @@
+
+import 'dart:convert';
+
+GetLoggedSessionsResponse getLoggedSessionsResponseFromJson(String str) =>
+    GetLoggedSessionsResponse.fromJson(json.decode(str));
+
+String getLoggedSessionsResponseToJson(GetLoggedSessionsResponse data) =>
+    json.encode(data.toJson());
+
 class GetLoggedSessionsResponse {
   List<LinkedDevicesData>? data;
   int? code;

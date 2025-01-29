@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/GetLoggedSessionsResponse.dart';
 import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/LinkWebDeviceResponse.dart';
+import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/LogoutWebSessionBody.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -406,21 +407,24 @@ Future<ResellerAssignMachineDetails> getMachineDetailsApi(id) async {
       }
     }
 
-Future<GetLoggedSessionsResponse> logoutDeviceApi(int id) async {
+Future<http.Response> logoutDeviceApi(int sessionId) async {
   try {
-    var url = "api/account/LogoutWebSession/id/$id";
+    var body = {
+      "sessionId": sessionId
+
+    };
+    var url = "api/account/LogoutWebSession";
     var header = await Common.requestHeaderWithToken();
     return http
         .post(
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
       headers: header,
     )
         .then((http.Response response) async {
-      final int statusCode = response.statusCode;
 
-      GetLoggedSessionsResponse details =
-      GetLoggedSessionsResponse.fromJson(json.decode(response.body));
-      return details;
+      return response;
+
     });
   } catch (e) {
     throw Exception("Error while fetching data");

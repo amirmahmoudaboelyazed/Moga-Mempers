@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/GetLoggedSessionsResponse.dart';
 import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/LinkWebDeviceResponse.dart';
 import 'package:mogapayment/Repositry/SellersRepositry.dart';
 import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
-import 'package:mogapayment/Ui/Screens/Home/MainHome.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/LinkCompanies/LinkedDevices.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';

@@ -17,6 +17,7 @@ import 'package:mogapayment/Model/Body/FawryBody/FawryRequestModel.dart';
 import 'package:mogapayment/Model/Body/KhalesBody/KhalesEnquiryBody.dart';
 import 'package:mogapayment/Model/Body/KhalesBody/KhalesPaymentBody.dart';
 import 'package:mogapayment/Model/Body/ReportsBody/PrintBody.dart';
+import 'package:mogapayment/Model/Body/ServicesBody/CreateLogBody.dart';
 import 'package:mogapayment/Model/Body/ServicesBody/EnquiryBody.dart';
 import 'package:mogapayment/Model/Body/ServicesBody/PaymentBody.dart';
 import 'package:mogapayment/Model/Response/ServicesResponse/EnquiryResponse.dart';
@@ -127,7 +128,8 @@ class ServicesCubit extends Cubit<ServicesState> {
               prefs.getInt(Common.ServiceListVersion) == null
                   ? 0
                   : prefs.getInt(Common.ServiceListVersion)!;
-          print("serviceListVersion: ${enquiryResponse.data!.serviceListVersion!}");
+          print(
+              "serviceListVersion: ${enquiryResponse.data!.serviceListVersion!}");
           print("serviceListVersion2: $currentServiceListVersion");
           if (enquiryResponse.data!.serviceListVersion! >
               currentServiceListVersion) {
@@ -559,20 +561,21 @@ class ServicesCubit extends Cubit<ServicesState> {
       String cardType) async {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    CreateLogBody createLogBody;
     String type = androidInfo.brand;
     if (khalesPaymentBody.khalesCard.billingAcct.isNotEmpty) {
       insertIntoTransactionsDB(
           khalesPaymentBody.paymentBillInfo, "Pending", "Elec");
       Progress.show(context);
-      // UtilsFunctions.createToast("${paymentBody.paymentBillInfo} : Pending");
       http.Response response =
           await payKhalesServicesApi(version, khalesPaymentBody);
       print("Enter Pay Response${response.body.toString()}");
       int statusCode = response.statusCode;
-      // Progress.dismiss();
       PaymentResponse paymentResponse =
           PaymentResponse.fromJson(json.decode(response.body));
       print(paymentResponse.message);
+
       if (statusCode == 200) {
         print("Enter Pay Response **** statusCode == 200");
 
@@ -581,16 +584,26 @@ class ServicesCubit extends Cubit<ServicesState> {
 
           insertIntoTransactionsDB(
               khalesPaymentBody.paymentBillInfo, "PaySuccess", "Elec");
-          // UtilsFunctions.createToast("${paymentBody.paymentBillInfo } : PaySuccess");
+
           print(
               "Enter Pay Response **** ${khalesPaymentBody.paymentBillInfo} : PaySuccess");
 
           if (paymentResponse.data!.khalesCardData == null ||
               paymentResponse.data!.khalesCardData!.isEmpty) {
-            // UtilsFunctions.createToast("لا يوجد شحنة");
             print("Enter Pay Response **** لا يوجد شحنة");
 
             reversalCardElectricity(context, khalesPaymentBody.paymentBillInfo);
+
+            createLogBody = CreateLogBody(
+              appVersion: Common.AppVersion,
+              machineSerial: prefs.getString(Common.MachineSerial),
+              charge: "Null From Backend",
+              response: "Did not call Library",
+              transactionId: int.parse(
+                paymentResponse.data!.transactionNumber!,
+              ),
+            );
+            createLogsCardElectricity(context, createLogBody);
           } else {
             print("Enter KhalesData length: " +
                 "${paymentResponse.data!.khalesCardData!.length}");
@@ -609,8 +622,14 @@ class ServicesCubit extends Cubit<ServicesState> {
                 case 100:
                   insertIntoTransactionsDB(khalesPaymentBody.paymentBillInfo,
                       "WriteSuccess", "Elec");
-                  // UtilsFunctions.createToast("WriteSuccess");
-                  // UtilsFunctions.createToast("تمت العملية بنجاح");
+                  createLogBody = CreateLogBody(
+                    appVersion: Common.AppVersion,
+                    machineSerial: prefs.getString(Common.MachineSerial),
+                    charge: paymentResponse.data!.khalesCardData![0],
+                    response: "${value["statusCode"]} : Write Success",
+                    transactionId:
+                        int.parse(paymentResponse.data!.transactionNumber!),
+                  );
                   Progress.dismiss();
                   print(
                       "Enter writeElectricity Response **** ${khalesPaymentBody.paymentBillInfo} : WriteSuccess");
@@ -641,9 +660,17 @@ class ServicesCubit extends Cubit<ServicesState> {
                       "حدث خطأ اثناء كتابة الشحنة ,  جاري الغاء الشحنة");
                   reversalCardElectricity(
                       context, khalesPaymentBody.paymentBillInfo);
-
+                  createLogBody = CreateLogBody(
+                    appVersion: Common.AppVersion,
+                    machineSerial: prefs.getString(Common.MachineSerial),
+                    charge: paymentResponse.data!.khalesCardData![0],
+                    response: "${value["statusCode"]} :${value["message"]}",
+                    transactionId:
+                        int.parse(paymentResponse.data!.transactionNumber!),
+                  );
                   break;
               }
+              createLogsCardElectricity(context, createLogBody);
             }); /*.catchError((onError) {
               Progress.dismiss();
               print(onError);
@@ -754,6 +781,44 @@ class ServicesCubit extends Cubit<ServicesState> {
       UtilsFunctions.createToast("CancelFailed");
       print("e" + e.toString());
       reversalCardElectricity(context, PaymentBillInfo);
+      // UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+    }
+  }
+
+  createLogsCardElectricity(context, CreateLogBody) async {
+    try {
+      http.Response response = await createLogApi(CreateLogBody);
+      int statusCode = response.statusCode;
+      print(response.body);
+      Progress.dismiss();
+      if (statusCode == 200) {
+        UtilsFunctions.createToast("تم حفظ تفاصيل العملية");
+        print("Khales Logs Sent Successfully");
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
+      } else if (statusCode == 408) {
+        Progress.dismiss();
+        UtilsFunctions.createToast("Request Time Out");
+      } else {
+        UtilsFunctions.createToast(statusCode.toString());
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => MainHome(),
+          ),
+          (route) => false,
+        );
+      }
+    } catch (e) {
+      UtilsFunctions.createToast(e.toString());
+      print("e" + e.toString());
       // UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
@@ -885,7 +950,8 @@ class ServicesCubit extends Cubit<ServicesState> {
 
             insertIntoTransactionsDB(
                 damenPaymentBody.paymentBillInfo, "PaySuccess", "Gas");
-            print("Enter Pay Response **** ${damenPaymentBody.paymentBillInfo} : PaySuccess");
+            print(
+                "Enter Pay Response **** ${damenPaymentBody.paymentBillInfo} : PaySuccess");
 
             if (paymentResponse.data!.damenCardData == null ||
                 paymentResponse.data!.damenCardData!.isEmpty) {
@@ -896,10 +962,14 @@ class ServicesCubit extends Cubit<ServicesState> {
               reversalDamenCard(
                   context, damenPaymentBody.paymentBillInfo, false);
             } else {
-              print("Enter DamenCardData" + "${paymentResponse.data!.damenCardData}");
+              print("Enter DamenCardData" +
+                  "${paymentResponse.data!.damenCardData}");
 
-              await Common.platform.invokeMethod('write${cardType}' + type + Common.Damen, [damenPaymentBody.damenCard.gasData.CARD_ID, paymentResponse.data!.damenCardData])
-                  .then((value) {
+              await Common.platform.invokeMethod(
+                  'write${cardType}' + type + Common.Damen, [
+                damenPaymentBody.damenCard.gasData.CARD_ID,
+                paymentResponse.data!.damenCardData
+              ]).then((value) {
                 print("write  Lib Response **** statusCode: " +
                     "${value["statusCode"]}");
 
@@ -1188,8 +1258,8 @@ class ServicesCubit extends Cubit<ServicesState> {
               Common.speak("retrieved_process");
               insertIntoTransactionsDB(
                   fawryRequestModel.paymentBillInfo, "WriteFailed", cardType);
-              reversalDamenCard(
-                  context, fawryRequestModel.paymentBillInfo, false);
+              reversalCardElectricityFawry(
+                  context, fawryRequestModel.paymentBillInfo);
             } else {
               print("Enter FawryCardData" +
                   "${paymentResponse.data!.damenCardData}");
@@ -1202,13 +1272,11 @@ class ServicesCubit extends Cubit<ServicesState> {
                     "${value["statusCode"]}");
 
                 if (value["statusCode"] == 100) {
-                  insertIntoTransactionsDB(
-                      fawryRequestModel.paymentBillInfo, "WriteSuccess", cardType);
+                  insertIntoTransactionsDB(fawryRequestModel.paymentBillInfo,
+                      "WriteSuccess", cardType);
                   print(
                       "Insert Into DB: **** ${fawryRequestModel.paymentBillInfo} : WriteSuccess");
-                  // write success confirmation
-                  reversalDamenCard(
-                      context, fawryRequestModel.paymentBillInfo, true);
+
                   Progress.dismiss();
                   Common.speak("payment_success");
                   Future.delayed(Duration(milliseconds: 1000), () {
@@ -1222,16 +1290,16 @@ class ServicesCubit extends Cubit<ServicesState> {
                                 paymentResponse.data!)));
                   });
                 } else {
-                  insertIntoTransactionsDB(
-                      fawryRequestModel.paymentBillInfo, "WriteFailed", cardType);
+                  insertIntoTransactionsDB(fawryRequestModel.paymentBillInfo,
+                      "WriteFailed", cardType);
                   Progress.dismiss();
                   print(
                       "Enter writeElectricity Response **** ${fawryRequestModel.paymentBillInfo} : WriteFailed");
                   Common.speak("retrieved_process");
                   UtilsFunctions.createToast(
                       "حدث خطأ اثناء كتابة الشحنة ,  جاري الغاء الشحنة");
-                  reversalDamenCard(
-                      context, fawryRequestModel.paymentBillInfo, false);
+                  reversalCardElectricityFawry(
+                      context, fawryRequestModel.paymentBillInfo);
                 }
               });
             }
@@ -1239,9 +1307,6 @@ class ServicesCubit extends Cubit<ServicesState> {
             Progress.dismiss();
             print(
                 "Enter Pay Response failed 1** ${fawryRequestModel.paymentBillInfo} : PayFailed");
-            reversalDamenCard(
-                context, fawryRequestModel.paymentBillInfo, false);
-            // Progress.dismiss();
             UtilsFunctions.createToast(paymentResponse.message!);
             if (paymentResponse.message == "رصيد غير كافى") {
               Common.speak("not_enough_balance");
@@ -1275,7 +1340,6 @@ class ServicesCubit extends Cubit<ServicesState> {
               fawryRequestModel.paymentBillInfo, "PayFailed", cardType);
           print(
               "Enter Pay Response failed 3 **** ${fawryRequestModel.paymentBillInfo} : PayFailed");
-          reversalDamenCard(context, fawryRequestModel.paymentBillInfo, false);
 
           // Progress.dismiss();
         }
@@ -1289,6 +1353,62 @@ class ServicesCubit extends Cubit<ServicesState> {
     }
   }
 
+  reversalCardElectricityFawry(context, PaymentBillInfo) async {
+    try {
+      Common.speak("retrieved_process");
+      http.Response response =
+          await reversalCardElectricityFawryApi(PaymentBillInfo);
+      int statusCode = response.statusCode;
+      print(response.body);
+      Progress.dismiss();
+      if (statusCode == 200) {
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", "Elec");
+        UtilsFunctions.createToast("${PaymentBillInfo} : CancelSuccess");
+        deleteFromTransactionsDB(PaymentBillInfo);
+        UtilsFunctions.createToast("تم الغاء الشحنة");
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => MainHome(),
+          ),
+          (route) => false,
+        );
+      } else if (statusCode == 401) {
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Elec");
+        UtilsFunctions.createToast("${PaymentBillInfo} : CancelFailed");
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
+      } else if (statusCode == 408) {
+        Progress.dismiss();
+        UtilsFunctions.createToast("Request Time Out");
+      } else {
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Elec");
+        UtilsFunctions.createToast("CancelFailed");
+        UtilsFunctions.createToast(statusCode.toString());
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => MainHome(),
+          ),
+          (route) => false,
+        );
+      }
+    } catch (e) {
+      insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Elec");
+      UtilsFunctions.createToast("CancelFailed");
+      print("e" + e.toString());
+      reversalCardElectricity(context, PaymentBillInfo);
+      // UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+    }
+  }
+
+  ///
   checkDirectPay(
     String serviceID,
     String serviceName,

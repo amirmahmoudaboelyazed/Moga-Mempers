@@ -341,6 +341,7 @@ class _Login extends State<Login> {
     if (userName.isEmpty || pass.isEmpty) {
       UtilsFunctions.createToast(Translations.of(context)!.fillAllData);
     } else {
+      _prefs.setString(Common.MachineSerial, deviceID);
       LoginBody loginBody = LoginBody(
           userName: userName,
           password: pass,
@@ -537,7 +538,6 @@ class _Login extends State<Login> {
           print("deviceId: $deviceId");
         });
       }
-
 
     }
 

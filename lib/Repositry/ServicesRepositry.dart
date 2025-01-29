@@ -2,18 +2,16 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+
 import 'package:http/http.dart' as http;
-import 'package:mogapayment/Model/Body/AuthorizationBody/LoginBody.dart';
 import 'package:mogapayment/Model/Body/DamenBody/DamenEnquiryBody.dart';
 import 'package:mogapayment/Model/Body/DamenBody/DamenPaymentBody.dart';
 import 'package:mogapayment/Model/Body/FawryBody/FawryRequestModel.dart';
 import 'package:mogapayment/Model/Body/KhalesBody/KhalesEnquiryBody.dart';
 import 'package:mogapayment/Model/Body/KhalesBody/KhalesPaymentBody.dart';
+import 'package:mogapayment/Model/Body/ServicesBody/CreateLogBody.dart';
 import 'package:mogapayment/Model/Body/ServicesBody/EnquiryBody.dart';
 import 'package:mogapayment/Model/Body/ServicesBody/PaymentBody.dart';
-import 'package:mogapayment/Model/Response/AuthorizationResponse/LoginResponse.dart';
-import 'package:mogapayment/Model/Response/ServicesResponse/EnquiryResponse.dart';
-import 'package:mogapayment/Model/Response/ServicesResponse/PaymentResponse.dart';
 import 'package:mogapayment/Model/Response/ServicesResponse/ServicesListResponse.dart';
 import 'package:mogapayment/Utils/AppUrl.dart';
 import 'package:mogapayment/Utils/Common.dart';
@@ -21,6 +19,31 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../Model/Response/ServicesResponse/CalculateFessResponse.dart';
 
+
+/// Electricity logs Api ////
+
+Future<http.Response> createLogApi(CreateLogBody createLogBody) async {
+  try {
+    var url = "api/Logs/CreateLog";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(createLogBody),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+/// End ///
+///
 Future<ServicesListResponse> getServicesListApi() async {
   try {
     var header = await Common.requestHeaderWithToken();
@@ -430,6 +453,7 @@ Future<http.Response> reversalCardEelectricityApi(
   }
 }
 
+
 Future<http.Response> reversalDamenCardApi(
     String PaymentBillInfo, bool chargeStatus) async {
   try {
@@ -443,6 +467,36 @@ Future<http.Response> reversalDamenCardApi(
       body: jsonEncode(<String, dynamic>{
         'PaymentBillInfo': PaymentBillInfo,
         'ChargeStatus': chargeStatus,
+      }),
+      headers: header,
+    )
+        .timeout(const Duration(seconds: 120), onTimeout: () {
+      return http.Response("Request Time Out", 408);
+    }).then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      // print("body" + paymentBody.toJson().toString());
+      //
+      // print("statusCode" + statusCode.toString());
+      // print("res" + response.body.toString());
+
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+Future<http.Response> reversalCardElectricityFawryApi(
+    String PaymentBillInfo) async {
+  try {
+    print(PaymentBillInfo);
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    var url = "api/V1/Transactions/Reversal/CardEelectricity/2";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: jsonEncode(<String, String>{
+        'PaymentBillInfo': PaymentBillInfo,
       }),
       headers: header,
     )

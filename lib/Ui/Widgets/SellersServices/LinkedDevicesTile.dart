@@ -1,10 +1,11 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
-import 'package:mogapayment/Datebase/Entity/Service.dart';
+import 'package:mogapayment/Cubit/SellersCubit/sellers_cubit.dart';
 import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/GetLoggedSessionsResponse.dart';
+import 'package:mogapayment/Repositry/SellersRepositry.dart';
+import 'package:mogapayment/Ui/Utils/Progress.dart';
+import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
+import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
@@ -25,7 +26,6 @@ class _LinkedDevicesTile extends State<LinkedDevicesTile> {
 
   @override
   Widget build(BuildContext context) {
-    double screenWidth = MediaQuery.of(context).size.width;
     return InkWell(
       child: Container(
         margin: EdgeInsets.only(top: 10),
@@ -134,12 +134,15 @@ class _LinkedDevicesTile extends State<LinkedDevicesTile> {
         ),
       ),
       onTap: () {
-        _onWillPop();
+        _onWillPop(context,data!.id!);
+        print("Session Id: ${data!.id!}");
       },
     );
   }
 
-  Future<void> _onWillPop() async {
+  Future<void> _onWillPop(BuildContext buildContext,int sessionId) async {
+    double screenWidth = MediaQuery.of(context).size.width;
+    GetLoggedSessionsResponse? response;
     return (await showDialog(
       context: context,
       builder: (context) => new AlertDialog(
@@ -147,7 +150,7 @@ class _LinkedDevicesTile extends State<LinkedDevicesTile> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Image.asset(
-              "assets/images/app_logo.png",
+              "assets/images/microsoft_icon.png",
               height: 55,
               width: 49,
               fit: BoxFit.fill,
@@ -163,7 +166,7 @@ class _LinkedDevicesTile extends State<LinkedDevicesTile> {
           children: [
             Expanded(
                 child: Text(
-              "هل انت متأكد من المغادرة",
+              "هل انت متأكد من تسجيل خروج هذا الجهاز",
               textAlign: TextAlign.center,
               style: TextStyle(
                   color: Colors.black,
@@ -173,14 +176,26 @@ class _LinkedDevicesTile extends State<LinkedDevicesTile> {
           ],
         ),
         actions: <Widget>[
-          new TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text("لا"),
-          ),
-          new TextButton(
-            onPressed: () {},
-            child: Text("نعم"),
-          ),
+          new Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Container(
+                width: screenWidth / 3 - 20,
+                child: RoundedButton("لا", () async {
+                  Navigator.of(context).pop(false);
+                }, GeneralColor.green, GeneralColor.white),
+              ),
+              Container(
+                width: screenWidth / 3 - 20,
+                child: RoundedButton("نعم", () async {
+                  Navigator.of(context).pop(false);
+                  Progress.show(buildContext);
+                  BlocProvider.of<SellersCubit>(buildContext)
+                      .logoutWebSession(buildContext, sessionId);
+                }, GeneralColor.red, GeneralColor.white),
+              ),
+            ],
+          )
         ],
       ),
     ));

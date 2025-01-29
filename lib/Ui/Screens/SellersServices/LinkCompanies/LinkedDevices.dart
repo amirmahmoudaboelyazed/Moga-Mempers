@@ -5,6 +5,7 @@ import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/LinkWebDe
 import 'package:mogapayment/Repositry/SellersRepositry.dart';
 import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/LinkCompanies/LinkNewDevice.dart';
+import 'package:mogapayment/Ui/Screens/SellersServices/SellersServicesCategory.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
@@ -45,7 +46,10 @@ class _LinkedDevices extends State<LinkedDevices> {
             child: AppBarCustom(
               Translations.of(context)!.linkApiCompany,
               () {
-                Navigator.pop(context);
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => SellersServicesCategory()));
               },
             ),
           ),

@@ -76,6 +76,12 @@ public class MainActivity extends FlutterActivity implements Operations {
                 .setMethodCallHandler(
                         (call, result) -> {
                             this.pendingResult = result;
+                            if(call.method.contains("initialize")){
+                                if (call.method.contains(Constants.Fawry)) {
+                                    fawryServices = new FawryServices(this, 1);
+                                    fawryServices.initializeFawryUtilities();
+                                }
+                            }
                             if (call.method.contains("readElectricity")) {
 
                                 if (call.method.contains("Verifone")) {
@@ -85,10 +91,9 @@ public class MainActivity extends FlutterActivity implements Operations {
                                         electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_ELEC_CARD_CMD, "");
                                     } else if (call.method.contains(Constants.Fawry)) {
                                         Log.e("VeriReadFawryElec: ", "Fawry");
-                                        CountDownLatch countDownLatch=new CountDownLatch(1);
                                         handleFawryLib = new HandleFawryLib();
                                         fawryServices = new FawryServices(this, 1);
-                                        fawryServices.initializeFawryUtilities(countDownLatch);
+                                        fawryServices.initializeFawryUtilities();
 
                                     }
 

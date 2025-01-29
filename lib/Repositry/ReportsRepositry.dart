@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:developer';
 import 'package:http/http.dart' as http;
 import 'package:mogapayment/Model/Body/ReportsBody/BillsReportsBody.dart';
+import 'package:mogapayment/Model/Body/ServicesBody/CreateLogBody.dart';
 import 'package:mogapayment/Model/Body/ReportsBody/CreditMovementsReportBody.dart';
 import 'package:mogapayment/Model/Body/ReportsBody/NewReports/BillsReportsNewBody.dart';
 import 'package:mogapayment/Model/Body/ReportsBody/NewReports/CreditMovementsReportNewBody.dart';
@@ -53,8 +54,8 @@ Future<http.Response> getCreditMovementsReportNewApi( CreditMovementsReportNewBo
     throw Exception("Error while fetching data");
   }
 }
-
 /// End ///
+
 Future<http.Response> getBillsReportsApi(String version, BillsReportsBody billsReportsBody) async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();

@@ -28,13 +28,14 @@ class Common {
   static const String Version = 'version';
   static const String OldMessage = 'OldMessage';
   static const String StorageGranted = 'StorageGranted';
-  static const String version = 'V1.4 23012025';
-  static const String AppVersion = '2';
+  static const String version = 'V1.5 29012025';
+  static const String AppVersion = '3';
   static const String ServiceListVersion = 'ServiceListVersion';
   static const String LastServiceID = 'LastServiceID ';
   static const String isNewServices = 'isNewServices';
   static const String isAudioPlaying = 'isAudioPlaying';
   static const String CurrentBalance = 'CurrentBalance';
+  static const String MachineSerial = 'MachineSerial';
 
   static const String Khales = 'KHALES';
   static const String Damen = 'DAMEN';

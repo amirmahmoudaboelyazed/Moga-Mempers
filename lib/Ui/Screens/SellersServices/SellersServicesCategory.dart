@@ -44,7 +44,10 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
             child: AppBarCustom(
               Translations.of(context)!.sellersServices,
               () {
-                Navigator.pop(context);
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => MainHome()));
               },
             ),
           ),

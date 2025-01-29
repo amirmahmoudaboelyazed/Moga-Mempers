@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:meta/meta.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/GetLoggedSessionsResponse.dart';
+import 'package:mogapayment/Ui/Screens/SellersServices/LinkCompanies/LinkedDevices.dart';
 import '../../Model/Body/SellersBody/CreateNewAgentUnderAgentBody.dart';
 import '../../Model/Response/AuthorizationResponse/AttachmentsResponse.dart';
 import '../../Model/Response/SellersResponse/CreateNewAgentUnderAgentResponse.dart';
@@ -86,6 +88,32 @@ class SellersCubit extends Cubit<SellersState> {
       }
     } catch (e) {
       Progress.dismiss();
+      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+    }
+  }
+
+  logoutWebSession(BuildContext context,int sessionId) async {
+    try {
+      var response = await logoutDeviceApi(sessionId);
+      int statusCode = response.statusCode;
+      Progress.dismiss();
+      if (statusCode == 200) {
+        GetLoggedSessionsResponse getLoggedSessionsResponse =
+        GetLoggedSessionsResponse.fromJson(json.decode(response.body));
+        if (getLoggedSessionsResponse.code == 200) {
+          UtilsFunctions.createToast(getLoggedSessionsResponse.message!);
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) =>
+                      LinkedDevices()));
+        } else {
+          UtilsFunctions.createToast(getLoggedSessionsResponse.message!);
+        }
+      }
+    } catch (e) {
+      Progress.dismiss();
+      print("Logout Ex: $e");
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }

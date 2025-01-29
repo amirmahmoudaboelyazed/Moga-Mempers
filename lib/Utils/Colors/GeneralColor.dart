@@ -22,4 +22,5 @@ class GeneralColor {
   static Color bgBlue = HexColor("#eafdff");
   static Color bgBlue2 = HexColor("#58afc1");
   static Color green = HexColor("#2abd58");
+  static Color red = HexColor("#f50505");
 }
