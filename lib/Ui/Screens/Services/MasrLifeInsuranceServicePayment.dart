@@ -62,6 +62,8 @@ class _MasrLifeInsuranceServicePayment
   String? selectedValue;
   List<String> bilRefNumbers = [];
   String? amount;
+  String? serviceCost;
+  String? totalCost;
 
   _MasrLifeInsuranceServicePayment(
       this.serviceID,
@@ -78,7 +80,11 @@ class _MasrLifeInsuranceServicePayment
     // TODO: implement initState
     super.initState();
     selectedValue = data.bIL![0].billRefNumber;
-    amount=data.bIL![0].aVSA!;
+    amount = data.bIL![0].aVSA!;
+    serviceCost = data.bIL![0].serviceCost!;
+    double total = double.parse(data.bIL![0].aVSA!) + double.parse(data.bIL![0].serviceCost!);
+    totalCost = total.toString();
+    print("Values: $amount : $serviceCost : $totalCost  ");
   }
 
   @override
@@ -97,6 +103,80 @@ class _MasrLifeInsuranceServicePayment
                 Navigator.pop(context);
               },
             ),
+          ),
+          Card(
+
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(15.0),
+            ),
+            margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            child: Container(
+                margin: EdgeInsets.symmetric(vertical: 10),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        Text(
+                          "قيمة الوثيقة : ",
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.bold,
+                              fontSize: FontSizeFile.s_size),
+                        ),
+                        Text(
+                          amount!,
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.normal,
+                              fontSize: FontSizeFile.s_size),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        Text(
+                          "تكلفة الخدمة : ",
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.bold,
+                              fontSize: FontSizeFile.s_size),
+                        ),
+                        Text(
+                          serviceCost!,
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.normal,
+                              fontSize: FontSizeFile.s_size),
+                        ),
+
+                      ],
+
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        Text(
+                          "اجمالي التكلفة : ",
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.bold,
+                              fontSize: FontSizeFile.s_size),
+                        ),
+                        Text(
+                          totalCost!,
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.normal,
+                              fontSize: FontSizeFile.s_size),
+                        ),
+                      ],
+                    ),
+
+                  ],
+                )),
           ),
           Expanded(
             child: SingleChildScrollView(
@@ -165,7 +245,12 @@ class _MasrLifeInsuranceServicePayment
                                 onChanged: (value) {
                                   setState(() {
                                     selectedValue = value;
-                                    amount=data.bIL![index].aVSA!;
+                                    amount = data.bIL![index].aVSA!;
+                                    serviceCost = data.bIL![index].serviceCost!;
+                                    double total = double.parse(data.bIL![index].aVSA!) +
+                                        double.parse(data.bIL![index].serviceCost!);
+                                    totalCost = total.toString();
+                                    print("Values: $amount : $serviceCost : $totalCost  ");
                                   });
                                 },
                               );
@@ -176,7 +261,6 @@ class _MasrLifeInsuranceServicePayment
                         child: RoundedButton(
                           Translations.of(context)!.pay,
                           () {
-
                             validate();
                           },
                           GeneralColor.appColor,
@@ -197,6 +281,7 @@ class _MasrLifeInsuranceServicePayment
   validate() {
     print("selectedValue: $selectedValue");
     print("selectedAmount: ${amount}");
+    print("serviceCost: ${serviceCost}");
     bilRefNumbers.add(selectedValue!);
     List<Fields> listNewFiled = [];
     for (int i = 0; i < fields.length; i++) {
