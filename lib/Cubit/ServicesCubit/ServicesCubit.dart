@@ -154,7 +154,8 @@ class ServicesCubit extends Cubit<ServicesState> {
                         enquiryBody.CardCount,
                         cardType,
                         enquiryBody.serviceVersion)));
-          } else if (enquiryResponse.data!.bIL!.isNotEmpty) {
+          }
+          else if (enquiryResponse.data!.bIL!.isNotEmpty) {
             Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(
@@ -169,7 +170,8 @@ class ServicesCubit extends Cubit<ServicesState> {
                         enquiryBody.CardCount,
                         cardType,
                         enquiryBody.serviceVersion)));
-          } else {
+          }
+          else {
             Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(
@@ -193,7 +195,8 @@ class ServicesCubit extends Cubit<ServicesState> {
           ServicesProgress.show(context);
           BlocProvider.of<HomeCubit>(context)
               .getPartialServices(context, serviceID, false);
-        } else if (enquiryResponse.code == 666) {
+        }
+        else if (enquiryResponse.code == 666) {
           UtilsFunctions.createToast(enquiryResponse.message!);
           Common.logout();
           Navigator.pushAndRemoveUntil<dynamic>(
