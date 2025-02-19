@@ -57,3 +57,27 @@ class DailyCreditErrorState extends ReportsState {
 
   const DailyCreditErrorState(this.message);
 }
+
+////////// New Reports With Paging //////////
+class ReportsInitial extends ReportsState {}
+
+class ReportsLoading extends ReportsState {}
+
+class ReportsLoaded extends ReportsState {
+  final List<CreditMovementData> reports;
+  final bool hasMore; // Check if more data is available
+
+  ReportsLoaded({required this.reports, required this.hasMore});
+
+  @override
+  List<Object?> get props => [reports, hasMore];
+}
+
+class ReportsError extends ReportsState {
+  final String message;
+  ReportsError(this.message);
+
+  @override
+  List<Object?> get props => [message];
+}
+////////////////

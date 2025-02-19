@@ -12,7 +12,7 @@ import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import '../../Screens/Reports/CreditMovementsReport/CreditMovementsReportsTransferDetails.dart';
 
 class CreditMovementsReportsTile extends StatefulWidget {
-  Data data;
+  CreditMovementData data;
   String userCode;
 
   CreditMovementsReportsTile(this.data, this.userCode);
@@ -23,7 +23,7 @@ class CreditMovementsReportsTile extends StatefulWidget {
 }
 
 class _CreditMovementsReportsTile extends State<CreditMovementsReportsTile> {
-  Data data;
+  CreditMovementData data;
 
   _CreditMovementsReportsTile(this.data);
 

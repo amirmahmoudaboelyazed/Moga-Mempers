@@ -1688,6 +1688,20 @@ class Translations {
     );
   }
 
+  String get airTimeCredit {
+    return Intl.message(
+      'airTimeCredit',
+      name: 'airTimeCredit',
+    );
+  }
+
+  String get requestedAirTimeCredit {
+    return Intl.message(
+      'requestedAirTimeCredit',
+      name: 'requestedAirTimeCredit',
+    );
+  }
+
   String get pending {
     return Intl.message(
       'pending',

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:mogapayment/Model/Body/DamenBody/DamenEnquiryBody.dart';
-import 'package:mogapayment/Model/Body/FawryBody/FawryRequestModel.dart';
+import 'package:mogapayment/Model/Body/FawryBody/FawryEnquiryBody.dart';
 import 'package:mogapayment/Ui/Utils/AppBarServices.dart';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
@@ -164,8 +164,8 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
                             () async {
                           String? deviceId =
                           await PlatformDeviceId.getDeviceId;
-                          FawryRequestModel fawryRequestModel=
-                          FawryRequestModel(
+                          FawryEnquiryBody fawryRequestModel=
+                          FawryEnquiryBody(
                             amount: "",
                             inqueryAmount: "",
                             paymentBillInfo: "",
@@ -174,7 +174,8 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
                                billingAcct:cardId ,
                                cardMetadata:cardData ,
                                clientIdentifier:clientId ,
-                               electrictyCompany: companyId,
+                               electricityCompany: companyId,
+                               ServiceType: widget.cardType,
                                eSCFBTList: checkMeterFeedback(meterFeedback) ,
                                fawryExtraBillingAcctKey: FawryExtraBillingAcctKey(
                                  key1: vendor,
@@ -235,6 +236,7 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
     }
     return eSCFBTList;
   }
+
   validate() async {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;

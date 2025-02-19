@@ -31,7 +31,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "createAcc": MessageLookupByLibrary.simpleMessage("Create new account"),
         "linkNewDevice": MessageLookupByLibrary.simpleMessage("Link A Device"),
         "linkedDevices": MessageLookupByLibrary.simpleMessage("Linked Devices"),
-        "linkApiCompany": MessageLookupByLibrary.simpleMessage("Link Companies"),
+        "linkApiCompany":
+            MessageLookupByLibrary.simpleMessage("Link Companies"),
         "lastSeen": MessageLookupByLibrary.simpleMessage("Last Seen"),
         "forgetPass": MessageLookupByLibrary.simpleMessage("Forget password ?"),
         "creditType": MessageLookupByLibrary.simpleMessage("Credit type"),
@@ -304,8 +305,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "email": MessageLookupByLibrary.simpleMessage("Email"),
         "userCode": MessageLookupByLibrary.simpleMessage("User code"),
         "serviceCredit":
-            MessageLookupByLibrary.simpleMessage("Services credit"),
+            MessageLookupByLibrary.simpleMessage("Transactions credit"),
         "cashCredit": MessageLookupByLibrary.simpleMessage("Cash credit"),
+        "airTimeCredit":
+            MessageLookupByLibrary.simpleMessage("Air Time Credit"),
+        "requestedAirTimeCredit":
+            MessageLookupByLibrary.simpleMessage("Requested Air Time Credit"),
         "update": MessageLookupByLibrary.simpleMessage("Update"),
         "pending": MessageLookupByLibrary.simpleMessage("Pending"),
         "discountedCredit":

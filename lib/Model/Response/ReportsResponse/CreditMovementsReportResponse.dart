@@ -8,7 +8,7 @@ CreditMovementsReportResponse creditMovementsReportResponseFromJson(String str) 
 String creditMovementsReportResponseToJson(CreditMovementsReportResponse data) => json.encode(data.toJson());
 class CreditMovementsReportResponse {
   CreditMovementsReportResponse({
-      List<Data>? data, 
+      List<CreditMovementData>? data,
       int? code, 
       String? message,}){
     _data = data;
@@ -20,23 +20,23 @@ class CreditMovementsReportResponse {
     if (json['Data'] != null) {
       _data = [];
       json['Data'].forEach((v) {
-        _data?.add(Data.fromJson(v));
+        _data?.add(CreditMovementData.fromJson(v));
       });
     }
     _code = json['Code'];
     _message = json['Message'];
   }
-  List<Data>? _data;
+  List<CreditMovementData>? _data;
   int? _code;
   String? _message;
-CreditMovementsReportResponse copyWith({  List<Data>? data,
+CreditMovementsReportResponse copyWith({  List<CreditMovementData>? data,
   int? code,
   String? message,
 }) => CreditMovementsReportResponse(  data: data ?? _data,
   code: code ?? _code,
   message: message ?? _message,
 );
-  List<Data>? get data => _data;
+  List<CreditMovementData>? get data => _data;
   int? get code => _code;
   String? get message => _message;
 
@@ -74,10 +74,10 @@ CreditMovementsReportResponse copyWith({  List<Data>? data,
 /// TransactionId : 73
 /// TransactionStatus : "مدفوعه"
 
-Data dataFromJson(String str) => Data.fromJson(json.decode(str));
-String dataToJson(Data data) => json.encode(data.toJson());
-class Data {
-  Data({
+CreditMovementData dataFromJson(String str) => CreditMovementData.fromJson(json.decode(str));
+String dataToJson(CreditMovementData data) => json.encode(data.toJson());
+class CreditMovementData {
+  CreditMovementData({
       int? userCode, 
       String? fullName, 
       dynamic phoneNumber, 
@@ -124,7 +124,7 @@ class Data {
     _transactionStatus = transactionStatus;
 }
 
-  Data.fromJson(dynamic json) {
+  CreditMovementData.fromJson(dynamic json) {
     _userCode = json['UserCode'];
     _fullName = json['FullName'];
     _phoneNumber = json['PhoneNumber'];
@@ -175,7 +175,7 @@ class Data {
   dynamic _userId;
   int? _transactionId;
   String? _transactionStatus;
-Data copyWith({  int? userCode,
+CreditMovementData copyWith({  int? userCode,
   String? fullName,
   dynamic phoneNumber,
   int? id,
@@ -197,7 +197,7 @@ Data copyWith({  int? userCode,
   dynamic userId,
   int? transactionId,
   String? transactionStatus,
-}) => Data(  userCode: userCode ?? _userCode,
+}) => CreditMovementData(  userCode: userCode ?? _userCode,
   fullName: fullName ?? _fullName,
   phoneNumber: phoneNumber ?? _phoneNumber,
   id: id ?? _id,

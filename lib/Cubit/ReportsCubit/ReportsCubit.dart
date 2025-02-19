@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:mogapayment/Model/Body/ReportsBody/BillsReportsBody.dart';
 import 'package:mogapayment/Model/Body/ReportsBody/CreditMovementsReportBody.dart';
 import 'package:mogapayment/Model/Body/ReportsBody/NewReports/BillsReportsNewBody.dart';
+import 'package:mogapayment/Model/Body/ReportsBody/NewReports/CreditMovementsReportNewBody.dart';
 import 'package:mogapayment/Model/Body/ReportsBody/PrintBody.dart';
 import 'package:mogapayment/Model/Response/ReportsResponse/BillsByIdReportResponse.dart';
 import 'package:mogapayment/Model/Response/ReportsResponse/BillsReportsResponse.dart';
@@ -23,6 +24,7 @@ import 'package:mogapayment/Ui/Screens/Reports/BillsReports/BillsReportsResult.d
 import 'package:mogapayment/Ui/Screens/Reports/CreditMovementsReport/CreditMovementsReportResult.dart';
 import 'package:mogapayment/Ui/Screens/Reports/CreditMovementsReport/CreditMovmentReportDetails.dart';
 import 'package:mogapayment/Ui/Screens/Reports/NewBillsReports/BillsReportsResultNew.dart';
+import 'package:mogapayment/Ui/Screens/Reports/NewCreditReports/CreditMovementsReportResultNew.dart';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Common.dart';
@@ -87,10 +89,14 @@ class ReportsCubit extends Cubit<ReportsState> {
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
+  List<dynamic> _reports = []; // Store all reports
+  int _page = 0; // Pagination
+  final int _pageSize = 10; // Page size (10 items per request)
+  bool _isLoading = false; // Prevent multiple API calls
 
-  getCreditMovementReportsNew(BuildContext context, String version, CreditMovementsReportBody body) async {
+  getCreditMovementReportsNew(BuildContext context,  CreditMovementsReportNewBody body) async {
     try {
-      http.Response response = await getCreditMovementsReportApi(version, body);
+      http.Response response = await getCreditMovementsReportNewApi( body);
       int statusCode = response.statusCode;
       print(response.body);
       Progress.dismiss();
@@ -99,11 +105,11 @@ class ReportsCubit extends Cubit<ReportsState> {
         CreditMovementsReportResponse creditMovementsReportResponse =
         CreditMovementsReportResponse.fromJson(json.decode(response.body));
         if (creditMovementsReportResponse.code == 200) {
-          Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => CreditMovementsReportResult(
-                      creditMovementsReportResponse.data!, body.userCode)));
+          // Navigator.push(
+          //     context,
+          //     MaterialPageRoute(
+          //         builder: (context) => CreditMovementsReportResultNew(
+          //             creditMovementsReportResponse.data!, String.fromCharCode(body.userCode!))));
         } else {
           UtilsFunctions.createToast(creditMovementsReportResponse.message!);
         }
@@ -126,6 +132,60 @@ class ReportsCubit extends Cubit<ReportsState> {
     }
   }
 
+  // /////////////
+  // Future<void> fetchReports({
+  //   required String fromDate,
+  //   required String toDate,
+  //   required String userCode,
+  //   required String creditType,
+  // }) async {
+  //   if (_isLoading) return; // Avoid multiple requests
+  //   _isLoading = true;
+  //
+  //   if (_page == 0) {
+  //     emit(ReportsLoading());
+  //   }
+  //
+  //   try {
+  //     final response = await http.post(
+  //       Uri.parse(apiUrl),
+  //       headers: {"Content-Type": "application/json"},
+  //       body: jsonEncode({
+  //         "from_date": fromDate,
+  //         "to_date": toDate,
+  //         "page_size": _pageSize,
+  //         "skip": _page * _pageSize,
+  //         "user_code": userCode,
+  //         "credit_type": creditType
+  //       }),
+  //     );
+  //
+  //     if (response.statusCode == 200) {
+  //       final data = jsonDecode(response.body);
+  //       final List<dynamic> newReports = data["reports"] ?? [];
+  //
+  //       _reports.addAll(newReports);
+  //       _page++; // Move to next page
+  //
+  //       emit(ReportsLoaded(
+  //         reports: _reports,
+  //         hasMore: newReports.length == _pageSize, // If fewer items returned, no more pages
+  //       ));
+  //     } else {
+  //       emit(ReportsError("Failed to load reports"));
+  //     }
+  //   } catch (e) {
+  //     emit(ReportsError("Error: $e"));
+  //   } finally {
+  //     _isLoading = false;
+  //   }
+  // }
+  //
+  // void reset() {
+  //   _reports.clear();
+  //   _page = 0;
+  //   emit(ReportsInitial());
+  // }
   /// End ///
 
   /// Old Reports

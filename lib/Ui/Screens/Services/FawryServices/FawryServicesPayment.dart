@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
-import 'package:mogapayment/Model/Body/FawryBody/FawryRequestModel.dart';
+import 'package:mogapayment/Model/Body/FawryBody/FawryEnquiryBody.dart';
+import 'package:mogapayment/Model/Body/FawryBody/FawryPaymentBody.dart';
 import 'package:mogapayment/Model/General/DetailsPayModel.dart';
 import 'package:mogapayment/Model/Response/ServicesResponse/CalculateFessResponse.dart'
 as calculateFees;
@@ -23,16 +24,16 @@ class FawryServicesPayment extends StatefulWidget {
   String serviceName;
   Data data;
   int paymentType;
-  FawryRequestModel fawryModel;
+  CardData cardData;
   String cardType;
-  int? serviceVersion;
+  int serviceVersion;
 
   FawryServicesPayment(
       this.serviceID,
       this.serviceName,
       this.data,
       this.paymentType,
-      this.fawryModel,
+      this.cardData,
       this.cardType,
       this.serviceVersion,
       );
@@ -53,7 +54,7 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
   Data data;
   bool enabled = true;
   int paymentType;
-  int? serviceVersion;
+  int serviceVersion;
 
   _FawryServicesPayment(
       this.serviceID,
@@ -171,25 +172,19 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
     double currentAmount = double.parse(amount);
 
     if (currentAmount >= data.minAmount! && currentAmount <= data.maxAmount!) {
-      FawryRequestModel fawryRequestModel=
-      FawryRequestModel(
-          amount: amount,
-          inqueryAmount: amount,
-          paymentBillInfo: data.paymentBillInfo,
+      FawryPaymentBody fawryPaymentBody =
+      FawryPaymentBody(
+          amount: currentAmount,
           serviceId: serviceID,
-          cardData: CardData(
-            billingAcct:widget.fawryModel.cardData!.billingAcct ,
-            cardMetadata:widget.fawryModel.cardData!.cardMetadata ,
-            clientIdentifier:widget.fawryModel.cardData!.clientIdentifier ,
-            electrictyCompany: widget.fawryModel.cardData!.electrictyCompany,
-            eSCFBTList: widget.fawryModel.cardData!.eSCFBTList ,
-            fawryExtraBillingAcctKey:widget.fawryModel.cardData!.fawryExtraBillingAcctKey,
-          ),
+          paymentBillInfo: data.paymentBillInfo,
+          cardData: widget.cardData,
+          inqueryAmount: currentAmount,
           serviceVersion: serviceVersion
+
       );
 
       BlocProvider.of<ServicesCubit>(context).payFawryServices(context, "V1",
-          fawryRequestModel, serviceID, serviceName, widget.cardType);
+          fawryPaymentBody, serviceID, serviceName, widget.cardType);
     } else {
       UtilsFunctions.createToast("قيمة غير متاحة");
     }

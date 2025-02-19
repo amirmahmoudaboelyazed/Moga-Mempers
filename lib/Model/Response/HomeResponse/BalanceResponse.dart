@@ -72,11 +72,15 @@ class Data {
     double? cashCredit,
     double? RequestedServiceCredit,
     double? RequestedCashCredit,
+    double? AirTimeCredit,
+    double? RequestedAirTimeCredit,
   }) {
     _serviceCredit = serviceCredit;
     _cashCredit = cashCredit;
     _RequestedServiceCredit = RequestedServiceCredit;
     _RequestedCashCredit = RequestedCashCredit;
+    _AirTimeCredit = AirTimeCredit;
+    _RequestedAirTimeCredit = RequestedAirTimeCredit;
   }
 
   Data.fromJson(dynamic json) {
@@ -84,25 +88,32 @@ class Data {
     _cashCredit = json['CashCredit'];
     _RequestedServiceCredit = json['RequestedServiceCredit'];
     _RequestedCashCredit = json['RequestedCashCredit'];
+    _AirTimeCredit = json['AirTimeCredit'];
+    _RequestedAirTimeCredit = json['RequestedAirTimeCredit'];
   }
 
   double? _serviceCredit;
   double? _cashCredit;
   double? _RequestedCashCredit;
   double? _RequestedServiceCredit;
+  double? _AirTimeCredit;
+  double? _RequestedAirTimeCredit;
 
   Data copyWith({
     double? serviceCredit,
     double? cashCredit,
     double? RequestedCashCredit,
     double? RequestedServiceCredit,
+    double? AirTimeCredit,
+    double? RequestedAirTimeCredit,
   }) =>
       Data(
         serviceCredit: serviceCredit ?? _serviceCredit,
         cashCredit: cashCredit ?? _cashCredit,
         RequestedCashCredit: RequestedCashCredit ?? _RequestedCashCredit,
-        RequestedServiceCredit:
-            RequestedServiceCredit ?? _RequestedServiceCredit,
+        RequestedServiceCredit: RequestedServiceCredit ?? _RequestedServiceCredit,
+        AirTimeCredit: AirTimeCredit ?? _AirTimeCredit,
+        RequestedAirTimeCredit: RequestedAirTimeCredit ?? _RequestedAirTimeCredit,
       );
 
   double? get serviceCredit => _serviceCredit;
@@ -113,12 +124,17 @@ class Data {
 
   double? get RequestedCashCredit => _RequestedCashCredit;
 
+  double? get AirTimeCredit => _AirTimeCredit;
+  double? get RequestedAirTimeCredit => _RequestedAirTimeCredit;
+
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['ServiceCredit'] = _serviceCredit;
     map['CashCredit'] = _cashCredit;
     map['RequestedServiceCredit'] = _RequestedServiceCredit;
     map['RequestedCashCredit'] = _RequestedCashCredit;
+    map['AirTimeCredit'] = _AirTimeCredit;
+    map['RequestedAirTimeCredit'] = _RequestedAirTimeCredit;
     return map;
   }
 }

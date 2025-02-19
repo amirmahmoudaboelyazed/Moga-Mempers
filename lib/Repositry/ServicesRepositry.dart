@@ -6,7 +6,8 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:mogapayment/Model/Body/DamenBody/DamenEnquiryBody.dart';
 import 'package:mogapayment/Model/Body/DamenBody/DamenPaymentBody.dart';
-import 'package:mogapayment/Model/Body/FawryBody/FawryRequestModel.dart';
+import 'package:mogapayment/Model/Body/FawryBody/FawryEnquiryBody.dart';
+import 'package:mogapayment/Model/Body/FawryBody/FawryPaymentBody.dart';
 import 'package:mogapayment/Model/Body/KhalesBody/KhalesEnquiryBody.dart';
 import 'package:mogapayment/Model/Body/KhalesBody/KhalesPaymentBody.dart';
 import 'package:mogapayment/Model/Body/ServicesBody/CreateLogBody.dart';
@@ -340,7 +341,7 @@ Future<http.Response> payDamenServicesApi(String version, DamenPaymentBody payme
 }
 
 /// Fawry Services Enquiry and Payment
-Future<http.Response> enquiryFawryServicesApi(String version, FawryRequestModel enquiryBody) async {
+Future<http.Response> enquiryFawryServicesApi(String version, FawryEnquiryBody enquiryBody) async {
   try {
 
     var url = "api/V1/Transactions/Inquiry";
@@ -364,7 +365,7 @@ Future<http.Response> enquiryFawryServicesApi(String version, FawryRequestModel 
   }
 }
 
-Future<http.Response> payFawryServicesApi(String version, FawryRequestModel paymentBody) async {
+Future<http.Response> payFawryServicesApi(String version, FawryPaymentBody paymentBody) async {
   try {
     var url = "api/V1/Transactions/Payment";
     var header = await Common.requestHeaderWithToken();

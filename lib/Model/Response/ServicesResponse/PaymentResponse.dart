@@ -30,11 +30,9 @@ class Data {
   String? transactionNumber;
   String? refTransactionNumber;
   String? approvalNumber;
+  String? CardMetadata;
+  String? CardData;
   CardVM? cardVM;
-  String? damenCardData;
-  // String? damenPensions;
-  // String? damenDiscounts;
-  // String? damenUserPayments;
   List<String>? khalesCardData;
   List<CardList>? cardList;
   PrintBill? printBill;
@@ -51,11 +49,9 @@ class Data {
       this.transactionNumber,
       this.refTransactionNumber,
       this.approvalNumber,
+      this.CardMetadata,
+      this.CardData,
       this.cardVM,
-      this.damenCardData,
-      // this.damenPensions,
-      // this.damenDiscounts,
-      // this.damenUserPayments,
       this.khalesCardData,
       this.printBill,
       this.amount,
@@ -72,22 +68,25 @@ class Data {
     transactionNumber = json['TransactionNumber'];
     refTransactionNumber = json['RefTransactionNumber'];
     approvalNumber = json['ApprovalNumber'];
+    CardMetadata = json['CardMetadata'];
+    CardData = json['CardData'];
     cardVM =
         json['CardVM'] != null ? new CardVM.fromJson(json['CardVM']) : null;
-    damenCardData = json['CardData'];
-    // damenPensions = json['DamenPensions'];
-    // damenDiscounts = json['DamenDiscounts'];
-    // damenUserPayments = json['DamenUserPayments'];
     khalesCardData = json['KhalesCardData'].cast<String>();
-    printBill = json['PrintBill'] != null ? new PrintBill.fromJson(json['PrintBill']) : null;
+    printBill = json['PrintBill'] != null
+        ? new PrintBill.fromJson(json['PrintBill'])
+        : null;
     amount = json['Amount'];
     serviceCost = json['ServiceCost'];
     commission = json['Commission'];
     paymentBillInfo = json['PaymentBillInfo'];
     balancePayable = json['BalancePayable'];
-    if (json['BillDetailes'] != null) {billDetailes = <BillDetailes>[];
+    if (json['BillDetailes'] != null) {
+      billDetailes = <BillDetailes>[];
       json['BillDetailes'].forEach((v) {
-        billDetailes!.add(new BillDetailes.fromJson(v));});}
+        billDetailes!.add(new BillDetailes.fromJson(v));
+      });
+    }
     if (json['CardList'] != null) {
       cardList = <CardList>[];
       json['CardList'].forEach((v) {
@@ -103,11 +102,11 @@ class Data {
     data['TransactionNumber'] = this.transactionNumber;
     data['RefTransactionNumber'] = this.refTransactionNumber;
     data['ApprovalNumber'] = this.approvalNumber;
-    if (this.cardVM != null) {data['CardVM'] = this.cardVM!.toJson();}
-    data['CardData'] = this.damenCardData;
-    // data['DamenPensions'] = this.damenPensions;
-    // data['DamenDiscounts'] = this.damenDiscounts;
-    // data['DamenUserPayments'] = this.damenUserPayments;
+    data['CardMetadata'] = this.CardMetadata;
+    data['CardData'] = this.CardData;
+    if (this.cardVM != null) {
+      data['CardVM'] = this.cardVM!.toJson();
+    }
     data['KhalesCardData'] = this.khalesCardData;
     if (this.printBill != null) {
       data['PrintBill'] = this.printBill!.toJson();

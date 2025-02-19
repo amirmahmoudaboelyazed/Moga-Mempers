@@ -11,7 +11,7 @@ import '../../SellersServices/Tickets/AddTicket.dart';
 
 
 class ArchivedCreditMovementsReportsTransferDetails extends StatefulWidget {
-  Data data;
+  CreditMovementData data;
 
   ArchivedCreditMovementsReportsTransferDetails(this.data);
 
@@ -22,7 +22,7 @@ class ArchivedCreditMovementsReportsTransferDetails extends StatefulWidget {
 
 class _ArchivedCreditMovementsReportsTransferDetails
     extends State<ArchivedCreditMovementsReportsTransferDetails> {
-  Data data;
+  CreditMovementData data;
 
   _ArchivedCreditMovementsReportsTransferDetails(this.data);
 

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Cubit/ReportsCubit/ReportsCubit.dart';
 import 'package:mogapayment/Model/Body/ReportsBody/CreditMovementsReportBody.dart';
+import 'package:mogapayment/Model/Body/ReportsBody/NewReports/CreditMovementsReportNewBody.dart';
+import 'package:mogapayment/Ui/Screens/Reports/NewCreditReports/CreditMovementsReportResultNew.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
@@ -34,8 +36,8 @@ class _CreditMovementsReportNew extends State<CreditMovementsReportNew> {
     getCreditApi().then((value) {
       setState(() {
         creditResponse = value;
-        dropDownPayType=creditResponse!.data[0].key;
-        dropDownTypeId=creditResponse!.data[0].value;
+        dropDownPayType = creditResponse!.data[0].key;
+        dropDownTypeId = creditResponse!.data[0].value;
         print(creditResponse);
       });
     }).catchError((onError) {
@@ -75,7 +77,7 @@ class _CreditMovementsReportNew extends State<CreditMovementsReportNew> {
               margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
               child: AppBarCustom(
                 Translations.of(context)!.transactionsReports,
-                    () {
+                () {
                   Navigator.pop(context);
                 },
               ),
@@ -211,54 +213,53 @@ class _CreditMovementsReportNew extends State<CreditMovementsReportNew> {
                                 child: creditResponse == null
                                     ? const CircularProgressIndicator()
                                     : Padding(
-                                  padding: const EdgeInsets.only(
-                                      left: 10, right: 10),
-                                  child: DropdownButton(
-                                      underline: const SizedBox(),
-                                      hint: Center(
-                                        child: Text(
-                                          dropDownPayType,
-                                          style: TextStyle(
-                                              color: GeneralColor.black,
-                                              fontSize:
-                                              FontSizeFile.xs_size,
-                                              fontWeight:
-                                              FontWeight.bold),
-                                        ),
-                                      ),
-                                      isExpanded: true,
-                                      items: creditResponse!.data
-                                          .map((data) {
-                                        return DropdownMenuItem(
-                                          onTap: () {
-                                            setState(() {
-                                              dropDownPayType = data.key;
-                                            });
-                                          },
-                                          child: Center(
+                                        padding: const EdgeInsets.only(
+                                            left: 10, right: 10),
+                                        child: DropdownButton(
+                                            underline: const SizedBox(),
+                                            hint: Center(
                                               child: Text(
-                                                data.key,
-                                              )),
-                                          value: data.value,
-                                        );
-                                      }).toList(),
-                                      onChanged: (value) {
-                                        setState(() {
-                                          dropDownTypeId =
-                                              value.toString();
-                                        });
-                                      }),
-                                ),
+                                                dropDownPayType,
+                                                style: TextStyle(
+                                                    color: GeneralColor.black,
+                                                    fontSize:
+                                                        FontSizeFile.xs_size,
+                                                    fontWeight:
+                                                        FontWeight.bold),
+                                              ),
+                                            ),
+                                            isExpanded: true,
+                                            items: creditResponse!.data
+                                                .map((data) {
+                                              return DropdownMenuItem(
+                                                onTap: () {
+                                                  setState(() {
+                                                    dropDownPayType = data.key;
+                                                  });
+                                                },
+                                                child: Center(
+                                                    child: Text(
+                                                  data.key,
+                                                )),
+                                                value: data.value,
+                                              );
+                                            }).toList(),
+                                            onChanged: (value) {
+                                              setState(() {
+                                                dropDownTypeId =
+                                                    value.toString();
+                                              });
+                                            }),
+                                      ),
                               ),
                             ),
                           ],
                         ),
-
                         Container(
                           margin: const EdgeInsets.fromLTRB(0, 20, 0, 10),
                           child: RoundedButton(
                             Translations.of(context)!.showReports,
-                                () {
+                            () {
                               _getReports();
                             },
                             GeneralColor.appColor,
@@ -279,7 +280,7 @@ class _CreditMovementsReportNew extends State<CreditMovementsReportNew> {
     showDatePicker(
         context: context,
         initialDate: DateTime.now(),
-         firstDate: DateTime(2000, 1),
+        firstDate: DateTime(2000, 1),
         lastDate: DateTime(2050, 1),
         builder: (context, picker) {
           return Theme(
@@ -317,7 +318,7 @@ class _CreditMovementsReportNew extends State<CreditMovementsReportNew> {
     showDatePicker(
         context: context,
         initialDate: DateTime.now(),
-         firstDate: DateTime(2000, 1),
+        firstDate: DateTime(2000, 1),
         lastDate: DateTime(2050, 1),
         builder: (context, picker) {
           return Theme(
@@ -355,17 +356,30 @@ class _CreditMovementsReportNew extends State<CreditMovementsReportNew> {
     if (dropDownTypeId.isEmpty) {
       UtilsFunctions.createToast("أختر نوع الرصيد");
     } else {
-      CreditMovementsReportBody body = CreditMovementsReportBody(
+      int userCode=int.parse(widget.userCode.isEmpty ? "0" : widget.userCode);
+      int creditType=int.parse(dropDownTypeId);
+      // Navigator.push(
+      //   context,
+      //   MaterialPageRoute(
+      //     builder: (context) => CreditMovementsReportResultNew(
+      //       fromDate: fromDate,
+      //       toDate: toDate,
+      //       userCode: userCode,
+      //       creditType: creditType,
+      //     ),
+      //   ),
+      // );
+      CreditMovementsReportNewBody body = CreditMovementsReportNewBody(
           dateFrom: fromDate,
           dateTo: toDate,
-          userCode: widget.userCode.isEmpty ? "0" : widget.userCode,
-          creditType: dropDownTypeId);
+          userCode: userCode,
+          creditType: creditType,
+          skip: 1,
+          pageSize: 10);
       Progress.show(context);
-      BlocProvider.of<ReportsCubit>(context).getCreditMovementReports(
+      BlocProvider.of<ReportsCubit>(context).getCreditMovementReportsNew(
         context,
-        "V1",
         body,
-
       );
     }
   }

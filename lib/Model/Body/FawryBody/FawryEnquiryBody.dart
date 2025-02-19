@@ -1,12 +1,12 @@
 import 'dart:convert';
 
-FawryRequestModel fawryRequestModelFromJson(String str) =>
-    FawryRequestModel.fromJson(json.decode(str));
+FawryEnquiryBody fawryRequestModelFromJson(String str) =>
+    FawryEnquiryBody.fromJson(json.decode(str));
 
-String damenEnquiryBodyToJson(FawryRequestModel data) =>
+String damenEnquiryBodyToJson(FawryEnquiryBody data) =>
     json.encode(data.toJson());
 
-class FawryRequestModel {
+class FawryEnquiryBody {
   String? inqueryAmount;
   String? serviceId;
   String? paymentBillInfo;
@@ -14,7 +14,7 @@ class FawryRequestModel {
   CardData? cardData;
   int? serviceVersion;
 
-  FawryRequestModel({
+  FawryEnquiryBody({
     required this.inqueryAmount,
     required this.serviceId,
     required this.paymentBillInfo,
@@ -23,7 +23,7 @@ class FawryRequestModel {
     required this.serviceVersion,
   });
 
-  FawryRequestModel.fromJson(Map<String, dynamic> json) {
+  FawryEnquiryBody.fromJson(Map<String, dynamic> json) {
     inqueryAmount = json['InqueryAmount'];
     serviceId = json['ServiceId'];
     paymentBillInfo = json['PaymentBillInfo'];
@@ -50,23 +50,25 @@ class FawryRequestModel {
 
 class CardData {
   String? clientIdentifier;
-  String? electrictyCompany;
+  String? electricityCompany;
   List<ESCFBTList>? eSCFBTList;
   String? cardMetadata;
   String? billingAcct;
+  String? ServiceType;
   FawryExtraBillingAcctKey? fawryExtraBillingAcctKey;
 
   CardData(
       {required this.clientIdentifier,
-      required this.electrictyCompany,
+      required this.electricityCompany,
       required this.eSCFBTList,
       required this.cardMetadata,
       required this.billingAcct,
+      required this.ServiceType,
       required this.fawryExtraBillingAcctKey});
 
   CardData.fromJson(Map<String, dynamic> json) {
     clientIdentifier = json['ClientIdentifier'];
-    electrictyCompany = json['ElectrictyCompany'];
+    electricityCompany = json['ElectrictyCompany'];
     if (json['ESCFBTList'] != null) {
       eSCFBTList = <ESCFBTList>[];
       json['ESCFBTList'].forEach((v) {
@@ -75,6 +77,7 @@ class CardData {
     }
     cardMetadata = json['CardMetadata'];
     billingAcct = json['BillingAcct'];
+    ServiceType = json["ServiceType"];
     fawryExtraBillingAcctKey = json['fawryExtraBillingAcctKey'] != null
         ? new FawryExtraBillingAcctKey.fromJson(
             json['fawryExtraBillingAcctKey'])
@@ -84,12 +87,14 @@ class CardData {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['ClientIdentifier'] = this.clientIdentifier;
-    data['ElectrictyCompany'] = this.electrictyCompany;
+    data['ElectrictyCompany'] = this.electricityCompany;
     if (this.eSCFBTList != null) {
       data['ESCFBTList'] = this.eSCFBTList!.map((v) => v.toJson()).toList();
     }
     data['CardMetadata'] = this.cardMetadata;
     data['BillingAcct'] = this.billingAcct;
+    data['ServiceType'] = this.ServiceType;
+
     if (this.fawryExtraBillingAcctKey != null) {
       data['fawryExtraBillingAcctKey'] =
           this.fawryExtraBillingAcctKey!.toJson();

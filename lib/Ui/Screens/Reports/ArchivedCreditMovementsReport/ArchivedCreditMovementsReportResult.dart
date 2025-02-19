@@ -15,7 +15,7 @@ import '../../../../Utils/FontSizeFile.dart';
 import '../../../Utils/Progress.dart';
 
 class ArchivedCreditMovementsReportResult extends StatefulWidget {
-  List<Data> data;
+  List<CreditMovementData> data;
   String userCode;
 
   ArchivedCreditMovementsReportResult(this.data, this.userCode);
@@ -26,13 +26,13 @@ class ArchivedCreditMovementsReportResult extends StatefulWidget {
 }
 
 class _ArchivedCreditMovementsReportResult extends State<ArchivedCreditMovementsReportResult> {
-  List<Data> data;
+  List<CreditMovementData> data;
 
   _ArchivedCreditMovementsReportResult(this.data);
 
   TextEditingController transactionIdController = TextEditingController();
-  List<Data> operationIDList = [];
-  List<Data> searchedOperationList = [];
+  List<CreditMovementData> operationIDList = [];
+  List<CreditMovementData> searchedOperationList = [];
 
   @override
   void initState() {

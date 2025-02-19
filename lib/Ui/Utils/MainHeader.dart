@@ -133,7 +133,7 @@ class _MainHeader extends State<MainHeader> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(left: 8, right: 8, top: 90),
+          padding: const EdgeInsets.only(left: 8, right: 8, top: 70),
           child: BlocProvider(
             create: (_) => HomeCubit()..getBalance(context,isUpdate),
             child: BlocConsumer<HomeCubit, HomeState>(
@@ -213,6 +213,34 @@ class _MainHeader extends State<MainHeader> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Text(
+                              Translations.of(context)!.airTimeCredit,
+                              style: TextStyle(
+                                  color: GeneralColor.white,
+                                  fontSize: FontSizeFile.xxs_size,
+                                  fontWeight: FontWeight.w700),
+                            ),
+                            Text(
+                              " : ",
+                              style: TextStyle(
+                                  color: GeneralColor.white,
+                                  fontSize: FontSizeFile.xxs_size,
+                                  fontWeight: FontWeight.w700),
+                            ),
+                            Text(
+                              state.balanceResponse.data!.AirTimeCredit.toString(),
+                              style: TextStyle(
+                                  color: GeneralColor.white,
+                                  fontSize: FontSizeFile.xxs_size,
+                                  fontWeight: FontWeight.w800),
+                            ),
+                          ],
+                        ),
+
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Text(
                               Translations.of(context)!.serviceCredit,
                               style: TextStyle(
                                   color: GeneralColor.white,
@@ -236,6 +264,7 @@ class _MainHeader extends State<MainHeader> {
                             ),
                           ],
                         ),
+
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.start,
@@ -263,6 +292,8 @@ class _MainHeader extends State<MainHeader> {
                             ),
                           ],
                         ),
+
+
                       ],
                     ),
                   );

@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Model/Response/ReportsResponse/CreditMovementsReportResponse.dart';
-import 'package:mogapayment/Ui/Screens/Reports/CreditMovementsReport/CreditMovementsReport.dart';
-import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
-import 'package:mogapayment/Ui/Widgets/Reports/CreditMovementsReportsTile.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
+import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
@@ -15,7 +13,7 @@ import '../../../Utils/Progress.dart';
 import 'CreditMovementsReportsTransferDetails.dart';
 
 class CreditMovementsReportResult extends StatefulWidget {
-  List<Data> data;
+  List<CreditMovementData> data;
   String userCode;
 
   CreditMovementsReportResult(this.data, this.userCode);
@@ -26,13 +24,13 @@ class CreditMovementsReportResult extends StatefulWidget {
 }
 
 class _CreditMovementsReportResult extends State<CreditMovementsReportResult> {
-  List<Data> data;
+  List<CreditMovementData> data;
 
   _CreditMovementsReportResult(this.data);
 
   TextEditingController transactionIdController = TextEditingController();
-  List<Data> operationIDList = [];
-  List<Data> searchedOperationList = [];
+  List<CreditMovementData> operationIDList = [];
+  List<CreditMovementData> searchedOperationList = [];
 
   @override
   void initState() {
