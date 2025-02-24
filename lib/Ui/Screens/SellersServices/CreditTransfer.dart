@@ -34,6 +34,7 @@ class _TransferCredit extends State<TransferCredit> {
   TextEditingController valueController = TextEditingController();
   TextEditingController notesController = TextEditingController();
   CreditResponse? creditResponse;
+  List<CreditResponseData> creditResponseData=[];
   String dropDownType = '';
   String dropDownTypeId = '';
 
@@ -50,9 +51,16 @@ class _TransferCredit extends State<TransferCredit> {
     getCreditApi().then((value) {
       setState(() {
         creditResponse = value;
+        creditResponse!.data.forEach((element) {
+          if(element.value !="2"){
+            creditResponseData.add(element);
+          }
+
+        });
       });
+
     }).catchError((onError) {
-      getCredit();
+      // getCredit();
       print(onError);
     });
   }
@@ -220,13 +228,15 @@ class _TransferCredit extends State<TransferCredit> {
                                           ),
                                         ),
                                         isExpanded: true,
-                                        items: creditResponse!.data
+                                        items: creditResponseData
                                             .map((data) {
                                           return DropdownMenuItem(
                                             onTap: () {
                                               setState(() {
+
                                                 dropDownType =
                                                     data.key;
+                                                print("dropDownType: $dropDownType");
                                               });
                                             },
                                             child: Center(
@@ -240,6 +250,7 @@ class _TransferCredit extends State<TransferCredit> {
                                           setState(() {
                                             dropDownTypeId =
                                                 value.toString();
+                                            print("dropDownTypeId: $dropDownTypeId");
                                           });
                                         }),
                                   ),

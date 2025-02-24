@@ -145,6 +145,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تأكيد كلمة السر الجديدة"),
         "save": MessageLookupByLibrary.simpleMessage("حفظ"),
         "pay": MessageLookupByLibrary.simpleMessage("دفع"),
+        "payEditValue": MessageLookupByLibrary.simpleMessage("دفع و تعديل القيمة"),
         "arabic": MessageLookupByLibrary.simpleMessage("عربي"),
         "english": MessageLookupByLibrary.simpleMessage("انجليزي"),
         "commission": MessageLookupByLibrary.simpleMessage("العمولة"),

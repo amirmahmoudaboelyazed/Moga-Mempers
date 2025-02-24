@@ -771,6 +771,13 @@ class Translations {
     );
   }
 
+  String get payEditValue {
+    return Intl.message(
+      'payEditValue',
+      name: 'payEditValue',
+    );
+  }
+
   String get commission {
     return Intl.message(
       'commission',

@@ -193,7 +193,7 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
                       Container(
                               margin: const EdgeInsets.fromLTRB(0, 20, 0, 5),
                               child: RoundedButton(
-                                Translations.of(context)!.pay,
+                                Translations.of(context)!.payEditValue,
                                 () {
                                   // validate(data.amount.toString());
                                   _showDialogUpdate(context);

@@ -139,6 +139,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Update Services"),
         "updateApp": MessageLookupByLibrary.simpleMessage("تحديث التطبيق"),
         "pay": MessageLookupByLibrary.simpleMessage("Pay"),
+    "payEditValue": MessageLookupByLibrary.simpleMessage("Pay and Edit Value"),
         "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
         "english": MessageLookupByLibrary.simpleMessage("English"),
         "commission": MessageLookupByLibrary.simpleMessage("Commission"),

@@ -15,12 +15,12 @@ class CreditResponse {
     required this.message,
   });
 
-  List<Datum> data;
+  List<CreditResponseData> data;
   int code;
   String message;
 
   factory CreditResponse.fromJson(Map<String, dynamic> json) => CreditResponse(
-    data: List<Datum>.from(json["Data"].map((x) => Datum.fromJson(x))),
+    data: List<CreditResponseData>.from(json["Data"].map((x) => CreditResponseData.fromJson(x))),
     code: json["Code"],
     message: json["Message"],
   );
@@ -32,8 +32,8 @@ class CreditResponse {
   };
 }
 
-class Datum {
-  Datum({
+class CreditResponseData {
+  CreditResponseData({
     required this.key,
     required this.value,
   });
@@ -41,7 +41,7 @@ class Datum {
   String key;
   String value;
 
-  factory Datum.fromJson(Map<String, dynamic> json) => Datum(
+  factory CreditResponseData.fromJson(Map<String, dynamic> json) => CreditResponseData(
     key: json["Key"],
     value: json["Value"],
   );

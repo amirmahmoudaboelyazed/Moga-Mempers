@@ -195,7 +195,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
                       Container(
                               margin: const EdgeInsets.fromLTRB(10, 20, 10, 5),
                               child: RoundedButton(
-                                Translations.of(context)!.pay,
+                                Translations.of(context)!.payEditValue,
                                 () {
                                   // validate(data.amount.toString(),
                                   //     data.billDetailes!);
