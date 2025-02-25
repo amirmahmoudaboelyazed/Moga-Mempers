@@ -153,6 +153,7 @@ class _RestartWidgetState extends State<RestartWidget> {
     return KeyedSubtree(
       key: key,
       child: build2(context),
+
     );
   }
 

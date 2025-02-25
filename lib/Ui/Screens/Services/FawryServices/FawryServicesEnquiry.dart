@@ -99,8 +99,7 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    Common.platform.invokeMethod('initialize${widget.cardType}' + Common.Fawry)
-        .then((value) {});
+    // Common.platform.invokeMethod('initialize${widget.cardType}' + Common.Fawry).then((value) {});
     Common.speak("insert_card");
   }
 
