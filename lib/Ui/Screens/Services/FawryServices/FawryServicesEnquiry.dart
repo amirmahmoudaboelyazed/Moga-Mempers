@@ -2,7 +2,6 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
-import 'package:mogapayment/Model/Body/DamenBody/DamenEnquiryBody.dart';
 import 'package:mogapayment/Model/Body/FawryBody/FawryEnquiryBody.dart';
 import 'package:mogapayment/Ui/Utils/AppBarServices.dart';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
@@ -102,7 +101,7 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    Common.platform.invokeMethod('initialize' + Common.Fawry).then((value) {
+    Common.platform.invokeMethod('initialize${widget.cardType}' + Common.Fawry).then((value) {
     });
     Common.speak("insert_card");
 

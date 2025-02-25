@@ -72,154 +72,178 @@ public class MainActivity extends FlutterActivity implements Operations {
         damenSunmiGasOperations = new DamenSunmiGasOperations(this);
         khalesSunmiGasOperations = new KhalesSunmiGasOperations(this);
 
-        new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), CHANNEL)
-                .setMethodCallHandler(
-                        (call, result) -> {
-                            this.pendingResult = result;
-                            if(call.method.contains("initialize")){
-                                if (call.method.contains(Constants.Fawry)) {
-                                    fawryServices = new FawryServices(this, 1);
-                                    fawryServices.initializeFawryUtilities();
-                                }
-                            }
-                            if (call.method.contains("readElectricity")) {
+        new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), CHANNEL).setMethodCallHandler((call, result) -> {
+            this.pendingResult = result;
+            if (call.method.contains("initializeElectricity")) {
+                if (call.method.contains(Constants.Fawry)) {
+                    fawryServices = new FawryServices(this, 1);
+                    fawryServices.initializeFawryUtilities();
+                }
+            } else if (call.method.contains("initializeWater")) {
+                if (call.method.contains(Constants.Fawry)) {
+                    fawryServices = new FawryServices(this, 2);
+                    fawryServices.initializeFawryUtilities();
+                }
+            } else if (call.method.contains("initializeGas")) {
+                if (call.method.contains(Constants.Fawry)) {
+                    fawryServices = new FawryServices(this, 3);
+                    fawryServices.initializeFawryUtilities();
+                }
+            }
+            if (call.method.contains("readElectricity")) {
 
-                                if (call.method.contains("Verifone")) {
-                                    if (call.method.contains(Constants.Khales)) {
-                                        handleElecLib = new HandleElecLib();
-                                        Log.e("VeriReadKhalesElec: ", "Khales");
-                                        electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_ELEC_CARD_CMD, "");
-                                    } else if (call.method.contains(Constants.Fawry)) {
-                                        Log.e("VeriReadFawryElec: ", "Fawry");
-                                        handleFawryLib = new HandleFawryLib();
-                                        fawryServices = new FawryServices(this, 1);
-                                        fawryServices.initializeFawryUtilities();
+                if (call.method.contains("Verifone")) {
+                    if (call.method.contains(Constants.Khales)) {
+                        handleElecLib = new HandleElecLib();
+                        Log.e("VeriReadKhalesElec: ", "Khales");
+                        electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_ELEC_CARD_CMD, "");
+                    } else if (call.method.contains(Constants.Fawry)) {
+                        Log.e("VeriReadFawryElec: ", "Fawry");
+                        handleFawryLib = new HandleFawryLib();
+                        fawryServices = new FawryServices(this, 1);
+                        fawryServices.initializeFawryUtilities();
 
-                                    }
+                    }
 
-                                } else if (call.method.contains("SUNMI")) {
-                                    handleElecLib = new HandleElecLib();
-                                    electricityKhalesLib.inquiryEFinanceElectricity();
-                                }
+                } else if (call.method.contains("SUNMI")) {
+                    handleElecLib = new HandleElecLib();
+                    electricityKhalesLib.inquiryEFinanceElectricity();
+                }
 
-                            }
-                            else if (call.method.contains("writeElectricity")) {
-                                handleElecLib = new HandleElecLib();
-                                ArrayList<String> list = (ArrayList<String>) call.arguments;
-                                String charge = list.get(0);
-                                String cardId = list.get(1);
-                                String cardData = list.get(2);
-                                Log.d("writeElectricity : ", charge + cardId + cardData);
+            } else if (call.method.contains("writeElectricity")) {
+                handleElecLib = new HandleElecLib();
+                ArrayList<String> list = (ArrayList<String>) call.arguments;
+                String charge = list.get(0);
+                String cardId = list.get(1);
+                String cardData = list.get(2);
+                Log.d("writeElectricity : ", charge + cardId + cardData);
 
-                                if (call.method.contains("Verifone")) {
+                if (call.method.contains("Verifone")) {
 
-                                    if (call.method.contains(Constants.Khales)) {
-                                        CurrentData.getInstance().setUnifiedCardcharge(charge);
-                                        electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_ELEC_CARD_CMD, charge);
-                                    } else if (call.method.contains(Constants.Fawry)) {
-                                        Log.e("VeriReadFawryElec: ", "Fawry");
-                                        fawryServices = new FawryServices(this, 5);
-                                        // count down try with one and try read
+                    if (call.method.contains(Constants.Khales)) {
+                        CurrentData.getInstance().setUnifiedCardcharge(charge);
+                        electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_ELEC_CARD_CMD, charge);
+                    } else if (call.method.contains(Constants.Fawry)) {
+                        Log.e("VeriReadFawryElec: ", "Fawry");
+                        fawryServices = new FawryServices(this, 5);
+                        // count down try with one and try read
 //                                        CountDownLatch countDownLatch = new CountDownLatch(1);
 //                                        fawryServices.initializeFawryUtilities(countDownLatch);
 
-                                        fawryServices.writeCardCharge(charge, cardData);
+                        fawryServices.writeCardCharge(charge, cardData);
 
 
+                    }
+                } else if (call.method.contains("SUNMI")) {
+                    electricityKhalesLib.writeElectricityCharge(cardId, charge);
+                }
 
+            } else if (call.method.contains("readGas")) {
+                handleElecLib = new HandleElecLib();
+                if (call.method.contains("SUNMI")) {
+                    CountDownLatch countDownLatch = new CountDownLatch(3);
+                    damenSunmiGasOperations.setupSunmiApplication(countDownLatch);
+                    new Handler().postDelayed(() -> {
+                        try {
+                            Log.i("SunmiGas :", "readCardMetadata");
+                            damenSunmiGasOperations.inquirySunmiDamenGas();
 
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                            Log.i("SunmiGas :", e.getMessage());
+                        }
 
-                                    }
-                                } else if (call.method.contains("SUNMI")) {
-                                    electricityKhalesLib.writeElectricityCharge(cardId, charge);
-                                }
+                    }, 5000);
 
-                            }
-                            else if (call.method.contains("readGas")) {
-                                handleElecLib = new HandleElecLib();
-                                if (call.method.contains("SUNMI")) {
-                                    CountDownLatch countDownLatch = new CountDownLatch(3);
-                                    damenSunmiGasOperations.setupSunmiApplication(countDownLatch);
-                                    new Handler().postDelayed(() -> {
-                                        try {
-                                            Log.i("SunmiGas :", "readCardMetadata");
-                                            damenSunmiGasOperations.inquirySunmiDamenGas();
+                } else if (call.method.contains("Verifone")) {
+                    if (call.method.contains(Constants.Khales)) {
+                        Log.e("VerifoneReadGas: ", "Khales");
 
-                                        } catch (Exception e) {
-                                            e.printStackTrace();
-                                            Log.i("SunmiGas :", e.getMessage());
-                                        }
+                    } else if (call.method.contains(Constants.Damen)) {
+                        Log.e("VerifoneReadGas: ", "Damen");
+                        damenVerifoneGasOperations.inquiryDamenGas();
+                    } else if (call.method.contains(Constants.Fawry)) {
+                        Log.e("VerifoneReadGas: ", "Fawry");
+                        handleFawryLib = new HandleFawryLib();
+                        fawryServices = new FawryServices(this, 3);
+                        fawryServices.initializeFawryUtilities();
 
-                                    }, 5000);
+                    }
+                }
+            } else if (call.method.contains("writeGas")) {
+                handleElecLib = new HandleElecLib();
+                ArrayList<String> list = (ArrayList<String>) call.arguments;
+                String charge = list.get(0);
+                String cardId = list.get(1);
+                String cardData = list.get(2);
+                Log.d("writeGas : ", cardId + cardData);
 
-                                } else if (call.method.contains("Verifone")) {
-                                    if (call.method.contains(Constants.Khales)) {
-                                        Log.e("VerifoneReadKhalesGas: ", "Khales");
+                if (call.method.contains("SUNMI")) {
+                    Log.i("SunmiGas :", "writeSunmiGas");
+                    damenSunmiGasOperations.writeDamenSunmiGasCharge(cardData, cardId);
 
-                                    } else if (call.method.contains(Constants.Damen)) {
-                                        Log.e("VerifoneReadDamenGas: ", "Damen");
-                                        damenVerifoneGasOperations.inquiryDamenGas();
-                                    }
-                                }
-                            }
-                            else if (call.method.contains("writeGas")) {
-                                handleElecLib = new HandleElecLib();
-                                ArrayList<String> list = (ArrayList<String>) call.arguments;
-                                String cardId = list.get(0);
-                                String cardData = list.get(1);
-                                Log.d("writeGas : ", cardId + cardData);
+                } else if (call.method.contains("Verifone")) {
+                    if (call.method.contains(Constants.Khales)) {
+                        Log.e("VerifoneWriteGas: ", "Khales");
 
-                                if (call.method.contains("SUNMI")) {
-                                    Log.i("SunmiGas :", "writeSunmiGas");
-                                    damenSunmiGasOperations.writeDamenSunmiGasCharge(cardData, cardId);
+                    } else if (call.method.contains(Constants.Damen)) {
+                        Log.e("VerifoneWriteGas: ", "Damen");
+                        damenVerifoneGasOperations.writeGasCharge(cardData, cardId);
+                    } else if (call.method.contains(Constants.Fawry)) {
+                        Log.e("VerifoneWriteGas: ", "Fawry");
+                        Log.d("writeFawryGas : ", charge + cardId + cardData);
+                        fawryServices = new FawryServices(this, 5);
+                        fawryServices.writeCardCharge(charge, cardData);
 
-                                } else if (call.method.contains("Verifone")) {
-                                    if (call.method.contains(Constants.Khales)) {
-                                        Log.e("VerifoneWriteGas: ", "Khales");
+                    }
+                }
 
-                                    } else if (call.method.contains(Constants.Damen)) {
-                                        Log.e("VerifoneWriteGas: ", "Damen");
-                                        damenVerifoneGasOperations.writeGasCharge(cardData, cardId);
-                                    }
-                                }
+            } else if (call.method.contains("readWater")) {
+                handleElecLib = new HandleElecLib();
+                if (call.method.contains("Verifone")) {
+                    if (call.method.contains(Constants.Khales)) {
+                        Log.e("VerifoneReadWater: ", "Khales");
+                        waterKhalesLibVeri.inquiryEFinanceWater();
+                    } else if (call.method.contains(Constants.Damen)) {
+                        Log.e("VerifoneReadWater: ", "Damen");
+//                        damenVerifoneGasOperations.inquiryDamenGas();
+                    } else if (call.method.contains(Constants.Fawry)) {
+                        Log.e("VerifoneReadWater: ", "Fawry");
+                        handleFawryLib = new HandleFawryLib();
+                        fawryServices = new FawryServices(this, 2);
+                        fawryServices.initializeFawryUtilities();
 
-                            }
-                            else if (call.method.contains("readWater")) {
-                                handleElecLib = new HandleElecLib();
-//                                if (call.method.contains(Constants.Khales)){
-                                Log.e("KhalesReadWater: ", "Khales");
-                                if (call.method.contains("Verifone")) {
-                                    waterKhalesLibVeri.inquiryEFinanceWater();
-                                } else if (call.method.contains("SUNMI")) {
-                                    waterKhalesLib.inquiryEFinanceWater();
-                                }
+                    }
+                } else if (call.method.contains("SUNMI")) {
+                    waterKhalesLib.inquiryEFinanceWater();
+                }
 
-//                                } else if (call.method.contains(Constants.Damen)) {
-//                                    Log.e("DamenReadWater: ", "Damen");
-//                                    if (call.method.contains("Verifone")) {
-//
-//                                    } else if (call.method.contains("SUNMI")) {
-//
-//                                    }
-//                                }
+            } else if (call.method.contains("writeWater")) {
+                handleElecLib = new HandleElecLib();
+                ArrayList<String> list = (ArrayList<String>) call.arguments;
+                String charge = list.get(0);
+                String cardId = list.get(1);
+                String cardData = list.get(2);
+                Log.d("writeWater : ", charge + cardId + cardData);
+                if (call.method.contains("Verifone")) {
 
+                    if (call.method.contains(Constants.Khales)) {
+                        Log.e("VerifoneWriteWater: ", "Khales");
+                        CurrentData.getInstance().setUnifiedCardcharge(charge);
+                        waterKhalesLibVeri.writeWaterCharge(cardId, charge);
+                    } else if (call.method.contains(Constants.Damen)) {
+                        Log.e("VerifoneWriteWater: ", "Damen");
+//                                        damenVerifoneGasOperations.writeGasCharge(cardData, cardId);
+                    } else if (call.method.contains(Constants.Fawry)) {
+                        Log.e("VerifoneWriteWater: ", "Fawry");
+                        Log.d("writeFawryWater : ", charge + cardId + cardData);
+                        fawryServices = new FawryServices(this, 5);
+                        fawryServices.writeCardCharge(charge, cardData);
 
-                            }
-                            else if (call.method.contains("writeWater")) {
-                                handleElecLib = new HandleElecLib();
-                                ArrayList<String> list = (ArrayList<String>) call.arguments;
-                                String charge = list.get(0);
-                                String cardId = list.get(1);
-                                String cardData = list.get(2);
-                                Log.d("writeWater : ", charge + cardId + cardData);
-//                                if (call.method.contains(Constants.Khales)){
-                                Log.e("KhalesReadWater: ", "Khales");
-                                if (call.method.contains("Verifone")) {
-                                    CurrentData.getInstance().setUnifiedCardcharge(charge);
-                                    waterKhalesLibVeri.writeWaterCharge(cardId, charge);
-                                } else if (call.method.contains("SUNMI")) {
-                                    waterKhalesLib.writeWaterCharge(cardId, charge);
-                                }
+                    }
+                } else if (call.method.contains("SUNMI")) {
+                    waterKhalesLib.writeWaterCharge(cardId, charge);
+                }
 
 //                                } else if (call.method.contains(Constants.Damen)) {
 //                                    Log.e("DamenReadWater: ", "Damen");
@@ -242,151 +266,143 @@ public class MainActivity extends FlutterActivity implements Operations {
 //                                map.put("statusCode", returnedStatusCode);
 //                                result.success(map);
 
-                            }
-                            else if (call.method.contains("uninstall")) {
-                                String app_pkg_name = "com.updateprintmoga";
+            } else if (call.method.contains("uninstall")) {
+                String app_pkg_name = "com.updateprintmoga";
 
 
-                                Intent intent = new Intent(Intent.ACTION_UNINSTALL_PACKAGE);
-                                intent.setData(Uri.parse("package:" + app_pkg_name));
-                                intent.putExtra(Intent.EXTRA_RETURN_RESULT, true);
-                                startActivityForResult(intent, 10);
-                            }
-                            else if (call.method.contains("getSerial")) {
-                                String brand = Build.BRAND;
+                Intent intent = new Intent(Intent.ACTION_UNINSTALL_PACKAGE);
+                intent.setData(Uri.parse("package:" + app_pkg_name));
+                intent.putExtra(Intent.EXTRA_RETURN_RESULT, true);
+                startActivityForResult(intent, 10);
+            } else if (call.method.contains("getSerial")) {
+                String brand = Build.BRAND;
 //                                String serial = "";
-                                String fullSerial = "";
-                                if (brand.equals("SUNMI")) {
-                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                                        // For Android 8.0 (API level 26) and above
-                                        if (ContextCompat.checkSelfPermission(this, READ_PHONE_STATE)
-                                                != PackageManager.PERMISSION_GRANTED) {
-                                            // Permission not granted, request it
-                                            ActivityCompat.requestPermissions(this,
-                                                    new String[]{READ_PHONE_STATE},
-                                                    PERMISSION_REQUEST_READ_PHONE_STATE);
-                                        } else {
-                                            // Permission already granted, retrieve serial number
-                                            serial = Build.getSerial();
-                                        }
-
-                                    } else {
-                                        // For Android versions prior to 8.0
-                                        serial = Build.SERIAL;
-                                    }
-                                } else {
-                                    if (brand.equals("MobiWire") || brand.equals("Ciontek")) {
-                                        try {
-                                            Class<?> c = Class.forName("android.os.SystemProperties");
-                                            Method get = c.getMethod("get", String.class);
-                                            serial = (String) get.invoke(c, "gsm.serial");
-
-                                        } catch (Exception e) {
-                                            e.printStackTrace();
-                                            serial = null;
-                                        }
-                                    } else {
-                                        serial = Build.SERIAL;
-                                    }
-                                }
-
-                                fullSerial = serial;
-                                Log.e("Device serial number: ", fullSerial);
-                                result.success(fullSerial);
-                                System.out.println(fullSerial);
-                                System.out.println(brand);
-
-                            }
-                            else if (call.method.contains("scanQRCode")) {
-                                startQRScanner();
-                            }
-                            else {
-                                // This method is invoked on the main thread.
-                                if (call.method.contains("print")) {
-                                    String type = "";
-                                    if (call.method.contains("Verifone")) {
-                                        type = "Verifone";
-                                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
-                                    } else if (call.method.contains("MobiWire")) {
-                                        type = "MobiWire";
-                                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
-
-                                    } else if (call.method.contains("SUNMI")) {
-                                        type = "Sunmi";
-                                        Log.e( "Sunmi Printer Call: ", "Sunmi");
-                                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
-
-                                    } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
-                                        type = "Pax";
-                                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
-
-                                    } else if (call.method.contains("Ciontek")) {
-                                        type = "Ciontek";
-                                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
-
-                                    } else {
-
-                                        Toast.makeText(MainActivity.this, "غير متاح الطباعة ", Toast.LENGTH_SHORT).show();
-
-                                    }
-
-                                } else if (call.method.contains("update")) {
-                                    Toast.makeText(MainActivity.this, "جاري التحديث ", Toast.LENGTH_SHORT).show();
-                                    String type = "";
-                                    if (call.method.contains("MobiWire")) {
-                                        type = "MobiWire";
-                                        startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
-                                    } else if (call.method.contains("Verifone")) {
-                                        type = "Verifone";
-                                        startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
-                                    } else if (call.method.contains("SUNMI")) {
-                                        type = "Sunmi";
-                                        startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
-
-                                    } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
-                                        type = "Pax";
-                                        startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
-
-                                    } else if (call.method.contains("Ciontek")) {
-                                        type = "Ciontek";
-                                        startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
-                                    } else {
-                                        type = "Mobile";
-                                        startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
-                                    }
-
-                                } else if (call.method.contains("SelfUpdatePrinter")) {
-
-                                    Toast.makeText(MainActivity.this, "جاري تنزيل  تطبيق الطباعة ", Toast.LENGTH_SHORT).show();
-                                    String type = "";
-                                    if (call.method.contains("MobiWire")) {
-                                        type = "MobiWire";
-                                        startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
-                                    } else if (call.method.contains("Verifone")) {
-                                        type = "Verifone";
-                                        startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
-                                    } else if (call.method.contains("SUNMI")) {
-                                        type = "Sunmi";
-                                        startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
-
-                                    } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
-                                        type = "Pax";
-                                        startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
-
-                                    } else if (call.method.contains("Ciontek")) {
-                                        type = "Ciontek";
-                                        startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
-                                    } else {
-                                        type = "Mobile";
-                                        startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
-                                    }
-                                } else {
-
-                                    result.notImplemented();
-                                }
-                            }
+                String fullSerial = "";
+                if (brand.equals("SUNMI")) {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        // For Android 8.0 (API level 26) and above
+                        if (ContextCompat.checkSelfPermission(this, READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED) {
+                            // Permission not granted, request it
+                            ActivityCompat.requestPermissions(this, new String[]{READ_PHONE_STATE}, PERMISSION_REQUEST_READ_PHONE_STATE);
+                        } else {
+                            // Permission already granted, retrieve serial number
+                            serial = Build.getSerial();
                         }
-                );
+
+                    } else {
+                        // For Android versions prior to 8.0
+                        serial = Build.SERIAL;
+                    }
+                } else {
+                    if (brand.equals("MobiWire") || brand.equals("Ciontek")) {
+                        try {
+                            Class<?> c = Class.forName("android.os.SystemProperties");
+                            Method get = c.getMethod("get", String.class);
+                            serial = (String) get.invoke(c, "gsm.serial");
+
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                            serial = null;
+                        }
+                    } else {
+                        serial = Build.SERIAL;
+                    }
+                }
+
+                fullSerial = serial;
+                Log.e("Device serial number: ", fullSerial);
+                result.success(fullSerial);
+                System.out.println(fullSerial);
+                System.out.println(brand);
+
+            } else if (call.method.contains("scanQRCode")) {
+                startQRScanner();
+            } else {
+                // This method is invoked on the main thread.
+                if (call.method.contains("print")) {
+                    String type = "";
+                    if (call.method.contains("Verifone")) {
+                        type = "Verifone";
+                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+                    } else if (call.method.contains("MobiWire")) {
+                        type = "MobiWire";
+                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+
+                    } else if (call.method.contains("SUNMI")) {
+                        type = "Sunmi";
+                        Log.e("Sunmi Printer Call: ", "Sunmi");
+                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+
+                    } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
+                        type = "Pax";
+                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+
+                    } else if (call.method.contains("Ciontek")) {
+                        type = "Ciontek";
+                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+
+                    } else {
+
+                        Toast.makeText(MainActivity.this, "غير متاح الطباعة ", Toast.LENGTH_SHORT).show();
+
+                    }
+
+                } else if (call.method.contains("update")) {
+                    Toast.makeText(MainActivity.this, "جاري التحديث ", Toast.LENGTH_SHORT).show();
+                    String type = "";
+                    if (call.method.contains("MobiWire")) {
+                        type = "MobiWire";
+                        startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
+                    } else if (call.method.contains("Verifone")) {
+                        type = "Verifone";
+                        startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
+                    } else if (call.method.contains("SUNMI")) {
+                        type = "Sunmi";
+                        startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
+
+                    } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
+                        type = "Pax";
+                        startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
+
+                    } else if (call.method.contains("Ciontek")) {
+                        type = "Ciontek";
+                        startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
+                    } else {
+                        type = "Mobile";
+                        startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
+                    }
+
+                } else if (call.method.contains("SelfUpdatePrinter")) {
+
+                    Toast.makeText(MainActivity.this, "جاري تنزيل  تطبيق الطباعة ", Toast.LENGTH_SHORT).show();
+                    String type = "";
+                    if (call.method.contains("MobiWire")) {
+                        type = "MobiWire";
+                        startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
+                    } else if (call.method.contains("Verifone")) {
+                        type = "Verifone";
+                        startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
+                    } else if (call.method.contains("SUNMI")) {
+                        type = "Sunmi";
+                        startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
+
+                    } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
+                        type = "Pax";
+                        startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
+
+                    } else if (call.method.contains("Ciontek")) {
+                        type = "Ciontek";
+                        startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
+                    } else {
+                        type = "Mobile";
+                        startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
+                    }
+                } else {
+
+                    result.notImplemented();
+                }
+            }
+        });
 
     }
 
@@ -450,8 +466,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                 break;
             case "charge_exist":
             case "Put card on meter":
-                message = "يوجد شحنة بالكارت , من فضلك ادخل الكارت بالعداد و أعد المحاولة"
-                ;
+                message = "يوجد شحنة بالكارت , من فضلك ادخل الكارت بالعداد و أعد المحاولة";
                 break;
             case "serial_not_exist":
             case "could not read the card data!":
@@ -533,7 +548,7 @@ public class MainActivity extends FlutterActivity implements Operations {
             } else if (resultCode == RESULT_FIRST_USER) {
                 Log.d("TAG", "onActivityResult: failed to (un)install");
             }
-        }else if (requestCode == QR_REQUEST_CODE && data != null) {
+        } else if (requestCode == QR_REQUEST_CODE && data != null) {
             String qrCode = data.getStringExtra("SCAN_RESULT");
 
             if (this.pendingResult != null) {

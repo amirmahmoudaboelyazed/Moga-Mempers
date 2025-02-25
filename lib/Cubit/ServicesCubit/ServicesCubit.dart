@@ -155,8 +155,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                         enquiryBody.CardCount,
                         cardType,
                         enquiryBody.serviceVersion)));
-          }
-          else if (enquiryResponse.data!.bIL!.isNotEmpty) {
+          } else if (enquiryResponse.data!.bIL!.isNotEmpty) {
             Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(
@@ -171,8 +170,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                         enquiryBody.CardCount,
                         cardType,
                         enquiryBody.serviceVersion)));
-          }
-          else {
+          } else {
             Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(
@@ -196,8 +194,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           ServicesProgress.show(context);
           BlocProvider.of<HomeCubit>(context)
               .getPartialServices(context, serviceID, false);
-        }
-        else if (enquiryResponse.code == 666) {
+        } else if (enquiryResponse.code == 666) {
           UtilsFunctions.createToast(enquiryResponse.message!);
           Common.logout();
           Navigator.pushAndRemoveUntil<dynamic>(
@@ -441,7 +438,8 @@ class ServicesCubit extends Cubit<ServicesState> {
           (route) => false,
         );
       } else if (statusCode == 500) {
-        UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+        UtilsFunctions.createToast(
+            Translations.of(context)!.errorPleaseTryAgain);
         // PrintBody body =
         //     PrintBody(transactionNumber: paymentBody.paymentBillInfo);
         // Progress.show(context);
@@ -899,8 +897,7 @@ class ServicesCubit extends Cubit<ServicesState> {
             UtilsFunctions.createToast(enquiryResponse.message!);
           }
         }
-      }
-      else if (statusCode == 401) {
+      } else if (statusCode == 401) {
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
@@ -909,12 +906,10 @@ class ServicesCubit extends Cubit<ServicesState> {
           ),
           (route) => false,
         );
-      }
-      else if (statusCode == 408) {
+      } else if (statusCode == 408) {
         Progress.dismiss();
         UtilsFunctions.createToast("Request Time Out");
-      }
-      else {
+      } else {
         UtilsFunctions.createToast(
             Translations.of(context)!.errorPleaseTryAgain);
       }
@@ -971,13 +966,14 @@ class ServicesCubit extends Cubit<ServicesState> {
               reversalDamenCard(
                   context, damenPaymentBody.paymentBillInfo, false);
             } else {
-              print("Enter DamenCardData" +
-                  "${paymentResponse.data!.CardData}");
+              print(
+                  "Enter DamenCardData" + "${paymentResponse.data!.CardData}");
 
-              await Common.platform.invokeMethod(
-                  'write${cardType}' + type + Common.Damen, [
+              await Common.platform
+                  .invokeMethod('write${cardType}' + type + Common.Damen, [
+                paymentResponse.data!.CardData,
                 damenPaymentBody.damenCard.gasData.CARD_ID,
-                paymentResponse.data!.CardData
+                paymentResponse.data!.CardMetadata
               ]).then((value) {
                 print("write  Lib Response **** statusCode: " +
                     "${value["statusCode"]}");
@@ -1059,8 +1055,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
           // Progress.dismiss();
         }
-      }
-      else {
+      } else {
         UtilsFunctions.createToast(
             Translations.of(context)!.errorPleaseTryAgain);
       }
@@ -1226,7 +1221,6 @@ class ServicesCubit extends Cubit<ServicesState> {
       String serviceID,
       String serviceName,
       String cardType) async {
-
     try {
       if (fawryPaymentBody.cardData.eSCFBTList!.isNotEmpty) {
         DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
@@ -1267,12 +1261,13 @@ class ServicesCubit extends Cubit<ServicesState> {
               reversalCardElectricityFawry(
                   context, fawryPaymentBody.paymentBillInfo);
             } else {
-              print("Enter FawryCardData" +
-                  "${paymentResponse.data!.CardData}");
-              await Common.platform.invokeMethod(
-                  'write${cardType}' + type + Common.Fawry, [
-                paymentResponse.data!.CardMetadata ?? "",
-                paymentResponse.data!.CardData ?? ""
+              print(
+                  "Enter FawryCardData" + "${paymentResponse.data!.CardData}");
+              await Common.platform
+                  .invokeMethod('write${cardType}' + type + Common.Fawry, [
+                paymentResponse.data!.CardData ?? "",
+                fawryPaymentBody.cardData.billingAcct ?? "",
+                paymentResponse.data!.CardMetadata ?? ""
               ]).then((value) {
                 print("write  Lib Response **** statusCode: " +
                     "${value["statusCode"]}");
