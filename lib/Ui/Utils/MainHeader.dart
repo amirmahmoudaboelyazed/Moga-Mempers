@@ -175,7 +175,7 @@ class _MainHeader extends State<MainHeader> {
                               style: TextStyle(
                                   color: GeneralColor.white,
                                   fontSize: FontSizeFile.xxs_size,
-                                  fontWeight: FontWeight.w600),
+                                  fontWeight: FontWeight.w700),
                             ),
                           ],
                         ),
@@ -231,7 +231,7 @@ class _MainHeader extends State<MainHeader> {
                               style: TextStyle(
                                   color: GeneralColor.white,
                                   fontSize: FontSizeFile.xxs_size,
-                                  fontWeight: FontWeight.w600),
+                                  fontWeight: FontWeight.w700),
                             ),
                           ],
                         ),
@@ -260,7 +260,7 @@ class _MainHeader extends State<MainHeader> {
                               style: TextStyle(
                                   color: GeneralColor.white,
                                   fontSize: FontSizeFile.xxs_size,
-                                  fontWeight: FontWeight.w600),
+                                  fontWeight: FontWeight.w700),
                             ),
                           ],
                         ),
@@ -288,7 +288,7 @@ class _MainHeader extends State<MainHeader> {
                               style: TextStyle(
                                   color: GeneralColor.white,
                                   fontSize: FontSizeFile.xxs_size,
-                                  fontWeight: FontWeight.w600),
+                                  fontWeight: FontWeight.w700),
                             ),
                           ],
                         ),

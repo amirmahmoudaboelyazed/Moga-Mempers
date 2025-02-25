@@ -54,7 +54,7 @@ class CardData {
   List<ESCFBTList>? eSCFBTList;
   String? cardMetadata;
   String? billingAcct;
-  String? ServiceType;
+  int? ServiceType;
   FawryExtraBillingAcctKey? fawryExtraBillingAcctKey;
 
   CardData(

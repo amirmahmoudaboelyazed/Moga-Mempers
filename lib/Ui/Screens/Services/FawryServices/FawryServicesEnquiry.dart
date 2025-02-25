@@ -28,8 +28,7 @@ class FawryServicesEnquiry extends StatefulWidget {
   String cardType;
   int serviceVersion;
 
-  FawryServicesEnquiry(
-      this.serviceID,
+  FawryServicesEnquiry(this.serviceID,
       this.serviceName,
       this.currentProviderID,
       this.providerID,
@@ -40,23 +39,23 @@ class FawryServicesEnquiry extends StatefulWidget {
       this.phone,
       this.indexValue,
       this.cardType,
-      this.serviceVersion,
-      );
+      this.serviceVersion,);
 
   @override
-  _FawryServicesEnquiry createState() => _FawryServicesEnquiry(
-    serviceID,
-    serviceName,
-    currentProviderID,
-    providerID,
-    providerName,
-    categoryID,
-    categoryName,
-    paymentType,
-    phone,
-    indexValue,
-    serviceVersion,
-  );
+  _FawryServicesEnquiry createState() =>
+      _FawryServicesEnquiry(
+        serviceID,
+        serviceName,
+        currentProviderID,
+        providerID,
+        providerName,
+        categoryID,
+        categoryName,
+        paymentType,
+        phone,
+        indexValue,
+        serviceVersion,
+      );
 }
 
 class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
@@ -82,9 +81,9 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
   bool isRead = false;
   int serviceVersion;
   List<ESCFBTList>? eSCFBTList;
+  int? serviceType;
 
-  _FawryServicesEnquiry(
-      this.serviceID,
+  _FawryServicesEnquiry(this.serviceID,
       this.serviceName,
       this.currentProviderID,
       this.providerID,
@@ -94,17 +93,15 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
       this.paymentType,
       this.phone,
       this.indexValue,
-      this.serviceVersion,
-      );
+      this.serviceVersion,);
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    Common.platform.invokeMethod('initialize${widget.cardType}' + Common.Fawry).then((value) {
-    });
+    Common.platform.invokeMethod('initialize${widget.cardType}' + Common.Fawry)
+        .then((value) {});
     Common.speak("insert_card");
-
   }
 
 
@@ -124,7 +121,6 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
               serviceName,
                   () {
                 Navigator.pop(context);
-
               },
             ),
           ),
@@ -161,28 +157,26 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
                       child: RoundedButton(
                         Translations.of(context)!.enquiry,
                             () async {
-                          String? deviceId =
-                          await PlatformDeviceId.getDeviceId;
-                          FawryEnquiryBody fawryRequestModel=
+                          FawryEnquiryBody fawryRequestModel =
                           FawryEnquiryBody(
-                            amount: "",
-                            inqueryAmount: "",
-                            paymentBillInfo: "",
-                            serviceId: serviceID,
-                             cardData: CardData(
-                               billingAcct:cardId ,
-                               cardMetadata:cardData ,
-                               clientIdentifier:clientId ,
-                               electricityCompany: companyId,
-                               ServiceType: widget.cardType,
-                               eSCFBTList: checkMeterFeedback(meterFeedback) ,
-                               fawryExtraBillingAcctKey: FawryExtraBillingAcctKey(
-                                 key1: vendor,
-                                 key2: sectorId,
-                                 key3:meterId
-                               ),
+                              amount: "0",
+                              inqueryAmount: "0",
+                              paymentBillInfo: "0",
+                              serviceId: serviceID,
+                              cardData: CardData(
+                                billingAcct: cardId,
+                                cardMetadata: cardData,
+                                clientIdentifier: clientId,
+                                electricityCompany: companyId,
+                                ServiceType:serviceType!,
+                                eSCFBTList: checkMeterFeedback(meterFeedback),
+                                fawryExtraBillingAcctKey: FawryExtraBillingAcctKey(
+                                    key1: vendor,
+                                    key2: sectorId,
+                                    key3: meterId
+                                ),
 
-                             ),
+                              ),
                               serviceVersion: serviceVersion
                           );
 
@@ -208,6 +202,7 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
       ),
     );
   }
+
   List<ESCFBTList>? checkMeterFeedback(String feedback) {
     // Log feedback
     debugPrint("** Feedback: $feedback");
@@ -230,8 +225,11 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
         String chunkData = feedback.substring(previousChunkLength, chunkLength);
         debugPrint("** Feedback: $meterFeedbackKey$chunkData");
 
-        eSCFBTList?.add(ESCFBTList(key:meterFeedbackKey,value: chunkData));
+        eSCFBTList?.add(ESCFBTList(key: meterFeedbackKey, value: chunkData));
       }
+      eSCFBTList?.add(ESCFBTList(key: "IMEI", value: "330-709-423"));
+      eSCFBTList?.add(ESCFBTList(key: "PosSerialNumber", value: Common.MachineSerial));
+      eSCFBTList?.add(ESCFBTList(key: "AppVer", value: Common.AppVersion));
     }
     return eSCFBTList;
   }
@@ -240,9 +238,20 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String type = androidInfo.brand;
-    print('FawryServices: read${widget.cardType}' + type+ Common.Fawry);
+    print('FawryServices: read${widget.cardType}' + type + Common.Fawry);
+    switch (widget.cardType) {
+      case "Electricity":
+        serviceType = 1;
+        break;
+      case "Water":
+        serviceType = 2;
+        break;
+      case "Gas":
+        serviceType = 3;
+        break;
+    }
     await Common.platform
-        .invokeMethod('read${widget.cardType}' + type+ Common.Fawry)
+        .invokeMethod('read${widget.cardType}' + type + Common.Fawry)
         .then((value) {
       setState(() {
         isRead = false;

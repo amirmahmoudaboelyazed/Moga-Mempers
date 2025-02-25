@@ -1,15 +1,12 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
-import 'package:mogapayment/Model/Body/ServicesBody/EnquiryBody.dart' as en;
+import 'package:mogapayment/Model/Body/ServicesBody/EnquiryBody.dart' as c1;
 import 'package:mogapayment/Model/Body/ServicesBody/PaymentBody.dart';
 import 'package:mogapayment/Model/General/DetailsPayModel.dart';
+import 'package:mogapayment/Model/Response/ServicesResponse/CalculateFessResponse.dart'
+    as CF;
 import 'package:mogapayment/Model/Response/ServicesResponse/EnquiryResponse.dart';
-import 'package:mogapayment/Model/Body/ServicesBody/EnquiryBody.dart' as c1;
-import 'package:mogapayment/Ui/Screens/Home/Home.dart';
-import 'package:mogapayment/Ui/Screens/Services/PaymentDetails.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Ui/Utils/GeneralInputField.dart';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
@@ -20,10 +17,6 @@ import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Common.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
-import 'package:mogapayment/Model/Response/ServicesResponse/PaymentResponse.dart'
-    as c2;
-import 'package:mogapayment/Model/Response/ServicesResponse/CalculateFessResponse.dart'
-    as CF;
 
 import '../../../Repositry/ServicesRepositry.dart';
 
@@ -254,7 +247,7 @@ class _ServicesPayment extends State<ServicesPayment> {
     //     value: data.commission.toString());
     // list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(
-        key: Translations.of(context)!.totalAmount, value: total.toString());
+        key: Translations.of(context)!.totalAmount, value: total.toStringAsFixed(2));
     list.add(detailsPayModel);
 
     return list;
@@ -266,7 +259,6 @@ class _ServicesPayment extends State<ServicesPayment> {
       // listNewFiled.add(Fields(id: fields[i].id, value: fields[i].value));
       listNewFiled.add(Fields(key: fields[i].key, value: fields[i].value));
     }
-    /*
     double currentAmount=double.parse(amount);
     if(data.minAmount !=0){
       if(currentAmount< data.minAmount!){
@@ -280,41 +272,31 @@ class _ServicesPayment extends State<ServicesPayment> {
       PaymentBody paymentBody = PaymentBody(
           amount: currentAmount,
           serviceId: serviceID,
-          // currentServiceProviderId: currentServiceProviderId,
           currentServiceProviderId: 0,
           fields: listNewFiled,
           paymentBillInfo: data.paymentBillInfo,
-          // khalesElectricityCard: widget.khalesElectricityCard,
           inqueryAmount: "0",
           CardCount: CardCount,
-          serviceVersion: serviceVersion
+          serviceVersion: serviceVersion,
+          billRefNumber: bilRefNumbers
       );
 
       BlocProvider.of<ServicesCubit>(context).payServices(
           context, "V1", paymentBody, serviceID, serviceName, widget.cardType);
     }
-    */
-    PaymentBody paymentBody = PaymentBody(
-        amount: double.parse(amount),
-        serviceId: serviceID,
-        // currentServiceProviderId: currentServiceProviderId,
-        currentServiceProviderId: 0,
-        fields: listNewFiled,
-        paymentBillInfo: data.paymentBillInfo,
-        // khalesElectricityCard: widget.khalesElectricityCard,
-        inqueryAmount: "0",
-        CardCount: CardCount,
-        serviceVersion: serviceVersion,
-        billRefNumber: bilRefNumbers);
-
-    // Navigator.push(
-    //     context,
-    //     MaterialPageRoute(
-    //         builder: (context) => PaymentDetails(
-    //             serviceID, serviceName, c2.PaymentResponse(code: 200,message: "",data: c2.Data()))));
-    // Progress.show(context);
-    BlocProvider.of<ServicesCubit>(context).payServices(
-        context, "V1", paymentBody, serviceID, serviceName, widget.cardType);
+    // PaymentBody paymentBody = PaymentBody(
+    //     amount: double.parse(amount),
+    //     serviceId: serviceID,
+    //     currentServiceProviderId: 0,
+    //     fields: listNewFiled,
+    //     paymentBillInfo: data.paymentBillInfo,
+    //     inqueryAmount: "0",
+    //     CardCount: CardCount,
+    //     serviceVersion: serviceVersion,
+    //     billRefNumber: bilRefNumbers);
+    //
+    // BlocProvider.of<ServicesCubit>(context).payServices(
+    //     context, "V1", paymentBody, serviceID, serviceName, widget.cardType);
   }
 
   _showDialogUpdate(BuildContext context2) {
