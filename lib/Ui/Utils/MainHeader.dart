@@ -49,7 +49,7 @@ class _MainHeader extends State<MainHeader> {
         Image.asset(
           'assets/images/header3.jpg',
           width: screenWidth,
-          height: 175,
+          height: 180,
           fit: BoxFit.fill,
         ),
         Container(
@@ -133,7 +133,7 @@ class _MainHeader extends State<MainHeader> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(left: 8, right: 8, top: 70),
+          padding: const EdgeInsets.only(left: 8, right: 2, top: 80),
           child: BlocProvider(
             create: (_) => HomeCubit()..getBalance(context,isUpdate),
             child: BlocConsumer<HomeCubit, HomeState>(
@@ -167,7 +167,7 @@ class _MainHeader extends State<MainHeader> {
                               " : ",
                               style: TextStyle(
                                   color: GeneralColor.white,
-                                  fontSize: FontSizeFile.xxs_size,
+                                  fontSize: FontSizeFile.xs_size,
                                   fontWeight: FontWeight.w700),
                             ),
                             Text(
@@ -175,7 +175,7 @@ class _MainHeader extends State<MainHeader> {
                               style: TextStyle(
                                   color: GeneralColor.white,
                                   fontSize: FontSizeFile.xxs_size,
-                                  fontWeight: FontWeight.w800),
+                                  fontWeight: FontWeight.w600),
                             ),
                           ],
                         ),
@@ -231,7 +231,7 @@ class _MainHeader extends State<MainHeader> {
                               style: TextStyle(
                                   color: GeneralColor.white,
                                   fontSize: FontSizeFile.xxs_size,
-                                  fontWeight: FontWeight.w800),
+                                  fontWeight: FontWeight.w600),
                             ),
                           ],
                         ),
@@ -260,7 +260,7 @@ class _MainHeader extends State<MainHeader> {
                               style: TextStyle(
                                   color: GeneralColor.white,
                                   fontSize: FontSizeFile.xxs_size,
-                                  fontWeight: FontWeight.w800),
+                                  fontWeight: FontWeight.w600),
                             ),
                           ],
                         ),
@@ -288,7 +288,7 @@ class _MainHeader extends State<MainHeader> {
                               style: TextStyle(
                                   color: GeneralColor.white,
                                   fontSize: FontSizeFile.xxs_size,
-                                  fontWeight: FontWeight.w800),
+                                  fontWeight: FontWeight.w600),
                             ),
                           ],
                         ),
