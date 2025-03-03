@@ -191,7 +191,7 @@ public class FawryServices {
         Bundle cardData = msg.getData();
         UtilitiesStatus status = getStatusByOrdinal(cardData.getInt(Keys.status));
         Log.e(TAG, "handleMessage: " + status.name());
-        if (status.ordinal() == 0) {
+        if (status== UtilitiesStatus.SUCCESSFUL) {
             operations.afterWriteSuccessEleCard();
         } else {
             operations.afterWriteFailEleCard(-1);

@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.ServiceConnection;
 import android.os.IBinder;
 import android.os.Messenger;
+import android.util.Log;
 
 public
 class InitBindServiceFawry {
@@ -46,6 +47,7 @@ class InitBindServiceFawry {
             Intent intent = new Intent();
             intent.setComponent(new ComponentName("com.seegypt.mogafawryservice", "com.seegypt.mogafawryservice.MogaService"));
             AppContext.bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE);
+            Log.e( "bind_FAWRY_Service: ", "Success");
 
 
         }
@@ -56,7 +58,7 @@ class InitBindServiceFawry {
     public void unbind() {
 
         AppContext.unbindService(serviceConnection);
-
+        Log.e( "unBind_FAWRY_Service: ", "Success");
     }
     }
 

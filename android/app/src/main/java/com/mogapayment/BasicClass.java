@@ -19,8 +19,8 @@ class BasicClass extends Application {
         initBindService = new InitBindService(appContext);
         initBindService.bind_ELECT_WATER_Service();
 
-        initBindServiceFawry = new InitBindServiceFawry(appContext);
-        initBindServiceFawry.bind_FAWRY_Service();
+//        initBindServiceFawry = new InitBindServiceFawry(appContext);
+//        initBindServiceFawry.bind_FAWRY_Service();
 
     }
 

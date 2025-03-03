@@ -81,17 +81,10 @@ public class MainActivity extends FlutterActivity implements Operations {
 //                    fawryServices = new FawryServices(this, 1);
 //                    initBindServiceFawry.unbind();
 //                }
-            } else if (call.method.contains("initializeWater")) {
-                if (call.method.contains(Constants.Fawry)) {
-                    fawryServices = new FawryServices(this, 2);
-//                    fawryServices.initializeFawryUtilities();
-                }
-            } else if (call.method.contains("initializeGas")) {
-                if (call.method.contains(Constants.Fawry)) {
-                    fawryServices = new FawryServices(this, 3);
-//                    fawryServices.initializeFawryUtilities();
-                }
+            } else if (call.method.contains("BindFAWRY")) {
+                initBindServiceFawry.bind_FAWRY_Service();
             }
+
             if (call.method.contains("readElectricity")) {
                 handleElecLib = new HandleElecLib();
                 if (call.method.contains("Verifone")) {
