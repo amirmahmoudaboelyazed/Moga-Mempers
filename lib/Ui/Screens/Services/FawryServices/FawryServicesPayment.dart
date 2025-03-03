@@ -65,7 +65,7 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
 
   @override
   Widget build(BuildContext context) {
-    print("inside Damen Payment");
+    print("inside Fawry Payment");
     List<DetailsPayModel> list = getListDetailsPay();
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
@@ -171,7 +171,7 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
 
     double currentAmount = double.parse(amount);
 
-    if (currentAmount >= data.minAmount! && currentAmount <= data.maxAmount!) {
+    // if (currentAmount >= data.minAmount! && currentAmount <= data.maxAmount!) {
       FawryPaymentBody fawryPaymentBody =
       FawryPaymentBody(
           amount: currentAmount,
@@ -185,9 +185,9 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
 
       BlocProvider.of<ServicesCubit>(context).payFawryServices(context, "V1",
           fawryPaymentBody, serviceID, serviceName, widget.cardType);
-    } else {
-      UtilsFunctions.createToast("قيمة غير متاحة");
-    }
+    // } else {
+    //   UtilsFunctions.createToast("قيمة غير متاحة");
+    // }
   }
 
   _showDialogUpdate(BuildContext context2) {
@@ -233,8 +233,8 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
                             () {
                           double currentAmount =
                           double.parse(newValueController.text);
-                          if (currentAmount >= data.minAmount! &&
-                              currentAmount <= data.maxAmount!) {
+                          // if (currentAmount >= data.minAmount! &&
+                          //     currentAmount <= data.maxAmount!) {
                             Navigator.pop(context);
                             Progress.show(context2);
                             CalculateFeesApi(newValueController.text, serviceID,
@@ -261,9 +261,9 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
                               Progress.dismiss();
                               UtilsFunctions.createToast("يوجد خطا");
                             });
-                          } else {
-                            Common.speak("pay_amount_not_avail");
-                          }
+                          // } else {
+                          //   Common.speak("pay_amount_not_avail");
+                          // }
 
                           // validate(newValueController.text);
                         },

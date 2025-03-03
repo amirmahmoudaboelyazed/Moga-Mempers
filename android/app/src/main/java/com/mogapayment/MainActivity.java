@@ -22,6 +22,7 @@ import com.journeyapps.barcodescanner.CaptureActivity;
 import com.mogapayment.DamenGas.DamenSunmiGasOperations;
 import com.mogapayment.DamenGas.DamenVerifoneGasOperations;
 import com.mogapayment.FawryServices.FawryServices;
+import com.mogapayment.FawryServices.InitBindServiceFawry;
 import com.mogapayment.KhalesGas.KhalesSunmiGasOperations;
 
 import java.lang.reflect.Method;
@@ -59,7 +60,7 @@ public class MainActivity extends FlutterActivity implements Operations {
 
     // Fawry services initialization
     FawryServices fawryServices;
-
+    private InitBindServiceFawry initBindServiceFawry;
     @Override
     public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
         super.configureFlutterEngine(flutterEngine);
@@ -71,37 +72,38 @@ public class MainActivity extends FlutterActivity implements Operations {
         damenVerifoneGasOperations = new DamenVerifoneGasOperations(this);
         damenSunmiGasOperations = new DamenSunmiGasOperations(this);
         khalesSunmiGasOperations = new KhalesSunmiGasOperations(this);
-
+        initBindServiceFawry= new InitBindServiceFawry(this);
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), CHANNEL).setMethodCallHandler((call, result) -> {
             this.pendingResult = result;
-            if (call.method.contains("initializeElectricity")) {
-                if (call.method.contains(Constants.Fawry)) {
-                    fawryServices = new FawryServices(this, 1);
-                    fawryServices.initializeFawryUtilities();
-                }
+            if (call.method.contains("UnBindFAWRY")) {
+                initBindServiceFawry.unbind();
+//                if (call.method.contains(Constants.Fawry)) {
+//                    fawryServices = new FawryServices(this, 1);
+//                    initBindServiceFawry.unbind();
+//                }
             } else if (call.method.contains("initializeWater")) {
                 if (call.method.contains(Constants.Fawry)) {
                     fawryServices = new FawryServices(this, 2);
-                    fawryServices.initializeFawryUtilities();
+//                    fawryServices.initializeFawryUtilities();
                 }
             } else if (call.method.contains("initializeGas")) {
                 if (call.method.contains(Constants.Fawry)) {
                     fawryServices = new FawryServices(this, 3);
-                    fawryServices.initializeFawryUtilities();
+//                    fawryServices.initializeFawryUtilities();
                 }
             }
             if (call.method.contains("readElectricity")) {
-
+                handleElecLib = new HandleElecLib();
                 if (call.method.contains("Verifone")) {
                     if (call.method.contains(Constants.Khales)) {
-                        handleElecLib = new HandleElecLib();
+
                         Log.e("VeriReadKhalesElec: ", "Khales");
                         electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_ELEC_CARD_CMD, "");
                     } else if (call.method.contains(Constants.Fawry)) {
                         Log.e("VeriReadFawryElec: ", "Fawry");
                         handleFawryLib = new HandleFawryLib();
                         fawryServices = new FawryServices(this, 1);
-                        fawryServices.initializeFawryUtilities();
+//                        fawryServices.readCardMetaData();
 
                     }
 
@@ -125,6 +127,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                         electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_ELEC_CARD_CMD, charge);
                     } else if (call.method.contains(Constants.Fawry)) {
                         Log.e("VeriReadFawryElec: ", "Fawry");
+                        fawryServices = new FawryServices(this, 5);
                         fawryServices = new FawryServices(this, 5);
                         // count down try with one and try read
 //                                        CountDownLatch countDownLatch = new CountDownLatch(1);
@@ -166,7 +169,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                         Log.e("VerifoneReadGas: ", "Fawry");
                         handleFawryLib = new HandleFawryLib();
                         fawryServices = new FawryServices(this, 3);
-                        fawryServices.initializeFawryUtilities();
+//                        fawryServices.initializeFawryUtilities();
 
                     }
                 }
@@ -211,7 +214,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                         Log.e("VerifoneReadWater: ", "Fawry");
                         handleFawryLib = new HandleFawryLib();
                         fawryServices = new FawryServices(this, 2);
-                        fawryServices.initializeFawryUtilities();
+//                        fawryServices.initializeFawryUtilities();
 
                     }
                 } else if (call.method.contains("SUNMI")) {
@@ -465,6 +468,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                 message = "الكارت غير موجود";
                 break;
             case "charge_exist":
+            case "CHARGE_EXIST":
             case "Put card on meter":
                 message = "يوجد شحنة بالكارت , من فضلك ادخل الكارت بالعداد و أعد المحاولة";
                 break;

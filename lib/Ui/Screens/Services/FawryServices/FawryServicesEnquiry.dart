@@ -9,12 +9,10 @@ import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
-import 'package:platform_device_id/platform_device_id.dart';
 
 import '../../../../Utils/Common.dart';
 
 class FawryServicesEnquiry extends StatefulWidget {
-
   String serviceID;
   String serviceName;
   String currentProviderID;
@@ -28,22 +26,23 @@ class FawryServicesEnquiry extends StatefulWidget {
   String cardType;
   int serviceVersion;
 
-  FawryServicesEnquiry(this.serviceID,
-      this.serviceName,
-      this.currentProviderID,
-      this.providerID,
-      this.providerName,
-      this.categoryID,
-      this.categoryName,
-      this.paymentType,
-      this.phone,
-      this.indexValue,
-      this.cardType,
-      this.serviceVersion,);
+  FawryServicesEnquiry(
+    this.serviceID,
+    this.serviceName,
+    this.currentProviderID,
+    this.providerID,
+    this.providerName,
+    this.categoryID,
+    this.categoryName,
+    this.paymentType,
+    this.phone,
+    this.indexValue,
+    this.cardType,
+    this.serviceVersion,
+  );
 
   @override
-  _FawryServicesEnquiry createState() =>
-      _FawryServicesEnquiry(
+  _FawryServicesEnquiry createState() => _FawryServicesEnquiry(
         serviceID,
         serviceName,
         currentProviderID,
@@ -80,29 +79,30 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
   String meterFeedback = "";
   bool isRead = false;
   int serviceVersion;
-  List<ESCFBTList>? eSCFBTList;
+  List<ESCFBTList> eSCFBTList=[];
   int? serviceType;
 
-  _FawryServicesEnquiry(this.serviceID,
-      this.serviceName,
-      this.currentProviderID,
-      this.providerID,
-      this.providerName,
-      this.categoryID,
-      this.categoryName,
-      this.paymentType,
-      this.phone,
-      this.indexValue,
-      this.serviceVersion,);
+  _FawryServicesEnquiry(
+    this.serviceID,
+    this.serviceName,
+    this.currentProviderID,
+    this.providerID,
+    this.providerName,
+    this.categoryID,
+    this.categoryName,
+    this.paymentType,
+    this.phone,
+    this.indexValue,
+    this.serviceVersion,
+  );
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    // Common.platform.invokeMethod('initialize${widget.cardType}' + Common.Fawry).then((value) {});
+    // Common.platform.invokeMethod('initialize' + Common.Fawry).then((value) {});
     Common.speak("insert_card");
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -118,7 +118,8 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
             child: AppBarServices(
               serviceID,
               serviceName,
-                  () {
+              () async {
+                unBindFawry();
                 Navigator.pop(context);
               },
             ),
@@ -133,67 +134,66 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
                     isRead ? CircularProgressIndicator() : SizedBox(),
                     cardId.isEmpty
                         ? Container(
-                      margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
-                      width: mediaQuery.size.width / 2,
-                      child: RoundedButton(
-                        "أقرأ",
-                            () {
-                          setState(() {
-                            isRead = true;
-                          });
+                            margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
+                            width: mediaQuery.size.width / 2,
+                            child: RoundedButton(
+                              "أقرأ",
+                              () {
+                                setState(() {
+                                  isRead = true;
+                                });
 
-                          Future.delayed(Duration(milliseconds: 500), () {
-                            validate();
-                          });
-                        },
-                        GeneralColor.appColor,
-                        GeneralColor.white,
-                      ),
-                    )
+                                Future.delayed(Duration(milliseconds: 500), () {
+                                  validate();
+                                });
+                              },
+                              GeneralColor.appColor,
+                              GeneralColor.white,
+                            ),
+                          )
                         : Container(
-                      margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
-                      width: mediaQuery.size.width / 2,
-                      child: RoundedButton(
-                        Translations.of(context)!.enquiry,
-                            () async {
-                          FawryEnquiryBody fawryRequestModel =
-                          FawryEnquiryBody(
-                              amount: "0",
-                              inqueryAmount: "0",
-                              paymentBillInfo: "0",
-                              serviceId: serviceID,
-                              cardData: CardData(
-                                billingAcct: cardId,
-                                cardMetadata: cardData,
-                                clientIdentifier: clientId,
-                                electricityCompany: companyId,
-                                ServiceType:serviceType!,
-                                eSCFBTList: checkMeterFeedback(meterFeedback),
-                                fawryExtraBillingAcctKey: FawryExtraBillingAcctKey(
-                                    key1: vendor,
-                                    key2: sectorId,
-                                    key3: meterId
-                                ),
+                            margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
+                            width: mediaQuery.size.width / 2,
+                            child: RoundedButton(
+                              Translations.of(context)!.enquiry,
+                              () async {
+                                FawryEnquiryBody fawryRequestModel =
+                                    FawryEnquiryBody(
+                                        amount: "0",
+                                        inqueryAmount: "0",
+                                        paymentBillInfo: "0",
+                                        serviceId: serviceID,
+                                        cardData: CardData(
+                                          billingAcct: cardId,
+                                          cardMetadata: cardData,
+                                          clientIdentifier: clientId,
+                                          electricityCompany: companyId,
+                                          ServiceType: serviceType!,
+                                          eSCFBTList:
+                                          eSCFBTList,
+                                          fawryExtraBillingAcctKey:
+                                              FawryExtraBillingAcctKey(
+                                                  key1: vendor,
+                                                  key2: sectorId,
+                                                  key3: meterId),
+                                        ),
+                                        serviceVersion: serviceVersion);
 
-                              ),
-                              serviceVersion: serviceVersion
-                          );
-
-                          Progress.show(context);
-                          BlocProvider.of<ServicesCubit>(context)
-                              .enquiryFawryServices(
-                              context,
-                              "V1",
-                              fawryRequestModel,
-                              serviceID,
-                              serviceName,
-                              paymentType,
-                              widget.cardType);
-                        },
-                        GeneralColor.appColor,
-                        GeneralColor.white,
-                      ),
-                    ),
+                                Progress.show(context);
+                                BlocProvider.of<ServicesCubit>(context)
+                                    .enquiryFawryServices(
+                                        context,
+                                        "V1",
+                                        fawryRequestModel,
+                                        serviceID,
+                                        serviceName,
+                                        paymentType,
+                                        widget.cardType);
+                              },
+                              GeneralColor.appColor,
+                              GeneralColor.white,
+                            ),
+                          ),
                   ],
                 )),
           ),
@@ -207,7 +207,7 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
     debugPrint("** Feedback: $feedback");
 
     if (feedback.length < 1024) {
-      eSCFBTList?.add(ESCFBTList(key: "ESCFBT01", value: feedback));
+      eSCFBTList.add(ESCFBTList(key: "ESCFBT01", value: feedback));
       debugPrint("** Feedb length 1024: $feedback");
     } else {
       int chunksNum = (feedback.length / 1024).ceil();
@@ -224,12 +224,19 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
         String chunkData = feedback.substring(previousChunkLength, chunkLength);
         debugPrint("** Feedback: $meterFeedbackKey$chunkData");
 
-        eSCFBTList?.add(ESCFBTList(key: meterFeedbackKey, value: chunkData));
+        eSCFBTList.add(ESCFBTList(key: meterFeedbackKey, value: chunkData));
       }
-      eSCFBTList?.add(ESCFBTList(key: "IMEI", value: "330-709-423"));
-      eSCFBTList?.add(ESCFBTList(key: "PosSerialNumber", value: Common.MachineSerial));
-      eSCFBTList?.add(ESCFBTList(key: "AppVer", value: Common.AppVersion));
+
     }
+
+    eSCFBTList.add(ESCFBTList(key: "IMEI", value: "330-709-423"));
+    eSCFBTList.add(
+        ESCFBTList(key: "PosSerialNumber", value: Common.MachineSerial));
+    eSCFBTList.add(ESCFBTList(key: "AppVer", value: Common.AppVersion));
+
+    eSCFBTList.forEach((element) {
+      print("eSCFBTList: ${element.key} ** ${element.value}" );
+    });
     return eSCFBTList;
   }
 
@@ -272,6 +279,7 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
             meterId = value["meterId"];
             meterFeedback = value["meterFeedback"];
             isRead = false;
+            eSCFBTList!=checkMeterFeedback(meterFeedback);
           });
 
           break;
@@ -282,7 +290,7 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
           if (value["message"].toString().contains("الكارت غير موجود")) {
             Common.speak("insert_card");
           } else if (value["message"].toString().contains(
-              "يوجد شحنة بالكارت , من فضلك ادخل الكارت بالعداد و أعد المحاولة")) {
+              "يوجد شحنة بالكارت , من فضلك ادخل الكارت بالعداد و أعد المحاولة , حدث خطأ في قراءة الكارت")) {
             Common.speak("elc_card_has_charge");
           }
 
@@ -292,6 +300,14 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
       setState(() {
         isRead = false;
       });
+      print(onError);
+    });
+  }
+
+  unBindFawry() async {
+    await Common.platform.invokeMethod('UnBind' + Common.Fawry).then((value) {
+      print("UnBind Success");
+    }).catchError((onError) {
       print(onError);
     });
   }

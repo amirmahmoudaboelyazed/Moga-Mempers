@@ -20,12 +20,10 @@ class InitBindServiceFawry {
     }
 
      public static Messenger mBoundServiceMessenger;
-
-
-
+    ServiceConnection serviceConnection;
     public void bind_FAWRY_Service() {
 
-          ServiceConnection serviceConnection = new ServiceConnection() {
+        serviceConnection = new ServiceConnection() {
             @Override
             public void onServiceConnected(ComponentName name, IBinder service) {
                 mBoundServiceMessenger = new Messenger(service);
@@ -52,14 +50,13 @@ class InitBindServiceFawry {
 
         }
 
-/*       // @Override
-        protected void onStop() {
-            //super.onStop();
-            if (mServiceConnected) {
-                AppContext.getContext().unbindService(mServiceConnection);
-                mServiceConnected = false;
-            }
-        }*/
+
+
+        }
+    public void unbind() {
+
+        AppContext.unbindService(serviceConnection);
 
     }
-}
+    }
+

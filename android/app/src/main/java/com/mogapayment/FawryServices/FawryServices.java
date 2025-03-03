@@ -37,6 +37,9 @@ public class FawryServices {
         this.activity = (Activity) context;
         this.operations = (Operations) context;
 
+        if (serviceType!= 5){
+            initializeFawryUtilities(serviceType);
+        }
 
     }
 
@@ -46,7 +49,7 @@ public class FawryServices {
 //        fawryContext.bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE);
 //    }
 
-    public void initializeFawryUtilities() {
+    public void initializeFawryUtilities(int serviceType) {
         Log.e(TAG, "Inside initializeFawryUtilities: ");
         Log.e(TAG, "Inside serviceType: " + serviceType);
 //        try {
@@ -169,7 +172,7 @@ public class FawryServices {
             Log.e(TAG, "meterId= " + meterId);//Key3
             Log.e(TAG, "meterFeedback= " + meterFeedback);
 
-            operations.afterReadSuccessFawryCard(cardId, clientId, companyId, vendor, metadata, sectorId, meterId, meterFeedback);
+            operations.afterReadSuccessFawryCard(cardId, clientId, companyId, vendor, metadata==null? "":metadata, sectorId, meterId, meterFeedback);
 //            operations.afterReadSuccessEleCard(cardId,metadata,companyId);
         } else {
             operations.afterReadFailEleCard("حدث خطأ في قراءة الكارت" + "\n" + "RESPONSE_CODE : " +
