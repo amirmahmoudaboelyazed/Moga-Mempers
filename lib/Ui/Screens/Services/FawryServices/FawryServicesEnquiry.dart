@@ -109,95 +109,101 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
     // print("inside Damen Services");
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
-    return Scaffold(
-      backgroundColor: GeneralColor.wGrey,
-      body: Column(
-        children: [
-          Container(
-            margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
-            child: AppBarServices(
-              serviceID,
-              serviceName,
-              () async {
-                unBindFawry();
-                Navigator.pop(context);
-              },
+    return WillPopScope(
+      onWillPop: () async {
+        // Return false to disable the back button
+        return false;
+      },
+      child: Scaffold(
+        backgroundColor: GeneralColor.wGrey,
+        body: Column(
+          children: [
+            Container(
+              margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
+              child: AppBarServices(
+                serviceID,
+                serviceName,
+                () async {
+                  unBindFawry();
+                  Navigator.pop(context);
+                },
+              ),
             ),
-          ),
-          Expanded(
-            child: SingleChildScrollView(
-                physics: const ClampingScrollPhysics(),
-                child: Column(
-                  children: [
-                    cardId.isEmpty ? Text("") : Text("رقم الكارت"),
-                    cardId.isEmpty ? Text("") : Text(cardId),
-                    isRead ? CircularProgressIndicator() : SizedBox(),
-                    cardId.isEmpty
-                        ? Container(
-                            margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
-                            width: mediaQuery.size.width / 2,
-                            child: RoundedButton(
-                              "أقرأ",
-                              () {
-                                setState(() {
-                                  isRead = true;
-                                });
+            Expanded(
+              child: SingleChildScrollView(
+                  physics: const ClampingScrollPhysics(),
+                  child: Column(
+                    children: [
+                      cardId.isEmpty ? Text("") : Text("رقم الكارت"),
+                      cardId.isEmpty ? Text("") : Text(cardId),
+                      isRead ? CircularProgressIndicator() : SizedBox(),
+                      cardId.isEmpty
+                          ? Container(
+                              margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
+                              width: mediaQuery.size.width / 2,
+                              child: RoundedButton(
+                                "أقرأ",
+                                () {
+                                  setState(() {
+                                    isRead = true;
+                                  });
 
-                                Future.delayed(Duration(milliseconds: 500), () {
-                                  validate();
-                                });
-                              },
-                              GeneralColor.appColor,
-                              GeneralColor.white,
-                            ),
-                          )
-                        : Container(
-                            margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
-                            width: mediaQuery.size.width / 2,
-                            child: RoundedButton(
-                              Translations.of(context)!.enquiry,
-                              () async {
-                                FawryEnquiryBody fawryRequestModel =
-                                    FawryEnquiryBody(
-                                        amount: "0",
-                                        inqueryAmount: "0",
-                                        paymentBillInfo: "0",
-                                        serviceId: serviceID,
-                                        cardData: CardData(
-                                          billingAcct: cardId,
-                                          cardMetadata: cardData,
-                                          clientIdentifier: clientId,
-                                          electricityCompany: companyId,
-                                          ServiceType: serviceType!,
-                                          eSCFBTList:
-                                          eSCFBTList,
-                                          fawryExtraBillingAcctKey:
-                                              FawryExtraBillingAcctKey(
-                                                  key1: vendor,
-                                                  key2: sectorId,
-                                                  key3: meterId),
-                                        ),
-                                        serviceVersion: serviceVersion);
+                                  Future.delayed(Duration(milliseconds: 500), () {
+                                    validate();
+                                  });
+                                },
+                                GeneralColor.appColor,
+                                GeneralColor.white,
+                              ),
+                            )
+                          : Container(
+                              margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
+                              width: mediaQuery.size.width / 2,
+                              child: RoundedButton(
+                                Translations.of(context)!.enquiry,
+                                () async {
+                                  FawryEnquiryBody fawryRequestModel =
+                                      FawryEnquiryBody(
+                                          amount: "0",
+                                          inqueryAmount: "0",
+                                          paymentBillInfo: "0",
+                                          serviceId: serviceID,
+                                          cardData: CardData(
+                                            billingAcct: cardId,
+                                            cardMetadata: cardData,
+                                            clientIdentifier: clientId,
+                                            electricityCompany: companyId,
+                                            ServiceType: serviceType!,
+                                            eSCFBTList:
+                                            eSCFBTList,
+                                            fawryExtraBillingAcctKey:
+                                                FawryExtraBillingAcctKey(
+                                                    key1: vendor,
+                                                    key2: sectorId,
+                                                    key3: meterId),
+                                          ),
+                                          serviceVersion: serviceVersion);
 
-                                Progress.show(context);
-                                BlocProvider.of<ServicesCubit>(context)
-                                    .enquiryFawryServices(
-                                        context,
-                                        "V1",
-                                        fawryRequestModel,
-                                        serviceID,
-                                        serviceName,
-                                        paymentType,
-                                        widget.cardType);
-                              },
-                              GeneralColor.appColor,
-                              GeneralColor.white,
+                                  Progress.show(context);
+                                  BlocProvider.of<ServicesCubit>(context)
+                                      .enquiryFawryServices(
+                                          context,
+                                          "V1",
+                                          fawryRequestModel,
+                                          serviceID,
+                                          serviceName,
+                                          paymentType,
+                                          widget.cardType);
+                                },
+                                GeneralColor.appColor,
+                                GeneralColor.white,
+                              ),
                             ),
-                          ),
-                  ],
-                )),
-          ),
-        ],
+                    ],
+                  )),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -312,10 +318,11 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
     });
   }
 
-  @override
-  void dispose() {
-    super.dispose();
-    unBindFawry();
-  }
+  // @override
+  // void dispose() {
+  //   super.dispose();
+  //   unBindFawry();
+  // }
+
 
 }

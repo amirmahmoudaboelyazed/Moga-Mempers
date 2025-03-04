@@ -63,6 +63,14 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
       this.paymentType,
       this.serviceVersion);
 
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    // Common.platform.invokeMethod('Bind' + Common.Fawry).then((value) {});
+  }
+
   @override
   Widget build(BuildContext context) {
     print("inside Fawry Payment");
@@ -70,62 +78,69 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     double screenWidth = MediaQuery.of(context).size.width;
-    return Scaffold(
-      backgroundColor: GeneralColor.wGrey,
-      body: Column(
-        children: [
-          Container(
-            margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
-            child: AppBarCustom(
-              serviceName,
-                  () {
-                Navigator.pop(context);
-              },
+    return WillPopScope(
+      onWillPop: () async {
+        // Return false to disable the back button
+        return false;
+      },
+      child: Scaffold(
+        backgroundColor: GeneralColor.wGrey,
+        body: Column(
+          children: [
+            Container(
+              margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
+              child: AppBarCustom(
+                serviceName,
+                    () {
+                      unBindFawry();
+                  Navigator.pop(context);
+                },
+              ),
             ),
-          ),
-          Expanded(
-            child: SingleChildScrollView(
-              physics: const ClampingScrollPhysics(),
-              child: Card(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(15.0),
-                ),
-                margin: const EdgeInsets.fromLTRB(15, 15, 15, 15),
-                child: Container(
-                  padding: const EdgeInsets.fromLTRB(15, 15, 15, 15),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      MediaQuery.removePadding(
-                        context: context,
-                        removeTop: true,
-                        child: ListView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: list.length,
-                          itemBuilder: (context, index) =>
-                              DetailsPayTile(list[index]),
+            Expanded(
+              child: SingleChildScrollView(
+                physics: const ClampingScrollPhysics(),
+                child: Card(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(15.0),
+                  ),
+                  margin: const EdgeInsets.fromLTRB(15, 15, 15, 15),
+                  child: Container(
+                    padding: const EdgeInsets.fromLTRB(15, 15, 15, 15),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.max,
+                      children: [
+                        MediaQuery.removePadding(
+                          context: context,
+                          removeTop: true,
+                          child: ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: list.length,
+                            itemBuilder: (context, index) =>
+                                DetailsPayTile(list[index]),
+                          ),
                         ),
-                      ),
-                      Container(
-                        margin: const EdgeInsets.fromLTRB(0, 20, 0, 5),
-                        child: RoundedButton(
-                          Translations.of(context)!.payEditValue,
-                              () {
-                            // validate(data.amount.toString());
-                            _showDialogUpdate(context);
-                          },
-                          GeneralColor.appColor,
-                          GeneralColor.white,
+                        Container(
+                          margin: const EdgeInsets.fromLTRB(0, 20, 0, 5),
+                          child: RoundedButton(
+                            Translations.of(context)!.payEditValue,
+                                () {
+                              // validate(data.amount.toString());
+                              _showDialogUpdate(context);
+                            },
+                            GeneralColor.appColor,
+                            GeneralColor.white,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -343,5 +358,18 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
             ),
           );
         });
+  }
+  unBindFawry() async {
+    await Common.platform.invokeMethod('UnBind' + Common.Fawry).then((value) {
+      print("UnBind Success");
+    }).catchError((onError) {
+      print(onError);
+    });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    unBindFawry();
   }
 }
