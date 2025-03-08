@@ -318,11 +318,11 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
     });
   }
 
-  // @override
-  // void dispose() {
-  //   super.dispose();
-  //   unBindFawry();
-  // }
+  @override
+  void dispose() {
+    super.dispose();
+    unBindFawry();
+  }
 
 
 }

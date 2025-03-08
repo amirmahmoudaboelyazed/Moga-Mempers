@@ -43,13 +43,14 @@ class _MainHeader extends State<MainHeader> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     double marginTop = MediaQuery.of(context).padding.top;
     return Stack(
       children: [
         Image.asset(
           'assets/images/header3.jpg',
           width: screenWidth,
-          height: 180,
+          height: 192,
           fit: BoxFit.fill,
         ),
         Container(

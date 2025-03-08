@@ -68,7 +68,7 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    // Common.platform.invokeMethod('Bind' + Common.Fawry).then((value) {});
+    Common.platform.invokeMethod('Bind' + Common.Fawry).then((value) {});
   }
 
   @override

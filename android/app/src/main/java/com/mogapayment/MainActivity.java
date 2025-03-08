@@ -75,15 +75,6 @@ public class MainActivity extends FlutterActivity implements Operations {
         initBindServiceFawry= new InitBindServiceFawry(this);
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), CHANNEL).setMethodCallHandler((call, result) -> {
             this.pendingResult = result;
-            if (call.method.contains("UnBindFAWRY")) {
-                initBindServiceFawry.unbind();
-//                if (call.method.contains(Constants.Fawry)) {
-//                    fawryServices = new FawryServices(this, 1);
-//                    initBindServiceFawry.unbind();
-//                }
-            } else if (call.method.contains("BindFAWRY")) {
-                initBindServiceFawry.bind_FAWRY_Service();
-            }
 
             if (call.method.contains("readElectricity")) {
                 handleElecLib = new HandleElecLib();
@@ -105,7 +96,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                     electricityKhalesLib.inquiryEFinanceElectricity();
                 }
 
-            } else if (call.method.contains("writeElectricity")) {
+            }
+            else if (call.method.contains("writeElectricity")) {
                 handleElecLib = new HandleElecLib();
                 ArrayList<String> list = (ArrayList<String>) call.arguments;
                 String charge = list.get(0);
@@ -121,7 +113,6 @@ public class MainActivity extends FlutterActivity implements Operations {
                     } else if (call.method.contains(Constants.Fawry)) {
                         Log.e("VeriReadFawryElec: ", "Fawry");
                         fawryServices = new FawryServices(this, 5);
-                        fawryServices = new FawryServices(this, 5);
                         // count down try with one and try read
 //                                        CountDownLatch countDownLatch = new CountDownLatch(1);
 //                                        fawryServices.initializeFawryUtilities(countDownLatch);
@@ -134,7 +125,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                     electricityKhalesLib.writeElectricityCharge(cardId, charge);
                 }
 
-            } else if (call.method.contains("readGas")) {
+            }
+            else if (call.method.contains("readGas")) {
                 handleElecLib = new HandleElecLib();
                 if (call.method.contains("SUNMI")) {
                     CountDownLatch countDownLatch = new CountDownLatch(3);
@@ -166,7 +158,8 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                     }
                 }
-            } else if (call.method.contains("writeGas")) {
+            }
+            else if (call.method.contains("writeGas")) {
                 handleElecLib = new HandleElecLib();
                 ArrayList<String> list = (ArrayList<String>) call.arguments;
                 String charge = list.get(0);
@@ -194,7 +187,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                     }
                 }
 
-            } else if (call.method.contains("readWater")) {
+            }
+            else if (call.method.contains("readWater")) {
                 handleElecLib = new HandleElecLib();
                 if (call.method.contains("Verifone")) {
                     if (call.method.contains(Constants.Khales)) {
@@ -214,7 +208,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                     waterKhalesLib.inquiryEFinanceWater();
                 }
 
-            } else if (call.method.contains("writeWater")) {
+            }
+            else if (call.method.contains("writeWater")) {
                 handleElecLib = new HandleElecLib();
                 ArrayList<String> list = (ArrayList<String>) call.arguments;
                 String charge = list.get(0);
@@ -262,7 +257,8 @@ public class MainActivity extends FlutterActivity implements Operations {
 //                                map.put("statusCode", returnedStatusCode);
 //                                result.success(map);
 
-            } else if (call.method.contains("uninstall")) {
+            } 
+            else if (call.method.contains("uninstall")) {
                 String app_pkg_name = "com.updateprintmoga";
 
 
@@ -270,7 +266,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                 intent.setData(Uri.parse("package:" + app_pkg_name));
                 intent.putExtra(Intent.EXTRA_RETURN_RESULT, true);
                 startActivityForResult(intent, 10);
-            } else if (call.method.contains("getSerial")) {
+            }
+            else if (call.method.contains("getSerial")) {
                 String brand = Build.BRAND;
 //                                String serial = "";
                 String fullSerial = "";
@@ -311,9 +308,16 @@ public class MainActivity extends FlutterActivity implements Operations {
                 System.out.println(fullSerial);
                 System.out.println(brand);
 
-            } else if (call.method.contains("scanQRCode")) {
+            }
+            else if (call.method.contains("scanQRCode")) {
                 startQRScanner();
-            } else {
+            }
+            else if (call.method.contains("UnBindFAWRY")) {
+                initBindServiceFawry.unbind();
+            } else if (call.method.contains("BindFAWRY")) {
+                initBindServiceFawry.bind_FAWRY_Service();
+            }
+            else {
                 // This method is invoked on the main thread.
                 if (call.method.contains("print")) {
                     String type = "";
