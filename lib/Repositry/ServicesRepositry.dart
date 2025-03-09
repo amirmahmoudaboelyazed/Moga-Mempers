@@ -314,7 +314,6 @@ Future<http.Response> enquiryDamenServicesApi(String version, DamenEnquiryBody e
 
 Future<http.Response> payDamenServicesApi(String version, DamenPaymentBody paymentBody) async {
   try {
-    print("Pay Damen To Time Out");
     var url = "api/V1/Transactions/Payment";
     var header = await Common.requestHeaderWithToken();
     return http

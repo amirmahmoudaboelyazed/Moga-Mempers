@@ -88,23 +88,31 @@ public void setupSunmiApplication(CountDownLatch countDownLatch){
     }
     public void writeDamenSunmiGasCharge(String charge, String returnedCardId) {
 
+        try{
+            sewedyElectrometerModel = ElectrometerGas.getInstance(GasDamenContext, readCardOptV2).writeData(charge, returnedCardId);
 
-        sewedyElectrometerModel = ElectrometerGas.getInstance(GasDamenContext, readCardOptV2).writeData(charge, returnedCardId);
-
-        int iRet = sewedyElectrometerModel.getStatusCode();
+            int iRet = sewedyElectrometerModel.getStatusCode();
 
 
-        Log.d("CARD BASE 64 : ", charge);
-        Log.d("CARD Write Status : ", String.valueOf(iRet));
+            Log.d("CARD BASE 64 : ", charge);
+            Log.d("CARD Write Status : ", String.valueOf(iRet));
 
-        if (iRet == 000) { // Success To Write Charge
-            // clear transaction id from shared pref
-            // Print Receipt
-            operation.afterWriteSuccessEleCard();
-        } else { // Fail to write Charge
-            //Start Cancellation
-            operation.afterWriteFailEleCard(iRet);
+            if (iRet == 000) { // Success To Write Charge
+                // clear transaction id from shared pref
+                // Print Receipt
+                operation.afterWriteSuccessEleCard();
+            } else { // Fail to write Charge
+                //Start Cancellation
+                operation.afterWriteFailEleCard(iRet);
+            }
+        }catch (Exception e) {
+            Log.e("SunmiWrite Exception : ", "error" + e.getMessage());
+            e.printStackTrace();
+
+
         }
+
+
     }
 
 

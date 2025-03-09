@@ -607,7 +607,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                 paymentResponse.data!.transactionNumber!,
               ),
             );
-            createLogsCardElectricity(context, createLogBody);
+            createLogsFacilityCards(context, createLogBody);
           } else {
             print("Enter KhalesData length: " +
                 "${paymentResponse.data!.khalesCardData!.length}");
@@ -674,7 +674,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                   );
                   break;
               }
-              createLogsCardElectricity(context, createLogBody);
+              createLogsFacilityCards(context, createLogBody);
             }); /*.catchError((onError) {
               Progress.dismiss();
               print(onError);
@@ -789,7 +789,7 @@ class ServicesCubit extends Cubit<ServicesState> {
     }
   }
 
-  createLogsCardElectricity(context, CreateLogBody) async {
+  createLogsFacilityCards(context, CreateLogBody) async {
     try {
       http.Response response = await createLogApi(CreateLogBody);
       int statusCode = response.statusCode;
@@ -929,6 +929,8 @@ class ServicesCubit extends Cubit<ServicesState> {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String type = androidInfo.brand;
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    CreateLogBody createLogBody;
     try {
       if (damenPaymentBody.damenCard.gasData.CARD_ID.isNotEmpty) {
         insertIntoTransactionsDB(
@@ -965,15 +967,26 @@ class ServicesCubit extends Cubit<ServicesState> {
                   damenPaymentBody.paymentBillInfo, "WriteFailed", "Gas");
               reversalDamenCard(
                   context, damenPaymentBody.paymentBillInfo, false);
+
+              createLogBody = CreateLogBody(
+                appVersion: Common.AppVersion,
+                machineSerial: prefs.getString(Common.MachineSerial),
+                charge: "Null From Backend",
+                response: "Did not call Library",
+                transactionId: int.parse(
+                  paymentResponse.data!.transactionNumber!,
+                ),
+              );
+              createLogsFacilityCards(context, createLogBody);
             } else {
               print(
-                  "Enter DamenCardData" + "${paymentResponse.data!.CardData}");
+                  "Enter DamenCardData: " + "${paymentResponse.data!.CardData}");
 
               await Common.platform
                   .invokeMethod('write${cardType}' + type + Common.Damen, [
                 paymentResponse.data!.CardData,
                 damenPaymentBody.damenCard.gasData.CARD_ID,
-                paymentResponse.data!.CardMetadata
+                paymentResponse.data!.CardMetadata ??  "-"
               ]).then((value) {
                 print("write  Lib Response **** statusCode: " +
                     "${value["statusCode"]}");
@@ -984,6 +997,14 @@ class ServicesCubit extends Cubit<ServicesState> {
                   print(
                       "Insert Into DB: **** ${damenPaymentBody.paymentBillInfo} : WriteSuccess");
                   // write success confirmation
+                  createLogBody = CreateLogBody(
+                    appVersion: Common.AppVersion,
+                    machineSerial: prefs.getString(Common.MachineSerial),
+                    charge: paymentResponse.data!.CardData,
+                    response: "${value["statusCode"]} : Write Success",
+                    transactionId:
+                    int.parse(paymentResponse.data!.transactionNumber!),
+                  );
                   reversalDamenCard(
                       context, damenPaymentBody.paymentBillInfo, true);
                   Progress.dismiss();
@@ -1009,7 +1030,16 @@ class ServicesCubit extends Cubit<ServicesState> {
                       "حدث خطأ اثناء كتابة الشحنة ,  جاري الغاء الشحنة");
                   reversalDamenCard(
                       context, damenPaymentBody.paymentBillInfo, false);
+                  createLogBody = CreateLogBody(
+                    appVersion: Common.AppVersion,
+                    machineSerial: prefs.getString(Common.MachineSerial),
+                    charge: paymentResponse.data!.CardData,
+                    response: "${value["statusCode"]} }",
+                    transactionId:
+                    int.parse(paymentResponse.data!.transactionNumber!),
+                  );
                 }
+                createLogsFacilityCards(context, createLogBody);
               });
             }
           } else {

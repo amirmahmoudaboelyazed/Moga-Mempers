@@ -165,11 +165,11 @@ public class MainActivity extends FlutterActivity implements Operations {
                 String charge = list.get(0);
                 String cardId = list.get(1);
                 String cardData = list.get(2);
-                Log.d("writeGas : ", cardId + cardData);
+                Log.d("writeGas : ", cardId + charge);
 
                 if (call.method.contains("SUNMI")) {
                     Log.i("SunmiGas :", "writeSunmiGas");
-                    damenSunmiGasOperations.writeDamenSunmiGasCharge(cardData, cardId);
+                    damenSunmiGasOperations.writeDamenSunmiGasCharge(charge, cardId);
 
                 } else if (call.method.contains("Verifone")) {
                     if (call.method.contains(Constants.Khales)) {
@@ -177,7 +177,7 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                     } else if (call.method.contains(Constants.Damen)) {
                         Log.e("VerifoneWriteGas: ", "Damen");
-                        damenVerifoneGasOperations.writeGasCharge(cardData, cardId);
+                        damenVerifoneGasOperations.writeGasCharge(charge, cardId);
                     } else if (call.method.contains(Constants.Fawry)) {
                         Log.e("VerifoneWriteGas: ", "Fawry");
                         Log.d("writeFawryGas : ", charge + cardId + cardData);
@@ -305,8 +305,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                 fullSerial = serial;
                 Log.e("Device serial number: ", fullSerial);
                 result.success(fullSerial);
-                System.out.println(fullSerial);
-                System.out.println(brand);
+                System.out.println(fullSerial+"");
+                System.out.println(brand+"");
 
             }
             else if (call.method.contains("scanQRCode")) {
