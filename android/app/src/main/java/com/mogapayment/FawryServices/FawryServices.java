@@ -12,6 +12,7 @@ import android.util.Log;
 import com.mogapayment.Operations;
 
 import java.util.concurrent.CountDownLatch;
+import java.util.function.Consumer;
 
 import com.mogapayment.FawryServices.InitBindServiceFawry;
 
@@ -26,13 +27,17 @@ public class FawryServices {
 
     private Messenger serviceMessenger = InitBindServiceFawry.getBoundServiceMessenger();
 
-    int currentState = 0, serviceType;
+    static int currentState = 0;
+    int serviceType;
     private Context fawryContext;
     Operations operations;
     private Activity activity;
 
     public FawryServices(Context context, int serviceType) {
         this.serviceType = serviceType;
+        this.currentState=serviceType;
+        Log.e(TAG, "fawry service constructor currentState "+currentState );
+
         this.fawryContext = context;
         this.activity = (Activity) context;
         this.operations = (Operations) context;
@@ -57,7 +62,7 @@ public class FawryServices {
         Message message = new Message();
 
         message.what = serviceType;
-        currentState = serviceType;
+        Log.e(TAG, "initializeFawryUtilities: currentState "+currentState );
         message.replyTo = myAppMessenger;
         try {
             if (serviceMessenger != null)
@@ -151,6 +156,7 @@ public class FawryServices {
     private void handleReadCardResponse(Message msg) {
         Bundle cardData = msg.getData();
         UtilitiesStatus status = getStatusByOrdinal(msg.getData().getInt(Keys.status));
+        String libMessage;
         if (status == UtilitiesStatus.SUCCESSFUL) {
             String cardId = cardData.getString(Keys.cardId);
             String clientId = cardData.getString(Keys.clientId);
@@ -174,12 +180,17 @@ public class FawryServices {
 
             operations.afterReadSuccessFawryCard(cardId, clientId, companyId, vendor, metadata==null? "":metadata, sectorId, meterId, meterFeedback);
 //            operations.afterReadSuccessEleCard(cardId,metadata,companyId);
-        } else {
-            operations.afterReadFailEleCard("حدث خطأ في قراءة الكارت" + "\n" + "RESPONSE_CODE : " +
-                    msg.getData().getString(cardData.getString(Keys.status)) + "\n");
+        } else if(status == UtilitiesStatus.CHARGE_EXIST){
+            operations.afterReadFailEleCard("يوجد شحنة بالكارت" + "\n" + "RESPONSE_CODE : " +
+                    status.name() + "\n");
 
             Log.e(TAG, "handleMessage: " + status.name());
 
+        }else {
+            operations.afterReadFailEleCard("حدث خطأ في قراءة الكارت" + "\n" + "RESPONSE_CODE : " +
+                    status.name() + "\n");
+
+            Log.e(TAG, "handleMessage: " + status.name());
         }
     }
 
@@ -189,13 +200,36 @@ public class FawryServices {
 
     private void handleWriteCardChargeResponse(Message msg) {
         Bundle cardData = msg.getData();
-        UtilitiesStatus status = getStatusByOrdinal(cardData.getInt(Keys.status));
-        Log.e(TAG, "handleMessage: " + status.name());
-        if (status== UtilitiesStatus.SUCCESSFUL) {
-            operations.afterWriteSuccessEleCard();
-        } else {
-            operations.afterWriteFailEleCard(-1);
+        try {
+            String status = cardData.getString(Keys.status);
+            Log.e(TAG, "handleWriteCardChargeResponse: " + status);
+//            if (status.equals(UtilitiesStatus.SUCCESSFUL.ordinal()) ) {
+//                operations.afterWriteSuccessEleCard();
+//            } else {
+//                operations.afterWriteFailEleCard(-1);
+//            }
         }
+        catch (Exception e){
+            e.printStackTrace();
+        }
+
+        try {
+            int status = cardData.getInt(Keys.status);
+            Log.e(TAG, "handleWriteCardChargeResponse: " + status);
+            Log.e(TAG, "UtilitiesStatus.SUCCESSFUL.ordinal(): " + UtilitiesStatus.SUCCESSFUL.ordinal());
+            if (status == UtilitiesStatus.SUCCESSFUL.ordinal()) {
+                operations.afterWriteSuccessEleCard();
+            } else {
+                operations.afterWriteFailEleCard(-1);
+            }
+        }
+        catch (Exception e){
+            e.printStackTrace();
+        }
+
+//        UtilitiesStatus status = getStatusByOrdinal(cardData.getInt(Keys.status));
+//        Log.e(TAG, "handleMessage: " + status.name());
+
 
     }
 
@@ -206,6 +240,17 @@ public class FawryServices {
 
             Log.e(TAG, "handleMessageString: " + msg.toString());
             Log.e(TAG, "handleMessageData: " + msg.getData().toString());
+            Bundle data=msg.getData();
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
+                msg.getData().keySet().forEach(new Consumer<String>() {
+                    @Override
+                    public void accept(String s) {
+                        if (data.get(s)!=null)
+                        Log.e(TAG, "key: "+s+" & value:"+data.get(s).toString() );
+                    }
+                });
+            }
+            Log.e(TAG, "currentState: " + currentState);
             // in case of exception occurred
             if (msg.what == FAIL) {
                 String failMsg = msg.getData().getString(Keys.failMsg);

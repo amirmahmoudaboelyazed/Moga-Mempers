@@ -9,6 +9,7 @@ import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../Utils/Common.dart';
 
@@ -211,7 +212,7 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
   List<ESCFBTList>? checkMeterFeedback(String feedback) {
     // Log feedback
     debugPrint("** Feedback: $feedback");
-
+    // SharedPreferences prefs = await SharedPreferences.getInstance();
     if (feedback.length < 1024) {
       eSCFBTList.add(ESCFBTList(key: "ESCFBT01", value: feedback));
       debugPrint("** Feedb length 1024: $feedback");
