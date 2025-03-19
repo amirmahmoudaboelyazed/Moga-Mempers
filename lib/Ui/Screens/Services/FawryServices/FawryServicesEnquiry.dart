@@ -82,6 +82,7 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
   int serviceVersion;
   List<ESCFBTList> eSCFBTList=[];
   int? serviceType;
+  String machineSerial="";
 
   _FawryServicesEnquiry(
     this.serviceID,
@@ -238,7 +239,7 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
 
     eSCFBTList.add(ESCFBTList(key: "IMEI", value: "330-709-423"));
     eSCFBTList.add(
-        ESCFBTList(key: "PosSerialNumber", value: Common.MachineSerial));
+        ESCFBTList(key: "PosSerialNumber", value: machineSerial));
     eSCFBTList.add(ESCFBTList(key: "AppVer", value: Common.AppVersion));
 
     eSCFBTList.forEach((element) {
@@ -251,6 +252,8 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String type = androidInfo.brand;
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    machineSerial=prefs.getString(Common.MachineSerial)?? "machineSerial";
     print('FawryServices: read${widget.cardType}' + type + Common.Fawry);
     switch (widget.cardType) {
       case "Electricity":

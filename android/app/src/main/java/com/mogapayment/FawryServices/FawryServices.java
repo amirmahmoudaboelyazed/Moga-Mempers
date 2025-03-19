@@ -1,5 +1,7 @@
 package com.mogapayment.FawryServices;
 
+import static com.example.iskrawater.UtilitiesStatus.SUCCESSFUL;
+
 import android.app.Activity;
 import android.content.Context;
 import android.os.Bundle;
@@ -35,14 +37,14 @@ public class FawryServices {
 
     public FawryServices(Context context, int serviceType) {
         this.serviceType = serviceType;
-        this.currentState=serviceType;
-        Log.e(TAG, "fawry service constructor currentState "+currentState );
+        this.currentState = serviceType;
+        Log.e(TAG, "fawry service constructor currentState " + currentState);
 
         this.fawryContext = context;
         this.activity = (Activity) context;
         this.operations = (Operations) context;
 
-        if (serviceType!= 5){
+        if (serviceType != 5) {
             initializeFawryUtilities(serviceType);
         }
 
@@ -62,7 +64,7 @@ public class FawryServices {
         Message message = new Message();
 
         message.what = serviceType;
-        Log.e(TAG, "initializeFawryUtilities: currentState "+currentState );
+        Log.e(TAG, "initializeFawryUtilities: currentState " + currentState);
         message.replyTo = myAppMessenger;
         try {
             if (serviceMessenger != null)
@@ -118,7 +120,7 @@ public class FawryServices {
         message.what = READ_CARD_CMD;
         currentState = READ_CARD_CMD;
         message.replyTo = myAppMessenger;
-        if (serviceMessenger != null){
+        if (serviceMessenger != null) {
             try {
                 serviceMessenger.send(message);
             } catch (RemoteException e) {
@@ -141,9 +143,9 @@ public class FawryServices {
         currentState = WRITE_CARD_CMD;
         message.replyTo = myAppMessenger;
         try {
-            if (serviceMessenger != null){
+            if (serviceMessenger != null) {
                 serviceMessenger.send(message);
-            } else{
+            } else {
                 Log.e(TAG, "handleMessageWriteFail: " + message);
             }
 
@@ -178,15 +180,15 @@ public class FawryServices {
             Log.e(TAG, "meterId= " + meterId);//Key3
             Log.e(TAG, "meterFeedback= " + meterFeedback);
 
-            operations.afterReadSuccessFawryCard(cardId, clientId, companyId, vendor, metadata==null? "":metadata, sectorId, meterId, meterFeedback);
+            operations.afterReadSuccessFawryCard(cardId, clientId, companyId, vendor, metadata == null ? "" : metadata, sectorId, meterId, meterFeedback);
 //            operations.afterReadSuccessEleCard(cardId,metadata,companyId);
-        } else if(status == UtilitiesStatus.CHARGE_EXIST){
+        } else if (status == UtilitiesStatus.CHARGE_EXIST) {
             operations.afterReadFailEleCard("يوجد شحنة بالكارت" + "\n" + "RESPONSE_CODE : " +
                     status.name() + "\n");
 
             Log.e(TAG, "handleMessage: " + status.name());
 
-        }else {
+        } else {
             operations.afterReadFailEleCard("حدث خطأ في قراءة الكارت" + "\n" + "RESPONSE_CODE : " +
                     status.name() + "\n");
 
@@ -198,34 +200,45 @@ public class FawryServices {
         return UtilitiesStatus.getEnumByOrdinal(ordinal);
     }
 
-    private void handleWriteCardChargeResponse(Message msg) {
-        Bundle cardData = msg.getData();
-        try {
-            String status = cardData.getString(Keys.status);
-            Log.e(TAG, "handleWriteCardChargeResponse: " + status);
-//            if (status.equals(UtilitiesStatus.SUCCESSFUL.ordinal()) ) {
+    private void handleWriteCardChargeResponse(String msg) {
+//        Bundle cardData = msg.getData();
+//        try {
+//            UtilitiesStatus status = getStatusByOrdinal(msg.getData().getInt(Keys.status));
+//            Log.e(TAG, "handleWriteCardChargeResponse: " + status);
+//            if (status == UtilitiesStatus.SUCCESSFUL) {
 //                operations.afterWriteSuccessEleCard();
 //            } else {
 //                operations.afterWriteFailEleCard(-1);
 //            }
-        }
-        catch (Exception e){
-            e.printStackTrace();
-        }
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
 
         try {
-            int status = cardData.getInt(Keys.status);
-            Log.e(TAG, "handleWriteCardChargeResponse: " + status);
-            Log.e(TAG, "UtilitiesStatus.SUCCESSFUL.ordinal(): " + UtilitiesStatus.SUCCESSFUL.ordinal());
-            if (status == UtilitiesStatus.SUCCESSFUL.ordinal()) {
+//            String status = cardData.getString(Keys.status);
+            Log.e(TAG, "handleWriteCardChargeResponse: " + msg);
+            if (msg.equals("SUCCESSFUL")) {
                 operations.afterWriteSuccessEleCard();
             } else {
                 operations.afterWriteFailEleCard(-1);
             }
-        }
-        catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
+
+//        try {
+//            int status = cardData.getInt(Keys.status);
+//            Log.e(TAG, "handleWriteCardChargeResponse: " + status);
+//            Log.e(TAG, "UtilitiesStatus.SUCCESSFUL.ordinal(): " + UtilitiesStatus.SUCCESSFUL.ordinal());
+//            if (status == UtilitiesStatus.SUCCESSFUL.ordinal()) {
+//                operations.afterWriteSuccessEleCard();
+//            } else {
+//                operations.afterWriteFailEleCard(-1);
+//            }
+//        }
+//        catch (Exception e){
+//            e.printStackTrace();
+//        }
 
 //        UtilitiesStatus status = getStatusByOrdinal(cardData.getInt(Keys.status));
 //        Log.e(TAG, "handleMessage: " + status.name());
@@ -240,13 +253,13 @@ public class FawryServices {
 
             Log.e(TAG, "handleMessageString: " + msg.toString());
             Log.e(TAG, "handleMessageData: " + msg.getData().toString());
-            Bundle data=msg.getData();
+            Bundle data = msg.getData();
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
                 msg.getData().keySet().forEach(new Consumer<String>() {
                     @Override
                     public void accept(String s) {
-                        if (data.get(s)!=null)
-                        Log.e(TAG, "key: "+s+" & value:"+data.get(s).toString() );
+                        if (data.get(s) != null)
+                            Log.e(TAG, "key: " + s + " & value:" + data.get(s).toString());
                     }
                 });
             }
@@ -276,7 +289,8 @@ public class FawryServices {
                     break;
                 }
                 case WRITE_CARD_CMD: {
-                    handleWriteCardChargeResponse(msg);
+                    String status=data.get(Keys.status).toString();
+                    handleWriteCardChargeResponse(status);
                     break;
                 }
                 default:
