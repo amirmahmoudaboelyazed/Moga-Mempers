@@ -515,7 +515,7 @@ class _MainHome extends State<MainHome> {
 
       items.forEach((element) {
         print("transaction db: ${element["status"]}");
-        if (element["type"] == "Elec") {
+        if (element["type"] == Common.Khales) {
           if (element["status"] == "PaySuccess" ||
               element["status"] == "CancelFailed" ||
               element["status"] == "Pending" ||
@@ -525,13 +525,23 @@ class _MainHome extends State<MainHome> {
           } else {
             deleteFromTransactionsDB(element["ID"]);
           }
-        } else {
+        } else if (element["type"] == Common.Damen){
           if (element["status"] == "WriteSuccess") {
             reversalDamenCard(element["transactionsId"], true);
           } else if (element["status"] != "CancelSuccess") {
             reversalDamenCard(element["transactionsId"], false);
           }
           deleteFromTransactionsDB(element["ID"]);
+        }else if (element["type"] == Common.Fawry){
+          if (element["status"] == "PaySuccess" ||
+              element["status"] == "CancelFailed" ||
+              element["status"] == "Pending" ||
+              element["status"] == "PayFailed" ||
+              element["status"] == "WriteFailed") {
+            reversalCardElectricityFawry(element["transactionsId"]);
+          } else {
+            deleteFromTransactionsDB(element["ID"]);
+          }
         }
       });
       // print(items.length);
@@ -548,10 +558,10 @@ class _MainHome extends State<MainHome> {
       int statusCode = response.statusCode;
 
       if (statusCode == 200) {
-        insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", "Elec");
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", Common.Khales);
         // deleteFromTransactionsDB(PaymentBillInfo);
       } else if (statusCode == 401) {
-        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Elec");
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Khales);
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
@@ -561,14 +571,13 @@ class _MainHome extends State<MainHome> {
           (route) => false,
         );
       } else {
-        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Elec");
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Khales);
         UtilsFunctions.createToast(statusCode.toString());
       }
     } catch (e) {
-      insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Elec");
+      insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Khales);
       print("e" + e.toString());
-      // reversalCardEelectricity(PaymentBillInfo);
-      // UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+
     }
   }
 
@@ -622,4 +631,34 @@ class _MainHome extends State<MainHome> {
     }
   }
 
+  reversalCardElectricityFawry(PaymentBillInfo) async {
+    try {
+      Common.speak("retrieved_process");
+      http.Response response =
+      await reversalCardElectricityFawryApi(PaymentBillInfo);
+      int statusCode = response.statusCode;
+
+      if (statusCode == 200) {
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", Common.Fawry);
+        // deleteFromTransactionsDB(PaymentBillInfo);
+      } else if (statusCode == 401) {
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Fawry);
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+              (route) => false,
+        );
+      } else {
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Fawry);
+        UtilsFunctions.createToast(statusCode.toString());
+      }
+    } catch (e) {
+      insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Fawry);
+      print("e" + e.toString());
+
+    }
+  }
 }

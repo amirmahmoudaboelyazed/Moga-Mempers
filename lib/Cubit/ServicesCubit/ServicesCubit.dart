@@ -743,7 +743,7 @@ class ServicesCubit extends Cubit<ServicesState> {
       print(response.body);
       Progress.dismiss();
       if (statusCode == 200) {
-        insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", "Elec");
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", Common.Khales);
         UtilsFunctions.createToast("${PaymentBillInfo} : CancelSuccess");
         deleteFromTransactionsDB(PaymentBillInfo);
         UtilsFunctions.createToast("تم الغاء الشحنة");
@@ -755,7 +755,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           (route) => false,
         );
       } else if (statusCode == 401) {
-        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Elec");
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Khales);
         UtilsFunctions.createToast("${PaymentBillInfo} : CancelFailed");
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(
@@ -769,7 +769,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         Progress.dismiss();
         UtilsFunctions.createToast("Request Time Out");
       } else {
-        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Elec");
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Khales);
         UtilsFunctions.createToast("CancelFailed");
         UtilsFunctions.createToast(statusCode.toString());
         Navigator.pushAndRemoveUntil<dynamic>(
@@ -781,7 +781,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         );
       }
     } catch (e) {
-      insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Elec");
+      insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Khales);
       UtilsFunctions.createToast("CancelFailed");
       print("e" + e.toString());
       reversalCardElectricity(context, PaymentBillInfo);
@@ -1104,7 +1104,8 @@ class ServicesCubit extends Cubit<ServicesState> {
       print("response.statusCode: ${response.statusCode}");
       Progress.dismiss();
       if (statusCode == 200) {
-        deleteFromTransactionsDB(PaymentBillInfo);
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", Common.Damen);
+        // deleteFromTransactionsDB(PaymentBillInfo);
         print("chargeStatus: $chargeStatus");
         if (chargeStatus) {
           print("تم كتابة الشحنة بنجاح داخلي");
@@ -1121,6 +1122,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           );
         }
       } else if (statusCode == 401) {
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Damen);
         UtilsFunctions.createToast("${PaymentBillInfo} : CancelFailed");
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(
@@ -1134,8 +1136,9 @@ class ServicesCubit extends Cubit<ServicesState> {
         Progress.dismiss();
         UtilsFunctions.createToast("Request Time Out");
       } else {
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Damen);
         UtilsFunctions.createToast("CancelFailed");
-        UtilsFunctions.createToast(statusCode.toString());
+        // UtilsFunctions.createToast(statusCode.toString());
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
@@ -1145,7 +1148,8 @@ class ServicesCubit extends Cubit<ServicesState> {
         );
       }
     } catch (e) {
-      reversalDamenCard(context, PaymentBillInfo, false);
+      insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Damen);
+      // reversalDamenCard(context, PaymentBillInfo, false);
       Navigator.pushAndRemoveUntil<dynamic>(
         context,
         MaterialPageRoute<dynamic>(
@@ -1393,7 +1397,7 @@ class ServicesCubit extends Cubit<ServicesState> {
       print(response.body);
       Progress.dismiss();
       if (statusCode == 200) {
-        insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", "Elec");
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", Common.Fawry);
         UtilsFunctions.createToast("${PaymentBillInfo} : CancelSuccess");
         deleteFromTransactionsDB(PaymentBillInfo);
         UtilsFunctions.createToast("تم الغاء الشحنة");
@@ -1405,7 +1409,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           (route) => false,
         );
       } else if (statusCode == 401) {
-        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Elec");
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Fawry);
         UtilsFunctions.createToast("${PaymentBillInfo} : CancelFailed");
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(
@@ -1419,7 +1423,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         Progress.dismiss();
         UtilsFunctions.createToast("Request Time Out");
       } else {
-        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Elec");
+        insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Fawry);
         UtilsFunctions.createToast("CancelFailed");
         UtilsFunctions.createToast(statusCode.toString());
         Navigator.pushAndRemoveUntil<dynamic>(
@@ -1431,7 +1435,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         );
       }
     } catch (e) {
-      insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Elec");
+      insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Fawry);
       UtilsFunctions.createToast("CancelFailed");
       print("e" + e.toString());
       reversalCardElectricity(context, PaymentBillInfo);
