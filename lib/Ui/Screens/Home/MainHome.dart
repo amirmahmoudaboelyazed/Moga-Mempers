@@ -9,6 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
 import 'package:mogapayment/Datebase/TransactionsDio.dart';
 import 'package:mogapayment/Model/General/MainCategory.dart';
+import 'package:mogapayment/Ui/Utils/NetworkHelper.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
@@ -39,6 +40,7 @@ class MainHome extends StatefulWidget {
 
 class _MainHome extends State<MainHome> {
   OffersResponse? offersResponse;
+
 
   _MainHome();
 
@@ -122,6 +124,7 @@ class _MainHome extends State<MainHome> {
     getOffersList();
     setPermissions();
     updateOneService(context);
+
   }
 
   @override
@@ -514,7 +517,7 @@ class _MainHome extends State<MainHome> {
       print(items.toString());
 
       items.forEach((element) {
-        print("transaction db: ${element["status"]}");
+        print("transaction db:${element["type"]}:::  ${element["status"]}");
         if (element["type"] == Common.Khales) {
           if (element["status"] == "PaySuccess" ||
               element["status"] == "CancelFailed" ||
@@ -537,6 +540,7 @@ class _MainHome extends State<MainHome> {
               element["status"] == "CancelFailed" ||
               element["status"] == "Pending" ||
               element["status"] == "PayFailed" ||
+              element["status"] == "TimeOut" ||
               element["status"] == "WriteFailed") {
             reversalCardElectricityFawry(element["transactionsId"]);
           } else {

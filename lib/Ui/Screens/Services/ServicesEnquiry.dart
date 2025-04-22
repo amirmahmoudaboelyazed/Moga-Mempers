@@ -99,8 +99,11 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    for (int i = 1; i <= 10; i++) {
-      countList.add(i.toString());
+    for (int i = 1; i <= 20; i++) {
+      // countList.add(i.toString());
+      if (i <= 5 || i == 10 || i == 15 || i == 20) {
+        countList.add(i.toString());
+      }
     }
   }
 
@@ -400,11 +403,14 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
           CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
           serviceVersion: serviceVersion);
 
-      enquiryBody.fields.forEach((element) {
-        // print(element.id);
-        print("element.key: ${element.key}");
-        print("element.value: ${element.value}");
-      });
+      print("Service Version: ${widget.serviceVersion}");
+
+      // enquiryBody.fields.forEach((element) {
+      //   // print(element.id);
+      //   print("element.key: ${element.key}");
+      //   print("element.value: ${element.value}");
+      //
+      // });
 
       Progress.show(context);
       BlocProvider.of<ServicesCubit>(context).enquiryServices(

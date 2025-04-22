@@ -1,13 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mogapayment/Model/Response/ReportsResponse/DailyCredit/DailyCreditResponse.dart';
-import 'package:mogapayment/Ui/Screens/Reports/ReportsCategory.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
-import 'package:mogapayment/Ui/Utils/GeneralInputField.dart';
-import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
 import 'package:mogapayment/Ui/Widgets/Reports/DailyCreditSection.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
-import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 import '../../../../Cubit/ReportsCubit/ReportsCubit.dart';

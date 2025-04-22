@@ -85,10 +85,10 @@ class _CreditMovementsReportDetails
         printList.add("${list[i].key} : ${list[i].value}");
       }
     }
-    data.refNumber!.isEmpty
-        ? null
-        : printList
-            .add("${Translations.of(context)!.refNumber} : ${data.refNumber}");
+    // data.refNumber!.isEmpty
+    //     ? null
+    //     : printList
+    //         .add("${Translations.of(context)!.refNumber} : ${data.refNumber}");
     // printList.add("/line/");
     printList.add("/center/" + "عمليه دفع ناجحه");
     printList.add("/line/");
@@ -99,12 +99,12 @@ class _CreditMovementsReportDetails
     // printList.add("/line/");
     printList.add("/center/" + "Powered by " + data.poweredByAr!);
 
-    data.QRCodeValue == null || data.QRCodeValue!.isEmpty
-        ? null
-        : await Common.toQrImageData(data.QRCodeValue.toString())
-            .then((value) async {
-            printList.add("/base64Qr/" + value);
-          });
+    // data.QRCodeValue == null || data.QRCodeValue!.isEmpty
+    //     ? null
+    //     : await Common.toQrImageData(data.QRCodeValue.toString())
+    //         .then((value) async {
+    //         printList.add("/base64Qr/" + value);
+    //       });
 
     printCardList.add(printList);
 
@@ -701,6 +701,7 @@ class _CreditMovementsReportDetails
     if (isPrint) {
       // detailsPayModel = DetailsPayModel(key: "", value: "", isSeperator: true);
       // list.add(detailsPayModel);
+
 
       DetailsPayModel detailsPayModel = DetailsPayModel(
           key: Translations.of(context)!.centerNumber,

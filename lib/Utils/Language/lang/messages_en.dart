@@ -60,6 +60,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "services": MessageLookupByLibrary.simpleMessage("Services"),
         "requestBalance":
             MessageLookupByLibrary.simpleMessage("Request balance"),
+    "airTimeCreditTransfer": MessageLookupByLibrary.simpleMessage("نقل رصيد اير تايم"),
+    "transferCreditAlarm": MessageLookupByLibrary.simpleMessage(
+        "تنبيه هام:- عملية نقل رصيد اير تايم سيتم تحويل القيمة من رصيد الخدمات الي رصيد الاير تايم"),
         "reports": MessageLookupByLibrary.simpleMessage("Reports"),
         "time": MessageLookupByLibrary.simpleMessage("Time"),
         "search": MessageLookupByLibrary.simpleMessage("Search"),

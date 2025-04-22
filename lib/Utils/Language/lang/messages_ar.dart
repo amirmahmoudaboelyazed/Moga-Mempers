@@ -46,6 +46,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "fillData":
             MessageLookupByLibrary.simpleMessage("ادخل البيانات التالية"),
         "centerName": MessageLookupByLibrary.simpleMessage("اسم المركز"),
+        "airTimeCreditTransfer": MessageLookupByLibrary.simpleMessage("نقل رصيد اير تايم"),
+        "transferCreditAlarm": MessageLookupByLibrary.simpleMessage(
+            "تنبيه هام:- عملية نقل رصيد اير تايم سيتم تحويل القيمة من رصيد الخدمات الي رصيد الاير تايم"),
         "followDeposits":
         MessageLookupByLibrary.simpleMessage("متابعة الايداعات"),
         "viewDeposits": MessageLookupByLibrary.simpleMessage("عرض الايداعات"),

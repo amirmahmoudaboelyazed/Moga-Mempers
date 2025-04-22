@@ -50,11 +50,15 @@ class _AppBarServices extends State<AppBarServices> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              SizedBox(
+                width: 5,
+              ),
               IconButton(
                 onPressed: press,
                 icon: const Icon(
-                  Icons.arrow_back,
+                  Icons.double_arrow_outlined,
                   color: Colors.white,
+                  size: 35,
                 ),
               ),
               Container(

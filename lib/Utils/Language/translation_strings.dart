@@ -51,6 +51,18 @@ class Translations {
     );
   }
 
+  String get airTimeCreditTransfer {
+    return Intl.message(
+      'airTimeCreditTransfer',
+      name: 'airTimeCreditTransfer',
+    );
+  } String get transferCreditAlarm {
+    return Intl.message(
+      'transferCreditAlarm',
+      name: 'transferCreditAlarm',
+    );
+  }
+
   String get followDeposits {
     return Intl.message(
       'followDeposits',

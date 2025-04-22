@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:mogapayment/Model/Body/SellersBody/airTimeTransfer.dart';
 import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/GetLoggedSessionsResponse.dart';
 import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/LinkWebDeviceResponse.dart';
 import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/LogoutWebSessionBody.dart';
@@ -142,6 +143,32 @@ Future<http.Response> transferCreditApi(TransferBody body) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version = prefs.getString(Common.Version) ?? "V1";
     var url = "api/V1/RequestedCredit/TransferCreditFromResellerToMandoub";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      print("body" + body.toJson().toString());
+
+      print("statusCode" + statusCode.toString());
+      print("res" + response.body.toString());
+
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> airTimeCreditTransferApi(AirTimeTransferBody body) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/V1/RequestedCredit/AirTimeCreditTransfer";
     var header = await Common.requestHeaderWithToken();
     return http
         .post(

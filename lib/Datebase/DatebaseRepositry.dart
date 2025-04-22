@@ -2,8 +2,6 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:mogapayment/Datebase/Dao/CategoryDao.dart';
-import 'package:mogapayment/Datebase/Dao/ParameterDao.dart';
 import 'package:mogapayment/Datebase/Datebase/datebase.dart';
 import 'package:mogapayment/Datebase/Entity/Category.dart';
 import 'package:mogapayment/Datebase/Entity/Parameter.dart';

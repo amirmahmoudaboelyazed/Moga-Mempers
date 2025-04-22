@@ -6,18 +6,17 @@ class AppBarCustom extends StatefulWidget {
   String title;
   Function() press;
 
-
-  AppBarCustom(this.title,this.press);
+  AppBarCustom(this.title, this.press);
 
   @override
-  _AppBarCustomState createState() => _AppBarCustomState(title,press);
+  _AppBarCustomState createState() => _AppBarCustomState(title, press);
 }
 
 class _AppBarCustomState extends State<AppBarCustom> {
   String title;
   Function() press;
 
-  _AppBarCustomState(this.title,this.press);
+  _AppBarCustomState(this.title, this.press);
 
   @override
   Widget build(BuildContext context) {
@@ -35,11 +34,15 @@ class _AppBarCustomState extends State<AppBarCustom> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
+          SizedBox(
+            width: 5,
+          ),
           IconButton(
             onPressed: press,
             icon: const Icon(
-              Icons.arrow_back,
+              Icons.double_arrow_outlined,
               color: Colors.white,
+              size: 35,
             ),
           ),
           Container(

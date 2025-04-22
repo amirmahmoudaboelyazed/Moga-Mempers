@@ -15,6 +15,7 @@ import '../../../Utils/Common.dart';
 import '../../Utils/UtilsFunctions.dart';
 import '../Home/MainHome.dart';
 import '../Settings/SettingsCategory.dart';
+import 'AirTimeCreditTransfer.dart';
 import 'CreateNewAgentUnderAgent.dart';
 import 'FollowMachineResults.dart';
 import 'Merchant/followMerchantBalances.dart';
@@ -231,6 +232,36 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                           context,
                           MaterialPageRoute(
                               builder: (context) => TransferCredit(
+                                    userCode: '',
+                                    userName: '',
+                                  )));
+                    },
+                  ),
+
+                  InkWell(
+                    child: Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15.0),
+                      ),
+                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                      child: Container(
+                        padding: const EdgeInsets.all(15),
+                        child: Center(
+                          child: Text(
+                            Translations().airTimeCreditTransfer,
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.s_size),
+                          ),
+                        ),
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => AirTimeCreditTransfer(
                                     userCode: '',
                                     userName: '',
                                   )));

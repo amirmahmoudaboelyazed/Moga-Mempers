@@ -74,61 +74,108 @@ class _PaymentDetails extends State<PaymentDetails> {
 
     // printList.add("${Translations.of(context)!.serviceCode} : ${serviceID}");
     // printList.add("/line/");
+    if ( isCard) {
+      for (var element in list) {
+        if (element.isSeperator == true && element.key == "--" && isCard) {
+          printList.add("/line/");
+          isCard
+              ? printList.add("${Translations.of(context)!.chargeCode} ")
+              : null;
 
-    for (var element in list) {
-      if (element.isSeperator == true && element.key == "--" && isCard) {
-        printList.add("/line/");
-        isCard
-            ? printList.add("${Translations.of(context)!.chargeCode} ")
-            : null;
+          isCard
+              ? printList.add("/chargeCard/" +
+              " ${data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").endsWith("-") ? data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").substring(0, data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").length - 1) : data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-")}")
+              : null;
 
-        isCard
-            ? printList.add("/chargeCard/" +
-                " ${data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").endsWith("-") ? data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").substring(0, data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").length - 1) : data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-")}")
-            : null;
-
-        isCard
-            ? printList.add(
-                "${Translations.of(context)!.serial} : ${data.cardVM!.serial!}")
-            : null;
-        // printList.add("/line/");
-      } else if (element.isSeperator == true && element.key == "--") {
-        printList.add("/line/");
-      } else if (element.key! == "اسم المركز") {
-      } else if (element.isSeperator == true) {
-      } else {
-        printList.add("${element.key!} : ${element.value!}");
+          isCard
+              ? printList.add(
+              "${Translations.of(context)!.serial} : ${data.cardVM!.serial!}")
+              : null;
+          // printList.add("/line/");
+        } else if (element.isSeperator == true && element.key == "--") {
+          printList.add("/line/");
+        } else if (element.key! == "اسم المركز") {
+        } else if (element.key! == "رقم الحساب") {
+        } else if (element.key! == "القيمة") {
+        } else if (element.key! == "تكلفة الخدمة") {
+        } else if (element.key! == "الاجمالي") {
+        } else if (element.isSeperator == true) {
+        } else {
+          printList.add("${element.key!} : ${element.value!}");
+        }
       }
-    }
-    // data.refTransactionNumber!.isEmpty
-    //     ? null
-    //     : printList.add(
-    //     "${Translations.of(context)!.refNumber} : ${data.refTransactionNumber}");
+      // data.refTransactionNumber!.isEmpty
+      //     ? null
+      //     : printList.add(
+      //     "${Translations.of(context)!.refNumber} : ${data.refTransactionNumber}");
 
-    // printList.add("/line/");
-    printList.add("/center/" + "عمليه دفع ناجحه");
-    printList.add("/line/");
+      // printList.add("/line/");
+      // printList.add("/center/" + "عمليه دفع ناجحه");
+      // printList.add("/line/");
+      //
+      // // data.refTransactionNumber!.isEmpty ? null : printList.add("/line/");
+      //
+      printList.add("/line/");
+      data.printBill!.descriptionAr!.isEmpty
+          ? null
+          : printList.add(data.printBill!.descriptionAr!);
+      //
+      // printList.add("/line/");
+      // printList.add(
+      //     "/Network/" + "عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
+      //
+      // printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
 
-    // data.refTransactionNumber!.isEmpty ? null : printList.add("/line/");
-
-    data.printBill!.descriptionAr!.isEmpty
-        ? null
-        : printList.add(data.printBill!.descriptionAr!);
-
-    printList.add("/line/");
-    printList.add(
-        "/Network/" + "عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
-
-    printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
-
-    /* data.printBill!.QRCodeValue == null || data.printBill!.QRCodeValue!.isEmpty
+      /* data.printBill!.QRCodeValue == null || data.printBill!.QRCodeValue!.isEmpty
         ? null
         : await Common.toQrImageData(data.printBill!.QRCodeValue.toString())
         .then((value) async {
       printList.add("/base64Qr/" + value);
     });*/
 
-    printCardList.add(printList);
+      printCardList.add(printList);
+    }
+    else{
+      for (var element in list) {
+        if (element.isSeperator == true && element.key == "--") {
+          printList.add("/line/");
+        } else if (element.key! == "اسم المركز") {
+        } else if (element.isSeperator == true) {
+        } else {
+          printList.add("${element.key!} : ${element.value!}");
+        }
+      }
+      // data.refTransactionNumber!.isEmpty
+      //     ? null
+      //     : printList.add(
+      //     "${Translations.of(context)!.refNumber} : ${data.refTransactionNumber}");
+
+      // printList.add("/line/");
+      printList.add("/center/" + "عمليه دفع ناجحه");
+      printList.add("/line/");
+
+      // data.refTransactionNumber!.isEmpty ? null : printList.add("/line/");
+
+      data.printBill!.descriptionAr!.isEmpty
+          ? null
+          : printList.add(data.printBill!.descriptionAr!);
+
+      printList.add("/line/");
+      printList.add(
+          "/Network/" + "عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
+
+      printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
+
+      /* data.printBill!.QRCodeValue == null || data.printBill!.QRCodeValue!.isEmpty
+        ? null
+        : await Common.toQrImageData(data.printBill!.QRCodeValue.toString())
+        .then((value) async {
+      printList.add("/base64Qr/" + value);
+    });*/
+
+      printCardList.add(printList);
+    }
+
 /////////////////////////////
     if (data.cardList != null || data.cardList!.isNotEmpty) {
       for (int i = 0; i < data.cardList!.length; i++) {
@@ -161,17 +208,21 @@ class _PaymentDetails extends State<PaymentDetails> {
           } else if (element.isSeperator == true && element.key == "--") {
             printList.add("/line/");
           } else if (element.key! == "اسم المركز") {
+          } else if (element.key! == "رقم الحساب") {
+          } else if (element.key! == "القيمة") {
+          } else if (element.key! == "تكلفة الخدمة") {
+          } else if (element.key! == "الاجمالي") {
           } else if (element.isSeperator == true) {
           } else {
             printList.add("${element.key!} : ${element.value!}");
           }
         }
-        e.refTransactionNumber!.isEmpty
-            ? null
-            : printList.add(
-                "${Translations.of(context)!.refNumber} : ${e.refTransactionNumber}");
+        // e.refTransactionNumber!.isEmpty
+        //     ? null
+        //     : printList.add(
+        //         "${Translations.of(context)!.refNumber} : ${e.refTransactionNumber}");
         // printList.add("/line/");
-        printList.add("/center/" + "عمليه دفع ناجحه");
+        // printList.add("/center/" + "عمليه دفع ناجحه");
         printList.add("/line/");
 
         // e.refTransactionNumber!.isEmpty ? null : printList.add("/line/");
@@ -179,12 +230,11 @@ class _PaymentDetails extends State<PaymentDetails> {
         data.printBill!.descriptionAr!.isEmpty
             ? null
             : printList.add(data.printBill!.descriptionAr!);
-        printList.add("/line/");
-        printList.add("/Network/" +
-            "عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
-
-        printList
-            .add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
+        // printList.add("/line/");
+        // printList.add("/Network/" +
+        //     "عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
+        //
+        // printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
 
         /*  e.printBill!.QRCodeValue == null ||
             e.printBill!.QRCodeValue!.isEmpty
