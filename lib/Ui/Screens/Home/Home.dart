@@ -120,9 +120,9 @@ class _Home extends State<Home> {
 
   setCategories(List<Category> data) {
     data = addFavItem(data);
-    double aspectRatio = 1.6;
+    double aspectRatio = .73;
     if (MediaQuery.of(context).size.height < 500) {
-      aspectRatio = 1.3;
+      aspectRatio = .45;
     }
     return Container(
       margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
@@ -144,46 +144,46 @@ class _Home extends State<Home> {
                     children: [
                       i % 2 == 0
                           ? Container(
-                        width: 10,
-                        height: 10,
+                        width: 5,
+                        height: 5,
                       )
                           : Container(
-                        width: 10,
-                        height: 10,
+                        width: 5,
+                        height: 5,
                       ),
                       Expanded(child: CategoryTile(data[i])),
                       i % 2 == 1
                           ? Container(
-                        width: 10,
-                        height: 10,
+                        width: 5,
+                        height: 5,
                       )
                           : Container(
-                        width: 10,
-                        height: 10,
+                        width:5,
+                        height: 5,
                       )
                     ],
                   ),
-                  i % 2 == 1
-                      ? i == data.length - 1
-                      ? SizedBox()
-                      : Transform.translate(
-                    offset: lan == "ar"
-                        ? const Offset(15, 100)
-                        : const Offset(-15, 106),
-                    child: CircleAvatar(
-                      backgroundImage: AssetImage(
-                        "assets/images/moga_orange.png",
-                      ),
-                      radius: 15,
-                    ),
-                  )
-                      : SizedBox(),
+                  // i % 2 == 1
+                  //     ? i == data.length - 1
+                  //     ? SizedBox()
+                  //     : Transform.translate(
+                  //   offset: lan == "ar"
+                  //       ? const Offset(15, 100)
+                  //       : const Offset(-15, 106),
+                  //   child: CircleAvatar(
+                  //     backgroundImage: AssetImage(
+                  //       "assets/images/moga_orange.png",
+                  //     ),
+                  //     radius: 15,
+                  //   ),
+                  // )
+                      // : SizedBox(),
                 ],
               ),
           ],
           // itemBuilder: (context, index) => CategoryTile(data[index]),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2, childAspectRatio: aspectRatio),
+              crossAxisCount: 4, childAspectRatio: aspectRatio),
         ),
       ),
     );

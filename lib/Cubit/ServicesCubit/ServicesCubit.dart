@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -52,10 +54,14 @@ import '../../Ui/Screens/Services/KhalesServices/KhalesServicesEnquiry.dart';
 part 'ServicesState.dart';
 
 class ServicesCubit extends Cubit<ServicesState> {
+
   ServicesCubit() : super(InitialServicesState());
 
   // network helper class to check on network status to call call reversal for fawry services
   final NetworkHelper _networkHelper = NetworkHelper();
+  bool _showDialog = false;
+  BuildContext? _context;
+  bool _isClicked = false;
 
   static ServicesCubit get(context) => BlocProvider.of(context);
 
@@ -1319,7 +1325,7 @@ class ServicesCubit extends Cubit<ServicesState> {
       insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Fawry);
       UtilsFunctions.createToast("CancelFailed");
       print("e" + e.toString());
-      reversalCardElectricity(context, PaymentBillInfo);
+      reversalCardElectricityFawry(context, PaymentBillInfo);
       // UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }

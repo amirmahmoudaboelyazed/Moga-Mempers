@@ -174,9 +174,9 @@ class _MainHeader extends State<MainHeader> {
                             Text(
                               UserCode.toString(),
                               style: TextStyle(
-                                  color: GeneralColor.white,
-                                  fontSize: FontSizeFile.xxs_size,
-                                  fontWeight: FontWeight.w700),
+                                  color: GeneralColor.appColor,
+                                  fontSize: FontSizeFile.xs_size,
+                                  fontWeight: FontWeight.bold),
                             ),
                           ],
                         ),
@@ -230,9 +230,9 @@ class _MainHeader extends State<MainHeader> {
                             Text(
                               state.balanceResponse.data!.AirTimeCredit.toString(),
                               style: TextStyle(
-                                  color: GeneralColor.white,
-                                  fontSize: FontSizeFile.xxs_size,
-                                  fontWeight: FontWeight.w700),
+                                  color: GeneralColor.appColor,
+                                  fontSize: FontSizeFile.xs_size,
+                                  fontWeight: FontWeight.bold),
                             ),
                           ],
                         ),
@@ -259,9 +259,9 @@ class _MainHeader extends State<MainHeader> {
                               state.balanceResponse.data!.serviceCredit
                                   .toString(),
                               style: TextStyle(
-                                  color: GeneralColor.white,
-                                  fontSize: FontSizeFile.xxs_size,
-                                  fontWeight: FontWeight.w700),
+                                  color: GeneralColor.appColor,
+                                  fontSize: FontSizeFile.xs_size,
+                                  fontWeight: FontWeight.bold),
                             ),
                           ],
                         ),
@@ -287,9 +287,9 @@ class _MainHeader extends State<MainHeader> {
                             Text(
                               state.balanceResponse.data!.cashCredit.toString(),
                               style: TextStyle(
-                                  color: GeneralColor.white,
-                                  fontSize: FontSizeFile.xxs_size,
-                                  fontWeight: FontWeight.w700),
+                                  color: GeneralColor.appColor,
+                                  fontSize: FontSizeFile.xs_size,
+                                  fontWeight: FontWeight.bold),
                             ),
                           ],
                         ),

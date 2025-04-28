@@ -538,7 +538,6 @@ class _MainHome extends State<MainHome> {
         }else if (element["type"] == Common.Fawry){
           if (element["status"] == "PaySuccess" ||
               element["status"] == "CancelFailed" ||
-              element["status"] == "Pending" ||
               element["status"] == "PayFailed" ||
               element["status"] == "TimeOut" ||
               element["status"] == "WriteFailed") {

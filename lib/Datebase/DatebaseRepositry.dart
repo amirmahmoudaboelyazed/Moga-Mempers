@@ -473,7 +473,12 @@ class DataBaseRepositry {
     } else {
       if (isNumeric(id)) {
         for (var element in list) {
-          element.FawryCode.contains(id) ? searchedList.add(element) : null;
+          if(element.FawryCode.contains(id)){
+            searchedList.add(element);
+          }else if(element.id==id){
+            searchedList.add(element);
+          }
+          // element.FawryCode.contains(id) ? searchedList.add(element) : null;
         }
       } else {
         for (var element in list) {

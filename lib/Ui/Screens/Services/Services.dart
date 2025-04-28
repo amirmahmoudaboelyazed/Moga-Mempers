@@ -5,7 +5,6 @@ import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:mogapayment/Datebase/Entity/Service.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Ui/Utils/NetworkErrorFullPage.dart';
-import 'package:mogapayment/Ui/Utils/ServicesProgress.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Ui/Widgets/Services/ServiceTile.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
