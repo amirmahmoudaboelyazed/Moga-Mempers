@@ -1160,7 +1160,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                 paymentResponse.data!.CardData!.isEmpty) {
               Progress.dismiss();
               print("Empty Data ${paymentResponse.data!.CardData}");
-              UtilsFunctions.createToast(paymentResponse.message!);
+              UtilsFunctions.createToast('تعذر شحن الكارت لتعذر الوصول للمزود');
               // Common.speak("retrieved_process");
               // insertIntoTransactionsDB(
               //     fawryPaymentBody.paymentBillInfo, "WriteFailed", Common.Fawry);

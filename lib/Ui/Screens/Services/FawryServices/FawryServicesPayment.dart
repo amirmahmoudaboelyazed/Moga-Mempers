@@ -205,7 +205,7 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
 
     double currentAmount = double.parse(amount);
 
-    // if (currentAmount >= data.minAmount! && currentAmount <= data.maxAmount!) {
+    if (currentAmount >= data.minAmount! && currentAmount <= data.maxAmount!) {
       FawryPaymentBody fawryPaymentBody =
       FawryPaymentBody(
           amount: currentAmount,
@@ -219,9 +219,9 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
 
       BlocProvider.of<ServicesCubit>(context).payFawryServices(context, "V1",
           fawryPaymentBody, serviceID, serviceName, widget.cardType);
-    // } else {
-    //   UtilsFunctions.createToast("قيمة غير متاحة");
-    // }
+    } else {
+      UtilsFunctions.createToast("قيمة غير متاحة");
+    }
   }
 
   _showDialogUpdate(BuildContext context2) {
@@ -267,8 +267,8 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
                             () {
                           double currentAmount =
                           double.parse(newValueController.text);
-                          // if (currentAmount >= data.minAmount! &&
-                          //     currentAmount <= data.maxAmount!) {
+                          if (currentAmount >= data.minAmount! &&
+                              currentAmount <= data.maxAmount!) {
                             Navigator.pop(context);
                             Progress.show(context2);
                             CalculateFeesApi(newValueController.text, serviceID,
@@ -295,9 +295,9 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
                               Progress.dismiss();
                               UtilsFunctions.createToast("يوجد خطا");
                             });
-                          // } else {
-                          //   Common.speak("pay_amount_not_avail");
-                          // }
+                          } else {
+                            Common.speak("pay_amount_not_avail");
+                          }
 
                           // validate(newValueController.text);
                         },
@@ -442,16 +442,36 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
       barrierDismissible: false,
       builder: (BuildContext context) {
         dialogContext=context;
-      return AlertDialog(
-        title: const Text('Network Disabled'),
-        content: const Text('Please enable your internet connection to continue.'),
-        // actions: [
-        //   TextButton(
-        //     onPressed: () => Navigator.of(context).pop(),
-        //     child: const Text('OK'),
-        //   ),
-        // ],
-      );
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          contentPadding: const EdgeInsets.all(24),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: const [
+              Icon(
+                Icons.wifi_off,
+                size: 60,
+                color: Colors.redAccent,
+              ),
+              SizedBox(height: 16),
+              Text(
+                'تعذر استكمال العملية لانقطاع الشبكة\nسيتم الاستكمال عند عودة الشبكة تلقائيا',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 16,
+                  height: 1.5,
+                ),
+              ),
+            ],
+          ),
+        );
+      // return AlertDialog(
+      //   title: const Text('Network Disabled'),
+      //   content: const Text('Please enable your internet connection to continue.'),
+      //
+      // );
 
       } );
   }
