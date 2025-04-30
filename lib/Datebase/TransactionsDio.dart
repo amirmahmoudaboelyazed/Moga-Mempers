@@ -38,6 +38,6 @@ getFromTransactionsDB() async {
 deleteFromTransactionsDB(ID) async {
   var database = await openDatabase('db.db');
   await database
-      .rawDelete('DELETE FROM transactions WHERE ID = $ID');
+      .rawDelete('DELETE FROM transactions WHERE transactionsId =?',[ID]);
   getFromTransactionsDB();
 }

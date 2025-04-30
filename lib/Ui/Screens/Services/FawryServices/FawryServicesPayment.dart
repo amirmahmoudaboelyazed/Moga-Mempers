@@ -15,6 +15,7 @@ as calculateFees;
 import 'package:mogapayment/Model/Response/ServicesResponse/EnquiryResponse.dart';
 import 'package:mogapayment/Repositry/ServicesRepositry.dart';
 import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
+import 'package:mogapayment/Ui/Screens/Home/Home.dart';
 import 'package:mogapayment/Ui/Screens/Home/MainHome.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Ui/Utils/GeneralInputField.dart';
@@ -65,7 +66,7 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
   int serviceVersion;
 
   bool _showDialog = false;
-  BuildContext? _context;
+
   bool _isClicked = false;
   ConnectivityResult? _connectionResult;
   Function(BuildContext, dynamic)? _onNetworkRestoredCallback;
@@ -410,18 +411,20 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
     setState(() {
       _connectionResult=result;
       if (result == ConnectivityResult.none) {
+        _showNoInternetDialog();
         // No internet connection
-        if (!_showDialog && _context != null && _context!.mounted) {
+        if (!_showDialog ) {
           _showDialog = true;
-          _showNoInternetDialog();
+
         }
       } else {
         // Internet connection restored
-        if (_showDialog && _context != null && _context!.mounted) {
+        if (_showDialog ) {
           _showDialog = false;
-          Navigator.of(_context!).pop(); // Close the dialog
+          Navigator.pop(dialogContext!); // Close the dialog
           if (_isClicked ) {
              // Call your callback
+            // Progress.show(dialogContext!);
             reversalCardElectricityFawry(context, data.paymentBillInfo);
           }
         }
@@ -429,25 +432,28 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
     });
 
   }
-
+  BuildContext? dialogContext;
 
   void _showNoInternetDialog() {
-    if (_context == null || !_context!.mounted) return;
+    print('Inside Network Dialog');
 
     showDialog(
-      context: _context!,
+      context: context,
       barrierDismissible: false,
-      builder: (context) => AlertDialog(
+      builder: (BuildContext context) {
+        dialogContext=context;
+      return AlertDialog(
         title: const Text('Network Disabled'),
         content: const Text('Please enable your internet connection to continue.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('OK'),
-          ),
-        ],
-      ),
-    ).then((_) => _showDialog = false);
+        // actions: [
+        //   TextButton(
+        //     onPressed: () => Navigator.of(context).pop(),
+        //     child: const Text('OK'),
+        //   ),
+        // ],
+      );
+
+      } );
   }
 
   reversalCardElectricityFawry(context, PaymentBillInfo) async {
@@ -457,20 +463,23 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
       await reversalCardElectricityFawryApi(PaymentBillInfo);
       int statusCode = response.statusCode;
       print(response.body);
-      Progress.dismiss();
+      // Progress.dismiss();
       if (statusCode == 200) {
         insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", Common.Fawry);
         UtilsFunctions.createToast("${PaymentBillInfo} : CancelSuccess");
         deleteFromTransactionsDB(PaymentBillInfo);
         Common.speak("retrieved_process");
         UtilsFunctions.createToast("تم الغاء الشحنة");
-        Navigator.pushAndRemoveUntil<dynamic>(
-          context,
-          MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(),
-          ),
-              (route) => false,
-        );
+        Future.delayed(Duration(milliseconds: 2000), () {
+          Navigator.pushAndRemoveUntil<dynamic>(
+            context,
+            MaterialPageRoute<dynamic>(
+              builder: (BuildContext context) => Home(),
+            ),
+                (route) => false,
+          );
+        });
+
       } else if (statusCode == 401) {
         insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Fawry);
         UtilsFunctions.createToast("${PaymentBillInfo} : CancelFailed");
@@ -483,25 +492,26 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
               (route) => false,
         );
       } else if (statusCode == 408) {
-        Progress.dismiss();
+        // Progress.dismiss();
         UtilsFunctions.createToast("Request Time Out");
       } else {
         insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Fawry);
-        UtilsFunctions.createToast("CancelFailed");
-        UtilsFunctions.createToast(statusCode.toString());
-        Navigator.pushAndRemoveUntil<dynamic>(
-          context,
-          MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(),
-          ),
-              (route) => false,
-        );
+        UtilsFunctions.createToast("تعذر إلغاء الشحنة!!");
+        Future.delayed(Duration(milliseconds: 2000), () {
+          Navigator.pushAndRemoveUntil<dynamic>(
+            context,
+            MaterialPageRoute<dynamic>(
+              builder: (BuildContext context) => MainHome(),
+            ),
+                (route) => false,
+          );
+        });
       }
     } catch (e) {
       insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Fawry);
       UtilsFunctions.createToast("CancelFailed");
       print("e" + e.toString());
-      reversalCardElectricityFawry(context, PaymentBillInfo);
+      // reversalCardElectricityFawry(context, PaymentBillInfo);
       // UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
@@ -509,7 +519,6 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
   void dispose() {
     super.dispose();
     unBindFawry();
-    _context = null;
     _connectivitySubscription.cancel();
   }
 

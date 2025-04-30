@@ -1158,55 +1158,61 @@ class ServicesCubit extends Cubit<ServicesState> {
 
             if (paymentResponse.data!.CardData == null ||
                 paymentResponse.data!.CardData!.isEmpty) {
+              Progress.dismiss();
               print("Empty Data ${paymentResponse.data!.CardData}");
-              Common.speak("retrieved_process");
-              insertIntoTransactionsDB(
-                  fawryPaymentBody.paymentBillInfo, "WriteFailed", Common.Fawry);
-              reversalCardElectricityFawry(
-                  context, fawryPaymentBody.paymentBillInfo);
+              UtilsFunctions.createToast(paymentResponse.message!);
+              // Common.speak("retrieved_process");
+              // insertIntoTransactionsDB(
+              //     fawryPaymentBody.paymentBillInfo, "WriteFailed", Common.Fawry);
+              // reversalCardElectricityFawry(
+              //     context, fawryPaymentBody.paymentBillInfo);
             } else {
-              print(
-                  "Enter FawryCardData" + "${paymentResponse.data!.CardData}");
-              await Common.platform
-                  .invokeMethod('write${cardType}' + type + Common.Fawry, [
-                paymentResponse.data!.CardData ?? "",
-                fawryPaymentBody.cardData.billingAcct ?? "",
-                paymentResponse.data!.CardMetadata ?? ""
-              ]).then((value) {
-                print("write  Lib Response **** statusCode: " +
-                    "${value["statusCode"]}");
+              print("Before Calling Fawry Lib:**" + "Invoke Fawry Lib");
 
-                if (value["statusCode"] == 100) {
-                  insertIntoTransactionsDB(fawryPaymentBody.paymentBillInfo,
-                      "WriteSuccess", Common.Fawry);
-                  print(
-                      "Insert Into DB: **** ${fawryPaymentBody.paymentBillInfo} : WriteSuccess");
 
-                  Progress.dismiss();
-                  Common.speak("payment_success");
-                  Future.delayed(Duration(milliseconds: 1000), () {
-                    Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => PaymentDetails(
-                                serviceID,
-                                serviceName,
-                                fawryPaymentBody.cardData.billingAcct!,
-                                paymentResponse.data!)));
-                  });
-                } else {
-                  insertIntoTransactionsDB(fawryPaymentBody.paymentBillInfo,
-                      "WriteFailed", Common.Fawry);
-                  Progress.dismiss();
-                  print(
-                      "Enter writeElectricity Response **** ${fawryPaymentBody.paymentBillInfo} : WriteFailed");
-                  Common.speak("retrieved_process");
-                  UtilsFunctions.createToast(
-                      "حدث خطأ اثناء كتابة الشحنة ,  جاري الغاء الشحنة");
-                  reversalCardElectricityFawry(
-                      context, fawryPaymentBody.paymentBillInfo);
-                }
-              });
+                await Common.platform
+                    .invokeMethod('write${cardType}' + type + Common.Fawry, [
+                  paymentResponse.data!.CardData ?? "",
+                  fawryPaymentBody.cardData.billingAcct ?? "",
+                  paymentResponse.data!.CardMetadata ?? ""
+                ])
+                    .then((value) {
+                  print("write  Lib Response **** statusCode: " +
+                      "${value["statusCode"]}");
+
+                  if (value["statusCode"] == 100) {
+                    insertIntoTransactionsDB(fawryPaymentBody.paymentBillInfo,
+                        "WriteSuccess", Common.Fawry);
+                    print(
+                        "Insert Into DB: **** ${fawryPaymentBody.paymentBillInfo} : WriteSuccess");
+
+                    Progress.dismiss();
+                    Common.speak("payment_success");
+                    Future.delayed(Duration(milliseconds: 1000), () {
+                      Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => PaymentDetails(
+                                  serviceID,
+                                  serviceName,
+                                  fawryPaymentBody.cardData.billingAcct!,
+                                  paymentResponse.data!)));
+                    });
+                  } else {
+                    insertIntoTransactionsDB(fawryPaymentBody.paymentBillInfo,
+                        "WriteFailed", Common.Fawry);
+                    Progress.dismiss();
+                    print(
+                        "Enter writeElectricity Response **** ${fawryPaymentBody.paymentBillInfo} : WriteFailed");
+                    Common.speak("retrieved_process");
+                    UtilsFunctions.createToast(
+                        "حدث خطأ اثناء كتابة الشحنة ,  جاري الغاء الشحنة");
+                    reversalCardElectricityFawry(
+                        context, fawryPaymentBody.paymentBillInfo);
+                  }
+                });
+
+
             }
           } else {
             Progress.dismiss();
@@ -1240,21 +1246,22 @@ class ServicesCubit extends Cubit<ServicesState> {
         else if (statusCode == 408) {
           Progress.dismiss();
           UtilsFunctions.createToast("Request Time Out");
-          insertIntoTransactionsDB(
-              fawryPaymentBody.paymentBillInfo, "TimeOut", Common.Fawry);
-          _networkHelper.onReconnect(() {
-            reversalCardElectricityFawry(
-                context, fawryPaymentBody.paymentBillInfo);
-            // call reversal on reconnect
-          });
+          // insertIntoTransactionsDB(
+          //     fawryPaymentBody.paymentBillInfo, "TimeOut", Common.Fawry);
+          // _networkHelper.onReconnect(() {
+          //   reversalCardElectricityFawry(
+          //       context, fawryPaymentBody.paymentBillInfo);
+          //   // call reversal on reconnect
+          // });
         } else {
           Progress.dismiss();
           insertIntoTransactionsDB(
               fawryPaymentBody.paymentBillInfo, "PayFailed", cardType);
-          print(
-              "Enter Pay Response failed 3 **** ${fawryPaymentBody.paymentBillInfo} : PayFailed");
-          reversalCardElectricityFawry(
-              context, fawryPaymentBody.paymentBillInfo);
+          UtilsFunctions.createToast(paymentResponse.message!);
+          // print(
+          //     "Enter Pay Response failed 3 **** ${fawryPaymentBody.paymentBillInfo} : PayFailed");
+          // reversalCardElectricityFawry(
+          //     context, fawryPaymentBody.paymentBillInfo);
           // Progress.dismiss();
         }
       } else {
@@ -1264,12 +1271,12 @@ class ServicesCubit extends Cubit<ServicesState> {
     } catch (e) {
       Progress.dismiss();
       UtilsFunctions.createToast(e.toString());
-      if (e is SocketException) {
-        _networkHelper.onReconnect(() {
-          reversalCardElectricityFawry(
-              context, fawryPaymentBody.paymentBillInfo);
-        });
-      }
+      // if (e is SocketException) {
+      //   _networkHelper.onReconnect(() {
+      //     reversalCardElectricityFawry(
+      //         context, fawryPaymentBody.paymentBillInfo);
+      //   });
+      // }
 
     }
   }

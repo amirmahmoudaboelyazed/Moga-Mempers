@@ -511,13 +511,13 @@ class _MainHome extends State<MainHome> {
 
   getAllTransactions() async {
     Future.delayed(const Duration(milliseconds: 500), () async {
-      Progress.show(context);
+      // Progress.show(context);
       var database = await openDatabase('db.db');
       var items = await database.rawQuery('SELECT * FROM transactions');
       print(items.toString());
 
       items.forEach((element) {
-        print("transaction db:${element["type"]}:::  ${element["status"]}");
+        print("transaction db:${element["type"]}:::  ${element["status"]}::  ${element["ID"]}");
         if (element["type"] == Common.Khales) {
           if (element["status"] == "PaySuccess" ||
               element["status"] == "CancelFailed" ||
@@ -526,7 +526,7 @@ class _MainHome extends State<MainHome> {
               element["status"] == "WriteFailed") {
             reversalCardElectricity(element["transactionsId"]);
           } else {
-            deleteFromTransactionsDB(element["ID"]);
+            deleteFromTransactionsDB(element["transactionsId"]);
           }
         } else if (element["type"] == Common.Damen){
           if (element["status"] == "WriteSuccess") {
@@ -534,22 +534,24 @@ class _MainHome extends State<MainHome> {
           } else if (element["status"] != "CancelSuccess") {
             reversalDamenCard(element["transactionsId"], false);
           }
-          deleteFromTransactionsDB(element["ID"]);
+          deleteFromTransactionsDB(element["transactionsId"]);
         }else if (element["type"] == Common.Fawry){
-          if (element["status"] == "PaySuccess" ||
+          // element["status"] == "PaySuccess" ||
+          // element["status"] == "PayFailed" ||
+          // element["status"] == "TimeOut" ||
+          if (
               element["status"] == "CancelFailed" ||
-              element["status"] == "PayFailed" ||
-              element["status"] == "TimeOut" ||
+              element["status"] == "Pending" ||
               element["status"] == "WriteFailed") {
             reversalCardElectricityFawry(element["transactionsId"]);
           } else {
-            deleteFromTransactionsDB(element["ID"]);
+            deleteFromTransactionsDB(element["transactionsId"]);
           }
         }
       });
       // print(items.length);
 
-      Progress.dismiss();
+      // Progress.dismiss();
     });
   }
 
@@ -590,7 +592,7 @@ class _MainHome extends State<MainHome> {
           await reversalDamenCardApi(PaymentBillInfo, chargeStatus);
       int statusCode = response.statusCode;
       print("reversalDamenCard Home: ${response.body}");
-      Progress.dismiss();
+      // Progress.dismiss();
       if (statusCode == 200) {
         deleteFromTransactionsDB(PaymentBillInfo);
         if (chargeStatus) {
@@ -636,12 +638,13 @@ class _MainHome extends State<MainHome> {
 
   reversalCardElectricityFawry(PaymentBillInfo) async {
     try {
-      Common.speak("retrieved_process");
+
       http.Response response =
       await reversalCardElectricityFawryApi(PaymentBillInfo);
       int statusCode = response.statusCode;
 
       if (statusCode == 200) {
+        Common.speak("retrieved_process");
         insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", Common.Fawry);
         // deleteFromTransactionsDB(PaymentBillInfo);
       } else if (statusCode == 401) {
