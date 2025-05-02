@@ -1,0 +1,307 @@
+
+import 'package:flutter/material.dart';
+import 'package:flutter_native_contact_picker/flutter_native_contact_picker.dart';
+import 'package:mogapayment/Model/Response/ServicesResponse/ServicesListResponse.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:mogapayment/Datebase/Entity/Parameter.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/FontSizeFile.dart';
+
+class ParameterTileDynamic extends StatefulWidget {
+  Parameters parameter;
+  TextEditingController controller;
+  String serviceID;
+  String serviceName;
+  String currentProviderID;
+  String providerID;
+  String providerName;
+  String categoryID;
+  String categoryName;
+  int index;
+  int paymentType;
+
+  ParameterTileDynamic(
+      this.parameter,
+      this.controller,
+      this.serviceID,
+      this.serviceName,
+      this.currentProviderID,
+      this.providerID,
+      this.providerName,
+      this.categoryID,
+      this.categoryName,
+      this.index,
+      this.paymentType);
+
+  @override
+  _ParameterTileDynamic createState() => _ParameterTileDynamic(
+      parameter,
+      controller,
+      serviceID,
+      serviceName,
+      currentProviderID,
+      providerID,
+      providerName,
+      categoryID,
+      categoryName,
+      index,
+      paymentType);
+}
+
+class _ParameterTileDynamic extends State<ParameterTileDynamic> {
+  Parameters parameter;
+  TextEditingController controller;
+  late TextInputType textInputType;
+  String serviceID;
+  String serviceName;
+  String currentProviderID;
+  String providerID;
+  String providerName;
+  String categoryID;
+  String categoryName;
+  int index;
+  int paymentType;
+
+  int max = 0;
+  final FlutterContactPicker _contactPicker = new FlutterContactPicker();
+  Contact? _contact;
+
+  late String toDate ;
+  _ParameterTileDynamic(
+      this.parameter,
+      this.controller,
+      this.serviceID,
+      this.serviceName,
+      this.currentProviderID,
+      this.providerID,
+      this.providerName,
+      this.categoryID,
+      this.categoryName,
+      this.index,
+      this.paymentType);
+
+  @override
+  void initState() {
+    DateTime now = DateTime.now();
+    String month = now.month.toString();
+    if (month.length == 1) {
+      month = "0$month";
+    }
+    String day = now.day.toString();
+    if (day.length == 1) {
+      day = "0$day";
+    }
+    toDate = "${now.year}$month$day";
+    print("serviceID: ${serviceID}");
+    print("controleType: ${parameter.controleType}");
+    if (parameter.controleType == 0 || parameter.controleType == 3|| parameter.controleType == 5) {
+      textInputType = TextInputType.number;
+    } else {
+      textInputType = TextInputType.text;
+    }
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    Size size = MediaQuery.of(context).size;
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: size.width,
+            margin: const EdgeInsets.fromLTRB(2, 0, 2, 5),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  parameter.nameAr!,
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: FontSizeFile.xs_size,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                parameter.controleType == 3
+                    ? InkWell(
+                  child: Image.asset(
+                    'assets/images/contact.png',
+                    width: 30,
+                    height: 30,
+                  ),
+                  onTap: () async {
+                    Permission permission = Permission.contacts;
+                    permission.request();
+                    Contact? contact =
+                    await _contactPicker.selectContact();
+
+                    setState(() {
+                      _contact = contact;
+                      controller.text = _contact!.phoneNumbers![0];
+                      if (controller.text.isNotEmpty) {
+                        controller.text = controller.text
+                            .replaceAll(" ", "")
+                            .replaceAll(".", "")
+                            .replaceAll("-", "")
+                            .replaceAll("+2", "")
+                            .replaceAll("+", "");
+                        if (controller.text.startsWith("002")) {
+                          controller.text = controller.text.substring(2);
+                        }
+                      }
+                    });
+                  },
+                )
+                    : Container(),
+              ],
+            ),
+          ),
+          parameter.controleType == 4?
+          Container(
+            height: 50,
+            decoration: BoxDecoration(
+              color: GeneralColor.white,
+              borderRadius: BorderRadius.circular(10.0),
+              shape: BoxShape.rectangle,
+              border: Border.all(
+                  width: 2,
+                  color: (max == parameter.maxLength) ||
+                      (max == parameter.minLength)
+                      ? Colors.green
+                      : GeneralColor.appColor),
+            ),
+            child:Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+
+                Expanded(
+                  child: TextField(
+                    onChanged: (v) {
+                      setState(() {
+                        max = v.length;
+                      });
+                    },
+                    maxLength: parameter.maxLength,
+
+                    // inputFormatters: <TextInputFormatter>[
+                    //   FilteringTextInputFormatter.allow(RegExp("[0-9]")),
+                    // ],
+                    style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.bold,
+                        fontSize: FontSizeFile.l_size),
+                    textAlign: TextAlign.center,
+                    controller: controller,
+                    keyboardType: textInputType,
+                    readOnly: true,
+                    decoration: const InputDecoration(
+                      counterText: "",
+                      border: InputBorder.none,
+                    ),
+                  ),
+                ),
+                Container(
+                  margin: EdgeInsetsDirectional.only(end: 15),
+                  child: InkWell(
+
+                    child: Image.asset(
+                      'assets/images/calendar.png',
+                      width: 20,
+                      height: 20,
+                    ),
+                    onTap: () {
+                      _selectedDateTo(context);
+                    },
+                  ),
+                )
+              ],
+            ),
+          )
+
+              :
+          Container(
+            height: 50,
+            decoration: BoxDecoration(
+              color: GeneralColor.white,
+              borderRadius: BorderRadius.circular(10.0),
+              shape: BoxShape.rectangle,
+              border: Border.all(
+                  width: 2,
+                  color: (max == parameter.maxLength) ||
+                      (max == parameter.minLength)
+                      ? Colors.green
+                      : GeneralColor.appColor),
+            ),
+            child:Center(
+              child: TextField(
+                onChanged: (v) {
+                  setState(() {
+                    max = v.length;
+                  });
+                },
+                maxLength: parameter.maxLength,
+                // inputFormatters: <TextInputFormatter>[
+                //   FilteringTextInputFormatter.allow(RegExp("[0-9]")),
+                // ],
+                style: TextStyle(
+                    color: GeneralColor.black,
+                    fontWeight: FontWeight.bold,
+                    fontSize: FontSizeFile.l_size),
+                textAlign: TextAlign.center,
+                controller: controller,
+                keyboardType: textInputType,
+                decoration: const InputDecoration(
+                  counterText: "",
+                  border: InputBorder.none,
+                ),
+              ),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  _selectedDateTo(BuildContext context) async {
+    showDatePicker(
+        context: context,
+        initialDate: DateTime.now(),
+        firstDate: DateTime(2000, 1),
+        lastDate: DateTime(2050, 1),
+        builder: (context, picker) {
+          return Theme(
+            //TODO: change colors
+            data: ThemeData.light().copyWith(
+              colorScheme: ColorScheme.light(
+                primary: GeneralColor.appColor,
+                // onPrimary: Colors.white,
+                surface: GeneralColor.appColor,
+                // onSurface: Colors.black,
+              ),
+              // dialogBackgroundColor: Colors.white,
+            ),
+            child: picker!,
+          );
+        }).then((pickedDate) {
+      if (pickedDate != null) {
+        setState(() {
+          String month = pickedDate.month.toString();
+          if (month.length == 1) {
+            month = "0" + month;
+          }
+          String day = pickedDate.day.toString();
+          if (day.length == 1) {
+            day = "0" + day;
+          }
+
+          toDate = pickedDate.year.toString()  + month +  day;
+          controller.text=toDate;
+        });
+      }
+      //do whatever you want
+    });
+  }
+}

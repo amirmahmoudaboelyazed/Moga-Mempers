@@ -134,13 +134,13 @@ class _LinkedDevicesTile extends State<LinkedDevicesTile> {
         ),
       ),
       onTap: () {
-        _onWillPop(context,data!.id!);
+        _onWillPop(context,data!);
         print("Session Id: ${data!.id!}");
       },
     );
   }
 
-  Future<void> _onWillPop(BuildContext buildContext,int sessionId) async {
+  Future<void> _onWillPop(BuildContext buildContext,LinkedDevicesData data) async {
     double screenWidth = MediaQuery.of(context).size.width;
     GetLoggedSessionsResponse? response;
     return (await showDialog(
@@ -156,7 +156,7 @@ class _LinkedDevicesTile extends State<LinkedDevicesTile> {
               fit: BoxFit.fill,
             ),
             Text(
-              data!.platform!,
+              data.platform!,
               style: TextStyle(color: Colors.red),
             ),
           ],
@@ -191,7 +191,7 @@ class _LinkedDevicesTile extends State<LinkedDevicesTile> {
                   Navigator.of(context).pop(false);
                   Progress.show(buildContext);
                   BlocProvider.of<SellersCubit>(buildContext)
-                      .logoutWebSession(buildContext, sessionId);
+                      .logoutWebSession(buildContext, data);
                 }, GeneralColor.red, GeneralColor.white),
               ),
             ],

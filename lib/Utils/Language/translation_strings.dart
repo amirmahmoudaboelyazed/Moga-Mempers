@@ -1077,10 +1077,17 @@ class Translations {
     );
   }
 
-  String get retrieved {
+  String get reversed {
     return Intl.message(
-      'retrieved',
-      name: 'retrieved',
+      'reversed',
+      name: 'reversed',
+    );
+  }
+
+  String get rejected {
+    return Intl.message(
+      'rejected',
+      name: 'rejected',
     );
   }
 
@@ -1879,6 +1886,20 @@ class Translations {
     return Intl.message(
       'fawryCode',
       name: 'fawryCode',
+    );
+  }
+
+  String get payByServiceAndFawry {
+    return Intl.message(
+      'payByServiceAndFawry',
+      name: 'payByServiceAndFawry',
+    );
+  }
+
+  String get searchLabel {
+    return Intl.message(
+      'searchLabel',
+      name: 'searchLabel',
     );
   }
 

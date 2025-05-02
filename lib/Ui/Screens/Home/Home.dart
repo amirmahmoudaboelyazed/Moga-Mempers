@@ -121,8 +121,10 @@ class _Home extends State<Home> {
   setCategories(List<Category> data) {
     data = addFavItem(data);
     double aspectRatio = .73;
+    int itemsCount=4;
     if (MediaQuery.of(context).size.height < 500) {
       aspectRatio = .45;
+      itemsCount=3;
     }
     return Container(
       margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
@@ -183,7 +185,7 @@ class _Home extends State<Home> {
           ],
           // itemBuilder: (context, index) => CategoryTile(data[index]),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 4, childAspectRatio: aspectRatio),
+              crossAxisCount: itemsCount, childAspectRatio: aspectRatio),
         ),
       ),
     );

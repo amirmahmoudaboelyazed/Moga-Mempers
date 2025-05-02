@@ -111,7 +111,8 @@ class _ServiceTile extends State<ServiceTile> {
             service.paymentType,
             context,
             service.ExceptionCase,
-            service.ServiceVersion);
+            service.ServiceVersion,
+            service.fieldsAutoUpdateEnabled);
         // Navigator.push(
         //     context,
         //     MaterialPageRoute(

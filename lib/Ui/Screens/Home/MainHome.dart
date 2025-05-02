@@ -53,7 +53,7 @@ class _MainHome extends State<MainHome> {
             images.add(e.path!);
           });
         });
-        print(offersResponse!.data!.length);
+        print('Offers Length: ${offersResponse!.data!.length}');
       });
     }).catchError((onError) {
       // getOffersList();
@@ -451,7 +451,7 @@ class _MainHome extends State<MainHome> {
         name: Translations.of(context)!.services,
         img: "assets/images/creditcard.png"));
     list.add(MainCategory(
-        name: Translations.of(context)!.payByFawry,
+        name: Translations.of(context)!.payByServiceAndFawry,
         img: "assets/images/payByService.png"));
     list.add(MainCategory(
         name: Translations.of(context)!.sellersServices,

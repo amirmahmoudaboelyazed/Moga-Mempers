@@ -122,14 +122,15 @@ class DataBaseRepositry {
           item.serviceConfig!.ExceptionCase ?? 0,
           item.serviceVersion ?? 0,
           item.fawryCode ?? "",
+          item.fieldsAutoUpdateEnabled  ?? false,
         );
-        // print("serviceVersion: ${item.serviceVersion}");
+        print("serviceVersion: ${item.serviceVersion}");
 
         list.add(service);
 
         await servicesDao.insertService(service);
       } catch (e) {
-        // print("storeServices: ${e.toString()}");
+        print("storeServices: ${e.toString()}");
       }
     }
   }
@@ -310,6 +311,7 @@ class DataBaseRepositry {
             item.serviceConfig!.ExceptionCase ?? 0,
             item.serviceVersion ?? 0,
             item.fawryCode ?? "",
+            item.fieldsAutoUpdateEnabled  ?? false,
           );
           try {
             await servicesDao.insertService(service);
@@ -437,7 +439,7 @@ class DataBaseRepositry {
         final file = await saveImage(
             "https://${AppUrl.AppDomain}${item.icon}", iconName);
         if (file != null) {
-          print("ProvidersFile.path:${file.path}");
+          // print("ProvidersFile.path:${file.path}");
           icon = file.path;
           // print("Saved");
         } else {

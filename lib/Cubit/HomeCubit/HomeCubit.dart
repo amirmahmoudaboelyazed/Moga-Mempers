@@ -460,7 +460,6 @@ class HomeCubit extends Cubit<HomeState> {
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString(Common.Version, data.version!.api!);
       ServicesProgress.dismiss();
-
       Future.delayed(Duration(milliseconds: 1500), () {
         Common.speak("service_has_been_updated");
       });

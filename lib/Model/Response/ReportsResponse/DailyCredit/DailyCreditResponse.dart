@@ -25,6 +25,7 @@ class DailyCreditResponse {
 class Data {
   double? consumer;
   double? rejected;
+  double? reversed;
   double? creditAddedFromAdmin;
   double? creditDiscountFromAdmin;
   double? creditDiscountFromMeToAgent;
@@ -36,6 +37,7 @@ class Data {
   Data(
       {this.consumer,
         this.rejected,
+        this.reversed,
         this.pending,
         this.creditAddedFromAdmin,
         this.creditDiscountFromAdmin,
@@ -47,6 +49,7 @@ class Data {
   Data.fromJson(Map<String, dynamic> json) {
     consumer = json['Consumer'];
     rejected = json['Rejected'];
+    reversed = json['Reversed'];
     pending = json['Pending'];
     creditAddedFromAdmin = json['CreditAddedFromAdmin'];
     creditDiscountFromAdmin = json['CreditDiscountFromAdmin'];
@@ -60,6 +63,7 @@ class Data {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['Consumer'] = this.consumer;
     data['Rejected'] = this.rejected;
+    data['Reversed'] = this.reversed;
     data['Pending'] = this.pending;
     data['CreditAddedFromAdmin'] = this.creditAddedFromAdmin;
     data['CreditDiscountFromAdmin'] = this.creditDiscountFromAdmin;

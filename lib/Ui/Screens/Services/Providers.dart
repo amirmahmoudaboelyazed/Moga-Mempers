@@ -105,6 +105,7 @@ class _Providers extends State<Providers> {
   }
 
   setProviders(List<Provider> data) {
+
     double aspectRatio = 1.3;
     if (MediaQuery
         .of(context)

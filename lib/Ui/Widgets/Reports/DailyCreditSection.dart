@@ -213,7 +213,10 @@ class _DailyCreditSection extends State<DailyCreditSection> {
         key: Translations.of(context)!.consumer,
         value: data.consumer.toString()));
     list.add(GeneralDataModel(
-        key: Translations.of(context)!.retrieved,
+        key: Translations.of(context)!.reversed,
+        value: data.reversed.toString()));
+    list.add(GeneralDataModel(
+        key: Translations.of(context)!.rejected,
         value: data.rejected.toString()));
     list.add(GeneralDataModel(
         key: Translations.of(context)!.pending,

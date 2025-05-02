@@ -184,7 +184,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "agentName": MessageLookupByLibrary.simpleMessage("Agent name"),
         "name": MessageLookupByLibrary.simpleMessage("Name"),
         "consumer": MessageLookupByLibrary.simpleMessage("Consumer"),
-        "retrieved": MessageLookupByLibrary.simpleMessage("Retrieved"),
+      "reversed": MessageLookupByLibrary.simpleMessage("Reversed"),
+        "rejected": MessageLookupByLibrary.simpleMessage("Rejected"),
         "addedBalance": MessageLookupByLibrary.simpleMessage("Added balance"),
         "convertedFromHim":
             MessageLookupByLibrary.simpleMessage("converted from him"),
@@ -375,6 +376,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "num": MessageLookupByLibrary.simpleMessage("Number"),
         "serviceName": MessageLookupByLibrary.simpleMessage("Service Name"),
         "fawryCode": MessageLookupByLibrary.simpleMessage("Fawry Code"),
+    "searchLabel": MessageLookupByLibrary.simpleMessage("Service Name/Code - Fawry Code"),
         "accountName":
             MessageLookupByLibrary.simpleMessage("Account Holder's Name"),
         "mobileNumber": MessageLookupByLibrary.simpleMessage("Mobile Number"),
@@ -383,5 +385,6 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Merchant Reports"),
         "payByService": MessageLookupByLibrary.simpleMessage("pay By Service"),
         "payByFawry": MessageLookupByLibrary.simpleMessage("Pay By Fawry Code"),
+    "payByServiceAndFawry": MessageLookupByLibrary.simpleMessage("الدفع بكود الخدمة/فوري"),
       };
 }

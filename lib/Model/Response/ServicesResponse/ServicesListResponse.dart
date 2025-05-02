@@ -418,6 +418,7 @@ class Services {
     ServiceConfig? serviceConfig,
     int? serviceVersion,
     String? fawryCode,
+    bool? fieldsAutoUpdateEnabled,
   }) {
     _id = id;
     _nameAr = nameAr;
@@ -429,6 +430,7 @@ class Services {
     _serviceConfig = serviceConfig;
     _serviceVersion = serviceVersion;
     _fawryCode = fawryCode;
+    _fieldsAutoUpdateEnabled = fieldsAutoUpdateEnabled;
   }
 
   Services.fromJson(dynamic json) {
@@ -444,6 +446,7 @@ class Services {
         : null;
     _serviceVersion = json['ServiceVersion'];
     _fawryCode = json['FawryCode'] ?? "";
+    _fieldsAutoUpdateEnabled = json['FieldsAutoUpdateEnabled'];
   }
 
   int? _id;
@@ -456,6 +459,7 @@ class Services {
   ServiceConfig? _serviceConfig;
   int? _serviceVersion;
   String? _fawryCode;
+  bool? _fieldsAutoUpdateEnabled;
 
   Services copyWith({
     int? id,
@@ -468,6 +472,7 @@ class Services {
     ServiceConfig? serviceConfig,
     int? serviceVersion,
     String? fawryCode,
+    bool? fieldsAutoUpdateEnabled,
   }) =>
       Services(
         id: id ?? _id,
@@ -481,6 +486,7 @@ class Services {
         serviceConfig: serviceConfig ?? _serviceConfig,
         serviceVersion: serviceVersion ?? _serviceVersion,
         fawryCode: fawryCode ?? _fawryCode,
+        fieldsAutoUpdateEnabled: fieldsAutoUpdateEnabled ?? _fieldsAutoUpdateEnabled,
       );
 
   int? get id => _id;
@@ -497,11 +503,13 @@ class Services {
 
   bool? get isFav => _isFav;
 
+
   ServiceConfig? get serviceConfig => _serviceConfig;
 
   int? get serviceVersion => _serviceVersion;
 
   String? get fawryCode => _fawryCode;
+  bool? get fieldsAutoUpdateEnabled => _fieldsAutoUpdateEnabled;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -517,6 +525,7 @@ class Services {
     }
     map['ServiceVersion'] = _serviceVersion;
     map['FawryCode'] = _fawryCode ?? "";
+    map['FieldsAutoUpdateEnabled'] = _fieldsAutoUpdateEnabled ?? "";
 
     return map;
   }

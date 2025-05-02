@@ -576,6 +576,7 @@ class ReportsCubit extends Cubit<ReportsState> {
       if (statusCode == 200) {
         DailyCreditResponse dailyCreditResponse =
             DailyCreditResponse.fromJson(json.decode(response.body));
+
         emit(DailyCreditSuccessState(dailyCreditResponse));
       } else if (statusCode == 401) {
         Common.logout();

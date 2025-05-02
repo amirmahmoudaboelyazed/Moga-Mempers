@@ -188,7 +188,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirm": MessageLookupByLibrary.simpleMessage("تأكيد"),
         "name": MessageLookupByLibrary.simpleMessage("الاسم"),
         "consumer": MessageLookupByLibrary.simpleMessage("المستهلك"),
-        "retrieved": MessageLookupByLibrary.simpleMessage("المسترجع"),
+        "reversed": MessageLookupByLibrary.simpleMessage("المسترجع"),
+        "rejected": MessageLookupByLibrary.simpleMessage("المرفوض"),
         "addedBalance": MessageLookupByLibrary.simpleMessage("الرصيد المضاف"),
         "convertedFromHim": MessageLookupByLibrary.simpleMessage("المحول منه"),
         "transformer": MessageLookupByLibrary.simpleMessage("المحول اليه"),
@@ -351,11 +352,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "num": MessageLookupByLibrary.simpleMessage("العدد"),
         "serviceName": MessageLookupByLibrary.simpleMessage("اسم الخدمة"),
         "fawryCode": MessageLookupByLibrary.simpleMessage("كود فوري"),
+        "searchLabel": MessageLookupByLibrary.simpleMessage("اسم/كود الخدمة - كود فوري"),
         "accountName": MessageLookupByLibrary.simpleMessage("اسم صاحب الحساب"),
         "mobileNumber": MessageLookupByLibrary.simpleMessage("رقم الموبيل"),
         "Requested": MessageLookupByLibrary.simpleMessage("الأجل"),
         "payByService": MessageLookupByLibrary.simpleMessage("الدفع بكود الخدمة"),
         "payByFawry": MessageLookupByLibrary.simpleMessage("الدفع بكود فوري"),
+        "payByServiceAndFawry": MessageLookupByLibrary.simpleMessage("الدفع بكود الخدمة/فوري"),
 
   };
 }

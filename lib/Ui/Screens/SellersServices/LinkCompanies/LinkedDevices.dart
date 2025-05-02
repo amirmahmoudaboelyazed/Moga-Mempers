@@ -99,7 +99,7 @@ class _LinkedDevices extends State<LinkedDevices> {
                               child: CircularProgressIndicator(),
                             )
                                 : SingleChildScrollView(
-                                    physics: const ClampingScrollPhysics(),
+                                    physics:  BouncingScrollPhysics(),
                                     child: Container(
                                       margin: const EdgeInsets.symmetric(
                                           vertical: 5, horizontal: 5),

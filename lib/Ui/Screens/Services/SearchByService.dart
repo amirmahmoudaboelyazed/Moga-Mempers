@@ -37,7 +37,7 @@ class _SearchByService extends State<SearchByService> {
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(
-              Translations.of(context)!.payByFawry,
+              Translations.of(context)!.payByServiceAndFawry,
               () {
                 Navigator.pop(context);
               },
@@ -78,7 +78,7 @@ class _SearchByService extends State<SearchByService> {
                                     keyboardType: TextInputType.text,
                                     decoration: InputDecoration(
                                       hintText:
-                                          "${Translations.of(context)!.serviceName} - ${Translations.of(context)!.fawryCode}",
+                                          "${Translations.of(context)!.searchLabel}",
                                       border: OutlineInputBorder(
                                           borderSide: BorderSide(
                                               color: GeneralColor.appColor),
@@ -96,7 +96,7 @@ class _SearchByService extends State<SearchByService> {
                                     Translations.of(context)!.search, () {
                                   if (serviceCode.text.isEmpty) {
                                     UtilsFunctions.createToast(
-                                        "ادخل اسم الخدمة او كود فوري....");
+                                        "ادخل اسم/كود الخدمة او كود فوري....");
                                   } else {
                                     homeCubit.getAllServices(
                                         context, serviceCode.text);
@@ -337,7 +337,9 @@ class EmployeeDataSource extends DataGridSource {
                           e.paymentType,
                           context,
                           e.ExceptionCase,
-                          e.ServiceVersion);
+                          e.ServiceVersion,
+                          e.fieldsAutoUpdateEnabled,
+                      );
                     },
                     child: Row(
                       children: [
@@ -364,7 +366,8 @@ class EmployeeDataSource extends DataGridSource {
                           e.paymentType,
                           context,
                           e.ExceptionCase,
-                          e.ServiceVersion);
+                          e.ServiceVersion,
+                        e.fieldsAutoUpdateEnabled,);
                     },
                     child: Row(
                       children: [

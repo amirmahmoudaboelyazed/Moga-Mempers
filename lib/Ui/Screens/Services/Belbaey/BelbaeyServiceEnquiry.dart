@@ -29,7 +29,7 @@ class BelbaeyServiceEnquiry extends StatefulWidget {
   String phone;
   int indexValue;
   int serviceVersion;
-
+  bool fieldsAutoUpdateEnabled;
   BelbaeyServiceEnquiry(
     this.serviceID,
     this.serviceName,
@@ -42,6 +42,7 @@ class BelbaeyServiceEnquiry extends StatefulWidget {
     this.phone,
     this.indexValue,
     this.serviceVersion,
+      this.fieldsAutoUpdateEnabled,
 
   );
 
@@ -58,6 +59,7 @@ class BelbaeyServiceEnquiry extends StatefulWidget {
         phone,
         indexValue,
         serviceVersion,
+    fieldsAutoUpdateEnabled
       );
 }
 
@@ -79,7 +81,7 @@ class _BelbaeyServiceEnquiry extends State<BelbaeyServiceEnquiry> {
   int indexValue;
   TextEditingController amountController = TextEditingController();
   int serviceVersion;
-
+  bool fieldsAutoUpdateEnabled;
 
   _BelbaeyServiceEnquiry(
     this.serviceID,
@@ -93,6 +95,7 @@ class _BelbaeyServiceEnquiry extends State<BelbaeyServiceEnquiry> {
     this.phone,
     this.indexValue,
     this.serviceVersion,
+      this.fieldsAutoUpdateEnabled,
   );
 
   @override

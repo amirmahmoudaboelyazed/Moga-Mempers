@@ -35,6 +35,12 @@ class ParameterSuccessState extends ServicesState {
   const ParameterSuccessState(this.dataList);
 }
 
+class ParameterDynamicSuccessState extends ServicesState {
+  final List<Parameters> dynamicList;
+
+  const ParameterDynamicSuccessState(this.dynamicList);
+}
+
 // class ContactsSuccessState extends ServicesState {
 //   final List<Contact> contacts;
 //

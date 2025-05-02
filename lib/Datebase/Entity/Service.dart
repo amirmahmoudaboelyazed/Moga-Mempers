@@ -49,6 +49,9 @@ class Service {
   @ColumnInfo(name: "FawryCode")
   final String FawryCode;
 
+  @ColumnInfo(name: "FieldsAutoUpdateEnabled")
+  final bool fieldsAutoUpdateEnabled ;
+
   Service(
       this.id,
       this.nameAr,
@@ -65,6 +68,7 @@ class Service {
       this.isFavourite,
       this.ExceptionCase,
       this.ServiceVersion,
-      this.FawryCode
-      );
+      this.FawryCode,
+      this.fieldsAutoUpdateEnabled
+  );
 }

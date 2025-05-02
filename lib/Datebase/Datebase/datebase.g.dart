@@ -90,7 +90,16 @@ class _$AppDatabase extends AppDatabase {
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `Provider` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `descriptionAr` TEXT NOT NULL, `icon` TEXT NOT NULL, `sort` INTEGER NOT NULL, `categoryId` INTEGER NOT NULL, PRIMARY KEY (`id`))');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `Service` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `icon` TEXT NOT NULL, `sort` INTEGER NOT NULL, `providerId` INTEGER NOT NULL, `currentServiceProviderId` INTEGER NOT NULL, `descriptionAr` TEXT NOT NULL, `poweredByAr` TEXT NOT NULL, `priceValue` REAL NOT NULL, `priceMinValue` REAL NOT NULL, `priceMaxValue` REAL NOT NULL, `paymentType` INTEGER NOT NULL, `isFavourite` INTEGER NOT NULL,`ExceptionCase` INTEGER NOT NULL,`ServiceVersion` INTEGER NOT NULL,`FawryCode` TEXT NOT NULL, PRIMARY KEY (`id`))');
+            'CREATE TABLE IF NOT EXISTS `Service` (`id` INTEGER NOT NULL,'
+            ' `nameAr` TEXT NOT NULL, `icon` TEXT NOT NULL, '
+            '`sort` INTEGER NOT NULL, `providerId` INTEGER NOT NULL,'
+            ' `currentServiceProviderId` INTEGER NOT NULL, '
+            '`descriptionAr` TEXT NOT NULL, `poweredByAr` TEXT NOT NULL,'
+            ' `priceValue` REAL NOT NULL, `priceMinValue` REAL NOT NULL, '
+            '`priceMaxValue` REAL NOT NULL, `paymentType` INTEGER NOT NULL,'
+            ' `isFavourite` INTEGER NOT NULL,`ExceptionCase` INTEGER NOT NULL,'
+            '`ServiceVersion` INTEGER NOT NULL,`FawryCode` TEXT NOT NULL,'
+            '`FieldsAutoUpdateEnabled` INTEGER NOT NULL, PRIMARY KEY (`id`))');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `Parameter` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `minLength` INTEGER NOT NULL, `maxLength` INTEGER NOT NULL, `controleType` INTEGER NOT NULL, `serviceId` INTEGER NOT NULL, `Key` TEXT NOT NULL, PRIMARY KEY (`id`))');
 
@@ -237,6 +246,7 @@ class _$ProviderDao extends ProviderDao {
             row['sort'] as int,
             row['categoryId'] as int));
   }
+
   @override
   Future<Provider?> getProvider(String providerId) async {
     return _queryAdapter.query('SELECT * FROM Provider WHERE id = ?1',
@@ -302,7 +312,9 @@ class _$ServiceDao extends ServiceDao {
                   'isFavourite': item.isFavourite ? 1 : 0,
                   'ExceptionCase': item.ExceptionCase,
                   'ServiceVersion': item.ServiceVersion,
-                  'FawryCode': item.FawryCode ,
+                  'FawryCode': item.FawryCode,
+                  'FieldsAutoUpdateEnabled':
+                      item.fieldsAutoUpdateEnabled ? 1 : 0,
                 });
 
   final sqflite.DatabaseExecutor database;
@@ -334,6 +346,7 @@ class _$ServiceDao extends ServiceDao {
                   row['ExceptionCase'] as int,
                   row['ServiceVersion'] as int,
                   row['FawryCode'] as String,
+                  (row['FieldsAutoUpdateEnabled'] as int) != 0,
                 ),
             arguments: [providerID]);
   }
@@ -357,7 +370,8 @@ class _$ServiceDao extends ServiceDao {
               (row['isFavourite'] as int) != 0,
               row['ExceptionCase'] as int,
               row['ServiceVersion'] as int,
-              row['FawryCode'] as String ,
+              row['FawryCode'] as String,
+              (row['FieldsAutoUpdateEnabled'] as int) != 0,
             ));
   }
 
@@ -387,6 +401,7 @@ class _$ServiceDao extends ServiceDao {
               row['ExceptionCase'] as int,
               row['ServiceVersion'] as int,
               row['FawryCode'] as String,
+              (row['FieldsAutoUpdateEnabled'] as int) != 0,
             ));
   }
 
@@ -410,6 +425,7 @@ class _$ServiceDao extends ServiceDao {
               row['ExceptionCase'] as int,
               row['ServiceVersion'] as int,
               row['FawryCode'] as String,
+              (row['FieldsAutoUpdateEnabled'] as int) != 0,
             ),
         arguments: [serviceID]);
   }
@@ -487,8 +503,7 @@ class _$ParameterDao extends ParameterDao {
 
   @override
   Future<Parameter?> getParameter(String id) async {
-    return _queryAdapter.query(
-        'SELECT * FROM Parameter WHERE id = ?1',
+    return _queryAdapter.query('SELECT * FROM Parameter WHERE id = ?1',
         mapper: (Map<String, Object?> row) => Parameter(
             row['id'] as int,
             row['nameAr'] as String,

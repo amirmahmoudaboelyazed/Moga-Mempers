@@ -48,6 +48,7 @@ import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Datebase/TransactionsDio.dart';
+import '../../Model/Response/ServicesResponse/ServicesListResponse.dart';
 import '../../Ui/Screens/Home/MainHome.dart';
 import '../../Ui/Screens/Services/KhalesServices/KhalesServicesEnquiry.dart';
 
@@ -87,6 +88,9 @@ class ServicesCubit extends Cubit<ServicesState> {
   getLocalServices(String providerID, BuildContext context) async {
     try {
       var response = await DataBaseRepositry.getServices(providerID);
+      response.forEach((element) {
+        // print('objectService::: ${element.nameAr}');
+      });
       // if(response.isEmpty){
       //   Common.speak("services_update_wait");
       //   response= (await HomeCubit()..getUnsavedItems(context, providerID, 1)) as List<Service>;
@@ -100,25 +104,57 @@ class ServicesCubit extends Cubit<ServicesState> {
     }
   }
 
-  getLocalParameters(
-      String serviceID, BuildContext context, int serviceType) async {
+  getLocalParameters(String serviceID, BuildContext context, int serviceType) async {
+        try {
+          var response = await DataBaseRepositry.getParameters(serviceID);
+          print("getLocalParametersResponse: ${response.toString()}");
+          if ((response.isEmpty && serviceType != 4)) {
+              Common.speak("service_is_being_updated");
+              response = await HomeCubit().getServiceDetails(context, serviceID);
+              print("getParametersResponse2: ${response.toString()}");
+              emit(ParameterSuccessState(response));
+
+
+          } else {
+            emit(ParameterSuccessState(response));
+          }
+        } catch (ex) {
+          print("getLocalParametersEX: ${ex.toString()}");
+          emit(ErrorState(ex.toString()));
+        }
+
+
+  }
+ getServiceParametersDynamic(BuildContext context, String serviceID) async {
+    // Progress.show(context);
     try {
-      var response = await DataBaseRepositry.getParameters(serviceID);
-      print("getLocalParametersResponse: ${response.toString()}");
-      if (response.isEmpty && serviceType != 4) {
-        Common.speak("service_is_being_updated");
-        response = await HomeCubit().getServiceDetails(context, serviceID);
-        print("getParametersResponse2: ${response.toString()}");
-        emit(ParameterSuccessState(response));
+      var response = await getServiceDetailsListApi(serviceID);
+      print("response.code: ${response.code}");
+      // Progress.dismiss();
+      if (response.code == 200) {
+        emit(ParameterDynamicSuccessState(response.data!.item!.parameters!));
+      } else if (response.code == 401) {
+        UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
+      } else if (response.code == 500) {
+        UtilsFunctions.createToast(
+            Translations.of(context)!.errorPleaseTryAgain);
       } else {
-        emit(ParameterSuccessState(response));
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+              (route) => false,
+        );
       }
-    } catch (ex) {
-      print("getLocalParametersEX: ${ex.toString()}");
-      emit(ErrorState(ex.toString()));
+    } catch (e) {
+      // Progress.dismiss();
+      print("PartialServicesEx: ${e.toString()}");
+      UtilsFunctions.createToast(e.toString());
+      throw Exception("ServiceDetailsEx**: ${e.toString()}");
     }
   }
-
   /// general Services Enquiry and Payment
   enquiryServices(
       BuildContext context,
@@ -1350,6 +1386,7 @@ class ServicesCubit extends Cubit<ServicesState> {
     BuildContext context,
     int exceptionCase,
     int serviceVersion,
+    bool fieldsAutoUpdateEnabled,
   ) async {
     try {
       // print("paymentType : ${paymentType}");
@@ -1357,7 +1394,7 @@ class ServicesCubit extends Cubit<ServicesState> {
       // print("currentProviderID : ${currentProviderID}");
 
       var response = await DataBaseRepositry.getParameters(serviceID);
-      // print("checkDirectPayResponse: $response");
+      print("fieldsAutoUpdateEnabled $serviceID ::: $fieldsAutoUpdateEnabled");
       if (response.isNotEmpty) {
         Navigator.push(
             context,
@@ -1373,7 +1410,8 @@ class ServicesCubit extends Cubit<ServicesState> {
                     paymentType,
                     "",
                     -1,
-                    serviceVersion)));
+                    serviceVersion,
+                    fieldsAutoUpdateEnabled )));
       } else {
         // print("ElseEmpty");
         if (paymentType == 5) {
@@ -1579,7 +1617,8 @@ class ServicesCubit extends Cubit<ServicesState> {
                         paymentType,
                         "",
                         -1,
-                        serviceVersion)));
+                        serviceVersion,
+                        fieldsAutoUpdateEnabled)));
           } else {
             Navigator.push(
                 context,
@@ -1595,7 +1634,8 @@ class ServicesCubit extends Cubit<ServicesState> {
                         paymentType,
                         "",
                         -1,
-                        serviceVersion)));
+                        serviceVersion,
+                    fieldsAutoUpdateEnabled)));
           }
 
           // String? deviceId = await PlatformDeviceId.getDeviceId;

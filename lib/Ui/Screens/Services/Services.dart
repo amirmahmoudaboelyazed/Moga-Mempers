@@ -108,6 +108,9 @@ class _Services extends State<Services> {
   }
 
   setServices(List<Service> data) {
+    // data.forEach((element) {
+    //   print('objectService:: ${element.nameAr}::${element.id}');
+    // });
     double aspectRatio = 1.3;
     if (MediaQuery.of(context).size.height < 500) {
       aspectRatio = 1.0;
@@ -148,8 +151,8 @@ class _Services extends State<Services> {
                               height: 15,
                             ),
                       Expanded(
-                          child: ServiceTile(data[i], providerID, providerName,
-                              categoryID, categoryName)),
+                          child:  ServiceTile(data[i], providerID,ProviderIcon, providerName,
+                              categoryID, categoryName),),
                       i % 2 == 1
                           ? Container(
                               width: 10,
@@ -181,8 +184,8 @@ class _Services extends State<Services> {
           // itemBuilder: (context, index) => CategoryTile(data[index]),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2, childAspectRatio: aspectRatio),
-        ),*/
-
+        ),
+      )*/
     );
 
     // return  Container(

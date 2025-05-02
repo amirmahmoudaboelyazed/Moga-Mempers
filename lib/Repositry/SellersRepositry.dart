@@ -434,10 +434,12 @@ Future<ResellerAssignMachineDetails> getMachineDetailsApi(id) async {
       }
     }
 
-Future<http.Response> logoutDeviceApi(int sessionId) async {
+Future<http.Response> logoutDeviceApi(LinkedDevicesData data) async {
   try {
     var body = {
-      "sessionId": sessionId
+      "Id": data.id,
+      "BrowserName": data.browserName,
+      "Platform": data.platform,
 
     };
     var url = "api/account/LogoutWebSession";
@@ -447,9 +449,7 @@ Future<http.Response> logoutDeviceApi(int sessionId) async {
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(body),
       headers: header,
-    )
-        .then((http.Response response) async {
-
+    ).then((http.Response response) async {
       return response;
 
     });

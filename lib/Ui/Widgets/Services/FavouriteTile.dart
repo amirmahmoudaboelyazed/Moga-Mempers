@@ -135,6 +135,7 @@ class _FavouriteTile extends State<FavouriteTile> {
         service.paymentType,
         context,
         service.ExceptionCase,
-        service.ServiceVersion);
+        service.ServiceVersion,
+      service.fieldsAutoUpdateEnabled,);
   }
 }

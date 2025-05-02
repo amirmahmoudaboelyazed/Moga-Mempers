@@ -140,6 +140,9 @@ class _MainCategoryTile extends State<MainCategoryTile> {
     } else if (name == Translations.of(context)!.payByFawry) {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => SearchByService()));
+    } else if (name == Translations.of(context)!.payByServiceAndFawry) {
+      Navigator.push(
+          context, MaterialPageRoute(builder: (context) => SearchByService()));
     } else if (name == Translations.of(context)!.transferBalance) {
       Navigator.push(
           context,

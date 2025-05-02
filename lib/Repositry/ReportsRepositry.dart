@@ -277,7 +277,6 @@ Future<http.Response> getDailyCreditApi(
     DailyCreditBody body) async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String version=   prefs.getString(Common.Version)??"V1";
     var url = "api/V1/Reports/GetDailyTransactions";
     var header = await Common.requestHeaderWithToken();
     return http
@@ -288,7 +287,7 @@ Future<http.Response> getDailyCreditApi(
     )
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
-
+      print("Daily Credit Response:" + response.body.toString());
       return response;
     });
   } catch (e) {

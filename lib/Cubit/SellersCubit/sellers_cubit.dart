@@ -92,9 +92,9 @@ class SellersCubit extends Cubit<SellersState> {
     }
   }
 
-  logoutWebSession(BuildContext context,int sessionId) async {
+  logoutWebSession(BuildContext context,LinkedDevicesData data) async {
     try {
-      var response = await logoutDeviceApi(sessionId);
+      var response = await logoutDeviceApi(data);
       int statusCode = response.statusCode;
       Progress.dismiss();
       if (statusCode == 200) {
