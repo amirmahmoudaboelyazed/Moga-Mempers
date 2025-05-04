@@ -5,6 +5,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../Ui/Utils/UtilsFunctions.dart';
 import 'Colors/HexColor.dart';
 
 class Common {
@@ -28,8 +29,8 @@ class Common {
   static const String Version = 'version';
   static const String OldMessage = 'OldMessage';
   static const String StorageGranted = 'StorageGranted';
-  static const String version = 'V1.8 01052025';
-  static const String AppVersion = '4';
+  static  String version = 'V1.9 ${UtilsFunctions.getCurrentDay()}';
+  static const String AppVersion = '5';
   static const String ServiceListVersion = 'ServiceListVersion';
   static const String LastServiceID = 'LastServiceID ';
   static const String isNewServices = 'isNewServices';

@@ -180,35 +180,7 @@ class _MainHeader extends State<MainHeader> {
                             ),
                           ],
                         ),
-                        /*  Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Text(
-                              Translations.of(context)!.Requested,
-                              style: TextStyle(
-                                  color: GeneralColor.white,
-                                  fontSize: FontSizeFile.xxs_size,
-                                  fontWeight: FontWeight.w700),
-                            ),
-                            Text(
-                              " : ",
-                              style: TextStyle(
-                                  color: GeneralColor.white,
-                                  fontSize: FontSizeFile.xxs_size,
-                                  fontWeight: FontWeight.w700),
-                            ),
-                            Text(
-                              state.balanceResponse.data!.RequestedServiceCredit
-                                  .toString(),
-                              style: TextStyle(
-                                color: GeneralColor.white,
-                                fontSize: FontSizeFile.xxxs_size,
-                                  fontWeight: FontWeight.w700
-                              ),
-                            ),
-                          ],
-                        ),*/
+
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.start,

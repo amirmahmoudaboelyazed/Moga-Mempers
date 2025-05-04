@@ -124,7 +124,7 @@ class DataBaseRepositry {
           item.fawryCode ?? "",
           item.fieldsAutoUpdateEnabled  ?? false,
         );
-        print("serviceVersion: ${item.serviceVersion}");
+        // print("serviceVersion: ${item.serviceVersion}");
 
         list.add(service);
 

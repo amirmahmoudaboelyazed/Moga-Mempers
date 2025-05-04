@@ -151,7 +151,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
                             UtilsFunctions.createToast(state.message);
                             return NetworkErrorFullPage();
                           } else {
-                            return Container();
+                            return const Center(child: CircularProgressIndicator(color: Colors.deepOrangeAccent,));
                           }
                         },
                       ))
@@ -167,7 +167,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
                             UtilsFunctions.createToast(state.message);
                             return NetworkErrorFullPage();
                           } else {
-                            return Container();
+                            return const Center(child: CircularProgressIndicator(color: Colors.deepOrangeAccent,));
                           }
                         },
                       ),

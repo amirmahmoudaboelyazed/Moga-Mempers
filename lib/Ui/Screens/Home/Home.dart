@@ -123,7 +123,7 @@ class _Home extends State<Home> {
     double aspectRatio = .73;
     int itemsCount=4;
     if (MediaQuery.of(context).size.height < 500) {
-      aspectRatio = .45;
+      aspectRatio = .8;
       itemsCount=3;
     }
     return Container(
