@@ -72,6 +72,7 @@ class Data {
     Item? item,
     Version? version,
     int? lastServiceID,
+    int? serviceListVersion,
     List<int>? removedCategories,
     List<int>? removedProviders,
     List<int>? removedServices,
@@ -79,6 +80,7 @@ class Data {
     _item = item;
     _version = version;
     _lastServiceID = lastServiceID;
+    _serviceListVersion = serviceListVersion;
     _removedCategories = removedCategories;
     _removedProviders = removedProviders;
     _removedServices = removedServices;
@@ -89,7 +91,10 @@ class Data {
         json['ServiceList'] != null ? Item.fromJson(json['ServiceList']) : null;
     _version =
         json['Version'] != null ? Version.fromJson(json['Version']) : null;
+
     _lastServiceID = json['LastServiceID'];
+    _serviceListVersion = json['ServiceListVersion'];
+
     if (json['RemovedCategories'] != null) {
       _removedCategories = json['RemovedCategories'].cast<int>();
     }
@@ -104,6 +109,7 @@ class Data {
   Item? _item;
   Version? _version;
   int? _lastServiceID;
+  int? _serviceListVersion;
   List<int>? _removedCategories;
   List<int>? _removedProviders;
   List<int>? _removedServices;
@@ -112,6 +118,7 @@ class Data {
     Item? item,
     Version? version,
     int? lastServiceID,
+    int? serviceListVersion,
     List<int>? removedCategories,
     List<int>? removedProviders,
     List<int>? removedServices,
@@ -120,6 +127,7 @@ class Data {
         item: item ?? _item,
         version: version ?? _version,
         lastServiceID: lastServiceID ?? _lastServiceID,
+        serviceListVersion: serviceListVersion ?? _serviceListVersion,
         removedCategories: removedCategories ?? _removedCategories,
         removedProviders: removedProviders ?? _removedProviders,
         removedServices: removedServices ?? _removedServices,
@@ -130,6 +138,7 @@ class Data {
   Version? get version => _version;
 
   int? get lastServiceID => _lastServiceID;
+  int? get serviceListVersion => _serviceListVersion;
 
   List<int>? get removedCategories => _removedCategories;
 
@@ -146,6 +155,7 @@ class Data {
       map['Version'] = _version?.toJson();
     }
     map['LastServiceID'] = _lastServiceID;
+    map['ServiceListVersion'] = _serviceListVersion;
 
     if (_removedCategories != null) {
       map['RemovedCategories'] = this.removedCategories;

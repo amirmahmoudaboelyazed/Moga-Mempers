@@ -119,7 +119,10 @@ class _Home extends State<Home> {
   // }
 
   setCategories(List<Category> data) {
-    data = addFavItem(data);
+    // final filteredCategories = data.where(
+    //       (category) => category.nameAr != Translations.of(context)!.favourite,
+    // ).toList();
+    // data = addFavItem(data);
     double aspectRatio = .73;
     int itemsCount=4;
     if (MediaQuery.of(context).size.height < 500) {
@@ -127,7 +130,6 @@ class _Home extends State<Home> {
       itemsCount=3;
     }
     return Container(
-      margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
       child: MediaQuery.removePadding(
         context: context,
         removeTop: true,
@@ -144,25 +146,9 @@ class _Home extends State<Home> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      i % 2 == 0
-                          ? Container(
-                        width: 5,
-                        height: 5,
-                      )
-                          : Container(
-                        width: 5,
-                        height: 5,
-                      ),
+
                       Expanded(child: CategoryTile(data[i])),
-                      i % 2 == 1
-                          ? Container(
-                        width: 5,
-                        height: 5,
-                      )
-                          : Container(
-                        width:5,
-                        height: 5,
-                      )
+
                     ],
                   ),
                   // i % 2 == 1

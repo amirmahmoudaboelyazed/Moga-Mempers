@@ -27,7 +27,7 @@ class _PersonalProfile extends State<PersonalProfile> {
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(
-              Translations.of(context)!.personalProfile,
+              'حسابي',
               () {
                 Navigator.pop(context);
               },

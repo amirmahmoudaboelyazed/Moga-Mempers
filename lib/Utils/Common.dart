@@ -29,7 +29,7 @@ class Common {
   static const String Version = 'version';
   static const String OldMessage = 'OldMessage';
   static const String StorageGranted = 'StorageGranted';
-  static  String version = 'V1.9 ${UtilsFunctions.getCurrentDay()}';
+  static  String version = 'V1.9 11-05-2025';
   static const String AppVersion = '5';
   static const String ServiceListVersion = 'ServiceListVersion';
   static const String LastServiceID = 'LastServiceID ';
@@ -41,7 +41,13 @@ class Common {
   static const String Khales = 'KHALES';
   static const String Damen = 'DAMEN';
   static const String Fawry = 'FAWRY';
+  static const String appAlertVoice = 'AppAlertVoice';
+
   static const platform = MethodChannel('mogapay.flutter.dev/print');
+
+  static final _audioPlayer = AudioPlayer();
+  static bool _isPlaying = false;
+  static final _soundQueue = <String>[];
 
   static Future requestHeader() async {
     Map<String, String> headers = {
@@ -77,10 +83,42 @@ class Common {
     sounds.add(sound);
   }
 
-  static Future<void> speak(i) async {
-    AudioPlayer().play(AssetSource('sounds/${i}.mp3'));
+  // static Future<void> speak(i) async {
+  //   AudioPlayer().play(AssetSource('sounds/${i}.mp3'));
+  //
+  //   AudioPlayer().onPlayerComplete.listen((event) {});
+  // }
 
-    AudioPlayer().onPlayerComplete.listen((event) {});
+  static Future<void> speak(String i) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    bool soundOption=prefs.getBool(Common.appAlertVoice)??true;
+    if(soundOption){
+      _soundQueue.add(i);
+      if (!_isPlaying) {
+        _playNext();
+      }
+    }
+
+  }
+
+  static void _playNext() async {
+    if (_soundQueue.isEmpty) {
+      _isPlaying = false;
+      return;
+    }
+
+    _isPlaying = true;
+    final i = _soundQueue.removeAt(0);
+
+    try {
+      await _audioPlayer.play(AssetSource('sounds/${i}.mp3'));
+      _audioPlayer.onPlayerComplete.listen((_) {
+        _playNext(); // Play next sound when current finishes
+      });
+    } catch (e) {
+      print("Error playing sound: $e");
+      _playNext(); // Continue queue even if error occurs
+    }
   }
 
   static Future<String> toQrImageData(String refNum) async {

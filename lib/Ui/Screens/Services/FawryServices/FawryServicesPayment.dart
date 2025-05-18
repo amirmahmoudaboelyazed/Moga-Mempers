@@ -184,7 +184,7 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
     list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.maxAmount,
-        value: data.amount.toString());
+        value: data.maxAmount.toString());
     list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(
         key: Translations.of(context)!.serviceCost,
@@ -413,16 +413,16 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
       if (result == ConnectivityResult.none) {
         _showNoInternetDialog();
         // No internet connection
-        if (!_showDialog ) {
+        if (!_showDialog) {
           _showDialog = true;
 
         }
       } else {
         // Internet connection restored
-        if (_showDialog ) {
+        if (_showDialog) {
           _showDialog = false;
           Navigator.pop(dialogContext!); // Close the dialog
-          if (_isClicked ) {
+          if (_isClicked) {
              // Call your callback
             // Progress.show(dialogContext!);
             reversalCardElectricityFawry(context, data.paymentBillInfo);

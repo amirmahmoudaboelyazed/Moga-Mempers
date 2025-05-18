@@ -13,7 +13,7 @@ import '../../Repositry/AuthorizationRepositry.dart';
 import '../../Repositry/SellersRepositry.dart';
 import '../../Ui/Screens/Authoriation/Login.dart';
 import '../../Ui/Screens/Home/MainHome.dart';
-import '../../Ui/Screens/SellersServices/followDepositResult.dart';
+import '../../Ui/Screens/SellersServices/Deposits/followDepositResult.dart';
 import '../../Ui/Utils/Progress.dart';
 import '../../Ui/Utils/UtilsFunctions.dart';
 import '../../Utils/Common.dart';

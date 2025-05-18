@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Ui/Screens/Home/Home.dart';
+import 'package:mogapayment/Ui/Screens/Services/Favourite.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../Model/General/MainCategory.dart';
@@ -15,8 +16,9 @@ import '../../Screens/Reports/DailyCredit/DailyCredits.dart';
 import '../../Screens/Reports/DetailedReport/DetailedReport.dart';
 import '../../Screens/Reports/PendingBills.dart';
 import '../../Screens/Reports/ReportsCategory.dart';
-import '../../Screens/SellersServices/CreateNewAgentUnderAgent.dart';
-import '../../Screens/SellersServices/CreditTransfer.dart';
+import '../../Screens/SellersServices/Agents/CreateNewAgentUnderAgent.dart';
+import '../../Screens/SellersServices/CreditTransfer/CreditTransfer.dart';
+import '../../Screens/SellersServices/CreditTransfer/CreditTransferCategory.dart';
 import '../../Screens/SellersServices/Merchant/followMerchantBalances.dart';
 import '../../Screens/SellersServices/Merchant/marchantList.dart';
 import '../../Screens/SellersServices/SellersServicesCategory.dart';
@@ -43,42 +45,25 @@ class _MainCategoryTile extends State<MainCategoryTile> {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-        child: Container(
-            height: 200,
-            decoration: BoxDecoration(
-              border: Border.all(width: 2, color: GeneralColor.appColor),
-              borderRadius: BorderRadius.circular(15.0),
-            ),
-            margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
-            padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  margin: const EdgeInsets.fromLTRB(0, 10, 0, 5),
-                  child: Center(
-                    child: Image.asset(
-                      mainCategory.img!,
-                      height: 75.0,
-                      width: 75.0,
-                      fit: BoxFit.fill,
-                    ),
-                  ),
+        child: Directionality(
+          textDirection: TextDirection.rtl, // For RTL languages like Arabic
+          child: Container(
+              width: MediaQuery.of(context).size.width*.20,
+              height: MediaQuery.of(context).size.height*.22,
+              decoration: BoxDecoration(
+                border: Border.all(width:1, color: GeneralColor.appColor),
+                borderRadius: BorderRadius.circular(15.0),
+              ),
+              margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
+              child: Center(
+                child: Image.asset(
+                  mainCategory.img!,
+                  width: MediaQuery.of(context).size.width*.17,
+                  height: MediaQuery.of(context).size.height*.17,
+                  fit: BoxFit.fill,
                 ),
-                Container(
-                  margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
-                  child: Text(
-                    mainCategory.name!,
-                    textAlign: TextAlign.center,
-                    overflow: TextOverflow.visible,
-                    style: TextStyle(
-                        color: Colors.black,
-                        fontSize: FontSizeFile.xs_size,
-                        fontWeight: FontWeight.w700),
-                  ),
-                ),
-              ],
-            )),
+              )),
+        ),
         onTap: () {
           onTap(mainCategory.name!);
         });
@@ -87,9 +72,15 @@ class _MainCategoryTile extends State<MainCategoryTile> {
   onTap(String name) {
     if (name == Translations.of(context)!.services) {
       Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
-    } else if (name == Translations.of(context)!.MerchantReports) {
+    } else if (name == 'تقاريري') {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => ReportsCategory()));
+    }else if (name == Translations.of(context)!.favourite) {
+      Navigator.push(
+          context, MaterialPageRoute(builder: (context) => Favourite()));
+    } else if (name == Translations.of(context)!.transferBalance) {
+      Navigator.push(
+          context, MaterialPageRoute(builder: (context) => CreditTransferCategory()));
     } else if (name == Translations.of(context)!.sellersServices) {
       Navigator.push(context,
           MaterialPageRoute(builder: (context) => SellersServicesCategory()));
@@ -140,7 +131,7 @@ class _MainCategoryTile extends State<MainCategoryTile> {
     } else if (name == Translations.of(context)!.payByFawry) {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => SearchByService()));
-    } else if (name == Translations.of(context)!.payByServiceAndFawry) {
+    } else if (name == 'دفع بالكود') {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => SearchByService()));
     } else if (name == Translations.of(context)!.transferBalance) {

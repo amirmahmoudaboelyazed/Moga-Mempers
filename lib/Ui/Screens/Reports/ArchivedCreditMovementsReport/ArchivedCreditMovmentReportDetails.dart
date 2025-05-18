@@ -466,7 +466,7 @@ class _ArchivedCreditMovmentReportDetails
                                 },
                                 child: Center(
                                   child:
-                                      Text(Translations.of(context)!.addTicket,
+                                      Text(Translations.of(context)!.addComplaint,
                                           style: TextStyle(
                                             color: GeneralColor.white,
                                             fontSize: FontSizeFile.xs_size,

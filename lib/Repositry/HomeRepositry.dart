@@ -29,6 +29,7 @@ Future<http.Response> getAccountInfoApi() async {
     throw Exception("Error while fetching data");
   }
 }
+
 Future<http.Response> getBalanceApi() async {
   try {
 
@@ -97,8 +98,6 @@ Future<NotificationsResponse> getNotificationsApi() async {
   }
 }
 
-
-
 Future<http.Response> updateFavApi(String serviceID, bool isFav) async {
   try {
     var url = "api/Services/FavoriteServices/Update/ServiceId/$serviceID/IsFav/$isFav";
@@ -120,3 +119,5 @@ Future<http.Response> updateFavApi(String serviceID, bool isFav) async {
     throw Exception("Error while fetching data");
   }
 }
+
+

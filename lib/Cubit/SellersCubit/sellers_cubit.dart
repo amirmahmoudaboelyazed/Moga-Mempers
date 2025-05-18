@@ -1,18 +1,18 @@
-import 'package:bloc/bloc.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:meta/meta.dart';
 import 'dart:convert';
+
+import 'package:bloc/bloc.dart';
+import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/GetLoggedSessionsResponse.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/LinkCompanies/LinkedDevices.dart';
+
 import '../../Model/Body/SellersBody/CreateNewAgentUnderAgentBody.dart';
 import '../../Model/Response/AuthorizationResponse/AttachmentsResponse.dart';
 import '../../Model/Response/SellersResponse/CreateNewAgentUnderAgentResponse.dart';
+import '../../Model/Response/SellersResponse/GoldenPionts/GoldenPointsCreditResponse.dart';
 import '../../Repositry/AuthorizationRepositry.dart';
 import '../../Repositry/SellersRepositry.dart';
 import '../../Ui/Screens/Authoriation/Login.dart';
-import '../../Ui/Screens/Home/Home.dart';
 import '../../Ui/Screens/Home/MainHome.dart';
 import '../../Ui/Utils/Progress.dart';
 import '../../Ui/Utils/UtilsFunctions.dart';
@@ -117,4 +117,34 @@ class SellersCubit extends Cubit<SellersState> {
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
+
+  //////////////// Seller Golden Points Apis ////////////////////
+
+  getGoldenPoints(BuildContext context) async {
+    try {
+      emit(SellerGoldenPointsLoadState());
+      http.Response response = await getGoldenPointsApi();
+      int statusCode = response.statusCode;
+      if (statusCode == 200) {
+       GoldenPointsCreditResponse pointsCreditResponse =
+       GoldenPointsCreditResponse.fromJson(json.decode(response.body));
+        emit(SellerGoldenPointsSuccessState(pointsCreditResponse));
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+              (route) => false,
+        );
+      } else {
+        emit(SellerGoldenPointsErrorState(
+            Translations.of(context)!.errorPleaseTryAgain));
+      }
+    } catch (ex) {
+      emit(SellerGoldenPointsErrorState(ex.toString()));
+    }
+  }
+
 }

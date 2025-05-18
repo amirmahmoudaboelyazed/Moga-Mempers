@@ -1,27 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:mogapayment/Ui/Screens/SellersServices/CreditTransfer.dart';
-import 'package:mogapayment/Ui/Screens/SellersServices/LinkCompanies/LinkedDevices.dart';
-import 'package:mogapayment/Ui/Screens/SellersServices/Tickets/AddTicket.dart';
-import 'package:mogapayment/Ui/Screens/SellersServices/UploadReceipt.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
+import 'package:mogapayment/Ui/Widgets/SellersServices/GeneralTile.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
-import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import '../../../Model/General/MainCategory.dart';
 import '../../../Repositry/SellersRepositry.dart';
 import '../../../Utils/Common.dart';
 import '../../Utils/UtilsFunctions.dart';
 import '../Home/MainHome.dart';
-import '../Settings/SettingsCategory.dart';
-import 'AirTimeCreditTransfer.dart';
-import 'CreateNewAgentUnderAgent.dart';
-import 'FollowMachineResults.dart';
-import 'Merchant/followMerchantBalances.dart';
-import 'Merchant/marchantList.dart';
-import 'TechnicalSupport.dart';
-import 'followDeposit.dart';
+import 'Machines/FollowMachineResults.dart';
 
 class SellersServicesCategory extends StatefulWidget {
   @override
@@ -31,6 +20,14 @@ class SellersServicesCategory extends StatefulWidget {
 class _SellersServicesCategory extends State<SellersServicesCategory> {
   @override
   Widget build(BuildContext context) {
+    double aspectRatio = .9;
+    int itemsCount = 3;
+    if (MediaQuery.of(context).size.height < 500) {
+      aspectRatio = 1.2;
+      itemsCount = 2;
+    }
+    List<MainCategory> data = getMainCategories();
+
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     return Scaffold(
@@ -42,14 +39,33 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
             child: AppBarCustom(
               Translations.of(context)!.sellersServices,
               () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => MainHome()));
+                Navigator.push(context,
+                    MaterialPageRoute(builder: (context) => MainHome()));
               },
             ),
           ),
-          Expanded(
+          Container(
+            margin: const EdgeInsets.fromLTRB(10, 10, 10, 0),
+            child: MediaQuery.removePadding(
+              context: context,
+              removeTop: true,
+              child: GridView.builder(
+                physics: const NeverScrollableScrollPhysics(),
+                shrinkWrap: true,
+                itemCount: data.length,
+                itemBuilder: (context, index) => GeneralTile(data[index]),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: itemsCount,
+                  childAspectRatio: aspectRatio,
+                  mainAxisSpacing: 5,
+                  crossAxisSpacing: 5,
+                ),
+              ),
+            ),
+          ),
+
+
+          /* Expanded(
             child: SingleChildScrollView(
               child: Column(
                 children: [
@@ -90,7 +106,7 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                         padding: const EdgeInsets.all(15),
                         child: Center(
                           child: Text(
-                            Translations.of(context)!.uploadReceipt,
+                            Translations.of(context)!.uploadDeposit,
                             style: TextStyle(
                                 color: GeneralColor.black,
                                 fontWeight: FontWeight.w700,
@@ -142,59 +158,7 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                         padding: const EdgeInsets.all(15),
                         child: Center(
                           child: Text(
-                            Translations.of(context)!.listOfMerchants,
-                            style: TextStyle(
-                                color: GeneralColor.black,
-                                fontWeight: FontWeight.w700,
-                                fontSize: FontSizeFile.s_size),
-                          ),
-                        ),
-                      ),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => MarchantList()));
-                    },
-                  ),
-                  InkWell(
-                    child: Card(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15.0),
-                      ),
-                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                      child: Container(
-                        padding: const EdgeInsets.all(15),
-                        child: Center(
-                          child: Text(
-                            Translations.of(context)!.followMerchantBalances,
-                            style: TextStyle(
-                                color: GeneralColor.black,
-                                fontWeight: FontWeight.w700,
-                                fontSize: FontSizeFile.s_size),
-                          ),
-                        ),
-                      ),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => FollowMerchantBalances()));
-                    },
-                  ),
-                  InkWell(
-                    child: Card(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15.0),
-                      ),
-                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                      child: Container(
-                        padding: const EdgeInsets.all(15),
-                        child: Center(
-                          child: Text(
-                            Translations.of(context)!.addTicket,
+                            Translations.of(context)!.addComplaint,
                             style: TextStyle(
                                 color: GeneralColor.black,
                                 fontWeight: FontWeight.w700,
@@ -208,175 +172,6 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                           MaterialPageRoute(builder: (context) => AddTicket()));
                     },
                   ),
-                  InkWell(
-                    child: Card(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15.0),
-                      ),
-                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                      child: Container(
-                        padding: const EdgeInsets.all(15),
-                        child: Center(
-                          child: Text(
-                            Translations.of(context)!.transferBalance,
-                            style: TextStyle(
-                                color: GeneralColor.black,
-                                fontWeight: FontWeight.w700,
-                                fontSize: FontSizeFile.s_size),
-                          ),
-                        ),
-                      ),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => TransferCredit(
-                                    userCode: '',
-                                    userName: '',
-                                  )));
-                    },
-                  ),
-
-                  InkWell(
-                    child: Card(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15.0),
-                      ),
-                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                      child: Container(
-                        padding: const EdgeInsets.all(15),
-                        child: Center(
-                          child: Text(
-                            Translations().airTimeCreditTransfer,
-                            style: TextStyle(
-                                color: GeneralColor.black,
-                                fontWeight: FontWeight.w700,
-                                fontSize: FontSizeFile.s_size),
-                          ),
-                        ),
-                      ),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => AirTimeCreditTransfer(
-                                    userCode: '',
-                                    userName: '',
-                                  )));
-                    },
-                  ),
-
-                  InkWell(
-                    child: Card(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15.0),
-                      ),
-                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                      child: Container(
-                        padding: const EdgeInsets.all(15),
-                        child: Center(
-                          child: Text(
-                            Translations.of(context)!.followMachines,
-                            style: TextStyle(
-                                color: GeneralColor.black,
-                                fontWeight: FontWeight.w700,
-                                fontSize: FontSizeFile.s_size),
-                          ),
-                        ),
-                      ),
-                    ),
-                    onTap: () {
-                      getDetails();
-                    },
-                  ),
-                  // InkWell(
-                  //   child: Card(
-                  //     shape: RoundedRectangleBorder(
-                  //       borderRadius: BorderRadius.circular(15.0),
-                  //     ),
-                  //     margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                  //     child: Container(
-                  //       padding: const EdgeInsets.all(15),
-                  //       child: Center(
-                  //         child: Text(
-                  //           Translations.of(context)!.agentsCredits,
-                  //           style: TextStyle(
-                  //               color: GeneralColor.black,
-                  //               fontWeight: FontWeight.w700,
-                  //               fontSize: FontSizeFile.s_size),
-                  //         ),
-                  //       ),
-                  //     ),
-                  //   ),
-                  //   onTap: () {
-                  //     Navigator.push(
-                  //         context,
-                  //         MaterialPageRoute(
-                  //             builder: (context) => AgentsCredits()));
-                  //   },
-                  // ),
-                  InkWell(
-                    child: Card(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15.0),
-                      ),
-                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                      child: Container(
-                        padding: const EdgeInsets.all(15),
-                        child: Center(
-                          child: Text(
-                            Translations.of(context)!.settings,
-                            style: TextStyle(
-                                color: GeneralColor.black,
-                                fontWeight: FontWeight.w700,
-                                fontSize: FontSizeFile.s_size),
-                          ),
-                        ),
-                      ),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => SettingsCategory()));
-                    },
-                  ),
-                 /* InkWell(
-                    child: Card(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15.0),
-                      ),
-                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                      child: Container(
-                        padding: const EdgeInsets.all(15),
-                        child: Center(
-                          child: Text(
-                            Translations.of(context)!.updateServices,
-                            style: TextStyle(
-                                color: GeneralColor.black,
-                                fontWeight: FontWeight.w700,
-                                fontSize: FontSizeFile.s_size),
-                          ),
-                        ),
-                      ),
-                    ),
-                    onTap: () {
-                      // Future.delayed(Duration.zero, () {
-                      //   Navigator.pushAndRemoveUntil<dynamic>(
-                      //     context,
-                      //     MaterialPageRoute(
-                      //       builder: (context) => MainHome(),
-                      //     ),
-                      //     (route) => true,
-                      //   );
-                      // });
-                      ServicesProgress.show(context);
-                      BlocProvider.of<HomeCubit>(context).getServices(context);
-                    },
-                  ),*/
-
                   InkWell(
                     child: Card(
                       shape: RoundedRectangleBorder(
@@ -445,14 +240,177 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                         ),
                       ),
                     ),
-                    onTap: ()  {
+                    onTap: () {
                       Navigator.push(
                           context,
                           MaterialPageRoute(
                               builder: (context) => LinkedDevices()));
                     },
                   ),
-                  /*InkWell(
+
+                  InkWell(
+                    child: Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15.0),
+                      ),
+                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                      child: Container(
+                        padding: const EdgeInsets.all(15),
+                        child: Center(
+                          child: Text(
+                            Translations.of(context)!.listOfMerchants,
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.s_size),
+                          ),
+                        ),
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => MarchantList()));
+                    },
+                  ),
+                  InkWell(
+                    child: Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15.0),
+                      ),
+                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                      child: Container(
+                        padding: const EdgeInsets.all(15),
+                        child: Center(
+                          child: Text(
+                            Translations.of(context)!.followMerchantBalances,
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.s_size),
+                          ),
+                        ),
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => FollowMerchantBalances()));
+                    },
+                  ),
+                  InkWell(
+                    child: Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15.0),
+                      ),
+                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                      child: Container(
+                        padding: const EdgeInsets.all(15),
+                        child: Center(
+                          child: Text(
+                            Translations.of(context)!.transferBalance,
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.s_size),
+                          ),
+                        ),
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => TransferCredit(
+                                    userCode: '',
+                                    userName: '',
+                                  )));
+                    },
+                  ),
+                  InkWell(
+                    child: Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15.0),
+                      ),
+                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                      child: Container(
+                        padding: const EdgeInsets.all(15),
+                        child: Center(
+                          child: Text(
+                            Translations().airTimeCreditTransfer,
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.s_size),
+                          ),
+                        ),
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => AirTimeCreditTransfer(
+                                    userCode: '',
+                                    userName: '',
+                                  )));
+                    },
+                  ),
+                  InkWell(
+                    child: Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15.0),
+                      ),
+                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                      child: Container(
+                        padding: const EdgeInsets.all(15),
+                        child: Center(
+                          child: Text(
+                            Translations.of(context)!.followMachines,
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.s_size),
+                          ),
+                        ),
+                      ),
+                    ),
+                    onTap: () {
+                      getDetails();
+                    },
+                  ),
+                  InkWell(
+                    child: Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15.0),
+                      ),
+                      margin: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                      child: Container(
+                        padding: const EdgeInsets.all(15),
+                        child: Center(
+                          child: Text(
+                            Translations.of(context)!.settings,
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.s_size),
+                          ),
+                        ),
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => SettingsCategory()));
+                    },
+                  ),
+
+
+
+                  InkWell(
                     child: Card(
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(15.0),
@@ -474,17 +432,45 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
                     onTap: () async {
                       await Common.platform.invokeMethod('SelfUpdatePrinter', []);
                     },
-                  ),*/
+                  ),
                   SizedBox(
                     height: 100,
                   )
                 ],
               ),
             ),
-          ),
+          ),*/
+
+
         ],
       ),
     );
+  }
+
+  List<MainCategory> getMainCategories() {
+    List<MainCategory> list = [];
+    list.add(MainCategory(
+        name: Translations.of(context)!.uploadDeposit,
+        img: "assets/images/upload_deposit.png"));
+    list.add(MainCategory(
+        name: Translations.of(context)!.followDeposits,
+        img: "assets/images/follow_deposit.png"));
+    list.add(MainCategory(
+        name: Translations.of(context)!.addComplaint,
+        img: "assets/images/add_complaint.png"));
+    list.add(MainCategory(
+        name: Translations.of(context)!.showTickets,
+        img: "assets/images/follow_complaint.png"));
+    list.add(MainCategory(
+        name: Translations.of(context)!.TechnicalSupport,
+        img: "assets/images/technical_support.png"));
+   /* list.add(MainCategory(
+        name: 'ازالة تطبيق الطباعة', img: "assets/images/uninstall_app.png"));*/
+    list.add(MainCategory(
+        name: Translations.of(context)!.linkApiCompany,
+        img: "assets/images/link_api_companies.png"));
+
+    return list;
   }
 
   getDetails() async {

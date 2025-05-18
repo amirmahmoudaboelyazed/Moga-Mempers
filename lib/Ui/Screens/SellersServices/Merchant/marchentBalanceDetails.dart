@@ -7,7 +7,7 @@ import '../../../../Utils/Language/translation_strings.dart';
 import '../../../Utils/AppBarCustom.dart';
 import '../../../Utils/RoundedButton.dart';
 import '../../Reports/CreditMovementsReport/CreditMovementsReport.dart';
-import '../CreditTransfer.dart';
+import '../CreditTransfer/CreditTransfer.dart';
 
 class FollowMerchantBalancesDetails extends StatefulWidget {
   final Datum data;

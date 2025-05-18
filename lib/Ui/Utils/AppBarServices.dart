@@ -50,32 +50,28 @@ class _AppBarServices extends State<AppBarServices> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(
-                width: 5,
-              ),
+
               IconButton(
                 onPressed: press,
-                icon: const Icon(
+                icon:  Icon(
                   Icons.double_arrow_outlined,
                   color: Colors.white,
-                  size: 35,
+                  size: MediaQuery.of(context).size.height < 500?30:35,
                 ),
               ),
               Container(
-                margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
                 child: Text(
                   title,
                   style: TextStyle(
                       color: Colors.white,
-                      fontSize: FontSizeFile.xs_size,
+                      fontSize: MediaQuery.of(context).size.height < 500? FontSizeFile.xxxs_size:FontSizeFile.xxs_size,
                       fontWeight: FontWeight.bold),
                 ),
               )
             ],
           ),
           Container(
-            margin: const EdgeInsets.only(left: 10
-            ),
+
             child: BlocProvider(
               create: (_) =>
               ServicesCubit()..isFavouriteService(serviceID, context),

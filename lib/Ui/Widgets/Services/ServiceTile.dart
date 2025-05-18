@@ -37,68 +37,50 @@ class _ServiceTile extends State<ServiceTile> {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      child: Card(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15.0),
+      child: Directionality(
+        textDirection: TextDirection.rtl, // For RTL languages like Arabic
+        child: Container(
+          width: MediaQuery.of(context).size.width*.25,
+          height: MediaQuery.of(context).size.height*.25,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            border: Border.all(width:1, color: GeneralColor.appColor),
+            borderRadius: BorderRadius.circular(12),
           ),
           margin: const EdgeInsets.all(5),
-          child: Container(
-            height: 70,
-            padding: const EdgeInsets.symmetric(horizontal: 2),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                /*service.icon.isNotEmpty?
+          padding: const EdgeInsets.all(5),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
 
-                Image.file(File(service.icon),
-                  height: 55,
-                  width: 55,
-
-                  fit: BoxFit.fill,
-                                  :
-              Image.asset("assets/images/app_logo.png",
-                height: 55,
-                width: 50,
-                fit: BoxFit.fill,),*/
-                ProviderIcon.isNotEmpty
-                    ? Image.file(
-                        File(ProviderIcon),
-                        height: 55,
-                        width: 49,
-                        fit: BoxFit.fill,
-                      )
-                    : Image.asset(
-                        "assets/images/app_logo.png",
-                        height: 55,
-                        width: 49,
-                        fit: BoxFit.fill,
-                      ),
-                Center(
-                  child: Container(
-                    alignment: Alignment.center,
-                    child: Text(
-                      service.nameAr,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: GeneralColor.appColor,
-                          fontSize: FontSizeFile.xxs_size,
-                          fontWeight: FontWeight.w700),
+              service.icon.isNotEmpty
+                  ? Image.file(
+                      File(service.icon),
+                width: MediaQuery.of(context).size.width*.15,
+                height: MediaQuery.of(context).size.height*.09,
+                      fit: BoxFit.fill,
+                    )
+                  : Image.asset(
+                      "assets/images/app_logo.png",
+                width: MediaQuery.of(context).size.width*.15,
+                height: MediaQuery.of(context).size.height*.09,
+                      fit: BoxFit.fill,
                     ),
-                  ),
+              Container(
+                alignment: Alignment.center,
+                child: Text(
+                  service.nameAr,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: GeneralColor.appColor,
+                      fontSize: FontSizeFile.xxxs_size,
+                      fontWeight: FontWeight.w700),
                 ),
-                Container(
-                  width: 35,
-                  height: 35,
-                  child: CircleAvatar(
-                    backgroundImage: AssetImage(
-                      "assets/images/moga_orange.png",
-                    ),
-                    radius: 15,
-                  ),
-                ),
-              ],
-            ),
-          )),
+              ),
+            ],
+          ),
+        ),
+      ),
       onTap: () {
         BlocProvider.of<ServicesCubit>(context).checkDirectPay(
             service.id.toString(),
@@ -113,11 +95,7 @@ class _ServiceTile extends State<ServiceTile> {
             service.ExceptionCase,
             service.ServiceVersion,
             service.fieldsAutoUpdateEnabled);
-        // Navigator.push(
-        //     context,
-        //     MaterialPageRoute(
-        //         builder: (context) => ServicesEnquiry(
-        //             service.id.toString(), service.nameAr, service.currentServiceProviderId.toString())));
+
       },
     );
   }

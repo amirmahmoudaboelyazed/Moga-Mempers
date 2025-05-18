@@ -19,7 +19,7 @@ import '../../../Utils/Progress.dart';
 import '../../../Utils/UtilsFunctions.dart';
 import '../../../Widgets/Services/DetailsPayTile.dart';
 import '../../Authoriation/Login.dart';
-import '../../SellersServices/viewImage.dart';
+import '../../SellersServices/Other/viewImage.dart';
 
 class TicketDetails extends StatefulWidget {
   Datum data;

@@ -108,100 +108,60 @@ class _Services extends State<Services> {
   }
 
   setServices(List<Service> data) {
-    // data.forEach((element) {
-    //   print('objectService:: ${element.nameAr}::${element.id}');
-    // });
-    double aspectRatio = 1.3;
+    double aspectRatio = .8;
+    int itemsCount=3;
     if (MediaQuery.of(context).size.height < 500) {
-      aspectRatio = 1.0;
+      aspectRatio = 1.2;
+      itemsCount=2;
+    }
+    if (data.length==1) {
+      aspectRatio = .5;
+      itemsCount=1;
     }
     return Container(
       margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
       child: MediaQuery.removePadding(
         context: context,
         removeTop: true,
-        child: ListView.builder(
+        child:GridView(
+          physics: const ClampingScrollPhysics (),
+      shrinkWrap: true,
+      // itemCount: data.length,
+      padding: EdgeInsets.zero,
+      children: [
+        // render all the cards with *automatic child placement*
+        for (var i = 0; i < data.length; i++)
+          Stack(
+            children: [
+
+              Row(
+                children: [
+                  Expanded(
+                    child: ServiceTile(data[i], providerID,ProviderIcon, providerName,
+                        categoryID, categoryName),
+                  ),
+                ],
+              ),
+
+            ],
+          ),
+      ],
+      // itemBuilder: (context, index) => CategoryTile(data[index]),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: itemsCount, childAspectRatio: aspectRatio),
+    ),
+        /*ListView.builder(
           physics: const NeverScrollableScrollPhysics(),
           shrinkWrap: true,
           itemCount: data.length,
           itemBuilder: (context, index) => ServiceTile(data[index], providerID,ProviderIcon, providerName,
               categoryID, categoryName),
-        ),
+        ),*/
       ),
-      /*child: GridView(
-          physics: const NeverScrollableScrollPhysics(),
-          shrinkWrap: true,
-          // itemCount: data.length,
-          padding: EdgeInsets.zero,
-          children: [
-            // render all the cards with *automatic child placement*
-            for (var i = 0; i < data.length; i++)
-              Stack(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      i % 2 == 0
-                          ? Container(
-                              width: 10,
-                              height: 15,
-                            )
-                          : Container(
-                              width: 10,
-                              height: 15,
-                            ),
-                      Expanded(
-                          child:  ServiceTile(data[i], providerID,ProviderIcon, providerName,
-                              categoryID, categoryName),),
-                      i % 2 == 1
-                          ? Container(
-                              width: 10,
-                              height: 15,
-                            )
-                          : Container(
-                              width: 10,
-                              height: 15,
-                            )
-                    ],
-                  ),
-                  i % 2 == 1
-                      ? i == data.length - 1
-                      ? SizedBox()
-                      : Transform.translate(
-                    offset: lan=="ar"? const Offset(15, 125): const Offset(-15, 125),
-                    child: CircleAvatar(
 
-                      backgroundImage: AssetImage(
-                        "assets/images/moga_orange.png",
-                      ),
-                      radius: 15,
-                    ),
-                  )
-                      : SizedBox(),
-                ],
-              ),
-          ],
-          // itemBuilder: (context, index) => CategoryTile(data[index]),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2, childAspectRatio: aspectRatio),
-        ),
-      )*/
+
+
     );
 
-    // return  Container(
-    //   margin: const EdgeInsets.fromLTRB(5, 0, 5, 0),
-    //   child: MediaQuery.removePadding(
-    //     context: context,
-    //     removeTop: true,
-    //     child: GridView.builder(
-    //       physics: const NeverScrollableScrollPhysics(),
-    //       shrinkWrap: true,
-    //       itemCount: data.length,
-    //       itemBuilder: (context, index) =>ServiceTile(data[index],providerID,providerName,categoryID,categoryName),
-    //       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-    //           crossAxisCount: 2, childAspectRatio: aspectRatio),
-    //     ),
-    //   ),
-    // );
   }
 }

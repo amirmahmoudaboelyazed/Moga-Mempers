@@ -68,7 +68,7 @@ class _BillsByID extends State<BillsByID> {
                               Translations.of(context)!.operationSearchID,
                               style: TextStyle(
                                 color: Colors.black,
-                                fontSize: FontSizeFile.l_size,
+                                fontSize: FontSizeFile.m_size,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),

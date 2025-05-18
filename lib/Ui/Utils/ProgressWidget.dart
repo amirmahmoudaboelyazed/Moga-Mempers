@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 
 class ProgressWidget extends StatelessWidget {
   @override
@@ -11,7 +12,7 @@ class ProgressWidget extends StatelessWidget {
       padding: const EdgeInsets.all(5),
       child: Center(
         child: Container(
-          child: const CircularProgressIndicator(),
+          child: const CircularProgressIndicator(color:Colors.orange),
           height: 60.0,
           width: 60.0,
           padding: const EdgeInsets.all(10.0),

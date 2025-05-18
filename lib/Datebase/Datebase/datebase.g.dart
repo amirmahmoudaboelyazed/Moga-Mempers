@@ -383,7 +383,7 @@ class _$ServiceDao extends ServiceDao {
   @override
   Future<List<Service>> getFavServices() async {
     return _queryAdapter.queryList(
-        'SELECT * FROM Service WHERE isFavourite = true',
+        'SELECT * FROM Service WHERE isFavourite = 1',
         mapper: (Map<String, Object?> row) => Service(
               row['id'] as int,
               row['nameAr'] as String,
@@ -438,10 +438,10 @@ class _$ServiceDao extends ServiceDao {
   }
 
   @override
-  Future<void> updateServiceIcon(String newValue, String serviceID) async {
+  Future<void> updateServiceIcon(String newValue, String providerId) async {
     await _queryAdapter.queryNoReturn(
-        'UPDATE Service SET icon=?1 WHERE id = ?2',
-        arguments: [newValue, serviceID]);
+        'UPDATE Service SET icon=?1 WHERE providerId = ?2',
+        arguments: [newValue, providerId]);
   }
 
   @override

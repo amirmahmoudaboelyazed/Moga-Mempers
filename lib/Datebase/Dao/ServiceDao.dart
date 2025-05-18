@@ -19,7 +19,7 @@ abstract class ServiceDao {
   @Query('DELETE FROM Service')
   Future<void> deleteAllServices();
 
-  @Query('SELECT * FROM Service WHERE isFavourite = true')
+  @Query('SELECT * FROM Service WHERE isFavourite = 1')
   Future<List<Service>> getFavServices();
 
   @Query('SELECT * FROM Service WHERE id = :serviceID')
@@ -31,6 +31,6 @@ abstract class ServiceDao {
   @Query("UPDATE Service SET isFavourite=:newValue WHERE id = :serviceID")
   Future<void> updateServices(bool newValue , String serviceID);
 
-  @Query("UPDATE Service SET icon = :newValue WHERE id = :serviceID")
-  Future<void> updateServiceIcon(String newValue, String serviceID);
+  @Query("UPDATE Service SET icon = :newValue WHERE providerId = :providerId")
+  Future<void> updateServiceIcon(String newValue, String providerId);
 }

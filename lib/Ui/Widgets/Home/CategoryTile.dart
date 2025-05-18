@@ -31,41 +31,27 @@ class _CategoryTile extends State<CategoryTile> {
         child: Directionality(
             textDirection: TextDirection.rtl, // For RTL languages like Arabic
             child: Container(
-
+              width: MediaQuery.of(context).size.width*.18,
+              height: MediaQuery.of(context).size.height*.20,
               decoration: BoxDecoration(
                 color: Colors.white,
+                border: Border.all(width:1, color: GeneralColor.appColor),
                 borderRadius: BorderRadius.circular(12),
               ),
               margin: const EdgeInsets.all(5),
-              padding: const EdgeInsets.all(5),
+              padding: const EdgeInsets.all(4),
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     // Header with icon
                     Container(
                       margin: const EdgeInsets.only(top: 5),
-                      child: category.nameAr !=
-                              Translations.of(context)!.favourite
-                          ?
-                          // Image.network("https://${AppUrl.AppDomain}${category.icon}",
-                          //   height: 60,
-                          //   fit: BoxFit.fill,
-                          //   errorBuilder: (context, error, stackTrace) {
-                          //     // print(error); //do something
-                          //     return const SizedBox(
-                          //       height: 60,
-                          //       width: 60,
-                          //     );
-                          //   },
-                          //
-                          //   // width: screenWidth.width,
-                          // )
-
+                      child:
                           category.icon.isNotEmpty
                               ? Image.file(
                                   File(category.icon),
-                                  height: 30,
-                                  width: 40,
+                            width: MediaQuery.of(context).size.width*.14,
+                            height: MediaQuery.of(context).size.height*.06,
                                   fit: BoxFit.fill,
                                 )
                               : Image.asset(
@@ -74,12 +60,7 @@ class _CategoryTile extends State<CategoryTile> {
                                   width: 40,
                                   fit: BoxFit.fill,
                                 )
-                          : Image.asset(
-                              "assets/images/favorite.png",
-                              height: 30,
-                              width: 40,
-                              fit: BoxFit.fill,
-                            ),
+
                     ),
 
                     Container(
@@ -94,7 +75,7 @@ class _CategoryTile extends State<CategoryTile> {
                             fontWeight: FontWeight.w700),
                       ),
                     ),
-                  ]),
+                  ]) ,
             ))
 
         /*  Card(

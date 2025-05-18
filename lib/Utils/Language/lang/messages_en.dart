@@ -78,8 +78,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Transfer balance"),
         "createNewAcc": MessageLookupByLibrary.simpleMessage("Create new acc"),
         "agentsCredits": MessageLookupByLibrary.simpleMessage("Agents credits"),
-        "uploadReceipt": MessageLookupByLibrary.simpleMessage("Upload receipt"),
-        "addTicket": MessageLookupByLibrary.simpleMessage("Send a complaint"),
+        "uploadDeposit": MessageLookupByLibrary.simpleMessage("Upload Deposit"),
+        "addComplaint": MessageLookupByLibrary.simpleMessage("Add Complaint"),
         "sendMyPlace": MessageLookupByLibrary.simpleMessage("Send my place"),
         "airCharge": MessageLookupByLibrary.simpleMessage("Air charge"),
         "chargeCards": MessageLookupByLibrary.simpleMessage("Charge cards"),
@@ -303,7 +303,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "printerSettings":
             MessageLookupByLibrary.simpleMessage("Printer settings"),
         "sellersServices":
-            MessageLookupByLibrary.simpleMessage("Sellers services"),
+            MessageLookupByLibrary.simpleMessage("My Services"),
         "pendingBills": MessageLookupByLibrary.simpleMessage("Pending bills"),
         "printByBillNumber":
             MessageLookupByLibrary.simpleMessage("Print By Bill Number"),

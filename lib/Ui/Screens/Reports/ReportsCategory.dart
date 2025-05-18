@@ -1,34 +1,28 @@
 import 'package:flutter/material.dart';
-import 'package:mogapayment/Ui/Screens/Home/Home.dart';
-import 'package:mogapayment/Ui/Screens/Home/MainHome.dart';
-import 'package:mogapayment/Ui/Screens/Reports/ArchivedBillsReports/ArchicedBillsReports.dart';
-import 'package:mogapayment/Ui/Screens/Reports/ArchivedCreditMovementsReport/ArchivedCreditMovementsReport.dart';
-import 'package:mogapayment/Ui/Screens/Reports/BillsByID/BillsByID.dart';
-import 'package:mogapayment/Ui/Screens/Reports/BillsReports/BillsReports.dart';
-import 'package:mogapayment/Ui/Screens/Reports/CreditMovementsReport/CreditMovementsReport.dart';
-import 'package:mogapayment/Ui/Screens/Reports/ViewReceipts.dart';
-import 'package:mogapayment/Ui/Screens/Reports/DailyCredit/DailyCredits.dart';
-import 'package:mogapayment/Ui/Screens/Reports/ReturnedReports/ReturnedReports.dart';
-import 'package:mogapayment/Ui/Screens/Reports/Search/Search.dart';
-import 'package:mogapayment/Ui/Screens/Reports/CollectedCommission.dart';
-import 'package:mogapayment/Ui/Screens/Reports/PendingBills.dart';
-import 'package:mogapayment/Ui/Screens/Reports/Tickets/Tickets.dart';
-import 'package:mogapayment/Ui/Screens/Reports/DetailedReport/DetailedReport.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
-import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
-import '../SellersServices/TermBalance/ResellerRequestedCreditReport.dart';
+import '../../../Model/General/MainCategory.dart';
+import '../../Widgets/SellersServices/GeneralTile.dart';
 
 class ReportsCategory extends StatefulWidget {
   @override
   _ReportsCategory createState() => _ReportsCategory();
 }
 
+
+
 class _ReportsCategory extends State<ReportsCategory> {
   @override
   Widget build(BuildContext context) {
+    double aspectRatio = .9;
+    int itemsCount = 3;
+    if (MediaQuery.of(context).size.height < 500) {
+      aspectRatio = 1.2;
+      itemsCount = 2;
+    }
+    List<MainCategory> data = getMainCategories();
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     return Scaffold(
@@ -38,7 +32,7 @@ class _ReportsCategory extends State<ReportsCategory> {
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(
-              Translations.of(context)!.MerchantReports,
+              'تقاريري',
               () {
                 Navigator.pop(context);
                 // Navigator.push(
@@ -48,7 +42,26 @@ class _ReportsCategory extends State<ReportsCategory> {
               },
             ),
           ),
-          Expanded(
+          Container(
+            margin: const EdgeInsets.fromLTRB(10, 10, 10, 0),
+            child: MediaQuery.removePadding(
+              context: context,
+              removeTop: true,
+              child: GridView.builder(
+                physics: const NeverScrollableScrollPhysics(),
+                shrinkWrap: true,
+                itemCount: data.length,
+                itemBuilder: (context, index) => GeneralTile(data[index]),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: itemsCount,
+                  childAspectRatio: aspectRatio,
+                  mainAxisSpacing: 5,
+                  crossAxisSpacing: 5,
+                ),
+              ),
+            ),
+          ),
+         /* Expanded(
             child: SingleChildScrollView(
               child: Column(
                 children: [
@@ -91,7 +104,8 @@ class _ReportsCategory extends State<ReportsCategory> {
                         padding: const EdgeInsets.all(15),
                         child: Center(
                           child: Text(
-                            Translations.of(context)!.transactionsReportsArchived,
+                            Translations.of(context)!
+                                .transactionsReportsArchived,
                             style: TextStyle(
                                 color: GeneralColor.black,
                                 fontWeight: FontWeight.w700,
@@ -104,7 +118,8 @@ class _ReportsCategory extends State<ReportsCategory> {
                       Navigator.push(
                           context,
                           MaterialPageRoute(
-                              builder: (context) => ArchivedCreditMovementsReport(
+                              builder: (context) =>
+                                  ArchivedCreditMovementsReport(
                                     userCode: '',
                                   )));
                     },
@@ -209,10 +224,8 @@ class _ReportsCategory extends State<ReportsCategory> {
                       ),
                     ),
                     onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => BillsByID()));
+                      Navigator.push(context,
+                          MaterialPageRoute(builder: (context) => BillsByID()));
                     },
                   ),
                   InkWell(
@@ -428,9 +441,41 @@ class _ReportsCategory extends State<ReportsCategory> {
                 ],
               ),
             ),
-          ),
+          ),*/
         ],
       ),
     );
+  }
+  List<MainCategory> getMainCategories() {
+    List<MainCategory> list = [];
+    list.add(MainCategory(
+        name: Translations.of(context)!.printByBillNumber,
+        img: "assets/images/search_by_number.png"));
+    list.add(MainCategory(
+        name: Translations.of(context)!.transactionsReports,
+        img: "assets/images/transactions_report.png"));
+    list.add(MainCategory(
+        name: Translations.of(context)!.billsReports,
+        img: "assets/images/bills_report.png"));
+    list.add(MainCategory(
+        name: Translations.of(context)!.pendingBills,
+        img: "assets/images/pending_transactions_report.png"));
+    list.add(MainCategory(
+        name: Translations.of(context)!.RequestedCredit,
+        img: "assets/images/credit_report.png"));
+    list.add(MainCategory(
+        name: Translations.of(context)!.dailyCredit,
+        img: "assets/images/daily_credit_report.png"));
+    list.add(MainCategory(
+        name: Translations.of(context)!.detailedReport,
+        img: "assets/images/detailed_credit_report.png"));
+    list.add(MainCategory(
+        name: Translations.of(context)!.transactionsReportsArchived,
+        img: "assets/images/archived_transactions_report.png"));
+    list.add(MainCategory(
+        name: Translations.of(context)!.billsReportsArchived,
+        img: "assets/images/archived_bills_report.png"));
+
+    return list;
   }
 }

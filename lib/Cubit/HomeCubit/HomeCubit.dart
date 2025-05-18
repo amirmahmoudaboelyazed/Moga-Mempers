@@ -412,8 +412,7 @@ class HomeCubit extends Cubit<HomeState> {
       prefs.setBool(Common.isNewServices, false);
 
       prefs.setInt(Common.LastServiceID, servicesData.lastServiceID!);
-      print(" data.lastServiceID: ${servicesData.lastServiceID!}");
-
+      prefs.setInt(Common.ServiceListVersion, servicesData.serviceListVersion!);
       // runIsolate(servicesData);
       ServicesProgress.dismiss();
       Common.speak("update_done");
@@ -515,6 +514,8 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
+
+
   /////////////// Balance //////////////////////
 
   getBalance(BuildContext context, bool isUpdate) async {
@@ -530,11 +531,10 @@ class HomeCubit extends Cubit<HomeState> {
           if (total< 500) {
             SharedPreferences prefs = await SharedPreferences.getInstance();
             if (prefs.getDouble(Common.CurrentBalance) !=
-                balanceResponse.data!.serviceCredit!) {
+                total) {
               Future.delayed(Duration(milliseconds: 1500), () {
                 Common.speak("low_balance");
-                prefs.setDouble(Common.CurrentBalance,
-                    balanceResponse.data!.serviceCredit!);
+                prefs.setDouble(Common.CurrentBalance, total);
               });
             }
           }

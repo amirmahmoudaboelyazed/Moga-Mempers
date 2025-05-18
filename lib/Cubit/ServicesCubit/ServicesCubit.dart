@@ -178,8 +178,7 @@ class ServicesCubit extends Cubit<ServicesState> {
               prefs.getInt(Common.ServiceListVersion) == null
                   ? 0
                   : prefs.getInt(Common.ServiceListVersion)!;
-          print(
-              "serviceListVersion: ${enquiryResponse.data!.serviceListVersion!}");
+          print("serviceListVersion: ${enquiryResponse.data!.serviceListVersion!}");
           print("serviceListVersion2: $currentServiceListVersion");
           if (enquiryResponse.data!.serviceListVersion! >
               currentServiceListVersion) {
@@ -543,8 +542,6 @@ class ServicesCubit extends Cubit<ServicesState> {
                   print(
                       "Enter writeElectricity Response **** ${khalesPaymentBody.paymentBillInfo} : WriteSuccess");
                   Common.speak("payment_success");
-                  // AudioPlayer().play(AssetSource('images/successPay.mp3'));
-
                   Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(

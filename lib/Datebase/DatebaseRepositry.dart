@@ -429,6 +429,7 @@ class DataBaseRepositry {
     final database =
         await $FloorAppDatabase.databaseBuilder('app_database.db').build();
     final providersDao = database.providerDao;
+    final servicesDao = database.serviceDao;
     for (int i = 0; i < providers.length; i++) {
       try {
         Providers item = providers.elementAt(i);
@@ -447,6 +448,7 @@ class DataBaseRepositry {
           // print("Not Saved");
         }
         await providersDao.updateProviderIcon(icon, "${item.id}");
+        await servicesDao.updateServiceIcon(icon, "${item.id}");
       } catch (e) {
         print(e.toString());
       }
@@ -691,13 +693,13 @@ class DataBaseRepositry {
     final database =
         await $FloorAppDatabase.databaseBuilder('app_database.db').build();
     final servicesDao = database.serviceDao;
-    List<Service> list = await servicesDao.getAllServices();
-    List<Service> favList = [];
-    for (var element in list) {
-      element.isFavourite == true ? favList.add(element) : null;
-    }
+    List<Service> list = await servicesDao.getFavServices();
+    // List<Service> favList = [];
+    // for (var element in list) {
+    //   element.isFavourite == true ? favList.add(element) : null;
+    // }
 
-    return favList;
+    return list;
   }
 
   //////// download image to local

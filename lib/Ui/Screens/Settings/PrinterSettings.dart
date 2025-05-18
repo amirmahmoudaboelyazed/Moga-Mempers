@@ -23,7 +23,7 @@ class _PrinterSettings extends State<PrinterSettings> {
   int val = -1;
 
   String printer;
-
+  bool appAlertVoice = false;
   _PrinterSettings(this.printer);
 
   @override
@@ -34,8 +34,17 @@ class _PrinterSettings extends State<PrinterSettings> {
     } else {
       val = 2;
     }
+    getAppOptions();
   }
-
+  getAppOptions() async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+    appAlertVoice = await _prefs.getBool(Common.appAlertVoice) ?? true;
+    setState(() {});
+  }
+  setAppAlertVoice(appAlertVoice) async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+    await _prefs.setBool(Common.appAlertVoice, appAlertVoice);
+  }
   @override
   Widget build(BuildContext context) {
     MediaQueryData mediaQuery = MediaQuery.of(context);
@@ -46,80 +55,138 @@ class _PrinterSettings extends State<PrinterSettings> {
         children: [
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
-            child: AppBarCustom(Translations.of(context)!.printerSettings, () {
+            child: AppBarCustom('إعدادات التطبيق', () {
               Navigator.pop(context);
             }),
           ),
           Container(
             margin: const EdgeInsets.all(10),
-            child: Card(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(15.0),
-              ),
-              child: Container(
-                width: MediaQuery.of(context).size.width,
-                padding: const EdgeInsets.all(15),
-                child: Column(
-                  children: [
-                    Container(
-                      width: MediaQuery.of(context).size.width,
-                      child: Text(
-                        Translations.of(context)!.choosePrinter,
-                        style: TextStyle(
-                            color: GeneralColor.appColor,
-                            fontWeight: FontWeight.w700,
-                            fontSize: FontSizeFile.m_size),
-                      ),
-                    ),
-                    Row(
-                      children: [
-                        Radio(
-                          value: 1,
-                          groupValue: val,
-                          onChanged: (int? value) {
-                            setState(() {
-                              val = value!;
-                            });
-                          },
-                          activeColor: GeneralColor.appColor,
-                        ),
-                        Text(
-                          Translations.of(context)!.bluetoothPrinter,
-                          style: TextStyle(
-                              color: GeneralColor.black,
-                              fontWeight: FontWeight.w700,
-                              fontSize: FontSizeFile.s_size),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        Radio(
-                          value: 2,
-                          groupValue: val,
-                          onChanged: (int? value) {
-                            setState(() {
-                              val = value!;
-                            });
-                          },
-                          activeColor: GeneralColor.appColor,
-                        ),
-                        Text(
-                          Translations.of(context)!.mobiwirePrinter,
-                          style: TextStyle(
-                              color: GeneralColor.black,
-                              fontWeight: FontWeight.w700,
-                              fontSize: FontSizeFile.s_size),
-                        ),
-                      ],
-                    ),
-                    const Padding(padding: EdgeInsets.fromLTRB(0, 25, 0, 0)),
-                    RoundedButton(Translations.of(context)!.confirm, () {
-                      changePrinter();
-                    },  GeneralColor.appColor, GeneralColor.white),
-                  ],
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text(
+                  'إعدادات الطباعة',
+                  style: TextStyle(
+                      color: GeneralColor.black,
+                      fontWeight: FontWeight.w700,
+                      fontSize: FontSizeFile.m_size),
                 ),
-              ),
+                Container(
+                  width: MediaQuery.of(context).size.width,
+                  padding: const EdgeInsets.all(15),
+                  child: Column(
+                    children: [
+                      Container(
+                        width: MediaQuery.of(context).size.width,
+                        child: Text(
+                          Translations.of(context)!.choosePrinter,
+                          style: TextStyle(
+                              color: GeneralColor.appColor,
+                              fontWeight: FontWeight.w700,
+                              fontSize: FontSizeFile.s_size),
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          Radio(
+                            value: 1,
+                            groupValue: val,
+                            onChanged: (int? value) {
+                              setState(() {
+                                val = value!;
+                              });
+                            },
+                            activeColor: GeneralColor.appColor,
+                          ),
+                          Text(
+                            Translations.of(context)!.bluetoothPrinter,
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.xs_size),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Radio(
+                            value: 2,
+                            groupValue: val,
+                            onChanged: (int? value) {
+                              setState(() {
+                                val = value!;
+                              });
+                            },
+                            activeColor: GeneralColor.appColor,
+                          ),
+                          Text(
+                            Translations.of(context)!.mobiwirePrinter,
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.xs_size),
+                          ),
+                        ],
+                      ),
+                      const Padding(padding: EdgeInsets.fromLTRB(0, 25, 0, 0)),
+                      Container(
+                        width: mediaQuery.size.width/2,
+                        child: RoundedButton(Translations.of(context)!.confirm, () {
+                          changePrinter();
+                        },  GeneralColor.appColor, GeneralColor.white),
+                      ),
+                    ],
+                  ),
+                ),
+
+                Text(
+                  'إعدادات عامة',
+                  style: TextStyle(
+                      color: GeneralColor.black,
+                      fontWeight: FontWeight.w700,
+                      fontSize: FontSizeFile.m_size),
+                ),
+
+                Container(
+                  margin: const EdgeInsets.fromLTRB(25, 10, 25, 15),
+                  decoration: BoxDecoration(
+                    color: GeneralColor.appColor,
+                    borderRadius: BorderRadius.circular(25.0),
+                  ),
+                  child: Container(
+                    margin: const EdgeInsets.fromLTRB(30, 1, 1, 1),
+                    decoration: BoxDecoration(
+                      color: GeneralColor.white,
+                      borderRadius: BorderRadius.circular(25.0),
+                    ),
+                    child: Container(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'تنبيهات التطبيق',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                color: GeneralColor.appColor,
+                                fontWeight: FontWeight.w700,
+                                fontSize: FontSizeFile.xs_size),
+                          ),
+                          Switch(
+                            value: appAlertVoice,
+                            onChanged: (bool value) {
+                              setState(() {
+                                appAlertVoice = value;
+                                setAppAlertVoice(value);
+                              });
+                            },
+                          ),
+                        ],
+                      ),
+                      margin: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],

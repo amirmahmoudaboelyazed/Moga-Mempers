@@ -49,7 +49,7 @@ class _FavouriteSection extends State<FavouriteSection> {
       icon: ImageIcon(
         AssetImage("assets/images/like.png"),
         color: color,
-        size: 33,
+        size: MediaQuery.of(context).size.height < 500?28:33,
       ),
       // icon: Icon(,
       //   color: color,

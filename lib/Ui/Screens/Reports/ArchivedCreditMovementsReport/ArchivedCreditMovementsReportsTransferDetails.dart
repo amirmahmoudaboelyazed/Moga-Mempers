@@ -76,7 +76,7 @@ class _ArchivedCreditMovementsReportsTransferDetails
                                 MaterialPageRoute(builder: (context) => AddTicket()));
                           },
                           child: Center(
-                            child: Text(Translations.of(context)!.addTicket,
+                            child: Text(Translations.of(context)!.addComplaint,
                                 style: TextStyle(
                                   color: GeneralColor.white,
                                   fontSize: FontSizeFile.xs_size,

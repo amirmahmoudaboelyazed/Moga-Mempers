@@ -9,6 +9,7 @@ import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../Model/Body/SellersBody/CreateNewAgentUnderAgentBody.dart';
+import '../Model/Body/SellersBody/GetGoldenPointsReportsBody.dart';
 import '../Model/Body/SellersBody/add_deposit_body.dart';
 import '../Model/Body/SellersBody/get_deposits_body.dart';
 import '../Model/Body/SellersBody/transfer_body.dart';
@@ -22,8 +23,7 @@ import '../Model/Response/Tickets/ticket_types.dart';
 import '../Utils/AppUrl.dart';
 import '../Utils/Common.dart';
 
-Future<http.Response> createNewAgentApi(
-    CreateNewAgentUnderAgentBody body) async {
+Future<http.Response> createNewAgentApi(CreateNewAgentUnderAgentBody body) async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version = prefs.getString(Common.Version) ?? "V1";
@@ -234,6 +234,7 @@ Future<http.Response> getDepositsReportApi(GetDepositBody body) async {
     throw Exception("Error while fetching data");
   }
 }
+
 
 Future<CreditResponse> getAllDepositStatusApi() async {
   try {
@@ -452,6 +453,76 @@ Future<http.Response> logoutDeviceApi(LinkedDevicesData data) async {
     ).then((http.Response response) async {
       return response;
 
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+/// Seller Golden Points Apis ///
+
+Future<http.Response> getGoldenPointsApi() async {
+  try {
+
+    var url ="api/GoldenPoints/GetGoldenPointsCredit";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .get(
+      Uri(
+          scheme: "https",
+          host: AppUrl.AppDomain,
+          path: url),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      print("statusCode" + response.statusCode.toString());
+      print("res" + response.body.toString());
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> transferGoldenPointsApi(int pointsOffersId,int categoryId) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/GoldenPoints/CreateNewTransferGoldenPoint/PointsOffersId/$pointsOffersId/CategoryId/$categoryId";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      print("statusCode" + statusCode.toString());
+      print("res" + response.body.toString());
+
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> getGoldenPointsCreditMovementsReportApi(GetGoldenPointsReportsBody body) async {
+  try {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String version = prefs.getString(Common.Version) ?? "V1";
+    var url = "api/GoldenPoints/GetGoldenPointsCreditMovementsReport";
+
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      return response;
     });
   } catch (e) {
     throw Exception("Error while fetching data");

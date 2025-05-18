@@ -34,24 +34,21 @@ class _AppBarCustomState extends State<AppBarCustom> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          SizedBox(
-            width: 5,
-          ),
+
           IconButton(
             onPressed: press,
-            icon: const Icon(
+            icon:  Icon(
               Icons.double_arrow_outlined,
               color: Colors.white,
-              size: 35,
+              size: MediaQuery.of(context).size.height < 500?30:35,
             ),
           ),
           Container(
-            margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
             child: Text(
               title,
               style: TextStyle(
                   color: Colors.white,
-                  fontSize: FontSizeFile.m_size,
+                  fontSize: MediaQuery.of(context).size.height < 500? FontSizeFile.xxxs_size:FontSizeFile.m_size,
                   fontWeight: FontWeight.bold),
             ),
           )

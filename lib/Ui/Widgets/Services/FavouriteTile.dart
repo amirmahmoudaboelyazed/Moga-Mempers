@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Utils/AppUrl.dart';
@@ -24,35 +26,34 @@ class _FavouriteTile extends State<FavouriteTile> {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      child: Card(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(15.0),
-        ),
-        margin: const EdgeInsets.fromLTRB(5, 10, 5, 5),
+      child: Directionality(
+        textDirection: TextDirection.rtl, // For RTL languages like Arabic
         child: Container(
-          height: 70,
-          padding: const EdgeInsets.symmetric(horizontal: 2),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          width: MediaQuery.of(context).size.width*.25,
+          height: MediaQuery.of(context).size.height*.25,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          margin: const EdgeInsets.all(5),
+          padding: const EdgeInsets.all(5),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
+
               service.icon.isNotEmpty
-                  ? Image.network(
-                      "https://${AppUrl.AppDomain}${service.icon}",
-                      height: 60,
-                      width: 60,
-
-                      fit: BoxFit.fill,
-                      errorBuilder: (context, error, stackTrace) {
-                        // print(error); //do something
-                        return SizedBox(
-                          height: 55,
-                          width: 55,
-                        );
-                      },
-
-                      // width: screenWidth.width,
-                    )
-                  : Image.asset("assets/images/app_logo.png"),
+                  ? Image.file(
+                File(service.icon),
+                width: MediaQuery.of(context).size.width*.15,
+                height: MediaQuery.of(context).size.height*.09,
+                fit: BoxFit.fill,
+              )
+                  : Image.asset(
+                "assets/images/app_logo.png",
+                width: MediaQuery.of(context).size.width*.15,
+                height: MediaQuery.of(context).size.height*.09,
+                fit: BoxFit.fill,
+              ),
               Container(
                 alignment: Alignment.center,
                 child: Text(
@@ -60,62 +61,13 @@ class _FavouriteTile extends State<FavouriteTile> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                       color: GeneralColor.appColor,
-                      fontSize: FontSizeFile.xxs_size,
+                      fontSize: FontSizeFile.xxxs_size,
                       fontWeight: FontWeight.w700),
-                ),
-              ),
-              Container(
-                width: 40,
-                height: 40,
-                child: CircleAvatar(
-                  backgroundImage: AssetImage(
-                    "assets/images/moga_orange.png",
-                  ),
-                  radius: 15,
                 ),
               ),
             ],
           ),
         ),
-        /* child: Container(
-            padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
-            child: Stack(
-              children: [
-                Align(
-                    alignment: Alignment.topCenter,
-                    child:
-                    Image.network(
-                      "https://${AppUrl.AppDomain}${service.icon}",
-                      height: 60,
-                      width: 60,
-                      fit: BoxFit.fill,
-                      errorBuilder: (context, error, stackTrace) {
-                        // print(error); //do something
-                        return const SizedBox(
-                          height: 60,
-                          width: 60,
-                        );
-                      },
-
-                      // width: screenWidth.width,
-                    )
-
-                ),
-                Container(
-                  alignment: Alignment.center,
-                  margin: const EdgeInsets.fromLTRB(5, 70, 5, 0),
-                  child: Text(
-                    service.nameAr,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                        color: GeneralColor.appColor,
-                        fontSize: FontSizeFile.xxs_size,
-                        fontWeight: FontWeight.w700),
-                  ),
-                ),
-              ],
-            ),
-          )*/
       ),
       onTap: () {
         enquiry();

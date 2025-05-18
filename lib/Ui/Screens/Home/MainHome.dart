@@ -9,6 +9,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
 import 'package:mogapayment/Datebase/TransactionsDio.dart';
 import 'package:mogapayment/Model/General/MainCategory.dart';
+import 'package:mogapayment/Ui/Screens/Home/PersonalProfile.dart';
+import 'package:mogapayment/Ui/Screens/Settings/PrinterSettings.dart';
 import 'package:mogapayment/Ui/Utils/NetworkHelper.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,6 +20,7 @@ import '../../../Cubit/HomeCubit/HomeCubit.dart';
 import '../../../Repositry/ServicesRepositry.dart';
 import '../../../Utils/AppUrl.dart';
 import '../../../Utils/Colors/GeneralColor.dart';
+import '../../../Utils/Colors/HexColor.dart';
 import '../../../Utils/Common.dart';
 import '../../../Utils/FontSizeFile.dart';
 import '../../../Utils/Language/translation_strings.dart';
@@ -27,9 +30,11 @@ import '../../Utils/ServicesProgress.dart';
 import '../../Utils/UtilsFunctions.dart';
 import '../../Widgets/Home/MainCategoryTile.dart';
 import '../Authoriation/Login.dart';
+import '../SellersServices/GoldenPoints/GoldenPoints.dart';
 import '../Services/TestRadio.dart';
 import 'Offers/OfferResponse.dart';
 import 'Offers/OffersRepositry.dart';
+import 'package:marquee/marquee.dart';
 
 class MainHome extends StatefulWidget {
   MainHome();
@@ -70,12 +75,11 @@ class _MainHome extends State<MainHome> {
 
   updateOneService(context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
+    int lastServiceId=prefs.getInt(Common.LastServiceID)! ;
+    isUpdate=prefs.getBool(Common.isNewServices) == null ? false : prefs.getBool(Common.isNewServices)!;
+
     Future.delayed(Duration(seconds: 1), ()  {
-      int lastServiceId=prefs.getInt(Common.LastServiceID)! ;
-      isUpdate=prefs.getBool(Common.isNewServices) == null ? false : prefs.getBool(Common.isNewServices)!;
-      print("isUpdate: $isUpdate");
-      // print("LastServiceID: ${prefs.getInt(Common.LastServiceID)}");
-      print("LastServiceID2: $lastServiceId");
+
       if (isUpdate) {
         Common.speak("services_update_wait");
         ServicesProgress.show(context);
@@ -131,17 +135,19 @@ class _MainHome extends State<MainHome> {
   Widget build(BuildContext context) {
     // Common.mainHomeContext == null ? Common.mainHomeContext = context : null;
 
-
-    double aspectRatio = 1.2;
+    double screenHeight = MediaQuery.of(context).size.height;
+    double aspectRatio =.9;
+    int itemsCount=3;
     if (MediaQuery.of(context).size.height < 500) {
-      aspectRatio = 1.0;
+      aspectRatio = 1.2;
+      itemsCount=2;
     }
     List<MainCategory> data = getMainCategories();
 
     return WillPopScope(
       onWillPop: () => _onWillPop(),
       child: Scaffold(
-        backgroundColor: GeneralColor.white,
+        backgroundColor: GeneralColor.wGrey,
         body: Container(
           color: GeneralColor.white,
           child: SingleChildScrollView(
@@ -162,14 +168,18 @@ class _MainHome extends State<MainHome> {
                       )
                     : offersResponse!.data!.isEmpty
                         ? SizedBox()
-                        : Padding(
+                        : SizedBox(
+                  height:40,
+                    child: ScrollingBanner(offersResponse!)),
+
+             /*   Padding(
                             padding: const EdgeInsets.only(bottom: 20),
                             child: Column(
                               children: [
                                 CarouselSlider(
                                   carouselController: controller,
                                   options: CarouselOptions(
-                                      height: 120.0,
+                                      height: 100.0,
                                       autoPlay: true,
                                       aspectRatio: 16 / 9,
                                       viewportFraction: 0.9,
@@ -221,7 +231,56 @@ class _MainHome extends State<MainHome> {
                                 ),
                               ],
                             ),
+                          ),*/
+
+                Container(
+
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+
+                        InkWell(
+                          onTap: (){
+                            Navigator.push(context,
+                                MaterialPageRoute(builder: (context) => PersonalProfile()));
+
+                          },
+                          child: Image.asset(
+                            'assets/images/my_account.png',
+                            width: MediaQuery.of(context).size.width*.15,
+                            height: MediaQuery.of(context).size.height*.17,
                           ),
+                        ),
+
+                        InkWell(
+                          onTap: (){
+                        moveToPrinterSettings();
+
+                          },
+                          child: Image.asset(
+                            'assets/images/app_settings.png',
+                            width: MediaQuery.of(context).size.width*.15,
+                            height: MediaQuery.of(context).size.height*.17,
+                          ),
+                        ),
+
+                        InkWell(
+                          onTap: (){
+                            Navigator.push(context,
+                                MaterialPageRoute(builder: (context) => GoldenPoints()));
+                          },
+                          child: Image.asset(
+                            'assets/images/my_points.png',
+                            width: MediaQuery.of(context).size.width*.15,
+                            height: MediaQuery.of(context).size.height*.17,
+                          ),
+                        ),
+
+                      ],),
+                  ),
+                ),
 
                 Container(
                   margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
@@ -235,9 +294,11 @@ class _MainHome extends State<MainHome> {
                       itemBuilder: (context, index) =>
                           MainCategoryTile(data[index]),
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
+                          crossAxisCount: itemsCount,
                           childAspectRatio: aspectRatio,
-                          mainAxisExtent: 175),
+                        mainAxisSpacing: 5,
+                        crossAxisSpacing: 5,
+                          ),
                     ),
                   ),
                 ),
@@ -304,12 +365,12 @@ class _MainHome extends State<MainHome> {
                 SizedBox(
                   height: 10,
                 ),*/
-                InkWell(
+                /*InkWell(
                     child: Container(
-                        width: MediaQuery.of(context).size.width - 30,
+                        width: MediaQuery.of(context).size.width/2 ,
                         decoration: BoxDecoration(
                           border: Border.all(
-                              width: 2, color: GeneralColor.appColor),
+                              width: 2, color: GeneralColor.red),
                           borderRadius: BorderRadius.circular(15.0),
                         ),
                         margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
@@ -326,17 +387,17 @@ class _MainHome extends State<MainHome> {
                                     textAlign: TextAlign.center,
                                     overflow: TextOverflow.visible,
                                     style: TextStyle(
-                                        color: Colors.black,
+                                        color: Colors.red,
                                         fontSize: FontSizeFile.xs_size,
                                         fontWeight: FontWeight.w700),
                                   ),
                                 ),
                               ),
                               Container(
-                                margin: const EdgeInsets.fromLTRB(0, 10, 0, 5),
+                                margin: const EdgeInsets.fromLTRB(5, 10, 0, 5),
                                 child: Center(
                                   child: Image.asset(
-                                    "assets/images/logout.png",
+                                    "assets/images/logout_icon.png",
                                     height: 30.0,
                                     width: 30.0,
                                     fit: BoxFit.fill,
@@ -358,7 +419,7 @@ class _MainHome extends State<MainHome> {
                         (route) =>
                             false, //if you want to disable back feature set to false
                       );
-                    }),
+                    }),*/
 
                 Center(
                   child: Text(
@@ -448,20 +509,32 @@ class _MainHome extends State<MainHome> {
   List<MainCategory> getMainCategories() {
     List<MainCategory> list = [];
     list.add(MainCategory(
-        name: Translations.of(context)!.services,
-        img: "assets/images/creditcard.png"));
+        name: Translations.of(context)!.favourite,
+        img: "assets/images/favorite_services.png"));
     list.add(MainCategory(
-        name: Translations.of(context)!.payByServiceAndFawry,
-        img: "assets/images/payByService.png"));
+        name: 'دفع بالكود',
+        img: "assets/images/pay_with_code.png"));
+    list.add(MainCategory(
+        name: Translations.of(context)!.services,
+        img: "assets/images/service_list.png"));
+
     list.add(MainCategory(
         name: Translations.of(context)!.sellersServices,
-        img: "assets/images/users.png"));
+        img: "assets/images/my_services.png"));
     list.add(MainCategory(
-        name: Translations.of(context)!.MerchantReports,
-        img: "assets/images/statistics.png"));
+        name: Translations.of(context)!.transferBalance,
+        img: "assets/images/my_transactions.png"));
+    list.add(MainCategory(
+        name: 'تقاريري',
+        img: "assets/images/my_reports.png"));
     return list;
   }
-
+  moveToPrinterSettings() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String printer = prefs.getString(Common.PrinterType) ?? "mobiwire";
+    Navigator.push(context,
+        MaterialPageRoute(builder: (context) => PrinterSettings(printer)));
+  }
   Future<bool> _onWillPop() async {
     return (await showDialog(
       context: context,
@@ -666,5 +739,31 @@ class _MainHome extends State<MainHome> {
       print("e" + e.toString());
 
     }
+  }
+
+}
+class ScrollingBanner extends StatelessWidget {
+  final OffersResponse data;
+
+  ScrollingBanner(this.data);
+
+  @override
+  Widget build(BuildContext context) {
+
+    return Marquee(
+      text: data.data![0].description?? "",
+      style: TextStyle(fontSize: 18, color: GeneralColor.appColor),
+      scrollAxis: Axis.horizontal,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      blankSpace: 20.0,
+      velocity: 100.0,
+      // pauseAfterRound: Duration(seconds: 1),
+      startPadding: 10.0,
+      accelerationDuration: Duration(seconds: 1),
+      accelerationCurve: Curves.linear,
+      decelerationDuration: Duration(milliseconds: 600),
+      decelerationCurve: Curves.easeOut,
+
+    );
   }
 }

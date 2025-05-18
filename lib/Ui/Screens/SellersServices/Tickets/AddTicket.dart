@@ -68,7 +68,7 @@ class _AddTicket extends State<AddTicket> {
       body: Column(children: [
         Container(
           margin: EdgeInsets.fromLTRB(0, marginTop, 0, 0),
-          child: AppBarCustom(Translations.of(context)!.addTicket, () {
+          child: AppBarCustom(Translations.of(context)!.addComplaint, () {
             Navigator.pop(context);
           }),
         ),

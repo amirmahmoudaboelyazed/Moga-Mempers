@@ -19,7 +19,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../Utils/Common.dart';
-import '../SellersServices/TechnicalSupport.dart';
+import '../SellersServices/Other/TechnicalSupport.dart';
 import 'CreateNewAccount.dart';
 
 class Login extends StatefulWidget {

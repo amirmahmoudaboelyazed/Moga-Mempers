@@ -496,17 +496,17 @@ class Translations {
     );
   }
 
-  String get uploadReceipt {
+  String get uploadDeposit {
     return Intl.message(
-      'uploadReceipt',
-      name: 'uploadReceipt',
+      'uploadDeposit',
+      name: 'uploadDeposit',
     );
   }
 
-  String get addTicket {
+  String get addComplaint {
     return Intl.message(
-      'addTicket',
-      name: 'addTicket',
+      'addComplaint',
+      name: 'addComplaint',
     );
   }
 

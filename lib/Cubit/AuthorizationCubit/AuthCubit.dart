@@ -299,6 +299,7 @@ class AuthCubit extends Cubit<AuthState> {
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString(Common.Version, servicesData.version!.api!);
       prefs.setInt(Common.LastServiceID, servicesData.lastServiceID!);
+      prefs.setInt(Common.ServiceListVersion, servicesData.serviceListVersion!);
       print("servicesData.lastServiceID!: ${servicesData.lastServiceID!}");
       runIsolate(servicesData);
       saveUserData(context, loginData);
