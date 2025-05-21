@@ -18,6 +18,7 @@ import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 import '../../../Utils/FontSizeFile.dart';
+import '../../../Utils/PhoneStorage.dart';
 
 class ServicesEnquiry extends StatefulWidget {
   String serviceID;
@@ -551,7 +552,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
       //   print("element.key: ${element.key}");
       //   print("element.value: ${element.value}");
       // });
-
+      _savePhone(serviceID, listFields[0].value);
       Progress.show(context);
       BlocProvider.of<ServicesCubit>(context).enquiryServices(
           context, "V1", enquiryBody, serviceID, serviceName, paymentType, "");
@@ -578,7 +579,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
       //   print("element.value: ${element.value}");
       //
       // });
-
+      _savePhone(serviceID, listFields[0].value);
       Progress.show(context);
       BlocProvider.of<ServicesCubit>(context).enquiryServices(
           context, "V1", enquiryBody, serviceID, serviceName, paymentType, "");
@@ -661,4 +662,10 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
           context, "V1", enquiryBody, serviceID, serviceName, paymentType, "");
     }
   }
+
+  void _savePhone(serviceId,number) async {
+      await PhoneStorage.savePhone(number, serviceId);
+
+    }
+
 }

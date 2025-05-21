@@ -123,7 +123,7 @@ class _Home extends State<Home> {
     //       (category) => category.nameAr != Translations.of(context)!.favourite,
     // ).toList();
     // data = addFavItem(data);
-    double aspectRatio = .73;
+    double aspectRatio = .7;
     int itemsCount=4;
     if (MediaQuery.of(context).size.height < 500) {
       aspectRatio = .8;

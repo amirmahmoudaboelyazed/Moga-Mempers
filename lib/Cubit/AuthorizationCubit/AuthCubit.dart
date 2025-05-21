@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:isolate';
 
@@ -20,6 +21,7 @@ import 'package:mogapayment/Repositry/ServicesRepositry.dart';
 import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Common.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -28,6 +30,7 @@ import '../../Model/Body/AuthorizationBody/CreateNewAccountBody.dart';
 import '../../Model/Response/AuthorizationResponse/AddressResponse.dart';
 import '../../Model/Response/AuthorizationResponse/AttachmentsResponse.dart';
 import '../../Model/Response/AuthorizationResponse/CreateNewAccountResponse.dart';
+import '../../Model/Response/ServicesResponse/ServicesListResponse.dart';
 import '../../Repositry/HomeRepositry.dart';
 import '../../Ui/Screens/Authoriation/ConfimCode.dart';
 import '../../Ui/Screens/Home/MainHome.dart';
@@ -232,16 +235,132 @@ class AuthCubit extends Cubit<AuthState> {
       errorMessage(context);
     }
   }
+//   Future<void> runIsolate(List<Providers> providers) async {
+//     if (providers.isEmpty) {
+//       debugPrint("⚠️ No providers to process");
+//       return;
+//     }
+//
+//     final receivePort = ReceivePort();
+//     final errorPort = ReceivePort(); // Additional port for error handling
+//
+//     try {
+//       // Convert to JSON safely
+//       final providersJson = providers.map((p) => p.toJson()).toList();
+//
+//       // Spawn isolate with proper error handling
+//       await Isolate.spawn(
+//         _storeIconsIsolate,
+//         _IsolateData(
+//           sendPort: receivePort.sendPort,
+//           errorPort: errorPort.sendPort,
+//           providersJson: providersJson,
+//         ),
+//         onError: errorPort.sendPort, // Handle isolate errors
+//         onExit: receivePort.sendPort, // Handle isolate exit
+//       );
+//
+//       // Listen to messages
+//       receivePort.listen((message) {
+//         if (message == 'done') {
+//           debugPrint("✅ تم الانتهاء من حفظ الصور بنجاح");
+//           receivePort.close();
+//           errorPort.close();
+//         }
+//       });
+//
+//       // Handle errors from isolate
+//       errorPort.listen((error) {
+//         debugPrint("❌ خطأ في العزلة: $error");
+//         receivePort.close();
+//         errorPort.close();
+//         // You might want to add error handling logic here
+//       });
+//
+//       // Add timeout for safety
+//       await receivePort.first.timeout(const Duration(seconds: 30), onTimeout: () {
+//         receivePort.close();
+//         errorPort.close();
+//         throw TimeoutException("Isolate operation timed out after 30 seconds");
+//       });
+//     } catch (e) {
+//       receivePort.close();
+//       errorPort.close();
+//       debugPrint("❌ فشل تشغيل العزلة: $e");
+//       rethrow;
+//     }
+//   }
+//
+//
+// // The isolate function
+//   void _storeIconsIsolate(_IsolateData data) async {
+//   try {
+//   // Convert JSON back to models
+//   final providers = data.providersJson
+//       .map((json) => Providers.fromJson(json))
+//       .toList();
+//
+//   // Process data
+//   await DataBaseRepositry.updateProviderIcon(providers);
+//
+//   // Send success message
+//   data.sendPort.send("done");
+//   } catch (e, stackTrace) {
+//   // Send error details to main isolate
+//   data.errorPort.send({
+//   'error': e.toString(),
+//   'stackTrace': stackTrace.toString(),
+//   });
+//   } finally {
+//   // Ensure ports are closed
+//   Isolate.exit(data.sendPort);
+//   }
+//   }
 
-  Future<void> runIsolate(c2.Data servicesData) async {
+  // Future<void> runIsolate(List<Providers> providers) async {
+  //   // showLoadingDialog(context); // ديالوج الانتظار
+  //
+  //   final receivePort = ReceivePort();
+  //
+  //   // حوّل List<Providers> إلى List<Map<String, dynamic>>
+  //   final providersJson = providers.map((p) => p.toJson()).toList();
+  //
+  //   // شغّل isolate وابعث الـ JSON
+  //   await Isolate.spawn(_storeIconsIsolate, [receivePort.sendPort, providersJson]);
+  //
+  //   receivePort.listen((message) {
+  //     if (message == 'done') {
+  //       // Navigator.pop(context); // اغلق الديالوج
+  //       print("✅ تم الانتهاء من حفظ الصور");
+  //       receivePort.close();
+  //     }
+  //   });
+  // }
+  //
+  // void _storeIconsIsolate(List<dynamic> args) async {
+  //   final SendPort sendPort = args[0];
+  //   final List<Map<String, dynamic>> providersJson = List<Map<String, dynamic>>.from(args[1]);
+  //
+  //   // حوّل الـ json لموديلات
+  //   List<Providers> providers = providersJson.map((json) => Providers.fromJson(json)).toList();
+  //
+  //   await DataBaseRepositry.updateProviderIcon(providers);
+  //
+  //   sendPort.send("done");
+  // }
+
+
+
+  Future<void> runIsolate(c2.Data serviceData) async {
+    // showLoadingDialog(context); // عرض الديالوج
     await Future.delayed(Duration(seconds: 1));
     print("In Isolate Method Start Api");
     // Create a ReceivePort to get data from the isolate
     ReceivePort receivePort = ReceivePort();
 
     // Spawn the isolate
-      await Isolate.spawn(storeIcons(servicesData), receivePort.sendPort);
-
+      await Isolate.spawn(storeIcons(serviceData), receivePort.sendPort);
+    // Navigator.pop(context); // إغلاق الديالوج
 
     // Listen for the data from the isolate
     receivePort.listen((data) {
@@ -252,7 +371,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   storeIcons(c2.Data data) async {
     await DataBaseRepositry.updateServiceAndProviderData(
-        data.item!.services!, data.item!.providers!);
+        data.item!.providers!);
   }
 
   Future<bool> removeAllData(BuildContext context) async {
@@ -403,4 +522,31 @@ class AuthCubit extends Cubit<AuthState> {
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
+
+  void showLoadingDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) =>  AlertDialog(
+        content: Row(
+          children: [
+            CircularProgressIndicator(color: GeneralColor.appColor),
+            SizedBox(width: 20),
+            Expanded(child: Text("برجاء الانتظار جاري تحميل الخدمات...")),
+          ],
+        ),
+      ),
+    );
+  }
+}
+class _IsolateData {
+  final SendPort sendPort;
+  final SendPort errorPort;
+  final List<Map<String, dynamic>> providersJson;
+
+  _IsolateData({
+    required this.sendPort,
+    required this.errorPort,
+    required this.providersJson,
+  });
 }

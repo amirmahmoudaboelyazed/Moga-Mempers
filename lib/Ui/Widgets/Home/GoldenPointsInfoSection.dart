@@ -1,18 +1,16 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
-import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
+import 'package:mogapayment/Cubit/SellersCubit/sellers_cubit.dart';
 import 'package:mogapayment/Ui/Screens/Home/MainHome.dart';
-import 'package:mogapayment/Ui/Screens/Settings/ChangePassword.dart';
 import 'package:mogapayment/Ui/Widgets/Home/BatteryIndicator.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
-import 'package:mogapayment/Utils/Common.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
+import '../../../Model/Body/SellersBody/GetGoldenPointsReportsBody.dart';
 import '../../../Model/Response/SellersResponse/GoldenPionts/GoldenPointsCreditResponse.dart';
 import '../../../Repositry/SellersRepositry.dart';
 import '../../Utils/Progress.dart';
@@ -33,6 +31,9 @@ class _GoldenPointsInfoSection extends State<GoldenPointsInfoSection> {
 
   _GoldenPointsInfoSection(this.data);
 
+  String fromDate = "";
+  String toDate = "";
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -49,6 +50,19 @@ class _GoldenPointsInfoSection extends State<GoldenPointsInfoSection> {
               padding: const EdgeInsets.fromLTRB(10, 15, 10, 15),
               child: Column(
                 children: [
+                  Align(
+                    alignment: Alignment.topLeft,
+                    child: InkWell(
+                      onTap: () {
+                        showDateRangeDialog(context, data.pointsOffersId!.toString());
+                      },
+                      child: Image.asset(
+                        'assets/images/calendar2.png',
+                        width: 35,
+                        height: 35,
+                      ),
+                    ),
+                  ),
                   Center(
                     child: Container(
                       margin: EdgeInsets.only(bottom: 10),
@@ -304,10 +318,10 @@ class _GoldenPointsInfoSection extends State<GoldenPointsInfoSection> {
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         title: Center(child: const Text("تأكيد التحويل")),
-        content:
-            Directionality(
-              textDirection: TextDirection.rtl,
-                child: Text('سيتم تحويل مبلغ ${amount.toStringAsFixed(2)} إلى رصيدك.')),
+        content: Directionality(
+            textDirection: TextDirection.rtl,
+            child: Text(
+                'سيتم تحويل مبلغ ${amount.toStringAsFixed(2)} إلى رصيدك.')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
@@ -330,9 +344,13 @@ class _GoldenPointsInfoSection extends State<GoldenPointsInfoSection> {
                 borderRadius: BorderRadius.circular(8),
               ),
             ),
-            child: const Text("تحويل",
+            child: const Text(
+              "تحويل",
               style: TextStyle(
-                  color: Colors.white, fontSize: 14, fontWeight: FontWeight.w700),),
+                  color: Colors.white,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700),
+            ),
           ),
         ],
       ),
@@ -375,6 +393,227 @@ class _GoldenPointsInfoSection extends State<GoldenPointsInfoSection> {
       Progress.dismiss();
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
+  }
+
+  void showDateRangeDialog(BuildContext context, String offerId) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    DateTime now = DateTime.now();
+    String month = now.month.toString();
+    if (month.length == 1) {
+      month = "0$month";
+    }
+    String day = now.day.toString();
+    if (day.length == 1) {
+      day = "0$day";
+    }
+    fromDate = "${now.year}-$month-$day";
+    toDate = "${now.year}-$month-$day";
+
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: Colors.orange, width: 2),
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // من الفترة
+            Align(
+              alignment: Alignment.centerRight,
+              child: Text(
+                'من الفترة',
+                style: TextStyle(
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Container(
+              margin: const EdgeInsets.fromLTRB(0, 2, 0, 10),
+              width: screenWidth,
+              decoration: BoxDecoration(
+                color: GeneralColor.white,
+                borderRadius: BorderRadius.circular(10.0),
+                shape: BoxShape.rectangle,
+                border: Border.all(
+                    width: 2, color: GeneralColor.secondColor),
+              ),
+              padding: const EdgeInsets.all(10),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    fromDate,
+                    style: TextStyle(
+                      color: GeneralColor.black,
+                      fontSize: FontSizeFile.s_size,
+                    ),
+                  ),
+                  InkWell(
+                    child: Image.asset(
+                      'assets/images/calendar2.png',
+                      width: 25,
+                      height: 25,
+                    ),
+                    onTap: () {
+                      _selectedDateFrom(context);
+                    },
+                  )
+                ],
+              ),
+            ),
+
+            // الي الفترة
+            Align(
+              alignment: Alignment.centerRight,
+              child: Text(
+                'الي الفترة',
+                style: TextStyle(
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Container(
+              margin: const EdgeInsets.fromLTRB(0, 2, 0, 10),
+              width: screenWidth,
+              decoration: BoxDecoration(
+                color: GeneralColor.white,
+                borderRadius: BorderRadius.circular(10.0),
+                shape: BoxShape.rectangle,
+                border: Border.all(
+                    width: 2, color: GeneralColor.secondColor),
+              ),
+              padding: const EdgeInsets.all(10),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    toDate,
+                    style: TextStyle(
+                      color: GeneralColor.black,
+                      fontSize: FontSizeFile.s_size,
+                    ),
+                  ),
+                  InkWell(
+                    child: Image.asset(
+                      'assets/images/calendar2.png',
+                      width: 25,
+                      height: 25,
+                    ),
+                    onTap: () {
+                      _selectedDateTo(context);
+                    },
+                  )
+                ],
+              ),
+            ),
+
+
+            // زر البحث
+            Container(
+              margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+              child: RoundedButton(
+                Translations.of(context)!.showReports,
+                    () {
+                  Navigator.pop(ctx);
+                      GetGoldenPointsReports(fromDate, toDate, offerId);
+                },
+                GeneralColor.appColor,
+                GeneralColor.white,
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  GetGoldenPointsReports(String fromDate, String toDate, String offerId) {
+
+    GetGoldenPointsReportsBody body = GetGoldenPointsReportsBody(
+        dateFrom: fromDate, dateTo: toDate, pointsOffersId: offerId);
+
+    Progress.show(context);
+    BlocProvider.of<SellersCubit>(context).getGoldenPointsCreditMovementsReport(context,body);
+  }
+
+  _selectedDateFrom(BuildContext context)  {
+    showDatePicker(
+        context: context,
+        initialDate: DateTime.now(),
+        firstDate: DateTime(2000, 1),
+        lastDate: DateTime(2050, 1),
+        builder: (context, picker) {
+          return Theme(
+            //TODO: change colors
+            data: ThemeData.light().copyWith(
+              colorScheme: ColorScheme.light(
+                primary: GeneralColor.appColor,
+                // onPrimary: Colors.white,
+                surface: GeneralColor.appColor,
+                // onSurface: Colors.black,
+              ),
+              // dialogBackgroundColor: Colors.white,
+            ),
+            child: picker!,
+          );
+        }).then((pickedDate) {
+      if (pickedDate != null) {
+        setState(() {
+          String month = pickedDate.month.toString();
+          if (month.length == 1) {
+            month = "0" + month;
+          }
+          String day = pickedDate.day.toString();
+          if (day.length == 1) {
+            day = "0" + day;
+          }
+          fromDate = pickedDate.year.toString() + "-" + month + "-" + day;
+        });
+      }
+      //do whatever you want
+    });
+  }
+
+  _selectedDateTo(BuildContext context) async {
+    showDatePicker(
+        context: context,
+        initialDate: DateTime.now(),
+        firstDate: DateTime(2000, 1),
+        lastDate: DateTime(2050, 1),
+        builder: (context, picker) {
+          return Theme(
+            //TODO: change colors
+            data: ThemeData.light().copyWith(
+              colorScheme: ColorScheme.light(
+                primary: GeneralColor.appColor,
+                // onPrimary: Colors.white,
+                surface: GeneralColor.appColor,
+                // onSurface: Colors.black,
+              ),
+              // dialogBackgroundColor: Colors.white,
+            ),
+            child: picker!,
+          );
+        }).then((pickedDate) {
+      if (pickedDate != null) {
+        setState(() {
+          String month = pickedDate.month.toString();
+          if (month.length == 1) {
+            month = "0" + month;
+          }
+          String day = pickedDate.day.toString();
+          if (day.length == 1) {
+            day = "0" + day;
+          }
+          toDate = pickedDate.year.toString() + "-" + month + "-" + day;
+        });
+      }
+      //do whatever you want
+    });
   }
 }
 

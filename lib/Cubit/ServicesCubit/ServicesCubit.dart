@@ -530,6 +530,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                 case 100:
                   insertIntoTransactionsDB(khalesPaymentBody.paymentBillInfo,
                       "WriteSuccess", Common.Khales);
+
                   createLogBody = CreateLogBody(
                     appVersion: Common.AppVersion,
                     machineSerial: prefs.getString(Common.MachineSerial),
@@ -566,6 +567,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                       "حدث خطأ اثناء كتابة الشحنة ,  جاري الغاء الشحنة");
                   reversalCardElectricity(
                       context, khalesPaymentBody.paymentBillInfo);
+
                   createLogBody = CreateLogBody(
                     appVersion: Common.AppVersion,
                     machineSerial: prefs.getString(Common.MachineSerial),
@@ -725,7 +727,7 @@ class ServicesCubit extends Cubit<ServicesState> {
     } catch (e) {
       UtilsFunctions.createToast(e.toString());
       print("e" + e.toString());
-      // UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+      createLogsFacilityCards(context, CreateLogBody);
     }
   }
 

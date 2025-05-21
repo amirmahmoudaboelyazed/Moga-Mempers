@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Cubit/HomeCubit/HomeCubit.dart';
 import 'package:mogapayment/Cubit/SellersCubit/sellers_cubit.dart';
 import 'package:mogapayment/Ui/Screens/Home/Home.dart';
+import 'package:mogapayment/Ui/Screens/Home/MainHome.dart';
 import 'package:mogapayment/Ui/Widgets/Home/AccountInfoSection.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Ui/Utils/NetworkErrorFullPage.dart';
@@ -34,7 +35,10 @@ class _GoldenPoints extends State<GoldenPoints> {
             child: AppBarCustom(
               'نقاطي',
                   () {
-                Navigator.pop(context);
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => MainHome()));
               },
             ),
           ),

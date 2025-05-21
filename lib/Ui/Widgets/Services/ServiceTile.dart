@@ -48,7 +48,7 @@ class _ServiceTile extends State<ServiceTile> {
             borderRadius: BorderRadius.circular(12),
           ),
           margin: const EdgeInsets.all(5),
-          padding: const EdgeInsets.all(5),
+          padding: const EdgeInsets.all(4),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -57,13 +57,13 @@ class _ServiceTile extends State<ServiceTile> {
                   ? Image.file(
                       File(service.icon),
                 width: MediaQuery.of(context).size.width*.15,
-                height: MediaQuery.of(context).size.height*.09,
+                height: MediaQuery.of(context).size.height*.07,
                       fit: BoxFit.fill,
                     )
                   : Image.asset(
                       "assets/images/app_logo.png",
                 width: MediaQuery.of(context).size.width*.15,
-                height: MediaQuery.of(context).size.height*.09,
+                height: MediaQuery.of(context).size.height*.07,
                       fit: BoxFit.fill,
                     ),
               Container(

@@ -1,10 +1,14 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_native_contact_picker/flutter_native_contact_picker.dart';
+import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:mogapayment/Datebase/Entity/Parameter.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
+
+import '../../../Utils/PhoneStorage.dart';
 
 class ParameterTile extends StatefulWidget {
   Parameter parameter;
@@ -66,6 +70,7 @@ class _ParameterTile extends State<ParameterTile> {
   Contact? _contact;
 
    late String toDate ;
+
   _ParameterTile(
       this.parameter,
       this.controller,
@@ -78,6 +83,10 @@ class _ParameterTile extends State<ParameterTile> {
       this.categoryName,
       this.index,
       this.paymentType);
+
+  List<String> _suggestions = [];
+  bool _isCorrect = false;
+  bool _hasInput = false;
 
   @override
   void initState() {
@@ -93,14 +102,29 @@ class _ParameterTile extends State<ParameterTile> {
     toDate = "${now.year}$month$day";
     print("serviceID: ${serviceID}");
     print("controleType: ${parameter.controleType}");
-    if (parameter.controleType == 0 || parameter.controleType == 3|| parameter.controleType == 5) {
+    if (parameter.controleType == 0 || parameter.controleType == 3
+        || parameter.controleType == 5) {
       textInputType = TextInputType.number;
     } else {
       textInputType = TextInputType.text;
     }
+    _loadSuggestions();
     super.initState();
   }
-
+  void _checkInput(String value) {
+    setState(() {
+      _hasInput = value.isNotEmpty;
+      _isCorrect = value.length == parameter.minLength
+          || value.length <= parameter.maxLength
+              && value.length >= parameter.minLength ;
+    });
+  }
+  Future<void> _loadSuggestions() async {
+    final phones = await PhoneStorage.getPhones(serviceID);
+    setState(() {
+      _suggestions = phones;
+    });
+  }
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
@@ -124,7 +148,8 @@ class _ParameterTile extends State<ParameterTile> {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                parameter.controleType == 3
+                parameter.controleType == 3||
+                    parameter.nameAr == "رقم الموبايل"
                     ? InkWell(
                         child: Image.asset(
                           'assets/images/contact.png',
@@ -158,6 +183,7 @@ class _ParameterTile extends State<ParameterTile> {
               ],
             ),
           ),
+
           parameter.controleType == 4?
           Container(
             height: 50,
@@ -178,16 +204,8 @@ class _ParameterTile extends State<ParameterTile> {
 
                 Expanded(
                   child: TextField(
-                    onChanged: (v) {
-                      setState(() {
-                        max = v.length;
-                      });
-                    },
+                    onChanged: _checkInput,
                     maxLength: parameter.maxLength,
-
-                    // inputFormatters: <TextInputFormatter>[
-                    //   FilteringTextInputFormatter.allow(RegExp("[0-9]")),
-                    // ],
                     style: TextStyle(
                         color: GeneralColor.black,
                         fontWeight: FontWeight.bold,
@@ -235,12 +253,54 @@ class _ParameterTile extends State<ParameterTile> {
                       : GeneralColor.appColor),
             ),
             child:Center(
-              child: TextField(
-                onChanged: (v) {
-                  setState(() {
-                    max = v.length;
-                  });
+              child: TypeAheadField(
+                minCharsForSuggestions: 3,
+                hideOnEmpty: true,
+                hideOnLoading: true,
+                textFieldConfiguration: TextFieldConfiguration(
+                  // autofocus: true,
+                  controller: controller,
+                  textAlign: TextAlign.center,
+                  maxLength: parameter.maxLength,
+                  keyboardType: textInputType,
+                  onChanged: (v) {
+                    _checkInput(v);
+                  },
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(
+                      RegExp('[0-9]'),
+                    ),
+                    // FilteringTextInputFormatter.deny(RegExp(r'^2'))
+                  ],
+                  style: TextStyle(
+                    color: GeneralColor.black,
+                    fontWeight: FontWeight.bold,
+                    fontSize: FontSizeFile.l_size,
+                  ),
+                  decoration: const InputDecoration(
+                    border: InputBorder.none,
+                    counterText: "",
+                  ),
+                ),
+                suggestionsCallback: (pattern) {
+                  return _suggestions
+                      .where((suggestion) =>
+                      suggestion
+                          .toLowerCase()
+                          .contains(pattern.toLowerCase()))
+                      .toList();
                 },
+                itemBuilder: (context, suggestion) {
+                  return ListTile(
+                    title: Text(suggestion.toString()),
+                  );
+                },
+                onSuggestionSelected: (suggestion) {
+                  controller.text = suggestion.toString();
+                },
+              ),
+              /*child: TextField(
+                onChanged: _checkInput,
                 maxLength: parameter.maxLength,
                 // inputFormatters: <TextInputFormatter>[
                 //   FilteringTextInputFormatter.allow(RegExp("[0-9]")),
@@ -256,9 +316,29 @@ class _ParameterTile extends State<ParameterTile> {
                   counterText: "",
                   border: InputBorder.none,
                 ),
-              ),
+              ),*/
             ),
-          )
+          ),
+          SizedBox(height: 8.0),
+
+          // Row for the score indicators
+          if (_hasInput)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Icon(
+                  _isCorrect ? Icons.check_box : Icons.highlight_remove_sharp,
+                  color: _isCorrect ? Colors.green : Colors.red,
+                ),
+                SizedBox(width: 4.0),
+                Text(
+                  "${controller.text.length}/${controller.text.length>parameter.minLength ? parameter.maxLength:parameter.minLength}",
+                  style: TextStyle(color: _isCorrect ? Colors.green : Colors.red),
+                ),
+
+
+              ],
+            ),
         ],
       ),
     );

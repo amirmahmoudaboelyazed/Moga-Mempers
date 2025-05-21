@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
@@ -7,13 +8,16 @@ import 'package:mogapayment/Model/Response/SellersResponse/LinkDevices/GetLogged
 import 'package:mogapayment/Ui/Screens/SellersServices/LinkCompanies/LinkedDevices.dart';
 
 import '../../Model/Body/SellersBody/CreateNewAgentUnderAgentBody.dart';
+import '../../Model/Body/SellersBody/GetGoldenPointsReportsBody.dart';
 import '../../Model/Response/AuthorizationResponse/AttachmentsResponse.dart';
 import '../../Model/Response/SellersResponse/CreateNewAgentUnderAgentResponse.dart';
+import '../../Model/Response/SellersResponse/GoldenPionts/GoldenPointsCreditMovementsReportResponse.dart';
 import '../../Model/Response/SellersResponse/GoldenPionts/GoldenPointsCreditResponse.dart';
 import '../../Repositry/AuthorizationRepositry.dart';
 import '../../Repositry/SellersRepositry.dart';
 import '../../Ui/Screens/Authoriation/Login.dart';
 import '../../Ui/Screens/Home/MainHome.dart';
+import '../../Ui/Screens/SellersServices/GoldenPoints/GoldenPointsReportsDetails.dart';
 import '../../Ui/Utils/Progress.dart';
 import '../../Ui/Utils/UtilsFunctions.dart';
 import '../../Utils/Common.dart';
@@ -146,5 +150,43 @@ class SellersCubit extends Cubit<SellersState> {
       emit(SellerGoldenPointsErrorState(ex.toString()));
     }
   }
+
+  getGoldenPointsCreditMovementsReport(BuildContext context,  GetGoldenPointsReportsBody body) async {
+    try {
+      http.Response response = await getGoldenPointsCreditMovementsReportApi( body);
+      int statusCode = response.statusCode;
+      print(response.body);
+      Progress.dismiss();
+      if (statusCode == 200) {
+        log("response.body: ${response.body} ");
+        GoldenPointsCreditMovementsReportResponse pointsReportsResponse =
+        GoldenPointsCreditMovementsReportResponse.fromJson(json.decode(response.body));
+        if (pointsReportsResponse.code == 200) {
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => GoldenPointsReportsDetails(pointsReportsResponse.data!)));
+        } else {
+          UtilsFunctions.createToast(pointsReportsResponse.message!);
+        }
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+              (route) => false,
+        );
+      } else {
+        UtilsFunctions.createToast(response.body.toString());
+      }
+    } catch (e) {
+      print("GoldenPointsEx:" + e.toString());
+      Progress.dismiss();
+      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+    }
+  }
+
 
 }

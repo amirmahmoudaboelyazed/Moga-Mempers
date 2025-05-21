@@ -11,6 +11,7 @@ import 'package:mogapayment/Model/Response/ServicesResponse/ServicesListResponse
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/AppUrl.dart';
 import 'package:path/path.dart' as file_extension;
+import 'package:image/image.dart' as img;
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -35,11 +36,10 @@ class DataBaseRepositry {
     }
   }
 
-  static updateServiceAndProviderData(
-      List<Services> services, List<Providers> providers) async {
+  static updateServiceAndProviderData(List<Providers> providers) async {
     try {
       await updateProviderIcon(providers);
-      // await updateServiceIcon(services);
+
     } catch (e) {
       print("EXPartialData : $e");
     }
@@ -56,18 +56,20 @@ class DataBaseRepositry {
     Category category;
     for (int i = 0; i < categories.length; i++) {
       Categories item = categories.elementAt(i);
-      final extension = file_extension.extension(item.icon!);
-      String iconName = "${item.nameAr!}$extension";
       String icon;
-      final file =
-          await saveImage("https://${AppUrl.AppDomain}${item.icon}", iconName);
-      if (file != null) {
-        icon = file.path;
-      } else {
-        icon = item.icon!;
-      }
+      final ext = file_extension.extension(item.icon ?? '');
+      final fileName = '${item.nameAr}$ext';
+      final url = "https://${AppUrl.AppDomain}${item.icon}";
+      // final file = await saveImage("https://${AppUrl.AppDomain}${item.icon}", iconName);
+      final file =  await downloadAndCompressImage(url, fileName);
+      final iconPath = file?.path ?? "";
+      // if (file != null) {
+      //   icon = file.path;
+      // } else {
+      //   icon = item.icon!;
+      // }
       category = Category(
-          item.id!, item.nameAr!, item.descriptionAr!, icon, item.sort!);
+          item.id!, item.nameAr!, item.descriptionAr!, iconPath, item.sort!);
 
       list.add(category);
       await categoriesDao.insertCategory(category);
@@ -425,7 +427,7 @@ class DataBaseRepositry {
     }
   }
 
-  static updateProviderIcon(List<Providers> providers) async {
+  /*static updateProviderIcon(List<Providers> providers) async {
     final database =
         await $FloorAppDatabase.databaseBuilder('app_database.db').build();
     final providersDao = database.providerDao;
@@ -453,6 +455,75 @@ class DataBaseRepositry {
         print(e.toString());
       }
     }
+  }*/
+
+  static Future<void> updateProviderIcon(List<Providers> providers) async {
+    final database = await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final providersDao = database.providerDao;
+    final servicesDao = database.serviceDao;
+
+    for (final item in providers) {
+      try {
+        final ext = file_extension.extension(item.icon ?? '');
+        final fileName = '${item.nameAr}$ext';
+        final url = "https://${AppUrl.AppDomain}${item.icon}";
+
+        final file = await downloadAndCompressImage(url, fileName);
+
+        final iconPath = file?.path ?? "";
+        await providersDao.updateProviderIcon(iconPath, "${item.id}");
+        await servicesDao.updateServiceIcon(iconPath, "${item.id}");
+      } catch (e) {
+        print('Error: $e');
+      }
+    }
+  }
+  static Future<File?> saveAndResizeImage(String url, String name) async {
+    try {
+      final response = await Dio().get<List<int>>(url, options: Options(responseType: ResponseType.bytes));
+      final imageBytes = response.data!;
+      final img.Image? originalImage = img.decodeImage(imageBytes);
+
+      if (originalImage == null) return null;
+
+      final resizedImage = img.copyResize(originalImage, width: 100); // ⬅️ قلل الحجم
+      final directory = await getApplicationDocumentsDirectory();
+      final filePath = '${directory.path}/$name';
+      final file = File(filePath)..writeAsBytesSync(img.encodeJpg(resizedImage, quality: 70));
+
+      return file;
+    } catch (e) {
+      print("Image resize error: $e");
+      return null;
+    }
+  }
+
+  static  Future<File?> downloadAndCompressImage(String url, String fileName) async {
+    try {
+      final dio = Dio();
+      final response = await dio.get<List<int>>(url,
+          options: Options(responseType: ResponseType.bytes));
+
+      if (response.statusCode == 200) {
+        // فك ترميز الصورة
+        final image = img.decodeImage(response.data!);
+        if (image == null) return null;
+
+        // ضغط الصورة إلى JPEG وجودة 70%
+        final compressed = img.encodeJpg(image, quality: 70);
+
+        // تحديد مسار التخزين
+        final dir = await getApplicationDocumentsDirectory();
+        final filePath = file_extension.join(dir.path, fileName);
+
+        final file = File(filePath);
+        await file.writeAsBytes(compressed);
+        return file;
+      }
+    } catch (e) {
+      print("Error downloading/compressing: $e");
+    }
+    return null;
   }
 
   ///////////////////////////////////////

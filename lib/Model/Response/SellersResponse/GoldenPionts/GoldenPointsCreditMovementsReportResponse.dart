@@ -1,5 +1,5 @@
 class GoldenPointsCreditMovementsReportResponse {
-  List<Data>? data;
+  List<GoldenPointsReportsData>? data;
   int? code;
   String? message;
 
@@ -9,9 +9,9 @@ class GoldenPointsCreditMovementsReportResponse {
   GoldenPointsCreditMovementsReportResponse.fromJson(
       Map<String, dynamic> json) {
     if (json['Data'] != null) {
-      data = <Data>[];
+      data = <GoldenPointsReportsData>[];
       json['Data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(new GoldenPointsReportsData.fromJson(v));
       });
     }
     code = json['Code'];
@@ -29,7 +29,7 @@ class GoldenPointsCreditMovementsReportResponse {
   }
 }
 
-class Data {
+class GoldenPointsReportsData {
   int? userCode;
   String? fullName;
   String? phoneNumber;
@@ -37,20 +37,20 @@ class Data {
   String? date;
   String? time;
   String? creditProcessType;
-  int? amount;
+  double? amount;
   String? shopName;
   int? transactionId;
   String? transactionStatus;
   String? mandoubCode;
   String? mandoubName;
   String? serviceName;
-  int? pointsBefore;
-  int? numberOfPoints;
-  int? pointsAfter;
+  double? pointsBefore;
+  double? numberOfPoints;
+  double? pointsAfter;
   String? offerType;
   String? pointsOffersName;
 
-  Data(
+  GoldenPointsReportsData(
       {this.userCode,
         this.fullName,
         this.phoneNumber,
@@ -71,7 +71,7 @@ class Data {
         this.offerType,
         this.pointsOffersName});
 
-  Data.fromJson(Map<String, dynamic> json) {
+  GoldenPointsReportsData.fromJson(Map<String, dynamic> json) {
     userCode = json['UserCode'];
     fullName = json['FullName'];
     phoneNumber = json['PhoneNumber'];

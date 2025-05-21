@@ -7,6 +7,8 @@ import 'package:mogapayment/Datebase/Entity/Parameter.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
 
+import '../../../Utils/PhoneStorage.dart';
+
 class ParameterTileDynamic extends StatefulWidget {
   Parameters parameter;
   TextEditingController controller;
@@ -65,8 +67,9 @@ class _ParameterTileDynamic extends State<ParameterTileDynamic> {
   int max = 0;
   final FlutterContactPicker _contactPicker = new FlutterContactPicker();
   Contact? _contact;
-
   late String toDate ;
+  List<String> _suggestions = [];
+
   _ParameterTileDynamic(
       this.parameter,
       this.controller,
@@ -99,7 +102,14 @@ class _ParameterTileDynamic extends State<ParameterTileDynamic> {
     } else {
       textInputType = TextInputType.text;
     }
+    _loadSuggestions();
     super.initState();
+  }
+  Future<void> _loadSuggestions() async {
+    final phones = await PhoneStorage.getPhones(serviceID);
+    setState(() {
+      _suggestions = phones;
+    });
   }
 
   @override

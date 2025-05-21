@@ -1,14 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:mogapayment/Datebase/DatebaseRepositry.dart';
 import 'package:mogapayment/Datebase/Entity/Category.dart';
-import 'package:mogapayment/Datebase/Entity/Provider.dart';
 import 'package:mogapayment/Ui/Screens/Services/Favourite.dart';
 import 'package:mogapayment/Ui/Screens/Services/Providers.dart';
-import 'package:mogapayment/Utils/AppUrl.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
-import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 class CategoryTile extends StatefulWidget {
@@ -56,8 +52,8 @@ class _CategoryTile extends State<CategoryTile> {
                                 )
                               : Image.asset(
                                   "assets/images/app_logo.png",
-                                  height: 30,
-                                  width: 40,
+                            width: MediaQuery.of(context).size.width*.14,
+                            height: MediaQuery.of(context).size.height*.06,
                                   fit: BoxFit.fill,
                                 )
 
@@ -65,7 +61,7 @@ class _CategoryTile extends State<CategoryTile> {
 
                     Container(
                       alignment: Alignment.center,
-                      margin: const EdgeInsets.fromLTRB(5, 5, 5, 0),
+                      // margin: const EdgeInsets.fromLTRB(5, 5, 5, 0),
                       child: Text(
                         category.nameAr,
                         textAlign: TextAlign.center,

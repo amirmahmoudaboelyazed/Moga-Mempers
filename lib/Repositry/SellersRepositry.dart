@@ -509,8 +509,6 @@ Future<http.Response> transferGoldenPointsApi(int pointsOffersId,int categoryId)
 
 Future<http.Response> getGoldenPointsCreditMovementsReportApi(GetGoldenPointsReportsBody body) async {
   try {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    String version = prefs.getString(Common.Version) ?? "V1";
     var url = "api/GoldenPoints/GetGoldenPointsCreditMovementsReport";
 
     var header = await Common.requestHeaderWithToken();
