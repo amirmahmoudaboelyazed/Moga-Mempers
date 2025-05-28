@@ -1,17 +1,15 @@
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
+import 'package:marquee/marquee.dart';
 import 'package:mogapayment/Datebase/TransactionsDio.dart';
 import 'package:mogapayment/Model/General/MainCategory.dart';
 import 'package:mogapayment/Ui/Screens/Home/PersonalProfile.dart';
 import 'package:mogapayment/Ui/Screens/Settings/PrinterSettings.dart';
-import 'package:mogapayment/Ui/Utils/NetworkHelper.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
@@ -20,21 +18,17 @@ import '../../../Cubit/HomeCubit/HomeCubit.dart';
 import '../../../Repositry/ServicesRepositry.dart';
 import '../../../Utils/AppUrl.dart';
 import '../../../Utils/Colors/GeneralColor.dart';
-import '../../../Utils/Colors/HexColor.dart';
 import '../../../Utils/Common.dart';
 import '../../../Utils/FontSizeFile.dart';
 import '../../../Utils/Language/translation_strings.dart';
 import '../../Utils/MainHeader.dart';
-import '../../Utils/Progress.dart';
 import '../../Utils/ServicesProgress.dart';
 import '../../Utils/UtilsFunctions.dart';
 import '../../Widgets/Home/MainCategoryTile.dart';
 import '../Authoriation/Login.dart';
 import '../SellersServices/GoldenPoints/GoldenPoints.dart';
-import '../Services/TestRadio.dart';
 import 'Offers/OfferResponse.dart';
 import 'Offers/OffersRepositry.dart';
-import 'package:marquee/marquee.dart';
 
 class MainHome extends StatefulWidget {
   MainHome();
@@ -162,7 +156,7 @@ class _MainHome extends State<MainHome> {
                         padding: const EdgeInsets.only(bottom: 30),
                         child: Center(
                           child: CircularProgressIndicator(
-                            color: GeneralColor.appColor,
+                            color: GeneralColor.secondColor,
                           ),
                         ),
                       )
@@ -615,6 +609,8 @@ class _MainHome extends State<MainHome> {
           if (
               element["status"] == "CancelFailed" ||
               element["status"] == "Pending" ||
+              element["status"] == "PayFailed" ||
+              element["status"] == "TimeOut" ||
               element["status"] == "WriteFailed") {
             reversalCardElectricityFawry(element["transactionsId"]);
           } else {
@@ -630,12 +626,13 @@ class _MainHome extends State<MainHome> {
 
   reversalCardElectricity(PaymentBillInfo) async {
     try {
-      Common.speak("retrieved_process");
+
       http.Response response =
           await reversalCardEelectricityApi(PaymentBillInfo);
       int statusCode = response.statusCode;
 
       if (statusCode == 200) {
+        Common.speak("retrieved_process");
         insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", Common.Khales);
         // deleteFromTransactionsDB(PaymentBillInfo);
       } else if (statusCode == 401) {
@@ -667,6 +664,7 @@ class _MainHome extends State<MainHome> {
       print("reversalDamenCard Home: ${response.body}");
       // Progress.dismiss();
       if (statusCode == 200) {
+        Common.speak("retrieved_process");
         deleteFromTransactionsDB(PaymentBillInfo);
         if (chargeStatus) {
           print("تم كتابة الشحنة بنجاح رئيسية");
@@ -704,7 +702,7 @@ class _MainHome extends State<MainHome> {
       // insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Gas");
       UtilsFunctions.createToast("CancelFailed");
       print("e" + e.toString());
-      // reversalDamenCard(PaymentBillInfo,false);
+      reversalDamenCard(PaymentBillInfo,chargeStatus);
       // UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
@@ -737,6 +735,7 @@ class _MainHome extends State<MainHome> {
     } catch (e) {
       insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Fawry);
       print("e" + e.toString());
+      reversalCardElectricityFawry( PaymentBillInfo);
 
     }
   }

@@ -12,6 +12,7 @@ import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
+import '../../../../Utils/FontSizeFile.dart';
 import '../../../Utils/RoundedButton.dart';
 import '../../../Widgets/Home/GoldenPointsInfoSection.dart';
 import '../../Settings/ChangePassword.dart';
@@ -52,7 +53,8 @@ class _GoldenPoints extends State<GoldenPoints> {
                     if (state is SellerGoldenPointsLoadState) {
                       return ProgressWidget();
                     } else if (state is SellerGoldenPointsSuccessState) {
-                      return SingleChildScrollView(
+
+                      return state.pointsCreditResponse.data!.isNotEmpty? SingleChildScrollView(
                         physics: const ClampingScrollPhysics(),
                         child: Container(
                           margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
@@ -65,59 +67,27 @@ class _GoldenPoints extends State<GoldenPoints> {
                                       shrinkWrap: true,
                                       itemCount: state.pointsCreditResponse.data!.length,
                                       itemBuilder: (context, index) => GoldenPointsInfoSection(state.pointsCreditResponse.data![index])),
-
-                                /*  Container(
-                                    margin: const EdgeInsets.fromLTRB(0, 10, 0, 5),
-                                  ),
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: Container(
-                                          margin: const EdgeInsets.fromLTRB(0, 20, 0, 10),
-                                          child: RoundedButton(
-                                            'تحويل نقاطي',
-                                                () {
-                                              Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                      builder: (context) =>  ChangePassword()));
-                                            },
-                                            Colors.green,
-                                            GeneralColor.white,
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(
-                                        width: 20,
-                                      ),
-                                      Expanded(
-                                        child: Container(
-                                          margin: const EdgeInsets.fromLTRB(
-                                              0, 20, 0, 10),
-                                          child: RoundedButton(
-                                            'تقارير نقاطي',
-                                                () {
-                                                  Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                          builder: (context) =>  ChangePassword()));
-
-                                            }, Colors.orange,
-                                            GeneralColor.white,
-                                          ),
-                                        ),
-                                      )
-
-
-                                    ],
-                                  ),*/
                                 ],
                               ) ),
                         ),
-                      );
+                      ): Center(child: Text(
+                        'لا يوجد لديك نقاط حاليا !!!',
+                        style: TextStyle(
+                            color: GeneralColor.appColor,
+                            fontSize: FontSizeFile.m_size,
+                            fontWeight: FontWeight.w700),
+                        textAlign: TextAlign.center,
+                      ),);
                     } else if (state is SellerGoldenPointsErrorState) {
                       UtilsFunctions.createToast(state.message);
-                      return NetworkErrorFullPage();
+                      return Center(child: Text(
+                        'لا يوجد لديك نقاط',
+                        style: TextStyle(
+                            color: GeneralColor.appColor,
+                            fontSize: FontSizeFile.m_size,
+                            fontWeight: FontWeight.w700),
+                        textAlign: TextAlign.center,
+                      ),);
                     } else {
                       return Container();
                     }

@@ -178,14 +178,13 @@ class ServicesCubit extends Cubit<ServicesState> {
               prefs.getInt(Common.ServiceListVersion) == null
                   ? 0
                   : prefs.getInt(Common.ServiceListVersion)!;
-          print("serviceListVersion: ${enquiryResponse.data!.serviceListVersion!}");
-          print("serviceListVersion2: $currentServiceListVersion");
+          print("currentServiceListVersion: $currentServiceListVersion");
+          print("newServiceListVersion: ${enquiryResponse.data!.serviceListVersion!}");
+
           if (enquiryResponse.data!.serviceListVersion! >
               currentServiceListVersion) {
             prefs.setInt(Common.ServiceListVersion,
                 enquiryResponse.data!.serviceListVersion!);
-            print(
-                "serviceListVersion3: ${prefs.getInt(Common.ServiceListVersion)}");
             prefs.setBool(Common.isNewServices, true);
           }
           if (serviceID == "596") {
@@ -1249,7 +1248,8 @@ class ServicesCubit extends Cubit<ServicesState> {
 
 
             }
-          } else {
+          }
+          else {
             Progress.dismiss();
             print(
                 "Enter Pay Response failed 1** ${fawryPaymentBody.paymentBillInfo} : PayFailed");
@@ -1290,13 +1290,12 @@ class ServicesCubit extends Cubit<ServicesState> {
           // });
         } else {
           Progress.dismiss();
-          insertIntoTransactionsDB(
-              fawryPaymentBody.paymentBillInfo, "PayFailed", cardType);
+          insertIntoTransactionsDB(fawryPaymentBody.paymentBillInfo, "PayFailed", cardType);
           UtilsFunctions.createToast(paymentResponse.message!);
           // print(
           //     "Enter Pay Response failed 3 **** ${fawryPaymentBody.paymentBillInfo} : PayFailed");
-          // reversalCardElectricityFawry(
-          //     context, fawryPaymentBody.paymentBillInfo);
+          reversalCardElectricityFawry(
+              context, fawryPaymentBody.paymentBillInfo);
           // Progress.dismiss();
         }
       } else {

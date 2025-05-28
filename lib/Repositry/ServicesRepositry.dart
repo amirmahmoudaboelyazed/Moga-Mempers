@@ -373,7 +373,7 @@ Future<http.Response> payFawryServicesApi(String version, FawryPaymentBody payme
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(paymentBody),
       headers: header,
-    ).timeout(const Duration(seconds: 120), onTimeout: () {
+    ).timeout(const Duration(seconds: 50), onTimeout: () {
       return http.Response("Request Time Out", 408);
     }).then((http.Response response) async {
       final int statusCode = response.statusCode;
@@ -500,7 +500,7 @@ Future<http.Response> reversalCardElectricityFawryApi(
       }),
       headers: header,
     )
-        .timeout(const Duration(seconds: 120), onTimeout: () {
+        .timeout(const Duration(seconds: 50), onTimeout: () {
       return http.Response("Request Time Out", 408);
     }).then((http.Response response) async {
       final int statusCode = response.statusCode;

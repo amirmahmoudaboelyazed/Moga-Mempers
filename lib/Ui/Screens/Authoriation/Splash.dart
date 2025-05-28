@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
@@ -19,28 +20,40 @@ class Splash extends StatefulWidget {
   _Splash createState() => _Splash(isLogin);
 }
 
-class _Splash extends State<Splash> {
+class _Splash extends State<Splash> with SingleTickerProviderStateMixin{
   bool isLogin;
 
   _Splash(this.isLogin);
+  late AnimationController _controller;
+  late Animation<double> _rotationAnimation;
+  late Animation<double> _positionAnimation;
 
   @override
   void initState() {
     super.initState();
     _deleteCacheDir();
-    // Future.delayed(
-    //     const Duration(seconds: 4),
-    //     () => Navigator.pushAndRemoveUntil<dynamic>(
-    //           context,
-    //           MaterialPageRoute<dynamic>(builder: (BuildContext context) {
-    //             if (isLogin) {
-    //               return MainHome(false,"");
-    //             } else {
-    //               return Login();
-    //             }
-    //           }),
-    //           (route) => false,
-    //         ));
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 6),
+    );
+
+    // تحريك من تحت لفوق خلال أول 50% من الزمن
+    _positionAnimation = Tween<double>(begin: 300, end: 0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.0, 0.4, curve: Curves.easeOut),
+      ),
+    );
+
+    // دوران خلال آخر 50%
+    _rotationAnimation = Tween<double>(begin: 0, end: 3 * pi * 2).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.4, 1.0, curve: Curves.easeInOut),
+      ),
+    );
+
+    _controller.forward();
   }
 
   @override
@@ -48,13 +61,31 @@ class _Splash extends State<Splash> {
     return Scaffold(
       backgroundColor: GeneralColor.white,
       body: Center(
+        child: AnimatedBuilder(
+            animation: _controller,
+            builder: (context, child) {
+              return Transform.translate(
+                offset: Offset(0, _positionAnimation.value),
+                child: Transform.rotate(
+                  angle: _rotationAnimation.value,
+                  child: CircleAvatar(
+                    backgroundColor: Colors.white,
+                    radius: 100,
+                    child: Image.asset("assets/images/app_logo.png"),
+                  ),
+                ),
+              );
+
+            }),
+      ));
+     /* Center(
         child: Image.asset(
           "assets/images/progress.gif",
           // height: 125.0,
           // width: 125.0,
         ),
       ),
-    );
+    );*/
   }
 
   Future<void> _deleteCacheDir() async {
@@ -110,5 +141,11 @@ class _Splash extends State<Splash> {
     } else {
       print('Database file does not exist.');
     }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 }

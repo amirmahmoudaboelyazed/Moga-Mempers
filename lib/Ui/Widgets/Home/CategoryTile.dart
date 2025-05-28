@@ -28,7 +28,7 @@ class _CategoryTile extends State<CategoryTile> {
             textDirection: TextDirection.rtl, // For RTL languages like Arabic
             child: Container(
               width: MediaQuery.of(context).size.width*.18,
-              height: MediaQuery.of(context).size.height*.20,
+              height: MediaQuery.of(context).size.height*.18,
               decoration: BoxDecoration(
                 color: Colors.white,
                 border: Border.all(width:1, color: GeneralColor.appColor),
@@ -47,30 +47,30 @@ class _CategoryTile extends State<CategoryTile> {
                               ? Image.file(
                                   File(category.icon),
                             width: MediaQuery.of(context).size.width*.14,
-                            height: MediaQuery.of(context).size.height*.06,
+                            height: MediaQuery.of(context).size.height*.10,
                                   fit: BoxFit.fill,
                                 )
                               : Image.asset(
                                   "assets/images/app_logo.png",
                             width: MediaQuery.of(context).size.width*.14,
-                            height: MediaQuery.of(context).size.height*.06,
+                            height: MediaQuery.of(context).size.height*.10,
                                   fit: BoxFit.fill,
                                 )
 
                     ),
 
-                    Container(
-                      alignment: Alignment.center,
-                      // margin: const EdgeInsets.fromLTRB(5, 5, 5, 0),
-                      child: Text(
-                        category.nameAr,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                            color: GeneralColor.appColor,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700),
-                      ),
-                    ),
+                    // Container(
+                    //   alignment: Alignment.center,
+                    //   // margin: const EdgeInsets.fromLTRB(5, 5, 5, 0),
+                    //   child: Text(
+                    //     category.nameAr,
+                    //     textAlign: TextAlign.center,
+                    //     style: TextStyle(
+                    //         color: GeneralColor.appColor,
+                    //         fontSize: 11,
+                    //         fontWeight: FontWeight.w700),
+                    //   ),
+                    // ),
                   ]) ,
             ))
 

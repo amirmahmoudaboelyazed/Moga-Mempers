@@ -521,6 +521,7 @@ class _AccountInfoSection extends State<AccountInfoSection> {
           ),
           new TextButton(
             onPressed: () {
+              Navigator.pop(context);
               Common.speak("thanks").then((value) {
                 Future.delayed(Duration(seconds: 2), () {
                   logout();

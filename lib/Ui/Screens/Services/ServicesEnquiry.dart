@@ -579,7 +579,6 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
       //   print("element.value: ${element.value}");
       //
       // });
-      _savePhone(serviceID, listFields[0].value);
       Progress.show(context);
       BlocProvider.of<ServicesCubit>(context).enquiryServices(
           context, "V1", enquiryBody, serviceID, serviceName, paymentType, "");
@@ -629,7 +628,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
       //   print("element.key: ${element.key}");
       //   print("element.value: ${element.value}");
       // });
-
+      _savePhone(serviceID, listFields[0].value);
       Progress.show(context);
       BlocProvider.of<ServicesCubit>(context).enquiryServices(
           context, "V1", enquiryBody, serviceID, serviceName, paymentType, "");

@@ -468,7 +468,7 @@ class DataBaseRepositry {
         final fileName = '${item.nameAr}$ext';
         final url = "https://${AppUrl.AppDomain}${item.icon}";
 
-        final file = await downloadAndCompressImage(url, fileName);
+        final file = await saveImage(url, fileName);
 
         final iconPath = file?.path ?? "";
         await providersDao.updateProviderIcon(iconPath, "${item.id}");
