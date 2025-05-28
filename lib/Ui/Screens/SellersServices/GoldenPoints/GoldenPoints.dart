@@ -81,7 +81,7 @@ class _GoldenPoints extends State<GoldenPoints> {
                     } else if (state is SellerGoldenPointsErrorState) {
                       UtilsFunctions.createToast(state.message);
                       return Center(child: Text(
-                        'لا يوجد لديك نقاط',
+                        'لا يوجد لديك نقاط حاليا !!!',
                         style: TextStyle(
                             color: GeneralColor.appColor,
                             fontSize: FontSizeFile.m_size,

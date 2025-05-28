@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
 import 'package:mogapayment/Cubit/SellersCubit/sellers_cubit.dart';
 import 'package:mogapayment/Ui/Screens/Home/MainHome.dart';
+import 'package:mogapayment/Ui/Screens/SellersServices/GoldenPoints/GoldenPoints.dart';
 import 'package:mogapayment/Ui/Widgets/Home/BatteryIndicator.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
@@ -77,216 +78,6 @@ class _GoldenPointsInfoSection extends State<GoldenPointsInfoSection> {
                       ),
                     ),
                   ),
-
-                  /*Container(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Container(
-                          child: Row(
-                            children: [
-                              Text(
-                                'رصيد نقاطي'  ,
-                                style: TextStyle(
-                                    color: GeneralColor.secondColor,
-                                    fontSize: FontSizeFile.xs_size,
-                                    fontWeight: FontWeight.w700),
-                                textAlign: TextAlign.center,
-                              ),
-                              Text(
-                                ' : ',
-                                style: TextStyle(
-                                    color: GeneralColor.secondColor,
-                                    fontSize: FontSizeFile.s_size,
-                                    fontWeight: FontWeight.w700),
-                                textAlign: TextAlign.center,
-                              ), Text(
-                                '${data.goldenPointsCredit!}',
-                                style: TextStyle(
-                                    color: GeneralColor.secondColor,
-                                    fontSize: FontSizeFile.xs_size,
-                                    fontWeight: FontWeight.w700),
-                                textAlign: TextAlign.center,
-                              ),
-                            ],
-                          ),
-                        ),
-
-                       Expanded(child: data.goldenPointsCredit! == 100
-                           ? Image.asset(
-                         'assets/images/low_100_points.png',
-                         width: (screenWidth / 2) ,
-                         height: 70,
-                         color: Colors.red,
-                       )
-                           : data.goldenPointsCredit! == 500
-                           ? Image.asset(
-                         'assets/images/medium_500_points.png',
-                         width: (screenWidth / 2) ,
-                         height: 70,
-                         color: Colors.orange,
-                       )
-                           : data.goldenPointsCredit! == 1000
-                           ? Image.asset(
-                         'assets/images/full_1000_points.png',
-                         width: (screenWidth / 2) ,
-                         height: 70,
-                         color: Colors.green,
-                       )
-                           : data.goldenPointsCredit! > 500
-                           ? Image.asset(
-                         'assets/images/above_500_points.png',
-                         width: (screenWidth / 2) ,
-                         height: 70,
-                         color: Colors.green,
-                       )
-                           : data.goldenPointsCredit! > 100
-                           ? Image.asset(
-                         'assets/images/above_100_points.png',
-                         width: (screenWidth / 2) ,
-                         height: 70,
-                         color: Colors.orange,
-                       )
-                           : Image.asset(
-                         'assets/images/empty_points.png',
-                         width: (screenWidth / 2) ,
-                         height: 70,
-                         color: Colors.red,
-                       ),)
-                      ],
-                    ),
-                  ),*/
-
-                  // Container(
-                  //   margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                  //   child: Row(
-                  //     children: [
-                  //       Container(
-                  //         width: (screenWidth / 2) - 40,
-                  //         child: Text(
-                  //           'اسم العرض',
-                  //           style: TextStyle(
-                  //               color: GeneralColor.black,
-                  //               fontSize: FontSizeFile.xs_size,
-                  //               fontWeight: FontWeight.bold),
-                  //           textAlign: TextAlign.center,
-                  //         ),
-                  //       ),
-                  //       Text(
-                  //         ":",
-                  //         style: TextStyle(
-                  //           color: GeneralColor.black,
-                  //           fontSize: FontSizeFile.xs_size,
-                  //         ),
-                  //         textAlign: TextAlign.center,
-                  //       ),
-                  //       Container(
-                  //         width: (screenWidth / 2) - 40,
-                  //         child: Text(
-                  //           data.pointsOffersName!,
-                  //           style: TextStyle(
-                  //             color: GeneralColor.black,
-                  //             fontSize: FontSizeFile.xs_size,
-                  //           ),
-                  //           textAlign: TextAlign.center,
-                  //         ),
-                  //       ),
-                  //     ],
-                  //   ),
-                  // ),
-                  //
-                  // Container(
-                  //   margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                  //   child: Row(
-                  //     children: [
-                  //       Container(
-                  //         width: (screenWidth / 2) - 40,
-                  //         child: Text(
-                  //           'نقاط العرض',
-                  //           style: TextStyle(
-                  //               color: GeneralColor.black,
-                  //               fontSize: FontSizeFile.xs_size,
-                  //               fontWeight: FontWeight.bold),
-                  //           textAlign: TextAlign.center,
-                  //         ),
-                  //       ),
-                  //       Text(
-                  //         ":",
-                  //         style: TextStyle(
-                  //           color: GeneralColor.black,
-                  //           fontSize: FontSizeFile.xs_size,
-                  //         ),
-                  //         textAlign: TextAlign.center,
-                  //       ),
-                  //       Container(
-                  //         width: (screenWidth / 2) - 40,
-                  //         child: Text(
-                  //          '${data.offerNumberOfPoints}',
-                  //           style: TextStyle(
-                  //             color: GeneralColor.black,
-                  //             fontSize: FontSizeFile.xs_size,
-                  //           ),
-                  //           textAlign: TextAlign.center,
-                  //         ),
-                  //       ),
-                  //     ],
-                  //   ),
-                  // ),
-                  //
-                  // Container(
-                  //   margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                  //   child: Row(
-                  //     children: [
-                  //       Container(
-                  //         width: (screenWidth / 2) - 40,
-                  //         child: Text(
-                  //           'رصيد نقاطي',
-                  //           style: TextStyle(
-                  //               color: GeneralColor.black,
-                  //               fontSize: FontSizeFile.xs_size,
-                  //               fontWeight: FontWeight.bold),
-                  //           textAlign: TextAlign.center,
-                  //         ),
-                  //       ),
-                  //       Text(
-                  //         ":",
-                  //         style: TextStyle(
-                  //           color: GeneralColor.black,
-                  //           fontSize: FontSizeFile.xs_size,
-                  //         ),
-                  //         textAlign: TextAlign.center,
-                  //       ),
-                  //       Container(
-                  //         width: (screenWidth / 2) - 40,
-                  //         child: Text(
-                  //           '${data.goldenPointsCredit}',
-                  //           style: TextStyle(
-                  //             color: GeneralColor.black,
-                  //             fontSize: FontSizeFile.xs_size,
-                  //           ),
-                  //           textAlign: TextAlign.center,
-                  //         ),
-                  //       ),
-                  //     ],
-                  //   ),
-                  // ),
-                  //
-                  // Container(
-                  //   margin: const EdgeInsets.symmetric(horizontal: 25,vertical: 5),
-                  //   child: Divider(
-                  //     height: 1.5,
-                  //     color: GeneralColor.appColor,
-                  //   ),
-                  // ),
-                  // Center(child: Text(
-                  //   'القوائم',
-                  //   style: TextStyle(
-                  //       color: GeneralColor.black,
-                  //       fontSize: FontSizeFile.m_size,
-                  //       fontWeight: FontWeight.bold),
-                  //   textAlign: TextAlign.center,
-                  // ),),
-
                   ListView.builder(
                     reverse: true,
                     physics: const NeverScrollableScrollPhysics(),
@@ -334,7 +125,7 @@ class _GoldenPointsInfoSection extends State<GoldenPointsInfoSection> {
           ElevatedButton(
             onPressed: () {
               Navigator.pop(ctx);
-              transferGoldenPointsApi(pointsOfferId, offerCategoryId);
+              transferPoints(pointsOfferId, offerCategoryId);
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.green, // لون الزرار
@@ -357,6 +148,38 @@ class _GoldenPointsInfoSection extends State<GoldenPointsInfoSection> {
     );
   }
 
+  void _showCovertProgress() {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        title: Center(child: const Text("عملية تحويل نقاط")),
+        content: Directionality(
+            textDirection: TextDirection.rtl,
+            child: Text(
+                'سيتم مراجعة طلبك من قبل الادارة برجاء المتابعة لاحقا!!')),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(ctx);
+              Future.delayed(const Duration(milliseconds: 1000), () {
+
+                Navigator.push(
+                    context, MaterialPageRoute(builder: (context) => GoldenPoints()));
+              });
+            },
+            child: const Text(
+              "موافق",
+              style: TextStyle(
+                  color: Colors.red, fontSize: 14, fontWeight: FontWeight.w700),
+            ),
+          ),
+
+        ],
+      ),
+    );
+  }
+
   transferPoints(pointsOfferId, offerCategoryId) async {
     Progress.show(context);
     try {
@@ -373,17 +196,11 @@ class _GoldenPointsInfoSection extends State<GoldenPointsInfoSection> {
           UtilsFunctions.createToast(parsed["Message"]);
 
           Future.delayed(const Duration(milliseconds: 1000), () {
-            Navigator.push(
-                context, MaterialPageRoute(builder: (context) => MainHome()));
+            _showCovertProgress();
           });
         } else {
-          if (parsed["Message"].toString().contains("التحويل غير متاح") ||
-              parsed["Message"]
-                  .toString()
-                  .contains("notpossibletransfermerchant")) {
-          } else {
-            UtilsFunctions.createToast(parsed["Message"]);
-          }
+          UtilsFunctions.createToast(parsed["Message"]);
+
         }
       } else {
         Progress.dismiss();
@@ -617,199 +434,3 @@ class _GoldenPointsInfoSection extends State<GoldenPointsInfoSection> {
   }
 }
 
-/*Column(
-                            children: [
-                             /* Container(
-                                margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      width: (screenWidth / 2) - 40,
-                                      child: Text(
-                                        'القائمة',
-                                        style: TextStyle(
-                                            color: GeneralColor.black,
-                                            fontSize: FontSizeFile.xs_size,
-                                            fontWeight: FontWeight.bold),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ),
-                                    Text(
-                                      ":",
-                                      style: TextStyle(
-                                        color: GeneralColor.black,
-                                        fontSize: FontSizeFile.xs_size,
-                                      ),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                    Container(
-                                      width: (screenWidth / 2) - 40,
-                                      child: Text(
-                                        '${data.allcategories![index].category}',
-                                        style: TextStyle(
-                                          color: GeneralColor.black,
-                                          fontSize: FontSizeFile.xs_size,
-                                        ),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),*/
-
-                              /*Container(
-                            margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                            child: Row(
-                              children: [
-                                Container(
-                                  width: (screenWidth / 2) - 40,
-                                  child: Text(
-                                    'القيمة',
-                                    style: TextStyle(
-                                        color: GeneralColor.black,
-                                        fontSize: FontSizeFile.xs_size,
-                                        fontWeight: FontWeight.bold),
-                                    textAlign: TextAlign.center,
-                                  ),
-                                ),
-                                Text(
-                                  ":",
-                                  style: TextStyle(
-                                    color: GeneralColor.black,
-                                    fontSize: FontSizeFile.xs_size,
-                                  ),
-                                  textAlign: TextAlign.center,
-                                ),
-                                Container(
-                                  width: (screenWidth / 2) - 40,
-                                  child: Text(
-                                    '${ data.allcategories![index].amount}',
-                                    style: TextStyle(
-                                      color: GeneralColor.black,
-                                      fontSize: FontSizeFile.xs_size,
-                                    ),
-                                    textAlign: TextAlign.center,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),*/
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Container(
-                                    width: (screenWidth / 2) - 40,
-
-                                   child:Row(
-                                    children: [
-                                      Text(
-                                        'نقاط التحويل'  ,
-                                        style: TextStyle(
-                                            color: GeneralColor.secondColor,
-                                            fontSize: FontSizeFile.s_size,
-                                            fontWeight: FontWeight.w700),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                      Text(
-                                        ' : ',
-                                        style: TextStyle(
-                                            color: GeneralColor.secondColor,
-                                            fontSize: FontSizeFile.s_size,
-                                            fontWeight: FontWeight.w700),
-                                        textAlign: TextAlign.center,
-                                      ), Text(
-                                        '${data.allcategories![index].numberOfPoints!}',
-                                        style: TextStyle(
-                                            color: GeneralColor.secondColor,
-                                            fontSize: FontSizeFile.s_size,
-                                            fontWeight: FontWeight.w700),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ],
-                                  ),),
-
-                                  data.goldenPointsCredit! >=
-                                      data.allcategories![index].numberOfPoints!
-                                      ?  InkWell(
-                                    child: Image.asset('assets/images/transfer_icon.png',
-                                    width: 30,height: 30,),
-
-                                  ): SizedBox(),
-
-                                ],
-                              ),
-                              Container(
-                                width: screenWidth/2,
-                                margin: const EdgeInsets.symmetric(
-                                    horizontal: 25, vertical: 5),
-                                child: Divider(
-                                  height: 1.5,
-                                  color: GeneralColor.appColor,
-                                ),
-                              ),
-                             /* Container(
-                                margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      width: (screenWidth / 2) - 40,
-                                      child: Text(
-                                        'نقاط التحويل',
-                                        style: TextStyle(
-                                            color: GeneralColor.black,
-                                            fontSize: FontSizeFile.xs_size,
-                                            fontWeight: FontWeight.bold),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ),
-                                    Text(
-                                      ":",
-                                      style: TextStyle(
-                                        color: GeneralColor.black,
-                                        fontSize: FontSizeFile.xs_size,
-                                      ),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                    Container(
-                                      width: (screenWidth / 2) - 40,
-                                      child: Text(
-                                        '${data.allcategories![index].numberOfPoints}',
-                                        style: TextStyle(
-                                          color: GeneralColor.black,
-                                          fontSize: FontSizeFile.xs_size,
-                                        ),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              data.goldenPointsCredit! >=
-                                      data.allcategories![index].numberOfPoints!
-                                  ? Center(
-                                      child: Container(
-                                        width: (screenWidth / 2) - 40,
-                                        height: 40,
-                                        margin: EdgeInsets.all(5),
-                                        child: RoundedButton(
-                                          'تحويل نقاطي',
-                                          () {
-                                            transferPoints(data.pointsOffersId,
-                                                data.allcategories![index].id);
-                                          },
-                                          Colors.green,
-                                          GeneralColor.white,
-                                        ),
-                                      ),
-                                    )
-                                  : SizedBox(),
-                              Container(
-                                margin: const EdgeInsets.symmetric(
-                                    horizontal: 25, vertical: 5),
-                                child: Divider(
-                                  height: 1.5,
-                                  color: GeneralColor.appColor,
-                                ),
-                              ),*/
-                            ],
-                          )*/
