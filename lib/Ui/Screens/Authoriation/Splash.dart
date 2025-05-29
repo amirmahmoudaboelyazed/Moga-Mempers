@@ -78,23 +78,16 @@ class _Splash extends State<Splash> with SingleTickerProviderStateMixin{
 
             }),
       ));
-     /* Center(
-        child: Image.asset(
-          "assets/images/progress.gif",
-          // height: 125.0,
-          // width: 125.0,
-        ),
-      ),
-    );*/
+
   }
 
   Future<void> _deleteCacheDir() async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
 
-    String currentVersion = _prefs.getString("AppVersion") ?? "";
+    String currentVersion = _prefs.getString(Common.AppVersion) ?? "";
     if (currentVersion == Common.version) {
       Future.delayed(
-          const Duration(seconds: 4),
+          const Duration(seconds: 6),
           () => Navigator.pushAndRemoveUntil<dynamic>(
                 context,
                 MaterialPageRoute<dynamic>(builder: (BuildContext context) {
