@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ffi';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -20,11 +21,10 @@ import '../../../Utils/Progress.dart';
 import '../../Home/MainHome.dart';
 
 class AirTimeCreditTransfer extends StatefulWidget {
-  final String userCode;
-  final String userName;
+
 
   const AirTimeCreditTransfer(
-      {Key? key, required this.userCode, required this.userName})
+      {Key? key, })
       : super(key: key);
 
   @override
@@ -47,8 +47,6 @@ class _AirTimeCreditTransfer extends State<AirTimeCreditTransfer> {
 
   @override
   Widget build(BuildContext context) {
-    Size size = MediaQuery.of(context).size;
-
     double screenWidth = MediaQuery.of(context).size.width;
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
@@ -106,16 +104,6 @@ class _AirTimeCreditTransfer extends State<AirTimeCreditTransfer> {
                           readOnly: false,
                         ),
                       ),
-                      // Container(
-                      //   margin:
-                      //   const EdgeInsets.fromLTRB(0, 10, 0, 10),
-                      //   child: GeneralInputField(
-                      //     text: Translations.of(context)!.notes,
-                      //     controller: notesController,
-                      //     textInputType: TextInputType.text,
-                      //     readOnly: false,
-                      //   ),
-                      // ),
                       Container(
                         margin:
                         const EdgeInsets.fromLTRB(0, 20, 0, 10),
@@ -140,34 +128,29 @@ class _AirTimeCreditTransfer extends State<AirTimeCreditTransfer> {
   }
 
   _validate() async {
-    double amount=valueController.text as double;
+    double amount=double.parse(valueController.text ) ;
     SharedPreferences prefs = await SharedPreferences.getInstance();
     if (prefs.getDouble(Common.CurrentBalance)! < amount) {
-      UtilsFunctions.createToast(Translations.of(context)!.fillAllData);
+      UtilsFunctions.createToast('عفوا رصيدك الحالي اقل من قيمة التحويل برجاء المتابعة مع الادارة');
     }else if (valueController.text.isEmpty) {
       UtilsFunctions.createToast(Translations.of(context)!.fillAllData);
     } else {
       Progress.show(context);
       AirTimeTransferBody transferBody = AirTimeTransferBody(
-
           amount: valueController.text,
-          notes: notesController.text.isEmpty ? "-" : notesController.text);
+          notes: 'رصيد خدمات');
       try {
         http.Response response = await airTimeCreditTransferApi(transferBody);
         int statusCode = response.statusCode;
         Progress.dismiss();
         if (statusCode == 200) {
           var parsed = json.decode(response.body);
-
           if (parsed["Code"] == 200) {
             UtilsFunctions.createToast(parsed["Message"]);
             Progress.dismiss();
             Navigator.pop(context);
+            _showCovertProgress();
 
-            Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => MainHome()));
           } else {
             UtilsFunctions.createToast(parsed["Message"]);
           }
@@ -182,5 +165,37 @@ class _AirTimeCreditTransfer extends State<AirTimeCreditTransfer> {
       }
     }
   }
+  void _showCovertProgress() {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        title: Center(child: const Text("عملية تحويل رصيد خدمات الي رصيد اير تايم")),
+        content: Directionality(
+            textDirection: TextDirection.rtl,
+            child: Text(
+                'سيتم مراجعة طلبك من قبل الادارة برجاء المتابعة لاحقا!!')),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(ctx);
+              Future.delayed(const Duration(milliseconds: 1000), () {
 
+                Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => MainHome()));
+              });
+            },
+            child: const Text(
+              "موافق",
+              style: TextStyle(
+                  color: Colors.red, fontSize: 14, fontWeight: FontWeight.w700),
+            ),
+          ),
+
+        ],
+      ),
+    );
+  }
 }

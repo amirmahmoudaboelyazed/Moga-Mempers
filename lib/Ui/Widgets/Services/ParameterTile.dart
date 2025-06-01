@@ -266,12 +266,7 @@ class _ParameterTile extends State<ParameterTile> {
                   onChanged: (v) {
                     _checkInput(v);
                   },
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(
-                      RegExp('[0-9]'),
-                    ),
-                    // FilteringTextInputFormatter.deny(RegExp(r'^2'))
-                  ],
+
                   style: TextStyle(
                     color: GeneralColor.black,
                     fontWeight: FontWeight.bold,

@@ -13,6 +13,7 @@ import '../../Model/Response/AuthorizationResponse/AttachmentsResponse.dart';
 import '../../Model/Response/SellersResponse/CreateNewAgentUnderAgentResponse.dart';
 import '../../Model/Response/SellersResponse/GoldenPionts/GoldenPointsCreditMovementsReportResponse.dart';
 import '../../Model/Response/SellersResponse/GoldenPionts/GoldenPointsCreditResponse.dart';
+import '../../Model/Response/SellersResponse/LinkDevices/WebTemCodeResponse.dart';
 import '../../Repositry/AuthorizationRepositry.dart';
 import '../../Repositry/SellersRepositry.dart';
 import '../../Ui/Screens/Authoriation/Login.dart';
@@ -48,7 +49,7 @@ class SellersCubit extends Cubit<SellersState> {
             MaterialPageRoute<dynamic>(
               builder: (BuildContext context) => MainHome(),
             ),
-                (route) => false,
+            (route) => false,
           );
         } else {
           UtilsFunctions.createToast(res.message!);
@@ -60,7 +61,7 @@ class SellersCubit extends Cubit<SellersState> {
           MaterialPageRoute<dynamic>(
             builder: (BuildContext context) => Login(),
           ),
-              (route) => false,
+          (route) => false,
         );
       } else {
         UtilsFunctions.createToast(
@@ -96,27 +97,50 @@ class SellersCubit extends Cubit<SellersState> {
     }
   }
 
-  logoutWebSession(BuildContext context,LinkedDevicesData data) async {
+  logoutWebSession(BuildContext context, LinkedDevicesData data) async {
     try {
       var response = await logoutDeviceApi(data);
       int statusCode = response.statusCode;
       Progress.dismiss();
       if (statusCode == 200) {
         GetLoggedSessionsResponse getLoggedSessionsResponse =
-        GetLoggedSessionsResponse.fromJson(json.decode(response.body));
+            GetLoggedSessionsResponse.fromJson(json.decode(response.body));
         if (getLoggedSessionsResponse.code == 200) {
           UtilsFunctions.createToast(getLoggedSessionsResponse.message!);
-          Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) =>
-                      LinkedDevices()));
+          Navigator.push(context,
+              MaterialPageRoute(builder: (context) => LinkedDevices()));
         } else {
           UtilsFunctions.createToast(getLoggedSessionsResponse.message!);
         }
       }
     } catch (e) {
       Progress.dismiss();
+      print("Logout Ex: $e");
+      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+    }
+  }
+
+  getWebTempCode(BuildContext context) async {
+    try {
+      http.Response response = await getWebTempCodeApi();
+      int statusCode = response.statusCode;
+      if (statusCode == 200) {
+        WebTemCodeResponse temCodeResponse =
+            WebTemCodeResponse.fromJson(json.decode(response.body));
+        emit(WebTempCodeSuccessState(temCodeResponse));
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
+      }else {
+        emit(WebTempCodeErrorState(Translations.of(context)!.errorPleaseTryAgain));
+      }
+    } catch (e) {
       print("Logout Ex: $e");
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
@@ -130,8 +154,8 @@ class SellersCubit extends Cubit<SellersState> {
       http.Response response = await getGoldenPointsApi();
       int statusCode = response.statusCode;
       if (statusCode == 200) {
-       GoldenPointsCreditResponse pointsCreditResponse =
-       GoldenPointsCreditResponse.fromJson(json.decode(response.body));
+        GoldenPointsCreditResponse pointsCreditResponse =
+            GoldenPointsCreditResponse.fromJson(json.decode(response.body));
         emit(SellerGoldenPointsSuccessState(pointsCreditResponse));
       } else if (statusCode == 401) {
         Common.logout();
@@ -140,7 +164,7 @@ class SellersCubit extends Cubit<SellersState> {
           MaterialPageRoute<dynamic>(
             builder: (BuildContext context) => Login(),
           ),
-              (route) => false,
+          (route) => false,
         );
       } else {
         emit(SellerGoldenPointsErrorState(
@@ -151,21 +175,25 @@ class SellersCubit extends Cubit<SellersState> {
     }
   }
 
-  getGoldenPointsCreditMovementsReport(BuildContext context,  GetGoldenPointsReportsBody body) async {
+  getGoldenPointsCreditMovementsReport(
+      BuildContext context, GetGoldenPointsReportsBody body) async {
     try {
-      http.Response response = await getGoldenPointsCreditMovementsReportApi( body);
+      http.Response response =
+          await getGoldenPointsCreditMovementsReportApi(body);
       int statusCode = response.statusCode;
       print(response.body);
       Progress.dismiss();
       if (statusCode == 200) {
         log("response.body: ${response.body} ");
         GoldenPointsCreditMovementsReportResponse pointsReportsResponse =
-        GoldenPointsCreditMovementsReportResponse.fromJson(json.decode(response.body));
+            GoldenPointsCreditMovementsReportResponse.fromJson(
+                json.decode(response.body));
         if (pointsReportsResponse.code == 200) {
           Navigator.push(
               context,
               MaterialPageRoute(
-                  builder: (context) => GoldenPointsReportsDetails(pointsReportsResponse.data!)));
+                  builder: (context) =>
+                      GoldenPointsReportsDetails(pointsReportsResponse.data!)));
         } else {
           UtilsFunctions.createToast(pointsReportsResponse.message!);
         }
@@ -176,7 +204,7 @@ class SellersCubit extends Cubit<SellersState> {
           MaterialPageRoute<dynamic>(
             builder: (BuildContext context) => Login(),
           ),
-              (route) => false,
+          (route) => false,
         );
       } else {
         UtilsFunctions.createToast(response.body.toString());
@@ -187,6 +215,4 @@ class SellersCubit extends Cubit<SellersState> {
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
-
-
 }

@@ -163,12 +163,12 @@ Future<http.Response> transferCreditApi(TransferBody body) async {
     throw Exception("Error while fetching data");
   }
 }
-
+//////////////////// transfer air time credit /////////////
 Future<http.Response> airTimeCreditTransferApi(AirTimeTransferBody body) async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version = prefs.getString(Common.Version) ?? "V1";
-    var url = "api/V1/RequestedCredit/AirTimeCreditTransfer";
+    var url = "api/V1/Credit/TransferFromServiceToAirTime";
     var header = await Common.requestHeaderWithToken();
     return http
         .post(
@@ -258,6 +258,7 @@ Future<CreditResponse> getAllDepositStatusApi() async {
     throw Exception("Error while fetching data");
   }
 }
+
 
 ///////////////////// Tickets //////////////////
 
@@ -451,6 +452,25 @@ Future<http.Response> logoutDeviceApi(LinkedDevicesData data) async {
       body: json.encode(body),
       headers: header,
     ).then((http.Response response) async {
+      return response;
+
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> getWebTempCodeApi() async {
+  try {
+    var url = "api/V1/Agent/GetWebTempCode";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .get(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+
+      headers: header,
+    ).then((http.Response response) async {
+      print("res" + response.body.toString());
       return response;
 
     });

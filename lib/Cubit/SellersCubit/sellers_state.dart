@@ -22,3 +22,19 @@ class SellersInitial extends SellersState {}
   const SellerGoldenPointsErrorState(this.message);
   }
 
+////////// Web temp code ////////////
+
+class WebTempCodeLoadState extends SellersState {}
+
+class WebTempCodeSuccessState extends SellersState {
+  final WebTemCodeResponse webTemCodeResponse;
+
+  const WebTempCodeSuccessState(this.webTemCodeResponse);
+}
+
+class WebTempCodeErrorState extends SellersState {
+  final String message;
+
+  const WebTempCodeErrorState(this.message);
+}
+

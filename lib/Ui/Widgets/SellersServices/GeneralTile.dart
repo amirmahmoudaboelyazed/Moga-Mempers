@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/Deposits/followDeposit.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/LinkCompanies/LinkNewDevice.dart';
+import 'package:mogapayment/Ui/Screens/SellersServices/LinkCompanies/WebActivationCode.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/Other/AddComplaint.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/Other/UploadDeposit.dart';
 
@@ -88,11 +89,9 @@ class _GeneralTileState extends State<GeneralTile> {
         userName: '',
       )));
     } else if (name == 'شحن رصيد ايرتايم') {
-      Navigator.push(
-          context, MaterialPageRoute(builder: (context) => AirTimeCreditTransfer(
-        userCode: '',
-        userName: '',
-      )));
+      Navigator.push(context, MaterialPageRoute(builder: (context) => AirTimeCreditTransfer()));
+    } else if (name == 'كود تفعيل الويب') {
+      Navigator.push(context, MaterialPageRoute(builder: (context) => WebActivationCode()));
     }else if (name == Translations.of(context)!.printByBillNumber) {
       Navigator.push(context, MaterialPageRoute(builder: (context) => BillsByID()));
     }else if (name == Translations.of(context)!.transactionsReports) {
