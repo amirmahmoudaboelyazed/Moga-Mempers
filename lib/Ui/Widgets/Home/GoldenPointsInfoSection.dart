@@ -193,7 +193,6 @@ class _GoldenPointsInfoSection extends State<GoldenPointsInfoSection> {
         Progress.dismiss();
         if (parsed["Code"] == 200) {
           print("statusCode: ${parsed["Code"]}");
-          UtilsFunctions.createToast(parsed["Message"]);
 
           Future.delayed(const Duration(milliseconds: 1000), () {
             _showCovertProgress();

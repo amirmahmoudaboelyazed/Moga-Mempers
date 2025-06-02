@@ -146,9 +146,6 @@ class _AirTimeCreditTransfer extends State<AirTimeCreditTransfer> {
         if (statusCode == 200) {
           var parsed = json.decode(response.body);
           if (parsed["Code"] == 200) {
-            UtilsFunctions.createToast(parsed["Message"]);
-            Progress.dismiss();
-            Navigator.pop(context);
             _showCovertProgress();
 
           } else {
