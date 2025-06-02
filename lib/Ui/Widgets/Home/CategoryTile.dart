@@ -50,27 +50,34 @@ class _CategoryTile extends State<CategoryTile> {
                             height: MediaQuery.of(context).size.height*.10,
                                   fit: BoxFit.fill,
                                 )
-                              : Image.asset(
-                                  "assets/images/app_logo.png",
+                              : Column(
+                                children: [
+                                  Image.asset(
+                                      "assets/images/app_logo.png",
                             width: MediaQuery.of(context).size.width*.14,
-                            height: MediaQuery.of(context).size.height*.10,
-                                  fit: BoxFit.fill,
-                                )
+                            height: MediaQuery.of(context).size.height*.07,
+                                      fit: BoxFit.fill,
+                                    ),
+                                  SizedBox(
+                                    height: 5,
+                                  ),
+                                  Container(
+                                    alignment: Alignment.center,
+                                    child: Text(
+                                      category.nameAr,
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                          color: GeneralColor.appColor,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w700),
+                                    ),
+                                  ),
+                                ],
+                              )
 
                     ),
 
-                    // Container(
-                    //   alignment: Alignment.center,
-                    //   // margin: const EdgeInsets.fromLTRB(5, 5, 5, 0),
-                    //   child: Text(
-                    //     category.nameAr,
-                    //     textAlign: TextAlign.center,
-                    //     style: TextStyle(
-                    //         color: GeneralColor.appColor,
-                    //         fontSize: 11,
-                    //         fontWeight: FontWeight.w700),
-                    //   ),
-                    // ),
+
                   ]) ,
             ))
 

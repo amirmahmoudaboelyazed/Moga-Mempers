@@ -316,8 +316,6 @@ class _TransferCredit extends State<TransferCredit> {
 
           if (parsed["Code"] == 200) {
             UtilsFunctions.createToast(parsed["Message"]);
-            Progress.dismiss();
-            Navigator.pop(context);
             Navigator.pop(context);
 
             Navigator.pushReplacement(
