@@ -84,7 +84,7 @@ class _Splash extends State<Splash> with SingleTickerProviderStateMixin{
   Future<void> _deleteCacheDir() async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
 
-    String currentVersion = _prefs.getString(Common.AppVersion) ?? "";
+    String currentVersion = _prefs.getString("AppVersion") ?? "";
     if (currentVersion == Common.version) {
       Future.delayed(
           const Duration(seconds: 6),
