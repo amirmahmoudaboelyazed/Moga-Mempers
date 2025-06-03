@@ -85,7 +85,7 @@ class _Splash extends State<Splash> with SingleTickerProviderStateMixin{
     SharedPreferences _prefs = await SharedPreferences.getInstance();
 
     String currentVersion = _prefs.getString("AppVersion") ?? "";
-    if (currentVersion == Common.version) {
+    if (currentVersion == Common.VersionId) {
       Future.delayed(
           const Duration(seconds: 6),
           () => Navigator.pushAndRemoveUntil<dynamic>(
@@ -102,7 +102,7 @@ class _Splash extends State<Splash> with SingleTickerProviderStateMixin{
     } else {
       await closeDatabaseConnections();
       await deleteDatabaseFile();
-      _prefs.setString("AppVersion", Common.version);
+      _prefs.setString("AppVersion", Common.VersionId);
       Common.logout();
       // _prefs.setString(Common.OldMessage, "");
       // _prefs.setString(Common.LoginName, "");
