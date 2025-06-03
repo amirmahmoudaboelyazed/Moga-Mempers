@@ -36,6 +36,7 @@ class Common {
   static const String isNewServices = 'isNewServices';
   static const String isAudioPlaying = 'isAudioPlaying';
   static const String CurrentBalance = 'CurrentBalance';
+  static const String CurrentServiceBalance = 'CurrentServiceBalance';
   static const String MachineSerial = 'MachineSerial';
 
   static const String Khales = 'KHALES';

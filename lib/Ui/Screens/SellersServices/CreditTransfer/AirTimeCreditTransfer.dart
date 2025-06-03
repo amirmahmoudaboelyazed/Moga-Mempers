@@ -130,7 +130,7 @@ class _AirTimeCreditTransfer extends State<AirTimeCreditTransfer> {
   _validate() async {
     double amount=double.parse(valueController.text ) ;
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    if (prefs.getDouble(Common.CurrentBalance)! < amount) {
+    if (prefs.getDouble(Common.CurrentServiceBalance)! < amount) {
       UtilsFunctions.createToast('عفوا رصيدك الحالي اقل من قيمة التحويل برجاء المتابعة مع الادارة');
     }else if (valueController.text.isEmpty) {
       UtilsFunctions.createToast(Translations.of(context)!.fillAllData);

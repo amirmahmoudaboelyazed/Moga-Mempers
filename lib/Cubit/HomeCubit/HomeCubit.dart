@@ -527,9 +527,10 @@ class HomeCubit extends Cubit<HomeState> {
         c3.BalanceResponse balanceResponse =
             c3.BalanceResponse.fromJson(json.decode(response.body));
         if (!isUpdate) {
+          SharedPreferences prefs = await SharedPreferences.getInstance();
           double total=balanceResponse.data!.serviceCredit! + balanceResponse.data!.cashCredit! + balanceResponse.data!.AirTimeCredit!;
+          prefs.setDouble(Common.CurrentServiceBalance, balanceResponse.data!.serviceCredit!);
           if (total< 500) {
-            SharedPreferences prefs = await SharedPreferences.getInstance();
             if (prefs.getDouble(Common.CurrentBalance) !=
                 total) {
               Future.delayed(Duration(milliseconds: 1500), () {
