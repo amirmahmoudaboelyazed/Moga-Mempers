@@ -18,6 +18,7 @@ class PaymentResponse {
     if (this.data != null) {
       data['Data'] = this.data!.toJson();
     }
+
     data['Code'] = this.code;
     data['Message'] = this.message;
     return data;

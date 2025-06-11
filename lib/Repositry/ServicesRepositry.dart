@@ -351,7 +351,7 @@ Future<http.Response> enquiryFawryServicesApi(String version, FawryEnquiryBody e
       body: json.encode(enquiryBody),
       headers: header,
     )
-        .timeout(const Duration(seconds: 120), onTimeout: () {
+        .timeout(const Duration(seconds: 180), onTimeout: () {
       return http.Response("Request Time Out", 408);
     }).then((http.Response response) async {
       final int statusCode = response.statusCode;
@@ -373,7 +373,7 @@ Future<http.Response> payFawryServicesApi(String version, FawryPaymentBody payme
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(paymentBody),
       headers: header,
-    ).timeout(const Duration(seconds: 50), onTimeout: () {
+    ).timeout(const Duration(seconds: 180), onTimeout: () {
       return http.Response("Request Time Out", 408);
     }).then((http.Response response) async {
       final int statusCode = response.statusCode;
@@ -422,8 +422,7 @@ Future<CalculateFessResponse> CalculateFeesApi(
   }
 }
 
-Future<http.Response> reversalCardEelectricityApi(
-    String PaymentBillInfo) async {
+Future<http.Response> reversalCardEelectricityApi(String PaymentBillInfo) async {
   try {
     print(PaymentBillInfo);
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -454,8 +453,7 @@ Future<http.Response> reversalCardEelectricityApi(
 }
 
 
-Future<http.Response> reversalDamenCardApi(
-    String PaymentBillInfo, bool chargeStatus) async {
+Future<http.Response> reversalDamenCardApi(String PaymentBillInfo, bool chargeStatus) async {
   try {
     print(PaymentBillInfo);
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -485,8 +483,9 @@ Future<http.Response> reversalDamenCardApi(
     throw Exception("Error while fetching data");
   }
 }
-Future<http.Response> reversalCardElectricityFawryApi(
-    String PaymentBillInfo) async {
+
+
+Future<http.Response> reversalCardElectricityFawryApi(String PaymentBillInfo) async {
   try {
     print(PaymentBillInfo);
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -500,14 +499,14 @@ Future<http.Response> reversalCardElectricityFawryApi(
       }),
       headers: header,
     )
-        .timeout(const Duration(seconds: 50), onTimeout: () {
+        .timeout(const Duration(seconds: 180), onTimeout: () {
       return http.Response("Request Time Out", 408);
     }).then((http.Response response) async {
       final int statusCode = response.statusCode;
       // print("body" + paymentBody.toJson().toString());
       //
-      // print("statusCode" + statusCode.toString());
-      // print("res" + response.body.toString());
+      print("statusCode" + statusCode.toString());
+      print("reversalCardElectricityFawryApi" + response.body.toString());
 
       return response;
     });
