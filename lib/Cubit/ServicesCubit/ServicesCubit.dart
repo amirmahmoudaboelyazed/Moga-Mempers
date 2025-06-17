@@ -625,13 +625,9 @@ class ServicesCubit extends Cubit<ServicesState> {
       } else {
         Progress.dismiss();
         insertIntoTransactionsDB(khalesPaymentBody.paymentBillInfo, "PayFailed",Common.Khales);
-        // UtilsFunctions.createToast(
-        //     "${paymentBody.paymentBillInfo} : PayFailed");
-        // UtilsFunctions.createToast(paymentResponse.message!);
-        print(
-            "Enter Pay Response failed 3 **** ${khalesPaymentBody.paymentBillInfo} : PayFailed");
-
-        // Progress.dismiss();
+        UtilsFunctions.createToast('فشل في الدفع برجاء المحاولة لاحقا');
+        reversalCardElectricity(
+            context, khalesPaymentBody.paymentBillInfo);
       }
     } else {
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
