@@ -72,6 +72,7 @@ class _MainHome extends State<MainHome> {
     int lastServiceId=prefs.getInt(Common.LastServiceID)! ;
     isUpdate=prefs.getBool(Common.isNewServices) == null ? false : prefs.getBool(Common.isNewServices)!;
 
+    print('machineSerial:: ${prefs.getString(Common.MachineSerial)}');
     Future.delayed(Duration(seconds: 1), ()  {
 
       if (isUpdate) {

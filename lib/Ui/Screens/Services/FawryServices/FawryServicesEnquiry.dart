@@ -298,7 +298,7 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
           break;
 
         default:
-          UtilsFunctions.createToast(value["message"]);
+
           Common.platform.invokeMethod('Bind' + Common.Fawry).then((value) {print("Bind Success after error");
           }).catchError((onError) {
             print(onError);
@@ -310,7 +310,7 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
               "يوجد شحنة بالكارت , من فضلك ادخل الكارت بالعداد و أعد المحاولة , حدث خطأ في قراءة الكارت")) {
             Common.speak("elc_card_has_charge");
           }
-
+          UtilsFunctions.createToast(value["message"]);
           break;
       }
     }).catchError((onError) {
