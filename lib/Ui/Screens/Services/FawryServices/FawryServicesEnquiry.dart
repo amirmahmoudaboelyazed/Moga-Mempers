@@ -102,7 +102,10 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    Common.platform.invokeMethod('Bind' + Common.Fawry).then((value) {});
+    Common.platform.invokeMethod('Bind' + Common.Fawry).then((value) {print("Bind Success");
+    }).catchError((onError) {
+      print(onError);
+    });
     Common.speak("insert_card");
   }
 
@@ -296,6 +299,10 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
 
         default:
           UtilsFunctions.createToast(value["message"]);
+          Common.platform.invokeMethod('Bind' + Common.Fawry).then((value) {print("Bind Success after error");
+          }).catchError((onError) {
+            print(onError);
+          });
 
           if (value["message"].toString().contains("الكارت غير موجود")) {
             Common.speak("insert_card");
