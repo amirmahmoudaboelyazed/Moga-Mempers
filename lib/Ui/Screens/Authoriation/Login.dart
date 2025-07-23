@@ -342,6 +342,7 @@ class _Login extends State<Login> {
       UtilsFunctions.createToast(Translations.of(context)!.fillAllData);
     } else {
       _prefs.setString(Common.MachineSerial, deviceID);
+
       LoginBody loginBody = LoginBody(
           userName: userName,
           password: pass,

@@ -29,9 +29,9 @@ class Common {
   static const String Version = 'version';
   static const String OldMessage = 'OldMessage';
   static const String StorageGranted = 'StorageGranted';
-  static  String version = 'V$VersionId TestFawry-29-06-2025';
-  static  String VersionId = '9.0.9';
-  static const String AppVersion = '9';
+  static  String version = 'V$VersionId 24-07-2025';
+  static  String VersionId = '10.0.1';
+  static const String AppVersion = '12';
   static const String ServiceListVersion = 'ServiceListVersion';
   static const String LastServiceID = 'LastServiceID ';
   static const String isNewServices = 'isNewServices';

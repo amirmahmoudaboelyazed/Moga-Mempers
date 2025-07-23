@@ -71,7 +71,8 @@ class _MainHome extends State<MainHome> {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     int lastServiceId=prefs.getInt(Common.LastServiceID)! ;
     isUpdate=prefs.getBool(Common.isNewServices) == null ? false : prefs.getBool(Common.isNewServices)!;
-
+    String deviceID=prefs.getString(Common.MachineSerial)??'';
+    print("Common.MachineSerial: $deviceID");
     print('machineSerial:: ${prefs.getString(Common.MachineSerial)}');
     Future.delayed(Duration(seconds: 1), ()  {
 

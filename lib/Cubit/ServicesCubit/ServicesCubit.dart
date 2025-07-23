@@ -636,15 +636,15 @@ class ServicesCubit extends Cubit<ServicesState> {
 
   reversalCardElectricity(context, PaymentBillInfo) async {
     try {
-      Common.speak("retrieved_process");
+
       http.Response response =
           await reversalCardEelectricityApi(PaymentBillInfo);
       int statusCode = response.statusCode;
       print(response.body);
       Progress.dismiss();
       if (statusCode == 200) {
+        Common.speak("retrieved_process");
         insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", Common.Khales);
-        UtilsFunctions.createToast("${PaymentBillInfo} : CancelSuccess");
         deleteFromTransactionsDB(PaymentBillInfo);
         UtilsFunctions.createToast("تم الغاء الشحنة");
         Navigator.pushAndRemoveUntil<dynamic>(
