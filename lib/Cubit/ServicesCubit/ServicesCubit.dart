@@ -589,13 +589,16 @@ class ServicesCubit extends Cubit<ServicesState> {
           print(
               "Enter Pay Response failed 1**** ${khalesPaymentBody.paymentBillInfo} : PayFailed");
           print("Enter Pay Response failed 1**** paymentResponse.message!");
-          // Progress.dismiss();
           UtilsFunctions.createToast(paymentResponse.message!);
           if (paymentResponse.message == "رصيد غير كافى") {
             Common.speak("not_enough_balance");
+          }else{
+            insertIntoTransactionsDB(
+                khalesPaymentBody.paymentBillInfo, "PayFailed", Common.Khales);
+            reversalCardElectricity(
+                context, khalesPaymentBody.paymentBillInfo);
           }
-          insertIntoTransactionsDB(
-              khalesPaymentBody.paymentBillInfo, "PayFailed", Common.Khales);
+
           // UtilsFunctions.createToast(
           //     "${paymentBody.paymentBillInfo} : PayFailed");
         }
@@ -1271,8 +1274,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
 
             }
-          }
-          else {
+          } else {
             Progress.dismiss();
             print(
                 "Enter Pay Response failed 1** ${fawryPaymentBody.paymentBillInfo} : PayFailed");
@@ -1291,8 +1293,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           Progress.dismiss();
           print("Enter Pay Response **** statusCode == 401");
 
-          insertIntoTransactionsDB(
-              fawryPaymentBody.paymentBillInfo, "PayFailed", Common.Fawry);
+          insertIntoTransactionsDB(fawryPaymentBody.paymentBillInfo, "PayFailed", Common.Fawry);
           print(
               "Enter Pay Response failed 2 **** ${fawryPaymentBody.paymentBillInfo} : PayFailed");
           Common.logout();

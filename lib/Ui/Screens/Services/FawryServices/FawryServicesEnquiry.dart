@@ -102,11 +102,15 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    Common.platform.invokeMethod('Bind' + Common.Fawry).then((value) {print("Bind Success");
+    bindFawry();
+    Common.speak("insert_card");
+  }
+
+  void bindFawry()async{
+    await Common.platform.invokeMethod('Bind' + Common.Fawry).then((value) {print("Bind Success");
     }).catchError((onError) {
       print(onError);
     });
-    Common.speak("insert_card");
   }
 
   @override
@@ -271,7 +275,7 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
     }
     await Common.platform
         .invokeMethod('read${widget.cardType}' + type + Common.Fawry)
-        .then((value) {
+        .then((value) async {
       setState(() {
         isRead = false;
       });
@@ -298,19 +302,18 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
           break;
 
         default:
-
-          Common.platform.invokeMethod('Bind' + Common.Fawry).then((value) {print("Bind Success after error");
-          }).catchError((onError) {
-            print(onError);
-          });
-
           if (value["message"].toString().contains("الكارت غير موجود")) {
             Common.speak("insert_card");
           } else if (value["message"].toString().contains(
               "يوجد شحنة بالكارت , من فضلك ادخل الكارت بالعداد و أعد المحاولة , حدث خطأ في قراءة الكارت")) {
             Common.speak("elc_card_has_charge");
           }
+
           UtilsFunctions.createToast(value["message"]);
+          await Common.platform.invokeMethod('Bind' + Common.Fawry).then((value) {print("Bind Success after error");
+          }).catchError((onError) {
+            print(onError);
+          });
           break;
       }
     }).catchError((onError) {

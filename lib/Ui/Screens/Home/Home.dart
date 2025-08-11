@@ -1,19 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:permission_handler/permission_handler.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mogapayment/Cubit/HomeCubit/HomeCubit.dart';
 import 'package:mogapayment/Datebase/Entity/Category.dart';
 import 'package:mogapayment/Ui/Screens/Home/MainHome.dart';
-import 'package:mogapayment/Ui/Screens/Home/Menu.dart';
 import 'package:mogapayment/Ui/Utils/NetworkErrorFullPage.dart';
 import 'package:mogapayment/Ui/Utils/ProgressWidget.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Ui/Widgets/Home/CategoryTile.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
-import 'package:mogapayment/Ui/Utils/Progress.dart';
-import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../Utils/Common.dart';
 import '../../Utils/AppBarCustom.dart';
@@ -53,16 +49,15 @@ class _Home extends State<Home> {
                 margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
                 child: AppBarCustom(
                   Translations.of(context)!.services,
-                      () {
+                  () {
                     // Navigator.pop(context);
-                        Navigator.push<dynamic>(
-                          context,
-                          MaterialPageRoute<dynamic>(
-                            builder: (BuildContext context) => MainHome(),
-                          ),
-
-                        );
-                      },
+                    Navigator.push<dynamic>(
+                      context,
+                      MaterialPageRoute<dynamic>(
+                        builder: (BuildContext context) => MainHome(),
+                      ),
+                    );
+                  },
                 ),
               ),
               Expanded(
@@ -124,10 +119,10 @@ class _Home extends State<Home> {
     // ).toList();
     // data = addFavItem(data);
     double aspectRatio = .9;
-    int itemsCount=4;
+    int itemsCount = 4;
     if (MediaQuery.of(context).size.height < 500) {
       aspectRatio = .8;
-      itemsCount=3;
+      itemsCount = 3;
     }
     return Container(
       child: MediaQuery.removePadding(
@@ -146,9 +141,7 @@ class _Home extends State<Home> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-
                       Expanded(child: CategoryTile(data[i])),
-
                     ],
                   ),
                   // i % 2 == 1
@@ -165,7 +158,7 @@ class _Home extends State<Home> {
                   //     radius: 15,
                   //   ),
                   // )
-                      // : SizedBox(),
+                  // : SizedBox(),
                 ],
               ),
           ],
@@ -187,7 +180,4 @@ class _Home extends State<Home> {
     }
     return newList;
   }
-
-
-
 }
