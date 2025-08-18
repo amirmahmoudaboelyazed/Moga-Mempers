@@ -50,7 +50,8 @@ class _RoundedPasswordFieldState extends State<RoundedPasswordField> {
               child: Padding(
                   padding: EdgeInsets.only(top: 1.0),
                   child: Icon(
-                    _obscureText ? Icons.visibility : Icons.visibility_off,
+                    _obscureText ? Icons.visibility_off : Icons.visibility,
+                    color: GeneralColor.secondColor,
                   )),
             ),
           ),

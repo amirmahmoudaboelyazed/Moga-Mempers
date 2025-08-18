@@ -171,18 +171,22 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
                               child: RoundedButton(
                                 Translations.of(context)!.enquiry,
                                 () async {
+                                  String? machineSerial =
+                                  await Common.getMachineSerial();
                                   FawryEnquiryBody fawryRequestModel =
                                       FawryEnquiryBody(
                                           amount: "0",
                                           inqueryAmount: "0",
                                           paymentBillInfo: "0",
                                           serviceId: serviceID,
+                                          machineSerial: machineSerial,
                                           cardData: CardData(
                                             billingAcct: cardId,
                                             cardMetadata: cardData,
                                             clientIdentifier: clientId,
                                             electricityCompany: companyId,
                                             ServiceType: serviceType!,
+
                                             eSCFBTList:
                                             eSCFBTList,
                                             fawryExtraBillingAcctKey:
@@ -261,6 +265,7 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
     String type = androidInfo.brand;
     SharedPreferences prefs = await SharedPreferences.getInstance();
     machineSerial=prefs.getString(Common.MachineSerial)?? "machineSerial";
+    print('machineSerial:: $machineSerial');
     print('FawryServices: read${widget.cardType}' + type + Common.Fawry);
     switch (widget.cardType) {
       case "Electricity":
@@ -302,7 +307,7 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
           break;
 
         default:
-          if (value["message"].toString().contains("الكارت غير موجود")) {
+          if (value["message"].toString().contains("الكارت غير موجود")||value["message"].toString().contains("UNSUPPORTED_CARD")) {
             Common.speak("insert_card");
           } else if (value["message"].toString().contains(
               "يوجد شحنة بالكارت , من فضلك ادخل الكارت بالعداد و أعد المحاولة , حدث خطأ في قراءة الكارت")) {

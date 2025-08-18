@@ -52,7 +52,6 @@ class _MainHome extends State<MainHome> {
             images.add(e.path!);
           });
         });
-        print('Offers Length: ${offersResponse!.data!.length}');
       });
     }).catchError((onError) {
       // getOffersList();
@@ -71,9 +70,6 @@ class _MainHome extends State<MainHome> {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     int lastServiceId=prefs.getInt(Common.LastServiceID)! ;
     isUpdate=prefs.getBool(Common.isNewServices) == null ? false : prefs.getBool(Common.isNewServices)!;
-    String deviceID=prefs.getString(Common.MachineSerial)??'';
-    print("Common.MachineSerial: $deviceID");
-    print('machineSerial:: ${prefs.getString(Common.MachineSerial)}');
     Future.delayed(Duration(seconds: 1), ()  {
 
       if (isUpdate) {
@@ -123,8 +119,15 @@ class _MainHome extends State<MainHome> {
     getAllTransactions();
     getOffersList();
     setPermissions();
+    getSerial();
     updateOneService(context);
 
+  }
+
+  void getSerial()async
+  {
+    var machineSerial=await Common.getMachineSerial();
+    print('machineSerial:: $machineSerial');
   }
 
   @override
@@ -299,7 +302,7 @@ class _MainHome extends State<MainHome> {
                   ),
                 ),
                 SizedBox(
-                  height: 10,
+                  height: 5,
                 ),
 
                /* InkWell(
@@ -583,10 +586,7 @@ class _MainHome extends State<MainHome> {
       // Progress.show(context);
       var database = await openDatabase('db.db');
       var items = await database.rawQuery('SELECT * FROM transactions');
-      print(items.toString());
-
       items.forEach((element) {
-        print("transaction db:${element["type"]}:::  ${element["status"]}::  ${element["ID"]}");
         if (element["type"] == Common.Khales) {
           if (element["status"] == "PaySuccess" ||
               element["status"] == "CancelFailed" ||
@@ -620,9 +620,7 @@ class _MainHome extends State<MainHome> {
           }
         }
       });
-      // print(items.length);
 
-      // Progress.dismiss();
     });
   }
 
@@ -653,8 +651,6 @@ class _MainHome extends State<MainHome> {
       }
     } catch (e) {
       insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Khales);
-      print("e" + e.toString());
-
     }
   }
 
@@ -663,19 +659,12 @@ class _MainHome extends State<MainHome> {
       http.Response response =
           await reversalDamenCardApi(PaymentBillInfo, chargeStatus);
       int statusCode = response.statusCode;
-      print("reversalDamenCard Home: ${response.body}");
-      // Progress.dismiss();
       if (statusCode == 200) {
         Common.speak("retrieved_process");
         deleteFromTransactionsDB(PaymentBillInfo);
         if (chargeStatus) {
-          print("تم كتابة الشحنة بنجاح رئيسية");
           UtilsFunctions.createToast("تم كتابة الشحنة بنجاح");
         } else {
-          print("تم الغاء الشحنة بنجاح رئيسية");
-          // Common.speak("retrieved_process");
-          // insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", "Gas");
-          // UtilsFunctions.createToast("تم الغاء الشحنة");
         }
       } else if (statusCode == 401) {
         // insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Gas");
@@ -703,7 +692,6 @@ class _MainHome extends State<MainHome> {
     } catch (e) {
       // insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Gas");
       UtilsFunctions.createToast("CancelFailed");
-      print("e" + e.toString());
       reversalDamenCard(PaymentBillInfo,chargeStatus);
       // UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
@@ -736,7 +724,6 @@ class _MainHome extends State<MainHome> {
       }
     } catch (e) {
       insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Fawry);
-      print("e" + e.toString());
       reversalCardElectricityFawry( PaymentBillInfo);
 
     }

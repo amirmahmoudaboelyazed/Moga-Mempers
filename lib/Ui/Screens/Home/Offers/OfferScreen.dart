@@ -169,7 +169,6 @@ class _OffersScreenState extends State<OffersScreen> {
     getOffersApi().then((value) {
       setState(() {
         offersResponse = value;
-        print(offersResponse!.data!.length);
       });
     }).catchError((onError) {
       getOffersList();

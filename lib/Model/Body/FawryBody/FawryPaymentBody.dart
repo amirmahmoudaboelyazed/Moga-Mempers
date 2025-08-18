@@ -16,6 +16,7 @@ class FawryPaymentBody {
   CardData cardData;
   dynamic paymentBillInfo;
   dynamic amount;
+  String machineSerial;
   int serviceVersion;
 
   FawryPaymentBody({
@@ -24,6 +25,7 @@ class FawryPaymentBody {
     required this.cardData,
     required this.paymentBillInfo,
     required this.amount,
+    required this.machineSerial,
     required this.serviceVersion,
   });
 
@@ -33,6 +35,7 @@ class FawryPaymentBody {
     cardData: CardData.fromJson(json["CardData"]),
     paymentBillInfo: json["PaymentBillInfo"],
     amount: json["Amount"],
+    machineSerial: json["machineSerial"],
     serviceVersion: json["ServiceVersion"],
   );
 
@@ -42,6 +45,7 @@ class FawryPaymentBody {
     "CardData": cardData.toJson(),
     "PaymentBillInfo": paymentBillInfo,
     "Amount": amount,
+    "machineSerial": machineSerial,
     "ServiceVersion": serviceVersion,
   };
 }

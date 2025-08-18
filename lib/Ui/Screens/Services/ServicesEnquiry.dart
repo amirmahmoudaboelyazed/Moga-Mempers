@@ -331,7 +331,6 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
               child: RoundedButton(
                 Translations.of(context)!.enquiry,
                 () {
-                  print("EnquiryOnTap");
                   validate(list);
                 },
                 GeneralColor.appColor,
@@ -496,7 +495,6 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
               child: RoundedButton(
                 Translations.of(context)!.enquiry,
                 () {
-                  print("EnquiryOnTap");
                   validateDynamic(list);
                 },
                 GeneralColor.appColor,
@@ -514,7 +512,6 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
     List<Fields> listFields = [];
     if (paymentType != 4) {
       for (int i = 0; i < list.length; i++) {
-        print("Parameter Min Length ${list[i].minLength}");
         if (_controllers!.elementAt(i).text.isEmpty ||
             dropDownMenuCountValue.isEmpty) {
           UtilsFunctions.createToast(Translations.of(context)!.fillAllData);
@@ -571,7 +568,6 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
           CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
           serviceVersion: serviceVersion);
 
-      print("Service Version: ${widget.serviceVersion}");
 
       // enquiryBody.fields.forEach((element) {
       //   // print(element.id);
@@ -590,7 +586,6 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
     List<Fields> listFields = [];
     if (paymentType != 4) {
       for (int i = 0; i < list.length; i++) {
-        print("Parameter Min Length ${list[i].minLength}");
         if (_controllers!.elementAt(i).text.isEmpty ||
             dropDownMenuCountValue.isEmpty) {
           UtilsFunctions.createToast(Translations.of(context)!.fillAllData);
@@ -647,7 +642,6 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
           CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
           serviceVersion: serviceVersion);
 
-      print("Service Version: ${widget.serviceVersion}");
 
       // enquiryBody.fields.forEach((element) {
       //   // print(element.id);

@@ -289,7 +289,6 @@ class _BelbaeyServicePayment extends State<BelbaeyServicePayment> {
       for (int i = 0; i < fields.length; i++) {
         if(i==0){
           billingAccount=fields[0].value+"-"+otp;
-          print("billingAccount: $billingAccount");
           listNewFiled.add(Fields(key: fields[i].key, value: billingAccount));
         }else{
           listNewFiled.add(Fields(key: fields[i].key, value: fields[i].value));

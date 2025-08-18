@@ -15,6 +15,7 @@ class KhalesPaymentBody {
   dynamic currentServiceProviderId;
   dynamic inqueryAmount;
   dynamic serviceId;
+  String machineSerial;
   KhalesCard khalesCard;
   dynamic paymentBillInfo;
   dynamic amount;
@@ -26,6 +27,7 @@ class KhalesPaymentBody {
      this.inqueryAmount,
     required this.serviceId,
     required this.khalesCard,
+    required this.machineSerial,
     required this.paymentBillInfo,
     required this.amount,
     required this.CardCount,
@@ -36,6 +38,7 @@ class KhalesPaymentBody {
     currentServiceProviderId: json["CurrentServiceProviderId"],
     inqueryAmount: json["InqueryAmount"],
     serviceId: json["ServiceId"],
+    machineSerial: json["machineSerial"],
     khalesCard: KhalesCard.fromJson(json["KhalesElectricityCard"]),
     paymentBillInfo: json["PaymentBillInfo"],
     amount: json["Amount"],
@@ -50,6 +53,7 @@ class KhalesPaymentBody {
     "KhalesElectricityCard": khalesCard.toJson(),
     "PaymentBillInfo": paymentBillInfo,
     "Amount": amount,
+    "machineSerial": machineSerial,
     "CardCount": CardCount,
     "ServiceVersion": serviceVersion,
   };

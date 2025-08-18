@@ -260,7 +260,9 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
     return list;
   }
 
-  validate(String amount) {
+  validate(String amount) async {
+    String? machineSerial =
+        await Common.getMachineSerial();
      KhalesPaymentBody khalesPaymentBody = KhalesPaymentBody(
           amount: double.parse(amount),
           serviceId: serviceID,
@@ -271,7 +273,8 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
           khalesCard: widget.khalesCard,
           inqueryAmount: "0",
           CardCount: CardCount,
-          serviceVersion: serviceVersion
+          serviceVersion: serviceVersion,
+         machineSerial: machineSerial
       );
       BlocProvider.of<ServicesCubit>(context).payKhalesServices(context, "V1",
           khalesPaymentBody, serviceID, serviceName, widget.cardType);

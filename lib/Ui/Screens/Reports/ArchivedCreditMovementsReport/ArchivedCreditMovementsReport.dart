@@ -36,7 +36,6 @@ class _ArchivedCreditMovementsReport extends State<ArchivedCreditMovementsReport
         creditResponse = value;
         dropDownPayType=creditResponse!.data[0].key;
         dropDownTypeId=creditResponse!.data[0].value;
-        print(creditResponse);
       });
     }).catchError((onError) {
       getCredit();

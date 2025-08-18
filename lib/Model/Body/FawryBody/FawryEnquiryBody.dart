@@ -11,6 +11,7 @@ class FawryEnquiryBody {
   String? serviceId;
   String? paymentBillInfo;
   String? amount;
+  String? machineSerial;
   CardData? cardData;
   int? serviceVersion;
 
@@ -19,6 +20,7 @@ class FawryEnquiryBody {
     required this.serviceId,
     required this.paymentBillInfo,
     required this.amount,
+    required this.machineSerial,
     required this.cardData,
     required this.serviceVersion,
   });
@@ -28,6 +30,7 @@ class FawryEnquiryBody {
     serviceId = json['ServiceId'];
     paymentBillInfo = json['PaymentBillInfo'];
     amount = json['Amount'];
+    machineSerial = json['machineSerial'];
     cardData = json['CardData'] != null
         ? new CardData.fromJson(json['CardData'])
         : null;
@@ -40,6 +43,7 @@ class FawryEnquiryBody {
     data['ServiceId'] = this.serviceId;
     data['PaymentBillInfo'] = this.paymentBillInfo;
     data['Amount'] = this.amount;
+    data['machineSerial'] = this.machineSerial;
     if (this.cardData != null) {
       data['CardData'] = this.cardData!.toJson();
     }

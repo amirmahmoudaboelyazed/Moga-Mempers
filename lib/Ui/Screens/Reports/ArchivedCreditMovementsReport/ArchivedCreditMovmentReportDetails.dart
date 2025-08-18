@@ -54,7 +54,6 @@ class _ArchivedCreditMovmentReportDetails
     String s1 = "";
     String s2 = "";
     String type = androidInfo.brand;
-    print(type);
     UtilsFunctions.createToast(type);
     List<DetailsPayModel> list = getListDetailsPay(true);
     List<List<String>> printCardList = [];
@@ -158,7 +157,6 @@ class _ArchivedCreditMovmentReportDetails
     String s1 = "";
     String s2 = "";
     String type = androidInfo.brand;
-    print(type);
     UtilsFunctions.createToast(type);
     List<DetailsPayModel> list = getListDetailsPay(true);
     List<List<String>> printCardList = [];
@@ -237,7 +235,6 @@ class _ArchivedCreditMovmentReportDetails
     String payment="";
     double chargeNetValue=0;
     String type = androidInfo.brand;
-    print(type);
     List<List<String>> printCardList = [];
     List<String> printList = [];
     printList.add("/center/" + "كود التاجر: ${data.userCode}");
@@ -823,7 +820,6 @@ class _ArchivedCreditMovmentReportDetails
 
   Future<void> getBluetooth() async {
     final List? bluetooths = await BluetoothThermalPrinter.getBluetooths;
-    print("Print $bluetooths");
     setState(() {
       availableBluetoothDevices = bluetooths;
     });
@@ -832,7 +828,6 @@ class _ArchivedCreditMovmentReportDetails
 
   Future<void> setConnect(String mac) async {
     final String? result = await BluetoothThermalPrinter.connect(mac);
-    print("state conneected $result");
     if (result == "true") {
       setState(() {
         connected = true;
@@ -877,7 +872,6 @@ class _ArchivedCreditMovmentReportDetails
                           _imageFile = image;
                         });
                       }).catchError((onError) {
-                        print("** err");
                         print(onError);
                       });
                       Future.delayed(Duration(milliseconds: 250), () {

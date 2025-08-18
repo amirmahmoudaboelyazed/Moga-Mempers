@@ -257,7 +257,6 @@ class _DailyCredit extends State<DailyCredit> {
 
   moveToResult(){
     DailyCreditBody dailyCreditBody=DailyCreditBody(dateFrom: fromDate,dateTo: toDate);
-    print(dailyCreditBody.toJson().toString());
     Navigator.push(
         context,
         MaterialPageRoute(

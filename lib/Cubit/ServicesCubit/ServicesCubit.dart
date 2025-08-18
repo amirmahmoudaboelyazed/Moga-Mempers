@@ -1242,16 +1242,17 @@ class ServicesCubit extends Cubit<ServicesState> {
 
 
                     Common.speak("payment_success");
-                    Future.delayed(Duration(milliseconds: 1000), () {
-                      Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => PaymentDetails(
-                                  serviceID,
-                                  serviceName,
-                                  fawryPaymentBody.cardData.billingAcct!,
-                                  paymentResponse.data!)));
-                    });
+                    Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => PaymentDetails(
+                                serviceID,
+                                serviceName,
+                                fawryPaymentBody.cardData.billingAcct!,
+                                paymentResponse.data!)));
+                    // Future.delayed(Duration(milliseconds: 1000), () {
+                    //
+                    // });
                   } else {
                     createLogBody = CreateLogBody(
                       appVersion: Common.AppVersion,

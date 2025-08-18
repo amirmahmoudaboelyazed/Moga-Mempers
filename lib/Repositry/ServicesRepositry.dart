@@ -20,7 +20,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../Model/Response/ServicesResponse/CalculateFessResponse.dart';
 
-
 /// Electricity logs Api ////
 
 Future<http.Response> createLogApi(CreateLogBody createLogBody) async {
@@ -48,12 +47,18 @@ Future<http.Response> createLogApi(CreateLogBody createLogBody) async {
 Future<ServicesListResponse> getServicesListApi() async {
   try {
     var header = await Common.requestHeaderWithToken();
+    var machineSerial=await Common.getMachineSerial();
+
     return http
         .post(
       Uri(
-          scheme: "https",
-          host: AppUrl.AppDomain,
-          path: "api/Services/GetServiceList"),
+        scheme: "https",
+        host: AppUrl.AppDomain,
+        path: "api/Services/GetServiceList",
+        queryParameters: {
+          "machineSerial": machineSerial,
+        },
+      ),
       headers: header,
     )
         .then((http.Response response) async {
@@ -74,12 +79,16 @@ Future<ServicesListResponse> getServicesListApi() async {
 Future<ServicesListResponse> getServiceDetailsListApi(String serviceId) async {
   try {
     var header = await Common.requestHeaderWithToken();
+    var machineSerial=await Common.getMachineSerial();
     return http
         .post(
       Uri(
           scheme: "https",
           host: AppUrl.AppDomain,
-          path: "api/Services/GetPartialServiceList/ServiceId/$serviceId"),
+          path: "api/Services/GetPartialServiceList/ServiceId/$serviceId",
+        queryParameters: {
+          "machineSerial": machineSerial,
+        },),
       headers: header,
     )
         .then((http.Response response) async {
@@ -102,13 +111,17 @@ Future<ServicesListResponse> getPartialServicesListApi(
     String serviceId, bool isBulk) async {
   try {
     var header = await Common.requestHeaderWithToken();
+    var machineSerial=await Common.getMachineSerial();
     return http
         .post(
       Uri(
           scheme: "https",
           host: AppUrl.AppDomain,
           path:
-              "api/Services/GetPartialServiceList/ServiceId/$serviceId/ISBulk/$isBulk"),
+              "api/Services/GetPartialServiceList/ServiceId/$serviceId/ISBulk/$isBulk",
+        queryParameters: {
+          "machineSerial": machineSerial,
+        },),
       //"GetPartialServiceList/ItemId/{ItemId}/Type/{Type}"
 
       headers: header,
@@ -133,12 +146,16 @@ Future<ServicesListResponse> getUnsavedItemsApi(String itemId, int type) async {
   // type 1 send category id to get providers, 2 send provider id to get services
   try {
     var header = await Common.requestHeaderWithToken();
+    var machineSerial=await Common.getMachineSerial();
     return http
         .post(
       Uri(
           scheme: "https",
           host: AppUrl.AppDomain,
-          path: "api/Services/GetPartialServiceList/ItemId/$itemId/Type/$type"),
+          path: "api/Services/GetPartialServiceList/ItemId/$itemId/Type/$type",
+        queryParameters: {
+          "machineSerial": machineSerial,
+        },),
       headers: header,
     )
         .then((http.Response response) async {
@@ -166,9 +183,13 @@ Future<http.Response> enquiryServicesApi(
     String version = prefs.getString(Common.Version) ?? "V1";
     var url = "api/V1/Transactions/Inquiry";
     var header = await Common.requestHeaderWithToken();
+    var machineSerial=await Common.getMachineSerial();
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
+        queryParameters: {
+          "machineSerial": machineSerial,
+        },),
       body: json.encode(enquiryBody),
       headers: header,
     )
@@ -197,9 +218,13 @@ Future<http.Response> payServicesApi(
     String version = prefs.getString(Common.Version) ?? "V1";
     var url = "api/V1/Transactions/Payment";
     var header = await Common.requestHeaderWithToken();
+    var machineSerial=await Common.getMachineSerial();
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
+        queryParameters: {
+          "machineSerial": machineSerial,
+        },),
       body: json.encode(paymentBody),
       headers: header,
     )
@@ -228,9 +253,12 @@ Future<http.Response> enquiryKhalesServicesApi(
     String version = prefs.getString(Common.Version) ?? "V1";
     var url = "api/V1/Transactions/Inquiry";
     var header = await Common.requestHeaderWithToken();
+    var machineSerial=await Common.getMachineSerial();
+    print('machineSerial:: $machineSerial');
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
+        ),
       body: json.encode(enquiryBody),
       headers: header,
     )
@@ -259,9 +287,11 @@ Future<http.Response> payKhalesServicesApi(
     String version = prefs.getString(Common.Version) ?? "V1";
     var url = "api/V1/Transactions/Payment";
     var header = await Common.requestHeaderWithToken();
+    var machineSerial=await Common.getMachineSerial();
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
+        ),
       body: json.encode(paymentBody),
       headers: header,
     )
@@ -282,16 +312,16 @@ Future<http.Response> payKhalesServicesApi(
 }
 
 /// Damen Services Enquiry and Payment
-Future<http.Response> enquiryDamenServicesApi(String version, DamenEnquiryBody enquiryBody) async {
+Future<http.Response> enquiryDamenServicesApi(
+    String version, DamenEnquiryBody enquiryBody) async {
   try {
-    // print(enquiryBody.currentServiceProviderId);
-    // SharedPreferences prefs = await SharedPreferences.getInstance();
-    // String version = prefs.getString(Common.Version) ?? "V1";
     var url = "api/V1/Transactions/Inquiry";
     var header = await Common.requestHeaderWithToken();
+    var machineSerial=await Common.getMachineSerial();
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
+        ),
       body: json.encode(enquiryBody),
       headers: header,
     )
@@ -299,11 +329,6 @@ Future<http.Response> enquiryDamenServicesApi(String version, DamenEnquiryBody e
       return http.Response("Request Time Out", 408);
     }).then((http.Response response) async {
       final int statusCode = response.statusCode;
-      // print("body" + enquiryBody.toJson().toString());
-      //
-      // print("statusCode" + statusCode.toString());
-      // print("res" + response.body.toString());
-
       print(response.body);
       return response;
     });
@@ -312,42 +337,45 @@ Future<http.Response> enquiryDamenServicesApi(String version, DamenEnquiryBody e
   }
 }
 
-Future<http.Response> payDamenServicesApi(String version, DamenPaymentBody paymentBody) async {
+Future<http.Response> payDamenServicesApi(
+    String version, DamenPaymentBody paymentBody) async {
   try {
     var url = "api/V1/Transactions/Payment";
     var header = await Common.requestHeaderWithToken();
+    var machineSerial=await Common.getMachineSerial();
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
+       ),
       body: json.encode(paymentBody),
       headers: header,
-    ).timeout(const Duration(seconds: 120), onTimeout: () {
+    )
+        .timeout(const Duration(seconds: 120), onTimeout: () {
       return http.Response("Request Time Out", 408);
     }).then((http.Response response) async {
       final int statusCode = response.statusCode;
-      print("statusCode" + statusCode.toString());
-      log("payServicesApi" + response.body.toString());
-
       return response;
     });
   } on TimeoutException catch (_) {
     throw Exception("Request Time Out");
   } on SocketException catch (_) {
     throw Exception("Socket Time Out");
-  }catch (e) {
+  } catch (e) {
     throw Exception("Error while fetching data");
   }
 }
 
 /// Fawry Services Enquiry and Payment
-Future<http.Response> enquiryFawryServicesApi(String version, FawryEnquiryBody enquiryBody) async {
+Future<http.Response> enquiryFawryServicesApi(
+    String version, FawryEnquiryBody enquiryBody) async {
   try {
-
     var url = "api/V1/Transactions/Inquiry";
     var header = await Common.requestHeaderWithToken();
+    var machineSerial=await Common.getMachineSerial();
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
+        ),
       body: json.encode(enquiryBody),
       headers: header,
     )
@@ -364,32 +392,33 @@ Future<http.Response> enquiryFawryServicesApi(String version, FawryEnquiryBody e
   }
 }
 
-Future<http.Response> payFawryServicesApi(String version, FawryPaymentBody paymentBody) async {
+Future<http.Response> payFawryServicesApi(
+    String version, FawryPaymentBody paymentBody) async {
   try {
     var url = "api/V1/Transactions/Payment";
     var header = await Common.requestHeaderWithToken();
+    var machineSerial=await Common.getMachineSerial();
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
+        ),
       body: json.encode(paymentBody),
       headers: header,
-    ).timeout(const Duration(seconds: 180), onTimeout: () {
+    )
+        .timeout(const Duration(seconds: 180), onTimeout: () {
       return http.Response("Request Time Out", 408);
     }).then((http.Response response) async {
-      final int statusCode = response.statusCode;
-      print("statusCode" + statusCode.toString());
-      log("payServicesApi" + response.body.toString());
-
       return response;
     });
   } on TimeoutException catch (_) {
     throw Exception("Request Time Out");
   } on SocketException catch (_) {
     throw Exception("Socket Time Out");
-  }catch (e) {
+  } catch (e) {
     throw Exception("Error while fetching data");
   }
 }
+
 Future<CalculateFessResponse> CalculateFeesApi(
     String Amount, String ServiceId, String PaymentBillInfo) async {
   try {
@@ -397,9 +426,13 @@ Future<CalculateFessResponse> CalculateFeesApi(
     print(ServiceId);
     var url = "/api/V1/Transactions/CalculateFess";
     var header = await Common.requestHeaderWithToken();
+    var machineSerial=await Common.getMachineSerial();
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
+        queryParameters: {
+          "machineSerial": machineSerial,
+        },),
       body: jsonEncode(<String, String>{
         'Amount': Amount,
         'ServiceId': ServiceId,
@@ -408,10 +441,6 @@ Future<CalculateFessResponse> CalculateFeesApi(
       headers: header,
     )
         .then((http.Response response) async {
-      final int statusCode = response.statusCode;
-      print("statusCode" + statusCode.toString());
-      print("res" + response.body.toString());
-
       CalculateFessResponse calculateFessResponse =
           CalculateFessResponse.fromJson(json.decode(response.body));
 
@@ -422,7 +451,8 @@ Future<CalculateFessResponse> CalculateFeesApi(
   }
 }
 
-Future<http.Response> reversalCardEelectricityApi(String PaymentBillInfo) async {
+Future<http.Response> reversalCardEelectricityApi(
+    String PaymentBillInfo) async {
   try {
     print(PaymentBillInfo);
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -439,11 +469,6 @@ Future<http.Response> reversalCardEelectricityApi(String PaymentBillInfo) async 
         .timeout(const Duration(seconds: 120), onTimeout: () {
       return http.Response("Request Time Out", 408);
     }).then((http.Response response) async {
-      final int statusCode = response.statusCode;
-      // print("body" + paymentBody.toJson().toString());
-      //
-      // print("statusCode" + statusCode.toString());
-      // print("res" + response.body.toString());
 
       return response;
     });
@@ -452,8 +477,8 @@ Future<http.Response> reversalCardEelectricityApi(String PaymentBillInfo) async 
   }
 }
 
-
-Future<http.Response> reversalDamenCardApi(String PaymentBillInfo, bool chargeStatus) async {
+Future<http.Response> reversalDamenCardApi(
+    String PaymentBillInfo, bool chargeStatus) async {
   try {
     print(PaymentBillInfo);
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -471,12 +496,6 @@ Future<http.Response> reversalDamenCardApi(String PaymentBillInfo, bool chargeSt
         .timeout(const Duration(seconds: 120), onTimeout: () {
       return http.Response("Request Time Out", 408);
     }).then((http.Response response) async {
-      final int statusCode = response.statusCode;
-      // print("body" + paymentBody.toJson().toString());
-      //
-      // print("statusCode" + statusCode.toString());
-      // print("res" + response.body.toString());
-
       return response;
     });
   } catch (e) {
@@ -484,8 +503,8 @@ Future<http.Response> reversalDamenCardApi(String PaymentBillInfo, bool chargeSt
   }
 }
 
-
-Future<http.Response> reversalCardElectricityFawryApi(String PaymentBillInfo) async {
+Future<http.Response> reversalCardElectricityFawryApi(
+    String PaymentBillInfo) async {
   try {
     print(PaymentBillInfo);
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -502,12 +521,6 @@ Future<http.Response> reversalCardElectricityFawryApi(String PaymentBillInfo) as
         .timeout(const Duration(seconds: 180), onTimeout: () {
       return http.Response("Request Time Out", 408);
     }).then((http.Response response) async {
-      final int statusCode = response.statusCode;
-      // print("body" + paymentBody.toJson().toString());
-      //
-      print("statusCode" + statusCode.toString());
-      print("reversalCardElectricityFawryApi" + response.body.toString());
-
       return response;
     });
   } catch (e) {

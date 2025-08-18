@@ -16,10 +16,6 @@ Future<OffersResponse> getOffersApi() async {
       headers: header,
     )
         .then((http.Response response) async {
-      print("statusCode" + response.statusCode.toString());
-      print("res" + response.body.toString());
-      // UtilsFunctions.createToast(response.body.toString());
-
       OffersResponse offersResponse =
       OffersResponse.fromJson(json.decode(response.body));
       return offersResponse;

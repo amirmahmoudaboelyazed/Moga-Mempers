@@ -201,11 +201,13 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
     return list;
   }
 
-  validate(String amount) {
+  validate(String amount) async {
 
     double currentAmount = double.parse(amount);
 
     if (currentAmount >= data.minAmount! && currentAmount <= data.maxAmount!) {
+      String? machineSerial =
+          await Common.getMachineSerial();
       FawryPaymentBody fawryPaymentBody =
       FawryPaymentBody(
           amount: currentAmount,
@@ -213,7 +215,8 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
           paymentBillInfo: data.paymentBillInfo,
           cardData: widget.cardData,
           inqueryAmount: currentAmount,
-          serviceVersion: serviceVersion
+          serviceVersion: serviceVersion,
+        machineSerial: machineSerial
 
       );
 

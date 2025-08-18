@@ -332,7 +332,6 @@ class _CreditMovementsReportDetails
     });*/
 
     printCardList.add(printList);
-    print("Calling Printer: ${data.serviceId!}");
     await Common.platform.invokeMethod('print' + type, printCardList);
   }
 
@@ -397,7 +396,6 @@ class _CreditMovementsReportDetails
                               color: Colors.transparent,
                               child: InkWell(
                                 onTap: () {
-                                  print("Prepare Print: ${data.serviceName} - ${data.serviceId}");
                                   getPrinterType().then((value) {
                                     value == "bluetooth"
                                         ? getBluetooth()
@@ -846,7 +844,6 @@ class _CreditMovementsReportDetails
 
   Future<void> setConnect(String mac) async {
     final String? result = await BluetoothThermalPrinter.connect(mac);
-    print("state conneected $result");
     if (result == "true") {
       setState(() {
         connected = true;

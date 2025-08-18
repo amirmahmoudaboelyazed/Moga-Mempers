@@ -152,7 +152,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     getNotificationsApi().then((value) {
       setState(() {
         notificationsResponse = value;
-        print(notificationsResponse!.data.length);
       });
     }).catchError((onError) {
       getNotificationsList();

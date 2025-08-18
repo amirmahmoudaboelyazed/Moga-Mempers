@@ -114,10 +114,6 @@ class _Home extends State<Home> {
   // }
 
   setCategories(List<Category> data) {
-    // final filteredCategories = data.where(
-    //       (category) => category.nameAr != Translations.of(context)!.favourite,
-    // ).toList();
-    // data = addFavItem(data);
     double aspectRatio = .9;
     int itemsCount = 4;
     if (MediaQuery.of(context).size.height < 500) {

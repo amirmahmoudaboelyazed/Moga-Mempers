@@ -151,13 +151,13 @@ class _KhalesServicesEnquiry extends State<KhalesServicesEnquiry> {
                             child: RoundedButton(
                               Translations.of(context)!.enquiry,
                               () async {
-                                String? deviceId =
-                                    await PlatformDeviceId.getDeviceId;
+                                String? machineSerial =
+                                    await Common.getMachineSerial();
 
                                 KhalesEnquiryBody enquiryBody = KhalesEnquiryBody(
                                     currentServiceProviderId: int.parse(currentProviderID),
                                     inqueryAmount: "0",
-                                    MachineSerial: deviceId ?? "0000",
+                                    machineSerial: machineSerial,
                                     CardCount: '1',
                                     serviceId: serviceID,
                                     khalesCard: KhalesCard(

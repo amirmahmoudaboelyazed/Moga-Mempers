@@ -29,9 +29,9 @@ class Common {
   static const String Version = 'version';
   static const String OldMessage = 'OldMessage';
   static const String StorageGranted = 'StorageGranted';
-  static  String version = 'V$VersionId 12-08-2025';
-  static  String VersionId = '10.0.2';
-  static const String AppVersion = '13';
+  static  String version = 'V$VersionId 19-08-2025';
+  static  String VersionId = '10.1.4';
+  static const String AppVersion = '14';
   static const String ServiceListVersion = 'ServiceListVersion';
   static const String LastServiceID = 'LastServiceID ';
   static const String isNewServices = 'isNewServices';
@@ -70,7 +70,15 @@ class Common {
     return headers;
   }
 
+  static void setMachineSerial(String machineSerial)async{
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setString(Common.MachineSerial, machineSerial);
+  }
 
+  static Future<String> getMachineSerial() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    return  prefs.getString(Common.MachineSerial)?? '';
+  }
 
   static Future<void> logout() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();

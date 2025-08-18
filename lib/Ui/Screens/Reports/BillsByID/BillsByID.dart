@@ -124,8 +124,6 @@ class _BillsByID extends State<BillsByID> {
                 }
                 else if (state is BillsByIDSuccessState) {
                   BillsByIdReportResponse billsByIDResponse=state.billsByIDResponse;
-
-                  print("BillsByIDSuccessState");
                   return Expanded(
                       child: ListView.builder(
                         physics:  BouncingScrollPhysics(),

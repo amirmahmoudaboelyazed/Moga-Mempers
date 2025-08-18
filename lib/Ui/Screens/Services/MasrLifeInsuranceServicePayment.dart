@@ -84,7 +84,6 @@ class _MasrLifeInsuranceServicePayment
     serviceCost = data.bIL![0].serviceCost!;
     double total = double.parse(data.bIL![0].aVSA!) + double.parse(data.bIL![0].serviceCost!);
     totalCost = total.toString();
-    print("Values: $amount : $serviceCost : $totalCost  ");
   }
 
   @override
@@ -250,7 +249,6 @@ class _MasrLifeInsuranceServicePayment
                                     double total = double.parse(data.bIL![index].aVSA!) +
                                         double.parse(data.bIL![index].serviceCost!);
                                     totalCost = total.toString();
-                                    print("Values: $amount : $serviceCost : $totalCost  ");
                                   });
                                 },
                               );

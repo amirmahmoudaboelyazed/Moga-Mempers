@@ -55,12 +55,10 @@ class _CategoryTile extends State<CategoryTile> {
                                   Image.asset(
                                       "assets/images/app_logo.png",
                             width: MediaQuery.of(context).size.width*.14,
-                            height: MediaQuery.of(context).size.height*.07,
+                            height: MediaQuery.of(context).size.height*.06,
                                       fit: BoxFit.fill,
                                     ),
-                                  SizedBox(
-                                    height: 5,
-                                  ),
+
                                   Container(
                                     alignment: Alignment.center,
                                     child: Text(
@@ -68,7 +66,7 @@ class _CategoryTile extends State<CategoryTile> {
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                           color: GeneralColor.appColor,
-                                          fontSize: 11,
+                                          fontSize: 9,
                                           fontWeight: FontWeight.w700),
                                     ),
                                   ),

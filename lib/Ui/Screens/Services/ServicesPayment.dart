@@ -304,7 +304,6 @@ class _ServicesPayment extends State<ServicesPayment> {
 
     double screenWidth = MediaQuery.of(context).size.width;
     String paymentBillInfo = data.paymentBillInfo.toString();
-    print("paymentBillInfo: $paymentBillInfo");
     showDialog(
         context: context,
         builder: (BuildContext context) {

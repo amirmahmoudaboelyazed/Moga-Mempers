@@ -62,9 +62,7 @@ class _Login extends State<Login> {
     getUserPassword();
     setPermissions();
     _getId();
-
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -74,6 +72,7 @@ class _Login extends State<Login> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Container(
+        margin: EdgeInsets.only(top: 20),
         color: GeneralColor.wGrey,
         width: screenWidth,
         height: screenHeight,
@@ -82,19 +81,19 @@ class _Login extends State<Login> {
             child: Column(
               children: [
                 Container(
-                  margin: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+                  margin: const EdgeInsets.fromLTRB(20, 20, 20, 5),
                   child: Card(
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15.0),
                     ),
                     child: Container(
-                      padding: const EdgeInsets.fromLTRB(5, 0, 5, 25),
+                      padding: const EdgeInsets.fromLTRB(5, 0, 5, 10),
                       child: Column(
                         children: [
                           Center(
                             child: Image.asset(
                               "assets/images/app_logo.png",
-                              height: 150,
+                              height: 120,
                               width: 250,
                             ),
                           ),
@@ -115,7 +114,7 @@ class _Login extends State<Login> {
                             ),
                           ),
                           Container(
-                            margin: const EdgeInsets.fromLTRB(0, 0, 0, 20),
+                            margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
                             child: Row(
                               children: [
                                 MediaQuery.removePadding(
@@ -145,13 +144,11 @@ class _Login extends State<Login> {
                           ),
 
                           Container(
-                            margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                            margin: const EdgeInsets.symmetric(horizontal: 10),
                             child: RoundedButton(
                                 Translations.of(context)!.login, ()async {
                               var storageStatus = await storagePermission.status;
                               var mediaStatus = await mediaPermission.status;
-                              print("storagePermission: $storageStatus");
-                              print("mediaPermission: $mediaStatus");
                               if (storageStatus == PermissionStatus.permanentlyDenied) {
                                 openAppSettings();
                               }else{
@@ -170,17 +167,15 @@ class _Login extends State<Login> {
                                   openAppSettings();
                                 }
                               }
-
-
-
                             }, GeneralColor.appColor, GeneralColor.white),
                           ),
+                          SizedBox(height: 5,),
                           Center(
                             child: Text(
                               Common.version,
                               style: TextStyle(
                                 fontWeight: FontWeight.w700,
-                                color: GeneralColor.greyText,
+                                color: GeneralColor.secondColor,
                                 fontSize: FontSizeFile.m_size,
                               ),
                             ),
@@ -209,83 +204,99 @@ class _Login extends State<Login> {
                     ),
                   ),
                 ),
-                Container(
-                  margin: const EdgeInsets.fromLTRB(0, 0, 0, 10),
-                  child: InkWell(
-                    onTap: () {
-                      _getId();
-                    },
-                    child: Center(
-                      child: Text(
-                        Translations.of(context)!.showAndroidID,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: GeneralColor.black,
-                          fontSize: FontSizeFile.m_size,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                Center(
-                  child: SelectableText(
-                    deviceID,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      color: GeneralColor.black,
-                      fontSize: FontSizeFile.m_size,
-                    ),
-                  ),
-                ),
-                Container(
-                  margin: const EdgeInsets.fromLTRB(0, 0, 0, 10),
-                  child: InkWell(
-                    onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => TechnicalSupport()));
-                    },
-                    child: Center(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
                         children: [
                           Container(
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                width: 2,
-                                color: GeneralColor
-                                    .appColor, // red as border color
+                            margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                            child: InkWell(
+                              onTap: () {
+                                _getId();
+                              },
+                              child: Center(
+                                child: Text(
+                                  Translations.of(context)!.showAndroidID,
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                    color: GeneralColor.black,
+                                    fontSize: FontSizeFile.m_size,
+                                  ),
+                                ),
                               ),
                             ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(3.0),
-                              child: Row(
-                                children: [
-                                  Text(
-                                    Translations.of(context)!.TechnicalSupport,
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w700,
-                                      color: GeneralColor.black,
-                                      fontSize: FontSizeFile.m_size,
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    width: 10,
-                                  ),
-                                  Icon(
-                                    Icons.info_outline_rounded,
-                                    color: GeneralColor.appColor,
-                                  )
-                                ],
+                          ),
+                          Center(
+                            child: SelectableText(
+                              deviceID,
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: GeneralColor.black,
+                                fontSize: FontSizeFile.m_size,
                               ),
                             ),
                           ),
                         ],
                       ),
                     ),
-                  ),
+                    
+                    Expanded(
+                      child: Container(
+                        margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                        child: InkWell(
+                          onTap: () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => TechnicalSupport()));
+                          },
+                          child: Center(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Container(
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      width: 2,
+                                      color: GeneralColor
+                                          .appColor, // red as border color
+                                    ),
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(3.0),
+                                    child: Row(
+                                      children: [
+                                        Text(
+                                          Translations.of(context)!.TechnicalSupport,
+                                          style: TextStyle(
+                                            fontWeight: FontWeight.w700,
+                                            color: GeneralColor.black,
+                                            fontSize: FontSizeFile.m_size,
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          width: 10,
+                                        ),
+                                        Icon(
+                                          Icons.info_outline_rounded,
+                                          color: GeneralColor.appColor,
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
+
                 Row(
                   children: [
                     Expanded(
@@ -341,8 +352,7 @@ class _Login extends State<Login> {
     if (userName.isEmpty || pass.isEmpty) {
       UtilsFunctions.createToast(Translations.of(context)!.fillAllData);
     } else {
-      _prefs.setString(Common.MachineSerial, deviceID);
-
+      // _prefs.setString(Common.MachineSerial, deviceID);
       LoginBody loginBody = LoginBody(
           userName: userName,
           password: pass,
@@ -362,7 +372,6 @@ class _Login extends State<Login> {
       alignment: Alignment.center,
       margin: const EdgeInsets.fromLTRB(20, 0, 20, 10),
       child: Column(
-
         children: [
           Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -518,15 +527,11 @@ class _Login extends State<Login> {
               setState(() {
                 deviceID = value.toString();
               });
+
+               Common.setMachineSerial(deviceID);
             }
-            print("deviceId: $deviceID");
           });
         }).catchError((onError) {});
-      // }else if(type.contains("Verifone")){
-      //   deviceId = androidDeviceInfo.serialNumber;
-      //   setState(() {
-      //       deviceID = deviceId!;
-      //     });
       }
       else{
          deviceId = await PlatformDeviceId.getDeviceId;
@@ -536,7 +541,7 @@ class _Login extends State<Login> {
           }else{
             deviceID = deviceId!;
           }
-          print("deviceId: $deviceId");
+          Common.setMachineSerial(deviceID);
         });
       }
 
