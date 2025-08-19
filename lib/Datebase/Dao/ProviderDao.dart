@@ -12,11 +12,11 @@ abstract class ProviderDao {
   @Query('SELECT * FROM Provider')
   Future<List<Provider>> getAllProviders();
 
-
-  @insert
+  // Insert or Update لو نفس الـ id موجود
+  @Insert(onConflict: OnConflictStrategy.replace)
   Future<void> insertProviders(List<Provider> providers);
 
-  @insert
+  @Insert(onConflict: OnConflictStrategy.replace)
   Future<void> insertProvider(Provider provider);
 
   @Query('DELETE FROM Provider')
@@ -25,6 +25,6 @@ abstract class ProviderDao {
   @Query('DELETE FROM Provider WHERE id = :id')
   Future<void> deleteProvidersIfExist(String id);
 
-  @Query("UPDATE Provider SET icon=:newValue WHERE id = :providerID")
+  @Query("UPDATE Provider SET icon = :newValue WHERE id = :providerID")
   Future<void> updateProviderIcon(String newValue, String providerID);
 }

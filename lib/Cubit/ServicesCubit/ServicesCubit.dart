@@ -504,7 +504,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
             createLogBody = CreateLogBody(
               appVersion: Common.AppVersion,
-              machineSerial: prefs.getString(Common.MachineSerial),
+              machineSerial:khalesPaymentBody.machineSerial,
               charge: "Null From Backend",
               response: "Did not call Library",
               transactionId: int.parse(
@@ -533,7 +533,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
                   createLogBody = CreateLogBody(
                     appVersion: Common.AppVersion,
-                    machineSerial: prefs.getString(Common.MachineSerial),
+                    machineSerial: khalesPaymentBody.machineSerial,
                     charge: paymentResponse.data!.khalesCardData![0],
                     response: "${value["statusCode"]} : Write Success",
                     transactionId:
@@ -570,7 +570,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
                   createLogBody = CreateLogBody(
                     appVersion: Common.AppVersion,
-                    machineSerial: prefs.getString(Common.MachineSerial),
+                    machineSerial:khalesPaymentBody.machineSerial,
                     charge: paymentResponse.data!.khalesCardData![0],
                     response: "${value["statusCode"]} :${value["message"]}",
                     transactionId:
@@ -700,7 +700,6 @@ class ServicesCubit extends Cubit<ServicesState> {
       Progress.dismiss();
       if (statusCode == 200) {
         UtilsFunctions.createToast("تم حفظ تفاصيل العملية");
-        print("Khales Logs Sent Successfully");
       } else if (statusCode == 401) {
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(
@@ -1180,7 +1179,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
         if (statusCode == 200) {
           PaymentResponse paymentResponse = PaymentResponse.fromJson(json.decode(response.body));
-          Progress.dismiss();
+
           print("Enter Pay Response ** statusCode == 200");
 
           print("Enter Pay Response.code ** ${paymentResponse.code}");
@@ -1195,11 +1194,12 @@ class ServicesCubit extends Cubit<ServicesState> {
 
             if (paymentResponse.data!.CardData == null ||
                 paymentResponse.data!.CardData!.isEmpty) {
+              Progress.dismiss();
               print("Empty Data ${paymentResponse.data!.CardData}");
               UtilsFunctions.createToast('تعذر شحن الكارت لتعذر الوصول للمزود');
               createLogBody = CreateLogBody(
                 appVersion: Common.AppVersion,
-                machineSerial: prefs.getString(Common.MachineSerial),
+                machineSerial: fawryPaymentBody.machineSerial,
                 charge: "Null From Backend",
                 response: "Did not call Library",
                 transactionId: int.parse(
@@ -1233,13 +1233,13 @@ class ServicesCubit extends Cubit<ServicesState> {
                         "Insert Into DB: **** ${fawryPaymentBody.paymentBillInfo} : WriteSuccess");
                     createLogBody = CreateLogBody(
                       appVersion: Common.AppVersion,
-                      machineSerial: prefs.getString(Common.MachineSerial),
+                      machineSerial: fawryPaymentBody.machineSerial,
                       charge: paymentResponse.data!.CardData,
                       response: "${value["statusCode"]} : Write Success",
                       transactionId:
                       int.parse(paymentResponse.data!.transactionNumber!),
                     );
-
+                    Progress.dismiss();
 
                     Common.speak("payment_success");
                     Navigator.pushReplacement(
@@ -1254,9 +1254,10 @@ class ServicesCubit extends Cubit<ServicesState> {
                     //
                     // });
                   } else {
+                    Progress.dismiss();
                     createLogBody = CreateLogBody(
                       appVersion: Common.AppVersion,
-                      machineSerial: prefs.getString(Common.MachineSerial),
+                      machineSerial: fawryPaymentBody.machineSerial,
                       charge: paymentResponse.data!.CardData,
                       response: "${value["statusCode"]} :${value["message"]}",
                       transactionId:
@@ -1330,6 +1331,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         }
       }
       else {
+        Progress.dismiss();
         UtilsFunctions.createToast(
             Translations.of(context)!.errorPleaseTryAgain);
       }

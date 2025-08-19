@@ -15,6 +15,8 @@ import 'package:image/image.dart' as img;
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'DatabaseProvider.dart';
+
 class DataBaseRepositry {
   static storeData(Data data, BuildContext context) async {
     try {
@@ -48,8 +50,7 @@ class DataBaseRepositry {
   ///////////////// insert //////////////////////////
 
   static storeCategories(List<Categories> categories) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
 
     final categoriesDao = database.categoryDao;
     List<Category> list = [];
@@ -77,8 +78,7 @@ class DataBaseRepositry {
   }
 
   static storeProviders(List<Providers> providers) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final providersDao = database.providerDao;
     List<Provider> list = [];
     for (int i = 0; i < providers.length; i++) {
@@ -100,8 +100,7 @@ class DataBaseRepositry {
   }
 
   static storeServices(List<Services> services) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final servicesDao = database.serviceDao;
     List<Service> list = [];
     for (int i = 0; i < services.length; i++) {
@@ -138,8 +137,7 @@ class DataBaseRepositry {
   }
 
   static storeParameters(List<Parameters> parameters) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final parametersDao = database.parameterDao;
     List<Parameter> list = [];
     for (int i = 0; i < parameters.length; i++) {
@@ -180,7 +178,7 @@ class DataBaseRepositry {
   static Future<bool> storePartialData(Data data, BuildContext context) async {
     bool isCat=false, isPro=false, isSer=false, isPara=false, isSuccess=false;
     try {
-      isCat= await storeOneCategory(data.item!.categories!);
+      isCat= await storePartialCategories(data.item!.categories!);
       isPro= await storeOneProvider(data.item!.providers!);
       isSer = await storeOneService(data.item!.services!);
       isPara =await storeNewParameter(data.item!.parameters!);
@@ -203,11 +201,57 @@ class DataBaseRepositry {
     }
   }
 
+  static Future<bool> storePartialCategories(List<Categories> categories) async {
+    final database = await DatabaseProvider.database;
+    final categoriesDao = database.categoryDao;
+
+    bool anySaved = false;
+    final toInsert = <Category>[];
+
+    for (final item in categories) {
+      try {
+        final existing = await categoriesDao.getCategory(item.id.toString() ?? '');
+
+        if (existing == null) {
+          final extension = file_extension.extension(item.icon ?? "");
+          final iconName = "${item.nameAr ?? "icon"}$extension";
+
+          final file = await saveImage(
+            "https://${AppUrl.AppDomain}${item.icon}",
+            iconName,
+          );
+
+          final category = Category(
+            item.id ?? 0,
+            item.nameAr ?? "",
+            item.descriptionAr ?? "",
+            file?.path ?? item.icon ?? "",
+            item.sort ?? 0,
+          );
+
+          toInsert.add(category);
+          anySaved = true;
+        } else {
+          print("⏩ Category already exists: ${existing.id}");
+        }
+      } catch (e) {
+        print("⚠️ Failed to prepare category ${item.id}: $e");
+      }
+    }
+
+    if (toInsert.isNotEmpty) {
+      await categoriesDao.insertCategories(toInsert);
+      print("✅ Inserted ${toInsert.length} categories in one transaction");
+    }
+
+    return anySaved;
+  }
+
+
   ///// Store Category
   static Future<bool> storeOneCategory(List<Categories> categories) async {
     bool isSaved = false;
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final categoriesDao = database.categoryDao;
     for (int i = 0; i < categories.length; i++) {
       try {
@@ -246,8 +290,7 @@ class DataBaseRepositry {
 ///// Store Provider
   static Future<bool> storeOneProvider(List<Providers> providers) async {
     bool isSaved = false;
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final providersDao = database.providerDao;
     for (int i = 0; i < providers.length; i++) {
       try {
@@ -288,8 +331,7 @@ class DataBaseRepositry {
   ///// update one service
   static Future<bool> storeOneService(List<Services> services) async {
     bool isSaved = false;
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final servicesDao = database.serviceDao;
     for (int i = 0; i < services.length; i++) {
       try {
@@ -334,8 +376,7 @@ class DataBaseRepositry {
 
   static Future<bool> storeNewParameter(List<Parameters> parameters) async {
     bool isSaved = false;
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final parametersDao = database.parameterDao;
     for (int i = 0; i < parameters.length; i++) {
       try {
@@ -370,24 +411,21 @@ class DataBaseRepositry {
   }
 
   static Future<Category?> isCategoryExist(String categoryId) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final categoryDao = database.categoryDao;
     Category? category = await categoryDao.getCategory(categoryId);
     return category;
   }
 
   static Future<Provider?> isProviderExist(String providerId) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final providerDao = database.providerDao;
     Provider? provider = await providerDao.getProvider(providerId);
     return provider;
   }
 
   static Future<Parameter?> isParameterExist(String parameterId) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final parameterDao = database.parameterDao;
     Parameter? parameter = await parameterDao.getParameter(parameterId);
     return parameter;
@@ -395,8 +433,7 @@ class DataBaseRepositry {
 
 ////////////// update service and provider icons ////////////
   static updateServiceIcon(List<Services> services) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final servicesDao = database.serviceDao;
     for (int i = 0; i < services.length; i++) {
       try {
@@ -428,8 +465,7 @@ class DataBaseRepositry {
   }
 
   /*static updateProviderIcon(List<Providers> providers) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final providersDao = database.providerDao;
     final servicesDao = database.serviceDao;
     for (int i = 0; i < providers.length; i++) {
@@ -536,8 +572,7 @@ class DataBaseRepositry {
 
   /////////////// get All Services//////////////
   static Future<List<Service>> getAllServices(id) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final servicesDao = database.serviceDao;
     List<Service> list = await servicesDao.getAllServices();
     List<Service> searchedList = [];
@@ -568,40 +603,35 @@ class DataBaseRepositry {
   ///////////////////////// retrieve ////////////////////////
 
   static Future<List<Category>> getCategories() async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final categoriesDao = database.categoryDao;
     List<Category> list = await categoriesDao.getCategories();
     return list;
   }
 
   static Future<List<Provider>> getAllProviders() async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final providersDao = database.providerDao;
     List<Provider> list = await providersDao.getAllProviders();
     return list;
   }
 
   static Future<List<Provider>> getProviders(String categoryID) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final providersDao = database.providerDao;
     List<Provider> list = await providersDao.getProviders(categoryID);
     return list;
   }
 
   static Future<List<Service>> getServices(String providerID) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final servicesDao = database.serviceDao;
     List<Service> list = await servicesDao.getServices(providerID);
     return list;
   }
 
   static Future<List<Parameter>> getParameters(String serviceID) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final parametersDao = database.parameterDao;
     List<Parameter> list = await parametersDao.getParameters(serviceID);
     return list;
@@ -610,8 +640,7 @@ class DataBaseRepositry {
   ///////////////////////// delete ////////////////////////
 
   static Future<bool> removeCategoriesFromDateBase() async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final categoryDao = database.categoryDao;
 
     await categoryDao.deleteAllCategories();
@@ -624,8 +653,7 @@ class DataBaseRepositry {
   }
 
   static Future<bool> removeProvidersFromDateBase() async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final providerDao = database.providerDao;
 
     await providerDao.deleteAllProviders();
@@ -638,8 +666,7 @@ class DataBaseRepositry {
   }
 
   static Future<bool> removeServicesFromDateBase() async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final servicesDao = database.serviceDao;
 
     await servicesDao.deleteAllServices();
@@ -652,8 +679,7 @@ class DataBaseRepositry {
   }
 
   static Future<bool> removeOneServiceFromDateBase(String serviceID) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final servicesDao = database.serviceDao;
     try {
       await servicesDao.deleteOneService(serviceID);
@@ -670,8 +696,7 @@ class DataBaseRepositry {
 
   static Future<bool> removeCategoriesIfExistFromDateBase(
       String categoryId) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final categoryDao = database.categoryDao;
     try {
       await categoryDao.deleteCategoriesIfExist(categoryId);
@@ -688,8 +713,7 @@ class DataBaseRepositry {
 
   static Future<bool> removeProvidersIfExistFromDateBase(
       String providerID) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final providerDao = database.providerDao;
     try {
       await providerDao.deleteProvidersIfExist(providerID);
@@ -705,8 +729,7 @@ class DataBaseRepositry {
   }
 
   static Future<bool> removeParametersFromDateBase() async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final parameterDao = database.parameterDao;
 
     await parameterDao.deleteAllParameters();
@@ -746,23 +769,20 @@ class DataBaseRepositry {
   //////////////////////// favourite //////////////////////
 
   static Future<Service?> isFav(String serviceID) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final servicesDao = database.serviceDao;
     Service? service = await servicesDao.isFavService(serviceID);
     return service;
   }
 
   static Future<void> updateFavService(bool isFav, String serviceID) async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final servicesDao = database.serviceDao;
     await servicesDao.updateServices(isFav, serviceID);
   }
 
   static Future<List<Service>> getFavServices() async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final database = await DatabaseProvider.database;
     final servicesDao = database.serviceDao;
     List<Service> list = await servicesDao.getFavServices();
     // List<Service> favList = [];

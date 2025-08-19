@@ -59,14 +59,7 @@ class _MainHome extends State<MainHome> {
     });
   }
 
-  updateServices(context) {
-    // Progress.show(context);
-    Common.speak("servcies_updating");
-    ServicesProgress.show(context);
-    BlocProvider.of<HomeCubit>(context).getServices(context);
-  }
-
-  updateOneService(context) async {
+  updateServiceList(context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     int lastServiceId=prefs.getInt(Common.LastServiceID)! ;
     isUpdate=prefs.getBool(Common.isNewServices) == null ? false : prefs.getBool(Common.isNewServices)!;
@@ -120,7 +113,7 @@ class _MainHome extends State<MainHome> {
     getOffersList();
     setPermissions();
     getSerial();
-    updateOneService(context);
+    updateServiceList(context);
 
   }
 

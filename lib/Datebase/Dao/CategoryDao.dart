@@ -9,7 +9,8 @@ abstract class CategoryDao {
   @Query('SELECT * FROM Category WHERE id = :categoryId')
   Future<Category?> getCategory(String categoryId);
 
-  @insert
+  // لو عاوز تعمل insert/update على أكتر من كاتيجوري
+  @Insert(onConflict: OnConflictStrategy.replace)
   Future<void> insertCategories(List<Category> categories);
 
   @insert
@@ -18,6 +19,10 @@ abstract class CategoryDao {
   @Query('DELETE FROM Category')
   Future<void> deleteAllCategories();
 
+  // غالباً مش هتحتاجها بعد onConflict:replace
   @Query('DELETE FROM Category WHERE id = :categoryId')
   Future<void> deleteCategoriesIfExist(String categoryId);
+
+  // @Query('DELETE FROM Category WHERE id = :categoryId')
+  // Future<void> deleteCategoriesIfExist(String categoryId);
 }

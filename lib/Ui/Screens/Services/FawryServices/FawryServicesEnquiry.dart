@@ -309,8 +309,8 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
         default:
           if (value["message"].toString().contains("الكارت غير موجود")||value["message"].toString().contains("UNSUPPORTED_CARD")) {
             Common.speak("insert_card");
-          } else if (value["message"].toString().contains(
-              "يوجد شحنة بالكارت , من فضلك ادخل الكارت بالعداد و أعد المحاولة , حدث خطأ في قراءة الكارت")) {
+          } else if (value["message"].toString().contains("يوجد شحنة بالكارت , من فضلك ادخل الكارت بالعداد و أعد المحاولة , حدث خطأ في قراءة الكارت")||
+              value["message"].toString().contains("CHARGE_EXIST")) {
             Common.speak("elc_card_has_charge");
           }
 

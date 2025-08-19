@@ -12,15 +12,17 @@ abstract class ParameterDao {
   @Query('SELECT * FROM Parameter')
   Future<List<Parameter>> getAllParameters();
 
-  @insert
+  // Insert or Update لو موجود نفس الـ id
+  @Insert(onConflict: OnConflictStrategy.replace)
   Future<void> insertParameters(List<Parameter> parameters);
 
-  @insert
+  @Insert(onConflict: OnConflictStrategy.replace)
   Future<void> insertParameter(Parameter parameter);
 
   @Query('DELETE FROM Parameter')
   Future<void> deleteAllParameters();
 
+  // ممكن تسيبها لو عندك Use Case تمسح كل Parameters لسيرفيس معين
   @Query('DELETE FROM Parameter WHERE serviceId = :serviceID')
   Future<void> deleteParametersForOneService(String serviceID);
 }
