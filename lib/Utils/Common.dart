@@ -5,7 +5,6 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../Ui/Utils/UtilsFunctions.dart';
 import 'Colors/HexColor.dart';
 
 class Common {
@@ -39,6 +38,9 @@ class Common {
   static const String CurrentBalance = 'CurrentBalance';
   static const String CurrentServiceBalance = 'CurrentServiceBalance';
   static const String MachineSerial = 'MachineSerial';
+  static const _removedServicesKey = "removed_services_cache";
+  static const _removedProvidersKey = "removed_providers_cache";
+  static const _removedCategoriesKey = "removed_categories_cache";
 
   static const String Khales = 'KHALES';
   static const String Damen = 'DAMEN';
@@ -68,6 +70,52 @@ class Common {
       "app-version": "${Common.AppVersion}"
     };
     return headers;
+  }
+
+  // cache services
+  static Future<void> cacheRemovedServices(List<int> services) async {
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setString(_removedServicesKey, jsonEncode(services));
+  }
+
+  static Future<List<int>> getCachedRemovedServices() async {
+    final prefs = await SharedPreferences.getInstance();
+    final jsonStr = prefs.getString(_removedServicesKey);
+    if (jsonStr != null) {
+      return List<int>.from(jsonDecode(jsonStr));
+    }
+    return [];
+  }
+
+  // cache providers
+  static Future<void> cacheRemovedProviders(List<int> providers) async {
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setString(_removedProvidersKey, jsonEncode(providers));
+  }
+
+
+  static Future<List<int>> getCachedRemovedProviders() async {
+    final prefs = await SharedPreferences.getInstance();
+    final jsonStr = prefs.getString(_removedProvidersKey);
+    if (jsonStr != null) {
+      return List<int>.from(jsonDecode(jsonStr));
+    }
+    return [];
+  }
+
+  // cache categories
+  static Future<void> cacheRemovedCategories(List<int> categories) async {
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setString(_removedCategoriesKey, jsonEncode(categories));
+  }
+
+  static Future<List<int>> getCachedRemovedCategories() async {
+    final prefs = await SharedPreferences.getInstance();
+    final jsonStr = prefs.getString(_removedCategoriesKey);
+    if (jsonStr != null) {
+      return List<int>.from(jsonDecode(jsonStr));
+    }
+    return [];
   }
 
   static void setMachineSerial(String machineSerial)async{

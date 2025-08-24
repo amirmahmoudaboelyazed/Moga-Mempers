@@ -184,8 +184,10 @@ class ServicesCubit extends Cubit<ServicesState> {
 
           if (enquiryResponse.data!.serviceListVersion! >
               currentServiceListVersion) {
+            print('Updaaaaaaate');
             prefs.setInt(Common.ServiceListVersion,
                 enquiryResponse.data!.serviceListVersion!);
+
             prefs.setBool(Common.isNewServices, true);
           }
           if (serviceID == "596") {
@@ -199,7 +201,6 @@ class ServicesCubit extends Cubit<ServicesState> {
                         enquiryBody.fields,
                         enquiryBody.currentServiceProviderId,
                         paymentType,
-                        // enquiryBody.khalesElectricityCard,
                         enquiryBody.CardCount,
                         cardType,
                         enquiryBody.serviceVersion)));
@@ -755,15 +756,10 @@ class ServicesCubit extends Cubit<ServicesState> {
               prefs.getInt(Common.ServiceListVersion) == null
                   ? 0
                   : prefs.getInt(Common.ServiceListVersion)!;
-          print(
-              "serviceListVersion: ${enquiryResponse.data!.serviceListVersion!}");
-          print("serviceListVersion2: $currentServiceListVersion");
           if (enquiryResponse.data!.serviceListVersion! >
               currentServiceListVersion) {
             prefs.setInt(Common.ServiceListVersion,
                 enquiryResponse.data!.serviceListVersion!);
-            print(
-                "serviceListVersion3: ${prefs.getInt(Common.ServiceListVersion)}");
             prefs.setBool(Common.isNewServices, true);
           }
           Navigator.pushReplacement(

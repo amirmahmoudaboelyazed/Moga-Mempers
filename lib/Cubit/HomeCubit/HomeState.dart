@@ -1,5 +1,4 @@
 part of 'HomeCubit.dart';
-
 @immutable
 abstract class HomeState {
   const HomeState();
@@ -12,7 +11,7 @@ class InitialHomeState extends HomeState {}
 class CategoriesLoadState extends HomeState {}
 
 class CategoriesSuccessState extends HomeState {
-  final List<Category> dataList;
+  final List<db.Category> dataList;
 
   const CategoriesSuccessState(this.dataList);
 }

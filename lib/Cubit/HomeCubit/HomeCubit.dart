@@ -1,12 +1,11 @@
 import 'dart:convert';
-import 'dart:isolate';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
 import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:mogapayment/Datebase/DatebaseRepositry.dart';
-import 'package:mogapayment/Datebase/Entity/Category.dart';
 import 'package:mogapayment/Model/Response/HomeResponse/AccountInfoResponse.dart'
     as c2;
 import 'package:mogapayment/Model/Response/HomeResponse/AppInfoResponse.dart'
@@ -28,6 +27,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Datebase/Entity/Service.dart';
 import '../../Ui/Screens/Home/MainHome.dart';
+import 'package:mogapayment/Datebase/Entity/Category.dart' as db;
 
 part 'HomeState.dart';
 
@@ -174,33 +174,63 @@ class HomeCubit extends Cubit<HomeState> {
     try {
       var response = await getPartialServicesListApi(serviceID, isBulk);
       print("response.code: ${response.code}");
-      print(
-          "response.data.removedCategories!: ${response.data!.removedCategories.toString()}");
-      print(
-          "response.data.removedProviders!: ${response.data!.removedProviders.toString()}");
+      print("response.data.removedCategories!: ${response.data!.removedCategories}");
+      print("response.data.removedProviders!: ${response.data!.removedProviders}");
+
       if (response.code == 200) {
-        if (response.data!.removedServices != null) {
-          await removeServicesIfExistInApp(context, response.data!);
-        }
-        if (response.data!.removedProviders != null) {
-          await removeProvidersIfExistInApp(context, response.data!);
-        }
-        if (response.data!.removedCategories != null) {
-          await removeCategoriesIfExistInApp(context, response.data!);
+        final data = response.data!;
+
+        // compare removedServices
+        if (data.removedServices != null) {
+          final oldServices = await Common.getCachedRemovedServices();
+          final newServices = [...data.removedServices!]..sort();
+
+          if (!listEquals(oldServices, newServices)) {
+            await removeServicesIfExistInApp(context, data);
+            await Common.cacheRemovedServices(newServices); // update cache
+          } else {
+            print("removedServices unchanged → skipping DB operation");
+          }
         }
 
+        // compare removedProviders
+        if (data.removedProviders != null) {
+          final oldProviders = await Common.getCachedRemovedProviders();
+          final newProviders = [...data.removedProviders!]..sort();
+
+          if (!listEquals(oldProviders, newProviders)) {
+            await removeProvidersIfExistInApp(context, data);
+            await Common.cacheRemovedProviders(newProviders); // update cache
+          } else {
+            print("removedProviders unchanged → skipping DB operation");
+          }
+        }
+
+        // compare removedCategories
+        if (data.removedCategories != null) {
+          final oldCategories = await Common.getCachedRemovedCategories();
+          final newCategories = [...data.removedCategories!]..sort();
+
+          if (!listEquals(oldCategories, newCategories)) {
+            await removeCategoriesIfExistInApp(context, data);
+            await Common.cacheRemovedCategories(newCategories); // update cache
+          } else {
+            print("removedCategories unchanged → skipping DB operation");
+          }
+        }
+
+        // handle services update
         if (isBulk) {
-          updateServices(context, response.data!);
+          updateServices(context, data);
         } else {
-          updateOneServiceInApp(context, response.data!, serviceID);
+          updateOneServiceInApp(context, data, serviceID);
         }
       } else if (response.code == 401) {
         ServicesProgress.dismiss();
         UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
       } else if (response.code == 500) {
         ServicesProgress.dismiss();
-        UtilsFunctions.createToast(
-            Translations.of(context)!.errorPleaseTryAgain);
+        UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
       } else {
         ServicesProgress.dismiss();
         Common.logout();
@@ -209,17 +239,16 @@ class HomeCubit extends Cubit<HomeState> {
           MaterialPageRoute<dynamic>(
             builder: (BuildContext context) => Login(),
           ),
-          (route) => false,
+              (route) => false,
         );
       }
     } catch (e) {
       print("PartialServicesEx: ${e.toString()}");
-      UtilsFunctions.createToast(e.toString());
-
       ServicesProgress.dismiss();
       UtilsFunctions.createToast(e.toString());
     }
   }
+
 
   getUnsavedItems(BuildContext context, String itemId, int type) async {
     ServicesProgress.show(context);
@@ -404,31 +433,56 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   updateServices(
-      BuildContext context, serviceListResponse.Data servicesData) async {
+      BuildContext context,
+      serviceListResponse.Data servicesData,
+      ) async {
     try {
-      await DataBaseRepositry.storePartialData(servicesData, context);
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      prefs.setString(Common.Version, servicesData.version!.api!);
-      prefs.setBool(Common.isNewServices, false);
+      final item = servicesData.item;
 
-      prefs.setInt(Common.LastServiceID, servicesData.lastServiceID!);
-      prefs.setInt(Common.ServiceListVersion, servicesData.serviceListVersion!);
-      // runIsolate(servicesData);
-      ServicesProgress.dismiss();
-      Common.speak("update_done");
-      UtilsFunctions.createToast(Translations.of(context)!.updateSuccess);
-      Navigator.pushAndRemoveUntil<dynamic>(
-        context,
-        MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => MainHome(),
-        ),
-        (route) => false,
-      );
+      // check if item موجود و فيه بيانات
+      final hasData = item != null &&
+          ((item.categories?.isNotEmpty ?? false) ||
+              (item.providers?.isNotEmpty ?? false) ||
+              (item.services?.isNotEmpty ?? false) ||
+              (item.parameters?.isNotEmpty ?? false));
+
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      prefs.setString(Common.Version, servicesData.version?.api ?? "");
+      prefs.setBool(Common.isNewServices, false);
+      if(servicesData.lastServiceID !=null){
+        prefs.setInt(Common.LastServiceID, servicesData.lastServiceID!);
+      }
+      if (servicesData.serviceListVersion != null) {
+        prefs.setInt(Common.ServiceListVersion, servicesData.serviceListVersion! );
+      }
+
+
+
+      if (hasData) {
+        await DataBaseRepositry.storePartialData(servicesData, context);
+
+        ServicesProgress.dismiss();
+        Common.speak("update_done");
+        UtilsFunctions.createToast(Translations.of(context)!.updateSuccess);
+
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => MainHome(),
+          ),
+              (route) => false,
+        );
+      } else {
+        ServicesProgress.dismiss();
+        UtilsFunctions.createToast("لا توجد بيانات للتحديث");
+      }
     } catch (e) {
       ServicesProgress.dismiss();
       errorMessage(context);
     }
   }
+
+
 
   updateUnsavedData(
       BuildContext context, serviceListResponse.Data servicesData) async {

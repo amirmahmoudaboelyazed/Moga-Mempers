@@ -61,11 +61,12 @@ class _MainHome extends State<MainHome> {
 
   updateServiceList(context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    int lastServiceId=prefs.getInt(Common.LastServiceID)! ;
+    print('lastServiceListVersion:: ${prefs.getInt(Common.ServiceListVersion)}');
     isUpdate=prefs.getBool(Common.isNewServices) == null ? false : prefs.getBool(Common.isNewServices)!;
     Future.delayed(Duration(seconds: 1), ()  {
 
       if (isUpdate) {
+        int lastServiceId=prefs.getInt(Common.LastServiceID)! ;
         Common.speak("services_update_wait");
         ServicesProgress.show(context);
         BlocProvider.of<HomeCubit>(context).getPartialServices(
@@ -108,7 +109,6 @@ class _MainHome extends State<MainHome> {
   @override
   void initState() {
     super.initState();
-
     getAllTransactions();
     getOffersList();
     setPermissions();
