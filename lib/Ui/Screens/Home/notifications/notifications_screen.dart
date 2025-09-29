@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
-
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../Model/Response/HomeResponse/NotificationsResponse.dart';
 import '../../../../Repositry/HomeRepositry.dart';
 import '../../../../Utils/Colors/GeneralColor.dart';
+import '../../../../Utils/Common.dart';
 import '../../../../Utils/FontSizeFile.dart';
 import '../../../../Utils/Language/translation_strings.dart';
+import '../../../../Utils/Notifications/SignalRService.dart';
 import '../../../Utils/AppBarCustom.dart';
 
 class NotificationsScreen extends StatefulWidget {
@@ -17,28 +18,50 @@ class NotificationsScreen extends StatefulWidget {
 
 class _NotificationsScreenState extends State<NotificationsScreen> {
   NotificationsResponse? notificationsResponse;
+  final SignalRService _signalRService = SignalRService();
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    getNotificationsList();
+    // getNotificationsList();
+
+    // شغل SignalR
+    _startSignalR();
   }
 
-  // DateTime getDateTime(index) {
-  // String date=  notificationsResponse!.data[index].createdDate.date.split('-').reversed.join();
-  // String time=  notificationsResponse!.data[index].createdDate.time.split(':').reversed.join();
-  //   var newDate = new DateTime(int.parse(date.substring(0,4)), int.parse(date.substring(4,6)),int.parse(date.substring(6,8)) , int.parse(time.substring(0,2)) -1, int.parse(time.substring(2,4)),int.parse(time.substring(4,6)));
-  //
-  //   print(newDate.toString());
-  //   return newDate;
-  // }
+  void _startSignalR() async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+    String token = _prefs.getString(Common.AccessToken) ?? "";
+
+    await _signalRService.startConnection(token, (message) {
+      // أي رسالة جاية من MobileNotifiy
+      final newNotification = NotificationData(
+        id: 1,
+        subject: "تنبيه جديد", // أو ممكن السيرفر يبعته مع الرسالة
+        body: message,
+        createdDate: CreatedDate(
+          date: DateTime.now().toString().split(" ").first,
+          time: TimeOfDay.now().format(context),
+        ),
+      );
+
+      setState(() {
+        notificationsResponse?.data.insert(0, newNotification);
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _signalRService.stopConnection();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
-    double screenWidth = MediaQuery.of(context).size.width;
+
     return Scaffold(
       backgroundColor: GeneralColor.white,
       body: Column(
@@ -47,102 +70,84 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(
               Translations.of(context)!.notifications,
-              () {
+                  () {
                 Navigator.pop(context);
               },
             ),
           ),
           Expanded(
             child: notificationsResponse == null
-                ? Center(
-                    child: CircularProgressIndicator(),
-                  )
+                ? const Center(child: CircularProgressIndicator())
                 : SingleChildScrollView(
-                    physics: const ClampingScrollPhysics(),
-                    child: Container(
-                      margin: const EdgeInsets.fromLTRB(20, 0, 20, 0),
-                      child: MediaQuery.removePadding(
-                        context: context,
-                        removeTop: true,
-                        child: ListView.builder(
-                          physics: const NeverScrollableScrollPhysics(),
-                          shrinkWrap: true,
-                          itemCount: notificationsResponse!.data.length,
-                          itemBuilder: (context, index) => Card(
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10.0),
-                            ),
-                            margin: const EdgeInsets.fromLTRB(0, 10, 0, 5),
-                            child: Container(
-                              padding: const EdgeInsets.all(10),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Icon(
-                                    Icons.notifications,
-                                    color: Colors.orange,
-                                    size: 30,
-                                  ),
-                                  SizedBox(
-                                    width: 20,
-                                  ),
-                                  Expanded(
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.start,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Text(
-                                              notificationsResponse!
-                                                  .data[index].subject,
-                                              style: TextStyle(
-                                                  color: GeneralColor.black,
-                                                  fontSize: FontSizeFile.m_size,
-                                                  fontWeight: FontWeight.bold),
-                                              textAlign: TextAlign.center,
-                                            ),
-                                          ],
-                                        ),
-                                        Row(
-                                          children: [
-                                            Expanded(
-                                              child: Text(
-                                                notificationsResponse!
-                                                    .data[index].body,
-                                                style: TextStyle(
-                                                    color: GeneralColor.black,
-                                                    fontSize:
-                                                        FontSizeFile.m_size,
-                                                    fontWeight:
-                                                        FontWeight.bold),
-                                                textAlign: TextAlign.start,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                        Text(
-                                          "${notificationsResponse!.data[index].createdDate.time} ${notificationsResponse!.data[index].createdDate.date}",
-                                          style: const TextStyle(
-                                              color: Colors.red,
-                                              fontWeight: FontWeight.normal,
-                                              fontSize: 16),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
+              physics: const ClampingScrollPhysics(),
+              child: Container(
+                margin: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+                child: MediaQuery.removePadding(
+                  context: context,
+                  removeTop: true,
+                  child: ListView.builder(
+                    physics: const NeverScrollableScrollPhysics(),
+                    shrinkWrap: true,
+                    itemCount: notificationsResponse!.data.length,
+                    itemBuilder: (context, index) {
+                      final item = notificationsResponse!.data[index];
+                      return Card(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10.0),
+                        ),
+                        margin:
+                        const EdgeInsets.fromLTRB(0, 10, 0, 5),
+                        child: Container(
+                          padding: const EdgeInsets.all(10),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Icon(
+                                Icons.notifications,
+                                color: Colors.orange,
+                                size: 30,
                               ),
-                            ),
+                              const SizedBox(width: 20),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment:
+                                  CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      item.subject,
+                                      style: TextStyle(
+                                        color: GeneralColor.black,
+                                        fontSize: FontSizeFile.m_size,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    Text(
+                                      item.body,
+                                      style: TextStyle(
+                                        color: GeneralColor.black,
+                                        fontSize: FontSizeFile.m_size,
+                                      ),
+                                    ),
+                                    Text(
+                                      "${item.createdDate.time} ${item.createdDate.date}",
+                                      style: const TextStyle(
+                                        color: Colors.red,
+                                        fontSize: 16,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ),
-                    ),
+                      );
+                    },
                   ),
+                ),
+              ),
+            ),
           ),
-          // Expanded(child: child),
         ],
       ),
     );
@@ -154,7 +159,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         notificationsResponse = value;
       });
     }).catchError((onError) {
-      getNotificationsList();
       print(onError);
     });
   }

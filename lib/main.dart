@@ -22,6 +22,7 @@ import 'Utils/Colors/GeneralColor.dart';
 import 'Utils/Common.dart';
 import 'Utils/Language/translation.dart';
 import 'Utils/MyHttpOverrides.dart';
+import 'Utils/Notifications/SignalRService.dart';
 
 Future<void> main() async {
 
@@ -39,6 +40,12 @@ Future<void> main() async {
         'CREATE TABLE transactions (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,transactionsId TEXT, status TEXT, type TEXT)');
   });
 
+  // // ✅ تشغيل SignalR
+  // String token = _prefs.getString(Common.AccessToken) ?? "";
+  // final signalRService = SignalRService();
+  // if (token.isNotEmpty) {
+  //   await signalRService.startConnection(token);
+  // }
   return runApp(MyApp(
     defaultLanguage: language,
     isLogin: login,

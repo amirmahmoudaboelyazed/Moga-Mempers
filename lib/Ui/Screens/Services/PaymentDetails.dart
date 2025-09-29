@@ -1897,7 +1897,7 @@ class _PaymentDetails extends State<PaymentDetails> {
     // if (bytes == null) return;
 
     var directory = '/storage/emulated/0/Download';
-    File imagePath = File('$directory/$serviceName.png');
+    File imagePath = File('$directory/$serviceName-${data.printBill!.refNumber.toString()}.png');
     print(imagePath);
     imagePath.writeAsBytes(pngBytes);
 

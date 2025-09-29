@@ -9,7 +9,7 @@ NotificationsResponse notificationsResponseFromJson(String str) => Notifications
 String notificationsResponseToJson(NotificationsResponse data) => json.encode(data.toJson());
 
 class NotificationsResponse {
-  List<Datum> data;
+  List<NotificationData> data;
   int code;
   String message;
 
@@ -20,7 +20,7 @@ class NotificationsResponse {
   });
 
   factory NotificationsResponse.fromJson(Map<String, dynamic> json) => NotificationsResponse(
-    data: List<Datum>.from(json["Data"].map((x) => Datum.fromJson(x))),
+    data: List<NotificationData>.from(json["Data"].map((x) => NotificationData.fromJson(x))),
     code: json["Code"],
     message: json["Message"],
   );
@@ -32,20 +32,20 @@ class NotificationsResponse {
   };
 }
 
-class Datum {
+class NotificationData {
   String subject;
   CreatedDate createdDate;
   int id;
   String body;
 
-  Datum({
+  NotificationData({
     required this.subject,
     required this.createdDate,
     required this.id,
     required this.body,
   });
 
-  factory Datum.fromJson(Map<String, dynamic> json) => Datum(
+  factory NotificationData.fromJson(Map<String, dynamic> json) => NotificationData(
     subject: json["Subject"],
     createdDate: CreatedDate.fromJson(json["CreatedDate"]),
     id: json["Id"],

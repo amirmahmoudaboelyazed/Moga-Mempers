@@ -109,8 +109,8 @@ class _MainHeader extends State<MainHeader> {
                 //   ],
                 // ),
                 ),
-          ),
-          Container(
+          ),*/
+        /*  Container(
             alignment: Alignment.centerRight,
             margin: const EdgeInsets.only(top: 35, right: 25),
             child: InkWell(
@@ -179,6 +179,28 @@ class _MainHeader extends State<MainHeader> {
                                     fontSize: FontSizeFile.xs_size,
                                     fontWeight: FontWeight.bold),
                               ),
+
+                              SizedBox(width: 70,),
+                              InkWell(
+                                onTap: () {
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => NotificationsScreen()));
+                                },
+                                child: badges.Badge(
+                                  position: BadgePosition.topStart(),
+                                  showBadge: true,
+                                  badgeContent: Text(
+                                    "0",
+                                    style: (TextStyle(color: Colors.white)),
+                                  ),
+                                  child: Image.asset(
+                                    'assets/images/bell.png',
+                                    width: 28,
+                                    height: 28,
+                                  ),
+                                ))
                             ],
                           ),
 
