@@ -34,6 +34,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     String token = _prefs.getString(Common.AccessToken) ?? "";
 
     await _signalRService.startConnection(token, (message) {
+      print('Token:: $token');
       // أي رسالة جاية من MobileNotifiy
       final newNotification = NotificationData(
         id: 1,

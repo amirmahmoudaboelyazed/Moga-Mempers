@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -39,7 +40,8 @@ class DataBaseRepositry {
   }
 
   // Enhanced transaction wrapper with proper error handling
-  static Future<T> _executeInTransaction<T>(Future<T> Function(AppDatabase) operation) async {
+  static Future<T> _executeInTransaction<T>(
+      Future<T> Function(AppDatabase) operation) async {
     try {
       final database = await _getDatabase();
       return await operation(database);
@@ -50,7 +52,8 @@ class DataBaseRepositry {
   }
 
   // Enhanced batch operation wrapper with proper error handling
-  static Future<void> _executeBatchOperation(Future<void> Function(AppDatabase) operation) async {
+  static Future<void> _executeBatchOperation(
+      Future<void> Function(AppDatabase) operation) async {
     try {
       final database = await _getDatabase();
       await operation(database);
@@ -111,7 +114,8 @@ class DataBaseRepositry {
     }
   }
 
-  static Future<bool> storePartialServiceData(Data data, BuildContext context) async {
+  static Future<bool> storePartialServiceData(Data data,
+      BuildContext context) async {
     try {
       if (data.item == null) {
         print("Data item is null");
@@ -134,7 +138,8 @@ class DataBaseRepositry {
   }
 
   // Keep original method signature for backward compatibility
-  static storePartialServiceDataOriginal(Data data, BuildContext context) async {
+  static storePartialServiceDataOriginal(Data data,
+      BuildContext context) async {
     try {
       await _executeBatchOperation((database) async {
         if (data.item?.services != null) {
@@ -149,31 +154,52 @@ class DataBaseRepositry {
     }
   }
 
-  static Future<bool> updateServiceAndProviderData(List<Providers> providers) async {
+  // static Future<bool> updateServiceAndProviderData(List<Providers> providers, List<Services> services) async {
+  //   try {
+  //     if (providers.isEmpty) {
+  //       print("Providers list is empty");
+  //       return false;
+  //     }
+  //
+  //     await _executeBatchOperation((database) async {
+  //       await updateProviderIcon(providers);
+  //     });
+  //     return true;
+  //   } catch (e) {
+  //     print("updateServiceAndProviderData error: $e");
+  //     return false;
+  //   }
+  // }
+  // ✅ دالة رئيسية تشغّل الاتنين مع بعض (providers + services)
+  static Future<bool> updateServiceAndProviderData(
+      List<Providers> providers,) async {
     try {
       if (providers.isEmpty) {
-        print("Providers list is empty");
+        print("Both providers and services lists are empty");
         return false;
       }
 
-      await _executeBatchOperation((database) async {
-        await updateProviderIcon(providers);
-      });
-      return true;
+      // 🔥 تنفيذ متوازي وآمن
+      final results = await Future.wait<bool>([
+        _safeExecute(() => updateProviderIcon(providers)),
+        // _safeExecute(() => updateServiceIcon(services)),
+      ]);
+
+      // ✅ لو واحدة منهم نجحت نرجّع true
+      return results.any((result) => result == true);
     } catch (e) {
       print("updateServiceAndProviderData error: $e");
       return false;
     }
   }
 
-  // Keep original method signature for backward compatibility
-  static updateServiceAndProviderDataOriginal(List<Providers> providers) async {
+  // ✅ دالة آمنة لعزل الأخطاء داخل Future.wait
+  static Future<bool> _safeExecute(Future<bool> Function() task) async {
     try {
-      await _executeBatchOperation((database) async {
-        await updateProviderIcon(providers);
-      });
+      return await task();
     } catch (e) {
-      print("EXPartialData : $e");
+      print("Safe execute error: $e");
+      return false;
     }
   }
 
@@ -189,7 +215,7 @@ class DataBaseRepositry {
       return await _executeInTransaction<bool>((database) async {
         final categoriesDao = database.categoryDao;
         List<Category> list = [];
-        
+
         for (final item in categories) {
           try {
             if (item.id == null || item.nameAr == null || item.icon == null) {
@@ -201,10 +227,10 @@ class DataBaseRepositry {
             final ext = file_extension.extension(item.icon!);
             final fileName = '${item.nameAr!}$ext';
             final url = "https://${AppUrl.AppDomain}${item.icon}";
-            
+
             final file = await downloadAndCompressImage(url, fileName);
             final iconPath = file?.path ?? "";
-            
+
             final category = Category(
               item.id!,
               item.nameAr!,
@@ -220,7 +246,7 @@ class DataBaseRepositry {
             continue;
           }
         }
-        
+
         return list.isNotEmpty;
       });
     } catch (e) {
@@ -245,7 +271,8 @@ class DataBaseRepositry {
           final file = await downloadAndCompressImage(url, fileName);
           final iconPath = file?.path ?? "";
           category = Category(
-              item.id!, item.nameAr!, item.descriptionAr!, iconPath, item.sort!);
+              item.id!, item.nameAr!, item.descriptionAr!, iconPath,
+              item.sort!);
 
           list.add(category);
           await categoriesDao.insertCategory(category);
@@ -267,7 +294,7 @@ class DataBaseRepositry {
       return await _executeInTransaction<bool>((database) async {
         final providersDao = database.providerDao;
         List<Provider> list = [];
-        
+
         for (final item in providers) {
           try {
             if (item.id == null || item.nameAr == null) {
@@ -283,7 +310,7 @@ class DataBaseRepositry {
               item.sort ?? 0,
               item.categoryId ?? 0,
             );
-            
+
             list.add(provider);
             await providersDao.insertProvider(provider);
           } catch (e) {
@@ -291,7 +318,7 @@ class DataBaseRepositry {
             continue;
           }
         }
-        
+
         return list.isNotEmpty;
       });
     } catch (e) {
@@ -334,10 +361,11 @@ class DataBaseRepositry {
       return await _executeInTransaction<bool>((database) async {
         final servicesDao = database.serviceDao;
         List<Service> list = [];
-        
+
         for (final item in services) {
           try {
-            if (item.id == null || item.nameAr == null || item.serviceConfig == null) {
+            if (item.id == null || item.nameAr == null ||
+                item.serviceConfig == null) {
               print("Skipping service with null values: ${item.id}");
               continue;
             }
@@ -369,7 +397,7 @@ class DataBaseRepositry {
             continue;
           }
         }
-        
+
         return list.isNotEmpty;
       });
     } catch (e) {
@@ -403,7 +431,7 @@ class DataBaseRepositry {
             item.serviceConfig!.ExceptionCase ?? 0,
             item.serviceVersion ?? 0,
             item.fawryCode ?? "",
-            item.fieldsAutoUpdateEnabled  ?? false,
+            item.fieldsAutoUpdateEnabled ?? false,
           );
 
           list.add(service);
@@ -425,7 +453,7 @@ class DataBaseRepositry {
       return await _executeInTransaction<bool>((database) async {
         final parametersDao = database.parameterDao;
         List<Parameter> list = [];
-        
+
         for (final item in parameters) {
           try {
             if (item.id == null || item.nameAr == null) {
@@ -442,7 +470,7 @@ class DataBaseRepositry {
               item.serviceId ?? 0,
               item.key ?? "",
             );
-            
+
             list.add(parameter);
             await parametersDao.insertParameter(parameter);
           } catch (e) {
@@ -450,11 +478,11 @@ class DataBaseRepositry {
             continue;
           }
         }
-        
+
         if (list.isNotEmpty) {
           UtilsFunctions.createToast("Done");
         }
-        
+
         return list.isNotEmpty;
       });
     } catch (e) {
@@ -510,8 +538,11 @@ class DataBaseRepositry {
         return false;
       }
 
-      bool isCat = false, isPro = false, isSer = false, isPara = false;
-      
+      bool isCat = false,
+          isPro = false,
+          isSer = false,
+          isPara = false;
+
       await _executeBatchOperation((database) async {
         if (data.item!.categories != null) {
           isCat = await storePartialCategories(data.item!.categories!);
@@ -526,7 +557,7 @@ class DataBaseRepositry {
           isPara = await storeNewParameter(data.item!.parameters!);
         }
       });
-      
+
       return isCat && isPro && isSer && isPara;
     } catch (e) {
       print("storePartialData error: $e");
@@ -559,7 +590,8 @@ class DataBaseRepositry {
     }
   }
 
-  static Future<bool> storePartialCategories(List<Categories> categories) async {
+  static Future<bool> storePartialCategories(
+      List<Categories> categories) async {
     try {
       if (categories.isEmpty) {
         print("Categories list is empty");
@@ -578,7 +610,8 @@ class DataBaseRepositry {
               continue;
             }
 
-            final existing = await categoriesDao.getCategory(item.id.toString());
+            final existing = await categoriesDao.getCategory(
+                item.id.toString());
 
             if (existing == null) {
               final extension = file_extension.extension(item.icon ?? "");
@@ -631,7 +664,7 @@ class DataBaseRepositry {
       return await _executeInTransaction<bool>((database) async {
         bool isSaved = false;
         final categoriesDao = database.categoryDao;
-        
+
         for (final item in categories) {
           try {
             if (item.id == null || item.nameAr == null || item.icon == null) {
@@ -641,23 +674,23 @@ class DataBaseRepositry {
 
             print("New Category Id: ${item.id}");
             Category? response = await isCategoryExist(item.id.toString());
-            
+
             if (response == null) {
               final extension = file_extension.extension(item.icon!);
               String iconName = "${item.nameAr!}$extension";
               String icon;
-              
+
               final file = await saveImage(
                 "https://${AppUrl.AppDomain}${item.icon}",
                 iconName,
               );
-              
+
               if (file != null) {
                 icon = file.path;
               } else {
                 icon = item.icon!;
               }
-              
+
               final category = Category(
                 item.id!,
                 item.nameAr!,
@@ -696,7 +729,7 @@ class DataBaseRepositry {
       return await _executeInTransaction<bool>((database) async {
         bool isSaved = false;
         final providersDao = database.providerDao;
-        
+
         for (final item in providers) {
           try {
             if (item.id == null || item.nameAr == null) {
@@ -705,23 +738,23 @@ class DataBaseRepositry {
             }
 
             Provider? response = await isProviderExist(item.id.toString());
-            
+
             if (response == null) {
               final extension = file_extension.extension(item.icon ?? "");
               String iconName = "${item.nameAr!}$extension";
               String icon;
-              
+
               final file = await saveImage(
                 "https://${AppUrl.AppDomain}${item.icon}",
                 iconName,
               );
-              
+
               if (file != null) {
                 icon = file.path;
               } else {
                 icon = item.icon ?? "";
               }
-              
+
               final provider = Provider(
                 item.id!,
                 item.nameAr!,
@@ -730,7 +763,7 @@ class DataBaseRepositry {
                 item.sort ?? 0,
                 item.categoryId ?? 0,
               );
-              
+
               await providersDao.insertProvider(provider);
               isSaved = true;
             } else {
@@ -761,16 +794,18 @@ class DataBaseRepositry {
       return await _executeInTransaction<bool>((database) async {
         bool isSaved = false;
         final servicesDao = database.serviceDao;
-        
+
         for (final item in services) {
           try {
-            if (item.id == null || item.nameAr == null || item.serviceConfig == null) {
+            if (item.id == null || item.nameAr == null ||
+                item.serviceConfig == null) {
               print("Skipping service with null values: ${item.id}");
               continue;
             }
 
-            Service? service = await servicesDao.isFavService(item.id.toString());
-            
+            Service? service = await servicesDao.isFavService(
+                item.id.toString());
+
             if (service == null) {
               final newService = Service(
                 item.id!,
@@ -791,7 +826,7 @@ class DataBaseRepositry {
                 item.fawryCode ?? "",
                 item.fieldsAutoUpdateEnabled ?? false,
               );
-              
+
               try {
                 await servicesDao.insertService(newService);
                 isSaved = true;
@@ -825,7 +860,7 @@ class DataBaseRepositry {
       return await _executeInTransaction<bool>((database) async {
         bool isSaved = false;
         final parametersDao = database.parameterDao;
-        
+
         for (final item in parameters) {
           try {
             if (item.id == null || item.nameAr == null) {
@@ -834,7 +869,7 @@ class DataBaseRepositry {
             }
 
             Parameter? parameter = await isParameterExist(item.id.toString());
-            
+
             if (parameter == null) {
               final newParameter = Parameter(
                 item.id!,
@@ -845,7 +880,7 @@ class DataBaseRepositry {
                 item.serviceId ?? 0,
                 item.key ?? "",
               );
-              
+
               try {
                 await parametersDao.insertParameter(newParameter);
                 isSaved = true;
@@ -863,7 +898,7 @@ class DataBaseRepositry {
         if (isSaved) {
           UtilsFunctions.createToast("Done");
         }
-        
+
         return isSaved;
       });
     } catch (e) {
@@ -924,91 +959,7 @@ class DataBaseRepositry {
   }
 
   ////////////// update service and provider icons ////////////
-  static Future<bool> updateServiceIcon(List<Services> services) async {
-    try {
-      if (services.isEmpty) {
-        print("Services list is empty");
-        return false;
-      }
-
-      return await _executeInTransaction<bool>((database) async {
-        final servicesDao = database.serviceDao;
-        int updatedCount = 0;
-        
-        for (final item in services) {
-          try {
-            if (item.id == null || item.nameAr == null || item.icon == null) {
-              print("Skipping service with null values: ${item.id}");
-              continue;
-            }
-
-            final extension = file_extension.extension(item.icon!);
-            String iconName = "${item.nameAr!}$extension";
-            String icon;
-            
-            final file = await saveImage(
-              "https://${AppUrl.AppDomain}${item.icon}",
-              iconName,
-            );
-            
-            if (file != null) {
-              print("ServiceFile.path:${file.path}");
-              icon = file.path;
-            } else {
-              icon = "";
-            }
-            
-            try {
-              await servicesDao.updateServiceIcon(icon, "${item.id}");
-              updatedCount++;
-            } catch (ex) {
-              print("Failed to update service icon for ${item.id}: $ex");
-              continue;
-            }
-          } catch (e) {
-            print("Error updating service icon for ${item.id}: $e");
-            continue;
-          }
-        }
-        
-        return updatedCount > 0;
-      });
-    } catch (e) {
-      print("updateServiceIcon error: $e");
-      return false;
-    }
-  }
-
-  // Keep original method signature for backward compatibility
-  static updateServiceIconOriginal(List<Services> services) async {
-    await _executeBatchOperation((database) async {
-      final servicesDao = database.serviceDao;
-      for (int i = 0; i < services.length; i++) {
-        try {
-          Services item = services.elementAt(i);
-          final extension = file_extension.extension(item.icon!);
-          String iconName = "${item.nameAr!}$extension";
-          String icon;
-          final file = await saveImage(
-              "https://${AppUrl.AppDomain}${item.icon}", iconName);
-          if (file != null) {
-            print("ServiceFile.path:${file.path}");
-            icon = file.path;
-          } else {
-            icon = "";
-          }
-          try {
-            await servicesDao.updateServiceIcon(icon, "${item.id}");
-          } catch (ex) {
-            continue;
-          }
-        } catch (e) {
-          // print("storeServices: ${e.toString()}");
-        }
-      }
-    });
-  }
-
+// ✅ دالة تحديث أيقونات المزودين
   static Future<bool> updateProviderIcon(List<Providers> providers) async {
     try {
       if (providers.isEmpty) {
@@ -1033,8 +984,8 @@ class DataBaseRepositry {
             final url = "https://${AppUrl.AppDomain}${item.icon}";
 
             final file = await saveImage(url, fileName);
-            final iconPath = file?.path ?? "";
-            
+            final iconPath = file?.path ?? url;
+
             await providersDao.updateProviderIcon(iconPath, "${item.id}");
             await servicesDao.updateServiceIcon(iconPath, "${item.id}");
             updatedCount++;
@@ -1043,7 +994,7 @@ class DataBaseRepositry {
             continue;
           }
         }
-        
+
         return updatedCount > 0;
       });
     } catch (e) {
@@ -1052,29 +1003,100 @@ class DataBaseRepositry {
     }
   }
 
-  // Keep original method signature for backward compatibility
-  static updateProviderIconOriginal(List<Providers> providers) async {
-    await _executeBatchOperation((database) async {
-      final providersDao = database.providerDao;
-      final servicesDao = database.serviceDao;
-
-      for (final item in providers) {
-        try {
-          final ext = file_extension.extension(item.icon ?? '');
-          final fileName = '${item.nameAr}$ext';
-          final url = "https://${AppUrl.AppDomain}${item.icon}";
-
-          final file = await saveImage(url, fileName);
-
-          final iconPath = file?.path ?? "";
-          await providersDao.updateProviderIcon(iconPath, "${item.id}");
-          await servicesDao.updateServiceIcon(iconPath, "${item.id}");
-        } catch (e) {
-          print('Error: $e');
-        }
+   static Future<bool> retrySaveProviderIconById({
+    required String providerId,
+    required String providerName,
+    required String iconUrl,
+  }) async {
+    try {
+      if (providerId.isEmpty || iconUrl.isEmpty || !iconUrl.startsWith('http')) {
+        return false;
       }
-    });
+
+      return await _executeInTransaction<bool>((database) async {
+        final providersDao = database.providerDao;
+        final servicesDao = database.serviceDao;
+
+        // ✅ اسم ملف نظيف
+        final safeName =
+        providerName.replaceAll(RegExp(r'[^\w\.\-]'), '_');
+
+        final ext = file_extension.extension(iconUrl).isNotEmpty
+            ? file_extension.extension(iconUrl)
+            : '.png';
+
+        final fileName = '$providerName$ext';
+
+        final file = await saveImage(iconUrl, fileName);
+
+        // ✅ اتحفظ بنجاح
+        if (file != null && await file.exists()) {
+          await providersDao.updateProviderIcon(
+            file.path,
+            providerId,
+          );
+
+          await servicesDao.updateServiceIcon(
+            file.path,
+            providerId,
+          );
+
+          return true;
+        }
+
+        return false;
+      });
+    } catch (e) {
+      print("retrySaveProviderIconById error: $e");
+      return false;
+    }
   }
+
+  // ✅ دالة تحديث أيقونات الخدمات
+  static Future<bool> updateServiceIcon(List<Services> services) async {
+    try {
+      if (services.isEmpty) {
+        print("Services list is empty");
+        return false;
+      }
+
+      return await _executeInTransaction<bool>((database) async {
+        final servicesDao = database.serviceDao;
+        int updatedCount = 0;
+
+        for (final item in services) {
+          try {
+            if (item.id == null || item.nameAr == null || item.icon == null) {
+              print("Skipping service with null values: ${item.id}");
+              continue;
+            }
+
+            final extension = file_extension.extension(item.icon!);
+            final iconName = "${item.nameAr!}$extension";
+
+            final file = await saveImage(
+              "https://${AppUrl.AppDomain}${item.icon}",
+              iconName,
+            );
+
+            final iconPath = file?.path ?? "";
+
+            await servicesDao.updateServiceIcon(iconPath, "${item.id}");
+            updatedCount++;
+          } catch (e) {
+            print("Error updating service icon for ${item.id}: $e");
+            continue;
+          }
+        }
+
+        return updatedCount > 0;
+      });
+    } catch (e) {
+      print("updateServiceIcon error: $e");
+      return false;
+    }
+  }
+
 
   static Future<File?> saveAndResizeImage(String url, String name) async {
     try {
@@ -1086,7 +1108,7 @@ class DataBaseRepositry {
           sendTimeout: const Duration(seconds: 30),
         ),
       );
-      
+
       if (response.statusCode != 200 || response.data == null) {
         print("Failed to download image: ${response.statusCode}");
         return null;
@@ -1103,7 +1125,8 @@ class DataBaseRepositry {
       final resizedImage = img.copyResize(originalImage, width: 100);
       final directory = await getApplicationDocumentsDirectory();
       final filePath = '${directory.path}/$name';
-      final file = File(filePath)..writeAsBytesSync(img.encodeJpg(resizedImage, quality: 70));
+      final file = File(filePath)
+        ..writeAsBytesSync(img.encodeJpg(resizedImage, quality: 70));
 
       return file;
     } catch (e) {
@@ -1112,7 +1135,8 @@ class DataBaseRepositry {
     }
   }
 
-  static Future<File?> downloadAndCompressImage(String url, String fileName) async {
+  static Future<File?> downloadAndCompressImage(String url,
+      String fileName) async {
     try {
       final dio = Dio();
       final response = await dio.get<List<int>>(
@@ -1162,8 +1186,10 @@ class DataBaseRepositry {
       final servicesDao = database.serviceDao;
       List<Service> list = await servicesDao.getAllServices();
       List<Service> searchedList = [];
-      
-      if (id == null || id.toString().isEmpty) {
+
+      if (id == null || id
+          .toString()
+          .isEmpty) {
         searchedList.addAll(list);
       } else {
         final searchId = id.toString();
@@ -1335,7 +1361,8 @@ class DataBaseRepositry {
     }
   }
 
-  static Future<bool> removeCategoriesIfExistFromDateBase(String categoryId) async {
+  static Future<bool> removeCategoriesIfExistFromDateBase(
+      String categoryId) async {
     try {
       if (categoryId.isEmpty) {
         print("Category ID is empty");
@@ -1358,7 +1385,8 @@ class DataBaseRepositry {
     }
   }
 
-  static Future<bool> removeProvidersIfExistFromDateBase(String providerID) async {
+  static Future<bool> removeProvidersIfExistFromDateBase(
+      String providerID) async {
     try {
       if (providerID.isEmpty) {
         print("Provider ID is empty");
@@ -1395,7 +1423,8 @@ class DataBaseRepositry {
     }
   }
 
-  static Future<bool> removeParametersForOneServiceFromDateBase(String serviceID) async {
+  static Future<bool> removeParametersForOneServiceFromDateBase(
+      String serviceID) async {
     try {
       if (serviceID.isEmpty) {
         print("Service ID is empty");
@@ -1479,6 +1508,8 @@ class DataBaseRepositry {
     }
   }
 
+
+
   //////// download image to local
   static Future<File?> saveImage(String url, String imageName) async {
     try {
@@ -1515,50 +1546,51 @@ class DataBaseRepositry {
       return null;
     }
   }
+}
 
-  static Future<String> createFolder(String cow) async {
-    try {
-      if (cow.isEmpty) {
-        print("Folder name is empty");
-        return "";
-      }
-
-      final dir = Directory(
-        (Platform.isAndroid
-                ? await getExternalStorageDirectory() //FOR ANDROID
-                : await getApplicationSupportDirectory() //FOR IOS
-            )!
-                .path +
-            '/$cow',
-      );
-      
-      var status = await Permission.storage.status;
-      if (!status.isGranted) {
-        await Permission.storage.request();
-      }
-      
-      if ((await dir.exists())) {
-        return dir.path;
-      } else {
-        await dir.create(recursive: true);
-        return dir.path;
-      }
-    } catch (e) {
-      print("Error creating folder: $e");
-      return "";
-    }
-  }
+  // static Future<String> createFolder(String cow) async {
+  //   try {
+  //     if (cow.isEmpty) {
+  //       print("Folder name is empty");
+  //       return "";
+  //     }
+  //
+  //     final dir = Directory(
+  //       (Platform.isAndroid
+  //               ? await getExternalStorageDirectory() //FOR ANDROID
+  //               : await getApplicationSupportDirectory() //FOR IOS
+  //           )!
+  //               .path +
+  //           '/$cow',
+  //     );
+  //
+  //     var status = await Permission.storage.status;
+  //     if (!status.isGranted) {
+  //       await Permission.storage.request();
+  //     }
+  //
+  //     if ((await dir.exists())) {
+  //       return dir.path;
+  //     } else {
+  //       await dir.create(recursive: true);
+  //       return dir.path;
+  //     }
+  //   } catch (e) {
+  //     print("Error creating folder: $e");
+  //     return "";
+  //   }
+  // }
 
   // Enhanced cleanup method
-  static Future<void> cleanup() async {
-    try {
-      // Close any open database connections
-      await DatabaseProvider.closeDatabase();
-      
-      // Clear any cached data if needed
-      print("Database repository cleanup completed");
-    } catch (e) {
-      print("Error during cleanup: $e");
-    }
-  }
-}
+  // static Future<void> cleanup() async {
+  //   try {
+  //     // Close any open database connections
+  //     await DatabaseProvider.closeDatabase();
+  //
+  //     // Clear any cached data if needed
+  //     print("Database repository cleanup completed");
+  //   } catch (e) {
+  //     print("Error during cleanup: $e");
+  //   }
+  // }
+// }

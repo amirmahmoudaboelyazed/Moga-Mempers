@@ -1,3 +1,4 @@
+import 'dart:ffi';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -6,6 +7,9 @@ import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:mogapayment/Datebase/Entity/Service.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
+
+import '../../../Utils/AppUrl.dart';
+import 'ProviderImage.dart';
 
 class ServiceTile extends StatefulWidget {
   Service service;
@@ -52,31 +56,51 @@ class _ServiceTile extends State<ServiceTile> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-
-              service.icon.isNotEmpty
-                  ? Image.file(
-                      File(service.icon),
-                width: MediaQuery.of(context).size.width*.15,
-                height: MediaQuery.of(context).size.height*.07,
-                      fit: BoxFit.fill,
-                    )
-                  : Image.asset(
-                      "assets/images/app_logo.png",
-                width: MediaQuery.of(context).size.width*.15,
-                height: MediaQuery.of(context).size.height*.07,
-                      fit: BoxFit.fill,
-                    ),
+              ProviderImage(
+                icon: service.icon,
+                providerId: int.tryParse(providerID)!,
+                name: service.nameAr,
+                width: MediaQuery.of(context).size.width * .15,
+                height: MediaQuery.of(context).size.height * .07,
+              ),
+              const SizedBox(height: 8),
               Container(
                 alignment: Alignment.center,
                 child: Text(
                   service.nameAr,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                      color: GeneralColor.appColor,
-                      fontSize: FontSizeFile.xxxs_size,
-                      fontWeight: FontWeight.w700),
+                    color: GeneralColor.appColor,
+                    fontSize: FontSizeFile.xxxs_size,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
+
+           // service.icon.isNotEmpty
+           //    ? Image.file(
+           //  File(service.icon),
+           //  width: MediaQuery.of(context).size.width*.15,
+           //  height: MediaQuery.of(context).size.height*.07,
+           //  fit: BoxFit.fill,
+           //          )
+           //        : Image.asset(
+           //            "assets/images/app_logo.png",
+           //      width: MediaQuery.of(context).size.width*.15,
+           //      height: MediaQuery.of(context).size.height*.07,
+           //            fit: BoxFit.fill,
+           //          ),
+           //    Container(
+           //      alignment: Alignment.center,
+           //      child: Text(
+           //        service.nameAr,
+           //        textAlign: TextAlign.center,
+           //        style: TextStyle(
+           //            color: GeneralColor.appColor,
+           //            fontSize: FontSizeFile.xxxs_size,
+           //            fontWeight: FontWeight.w700),
+           //      ),
+           //    ),
             ],
           ),
         ),

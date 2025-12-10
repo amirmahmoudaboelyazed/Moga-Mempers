@@ -21,6 +21,7 @@ import androidx.core.content.ContextCompat;
 import com.journeyapps.barcodescanner.CaptureActivity;
 import com.mogapayment.DamenGas.DamenSunmiGasOperations;
 import com.mogapayment.DamenGas.DamenVerifoneGasOperations;
+import com.mogapayment.DamenWater.WaterDamenLib;
 import com.mogapayment.FawryServices.FawryServices;
 import com.mogapayment.FawryServices.InitBindServiceFawry;
 import com.mogapayment.KhalesGas.KhalesSunmiGasOperations;
@@ -54,9 +55,12 @@ public class MainActivity extends FlutterActivity implements Operations {
     // gas damen initialization
     DamenVerifoneGasOperations damenVerifoneGasOperations;
     DamenSunmiGasOperations damenSunmiGasOperations;
+    // damen water
+    WaterDamenLib waterDamenLib;
 
     // gas khales initialization
     KhalesSunmiGasOperations khalesSunmiGasOperations;
+//    GasKhalesLib gasKhalesLib;
 
     // Fawry services initialization
     FawryServices fawryServices;
@@ -69,9 +73,11 @@ public class MainActivity extends FlutterActivity implements Operations {
         waterKhalesLib = new WaterKhalesLib(this);
         waterKhalesLibVeri = new WaterKhalesLibVeri(this);
         electricityKhalesLibVeri = new ElectricityKhalesLibVeri(this);
+        waterDamenLib = new WaterDamenLib(this);
         damenVerifoneGasOperations = new DamenVerifoneGasOperations(this);
         damenSunmiGasOperations = new DamenSunmiGasOperations(this);
         khalesSunmiGasOperations = new KhalesSunmiGasOperations(this);
+//        gasKhalesLib = new GasKhalesLib(this);
         initBindServiceFawry= new InitBindServiceFawry(this);
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), CHANNEL).setMethodCallHandler((call, result) -> {
             this.pendingResult = result;
@@ -129,24 +135,27 @@ public class MainActivity extends FlutterActivity implements Operations {
             else if (call.method.contains("readGas")) {
                 handleElecLib = new HandleElecLib();
                 if (call.method.contains("SUNMI")) {
-                    CountDownLatch countDownLatch = new CountDownLatch(3);
-                    damenSunmiGasOperations.setupSunmiApplication(countDownLatch);
-                    new Handler().postDelayed(() -> {
-                        try {
-                            Log.i("SunmiGas :", "readCardMetadata");
-                            damenSunmiGasOperations.inquirySunmiDamenGas();
 
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                            Log.i("SunmiGas :", e.getMessage());
-                        }
+                        CountDownLatch countDownLatch = new CountDownLatch(3);
+                        damenSunmiGasOperations.setupSunmiApplication(countDownLatch);
+                        new Handler().postDelayed(() -> {
+                            try {
+                                Log.i("SunmiGas :", "readCardMetadata");
+                                damenSunmiGasOperations.inquirySunmiDamenGas();
 
-                    }, 5000);
+                            } catch (Exception e) {
+                                e.printStackTrace();
+                                Log.i("SunmiGas :", e.getMessage());
+                            }
+
+                        }, 5000);
+
+
 
                 } else if (call.method.contains("Verifone")) {
                     if (call.method.contains(Constants.Khales)) {
                         Log.e("VerifoneReadGas: ", "Khales");
-
+//                        gasKhalesLib.inquiryEFinanceGas();
                     } else if (call.method.contains(Constants.Damen)) {
                         Log.e("VerifoneReadGas: ", "Damen");
                         damenVerifoneGasOperations.inquiryDamenGas();
@@ -168,13 +177,16 @@ public class MainActivity extends FlutterActivity implements Operations {
                 Log.d("writeGas : ", cardId + charge);
 
                 if (call.method.contains("SUNMI")) {
-                    Log.i("SunmiGas :", "writeSunmiGas");
-                    damenSunmiGasOperations.writeDamenSunmiGasCharge(charge, cardId);
+
+                        Log.i("SunmiGas :", "writeSunmiGas");
+                        damenSunmiGasOperations.writeDamenSunmiGasCharge(charge, cardId);
+
+
 
                 } else if (call.method.contains("Verifone")) {
                     if (call.method.contains(Constants.Khales)) {
                         Log.e("VerifoneWriteGas: ", "Khales");
-
+//                        gasKhalesLib.writeGasCharge(cardId,charge);
                     } else if (call.method.contains(Constants.Damen)) {
                         Log.e("VerifoneWriteGas: ", "Damen");
                         damenVerifoneGasOperations.writeGasCharge(charge, cardId);
@@ -197,6 +209,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                     } else if (call.method.contains(Constants.Damen)) {
                         Log.e("VerifoneReadWater: ", "Damen");
 //                        damenVerifoneGasOperations.inquiryDamenGas();
+                        waterDamenLib.inquiryEFinanceWater();
                     } else if (call.method.contains(Constants.Fawry)) {
                         Log.e("VerifoneReadWater: ", "Fawry");
                         handleFawryLib = new HandleFawryLib();
@@ -224,6 +237,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                         waterKhalesLibVeri.writeWaterCharge(cardId, charge);
                     } else if (call.method.contains(Constants.Damen)) {
                         Log.e("VerifoneWriteWater: ", "Damen");
+                        waterDamenLib.writeWaterCharge(cardId,charge);
 //                                        damenVerifoneGasOperations.writeGasCharge(cardData, cardId);
                     } else if (call.method.contains(Constants.Fawry)) {
                         Log.e("VerifoneWriteWater: ", "Fawry");
@@ -235,27 +249,6 @@ public class MainActivity extends FlutterActivity implements Operations {
                 } else if (call.method.contains("SUNMI")) {
                     waterKhalesLib.writeWaterCharge(cardId, charge);
                 }
-
-//                                } else if (call.method.contains(Constants.Damen)) {
-//                                    Log.e("DamenReadWater: ", "Damen");
-//                                    if (call.method.contains("Verifone")) {
-//
-//                                    } else if (call.method.contains("SUNMI")) {
-//
-//                                    }
-//                                }
-//                                if (call.method.contains("Verifone")) {
-//                                    CurrentData.getInstance().setUnifiedCardcharge(charge);
-////                                    electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_WATER_CARD_CMD, charge);
-//                                    waterKhalesLibVeri.writeWaterCharge(cardId,charge);
-//                                } else if (call.method.contains("SUNMI")) {
-//                                    waterKhalesLib.writeWaterCharge(cardId, charge);
-//
-//                                }
-
-//                                Map<String, Object> map = new HashMap<>();
-//                                map.put("statusCode", returnedStatusCode);
-//                                result.success(map);
 
             } 
             else if (call.method.contains("uninstall")) {

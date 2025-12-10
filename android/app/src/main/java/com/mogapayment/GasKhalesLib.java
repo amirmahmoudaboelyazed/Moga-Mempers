@@ -3,6 +3,7 @@
 //import android.content.Context;
 //import android.util.Log;
 //
+//import com.electrometer.gas.Electrometer_implementation.ElectrometerGas;
 //import com.electrometer.gas_verifonex990.Electrometer_implementation.CardProperties;
 //import com.electrometer.gas_verifonex990.Electrometer_implementation.ElectrometerVerifoneGas;
 //import com.electrometer.gas_verifonex990.Electrometer_implementation.SewedyElectrometerModel;
@@ -37,7 +38,7 @@
 //    public void inquiryEFinanceGas() {
 //         initVariables();
 //        readCardOptV2 = SunmiP2Application.GetSunmiApplicationInstance(context).readCardOptV2;
-//        ElectrometerGas electrometerGas = ElectrometerGas.getInstance(context, readCardOptV2);
+//         electrometerGas = ElectrometerGas.getInstance(GasDamenContext, readCardOptV2);
 //        SewedyElectrometerModel sewedyElectrometerModel = electrometerGas.readCardData();
 //        if (sewedyElectrometerModel.getStatusCode() == 0) {
 //            CardProperties cardProperties = sewedyElectrometerModel.getCardProperties();
