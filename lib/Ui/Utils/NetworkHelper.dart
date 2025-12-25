@@ -25,4 +25,15 @@ class NetworkHelper {
     final status = await Connectivity().checkConnectivity();
     return status != ConnectivityResult.none;
   }
+
+
+  Future<bool> isWifiConnected() async {
+    final status = await Connectivity().checkConnectivity();
+    return status == ConnectivityResult.wifi;
+  }
+
+  Future<ConnectivityResult> connectionType() async {
+    return await Connectivity().checkConnectivity();
+  }
+
 }

@@ -18,7 +18,9 @@ import 'package:mogapayment/Utils/AppUrl.dart';
 import 'package:mogapayment/Utils/Common.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../Model/Body/ServicesBody/SearchForServiceBody.dart';
 import '../Model/Response/ServicesResponse/CalculateFessResponse.dart';
+import '../Ui/Screens/Services/SearchByService.dart';
 
 /// Electricity logs Api ////
 
@@ -76,6 +78,36 @@ Future<ServicesListResponse> getServicesListApi() async {
   }
 }
 
+Future<ServicesListResponse> getServiceBySearchTextApi(SearchForServiceBody serviceBody) async {
+  try {
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(
+        scheme: "https",
+        host: AppUrl.AppDomain,
+        path: "api/Services/GetServiceBySearchText",
+       ),
+      headers: header,
+      body: json.encode(serviceBody)
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      //
+      // print("statusCodePartial**: " + statusCode.toString());
+      // print("resPartial**: " + response.body.toString());
+
+      ServicesListResponse servicesListResponse =
+      ServicesListResponse.fromJson(json.decode(response.body));
+
+      return servicesListResponse;
+    });
+  } catch (e) {
+    throw Exception("ServiceDetailsEx**: ${e.toString()}");
+  }
+}
+
+
 Future<ServicesListResponse> getServiceDetailsListApi(String serviceId) async {
   try {
     var header = await Common.requestHeaderWithToken();
@@ -122,16 +154,11 @@ Future<ServicesListResponse> getPartialServicesListApi(
         queryParameters: {
           "machineSerial": machineSerial,
         },),
-      //"GetPartialServiceList/ItemId/{ItemId}/Type/{Type}"
 
       headers: header,
     )
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
-      //
-      // print("statusCodePartial**: " + statusCode.toString());
-      // print("resPartial**: " + response.body.toString());
-
       ServicesListResponse servicesListResponse =
           ServicesListResponse.fromJson(json.decode(response.body));
 

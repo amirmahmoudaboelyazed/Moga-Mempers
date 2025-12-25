@@ -93,6 +93,8 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
         img: "assets/images/link_api_companies.png"));
     list.add(MainCategory(
         name: 'كود تفعيل الويب', img: "assets/images/web_activation_code.png"));
+    list.add(MainCategory(
+        name: 'تحديث قائمة الخدمات', img: "assets/images/update.png"));
 
     return list;
   }

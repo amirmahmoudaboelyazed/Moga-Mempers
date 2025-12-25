@@ -14,11 +14,15 @@ import android.os.Handler;
 import android.util.Log;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
 import com.journeyapps.barcodescanner.CaptureActivity;
+import com.mogapayment.CM.CMUtilities;
 import com.mogapayment.DamenGas.DamenSunmiGasOperations;
 import com.mogapayment.DamenGas.DamenVerifoneGasOperations;
 import com.mogapayment.DamenWater.WaterDamenLib;
@@ -65,6 +69,11 @@ public class MainActivity extends FlutterActivity implements Operations {
     // Fawry services initialization
     FawryServices fawryServices;
     private InitBindServiceFawry initBindServiceFawry;
+    private ActivityResultLauncher<Intent> launchNFCAppForReading;
+    private ActivityResultLauncher<Intent> launchNFCAppForWriting;
+
+    private CMUtilities cmUtilities;
+
     @Override
     public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
         super.configureFlutterEngine(flutterEngine);
@@ -79,9 +88,17 @@ public class MainActivity extends FlutterActivity implements Operations {
         khalesSunmiGasOperations = new KhalesSunmiGasOperations(this);
 //        gasKhalesLib = new GasKhalesLib(this);
         initBindServiceFawry= new InitBindServiceFawry(this);
+        // cm
+
+        cmUtilities = new CMUtilities(
+                this,
+                launchNFCAppForReading,
+                launchNFCAppForWriting
+        );
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), CHANNEL).setMethodCallHandler((call, result) -> {
             this.pendingResult = result;
 
+            // Electricity Functions
             if (call.method.contains("readElectricity")) {
                 handleElecLib = new HandleElecLib();
                 if (call.method.contains("Verifone")) {
@@ -132,6 +149,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                 }
 
             }
+
+            // Gas Functions
             else if (call.method.contains("readGas")) {
                 handleElecLib = new HandleElecLib();
                 if (call.method.contains("SUNMI")) {
@@ -150,12 +169,12 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                         }, 5000);
 
-
-
-                } else if (call.method.contains("Verifone")) {
+                }
+                else if (call.method.contains("Verifone")) {
                     if (call.method.contains(Constants.Khales)) {
                         Log.e("VerifoneReadGas: ", "Khales");
 //                        gasKhalesLib.inquiryEFinanceGas();
+                        damenVerifoneGasOperations.inquiryDamenGas();
                     } else if (call.method.contains(Constants.Damen)) {
                         Log.e("VerifoneReadGas: ", "Damen");
                         damenVerifoneGasOperations.inquiryDamenGas();
@@ -187,6 +206,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                     if (call.method.contains(Constants.Khales)) {
                         Log.e("VerifoneWriteGas: ", "Khales");
 //                        gasKhalesLib.writeGasCharge(cardId,charge);
+                        damenVerifoneGasOperations.writeGasCharge(charge, cardId);
                     } else if (call.method.contains(Constants.Damen)) {
                         Log.e("VerifoneWriteGas: ", "Damen");
                         damenVerifoneGasOperations.writeGasCharge(charge, cardId);
@@ -200,6 +220,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                 }
 
             }
+
+            // Water Functions
             else if (call.method.contains("readWater")) {
                 handleElecLib = new HandleElecLib();
                 if (call.method.contains("Verifone")) {
@@ -250,7 +272,9 @@ public class MainActivity extends FlutterActivity implements Operations {
                     waterKhalesLib.writeWaterCharge(cardId, charge);
                 }
 
-            } 
+            }
+
+            // UnInstall Functions
             else if (call.method.contains("uninstall")) {
                 String app_pkg_name = "com.updateprintmoga";
 
@@ -260,6 +284,9 @@ public class MainActivity extends FlutterActivity implements Operations {
                 intent.putExtra(Intent.EXTRA_RETURN_RESULT, true);
                 startActivityForResult(intent, 10);
             }
+
+
+            // Serial Functions
             else if (call.method.contains("getSerial")) {
                 String brand = Build.BRAND;
 //                                String serial = "";
@@ -302,14 +329,21 @@ public class MainActivity extends FlutterActivity implements Operations {
                 System.out.println(brand+"");
 
             }
+
+            // QR Functions
             else if (call.method.contains("scanQRCode")) {
                 startQRScanner();
             }
+
+            // Fawry Functions
             else if (call.method.contains("UnBindFAWRY")) {
                 initBindServiceFawry.unbind();
-            } else if (call.method.contains("BindFAWRY")) {
+            }
+            else if (call.method.contains("BindFAWRY")) {
                 initBindServiceFawry.bind_FAWRY_Service();
             }
+
+            // POS Functions
             else {
                 // This method is invoked on the main thread.
                 if (call.method.contains("print")) {
@@ -340,7 +374,8 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                     }
 
-                } else if (call.method.contains("update")) {
+                }
+                else if (call.method.contains("update")) {
                     Toast.makeText(MainActivity.this, "جاري التحديث ", Toast.LENGTH_SHORT).show();
                     String type = "";
                     if (call.method.contains("MobiWire")) {
@@ -365,7 +400,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                         startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
                     }
 
-                } else if (call.method.contains("SelfUpdatePrinter")) {
+                }
+                else if (call.method.contains("SelfUpdatePrinter")) {
 
                     Toast.makeText(MainActivity.this, "جاري تنزيل  تطبيق الطباعة ", Toast.LENGTH_SHORT).show();
                     String type = "";
@@ -390,7 +426,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                         type = "Mobile";
                         startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
                     }
-                } else {
+                }
+                else {
 
                     result.notImplemented();
                 }
@@ -592,9 +629,31 @@ public class MainActivity extends FlutterActivity implements Operations {
 //    @Override
 //    protected void onCreate(@Nullable Bundle savedInstanceState) {
 //        super.onCreate(savedInstanceState);
-//        System.out.println("Hawash*** onCreate Android Main activity");
-//    }
+//        launchNFCAppForReading = registerForActivityResult(
+//                new ActivityResultContracts.StartActivityForResult(),
+//                result -> {
+//                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+//                        String readResult = result.getData().getStringExtra(
+//                                CMUtilities.ResultConstants.READ_CARD_RESULT
+//                        );
+//                        Log.d("XYZ", "readResult = " + readResult);
+//                    }
+//                }
+//        );
 //
+//        launchNFCAppForWriting = registerForActivityResult(
+//                new ActivityResultContracts.StartActivityForResult(),
+//                result -> {
+//                    if (result.getData() != null) {
+//                        String writeResult = result.getData().getStringExtra(
+//                                CMUtilities.ResultConstants.WRITE_CARD_RESULT
+//                        );
+//                        Log.d("XYZ", "writeResult = " + writeResult);
+//                    }
+//                }
+//        );
+//    }
+
 //    @Override
 //    protected void onStart() {
 //        super.onStart();

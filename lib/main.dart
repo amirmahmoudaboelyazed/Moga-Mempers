@@ -22,7 +22,6 @@ import 'Utils/Colors/GeneralColor.dart';
 import 'Utils/Common.dart';
 import 'Utils/Language/translation.dart';
 import 'Utils/MyHttpOverrides.dart';
-import 'Utils/Notifications/SignalRService.dart';
 
 Future<void> main() async {
 

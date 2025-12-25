@@ -1474,7 +1474,6 @@ class ServicesCubit extends Cubit<ServicesState> {
             else if (exceptionCase == 3 ||
                 exceptionCase == 4 ||
                 exceptionCase == 5) {
-              // print("CardGas Damen");
               Navigator.push(
                   context,
                   MaterialPageRoute(

@@ -388,6 +388,8 @@ class DataBaseRepositry {
               item.serviceVersion ?? 0,
               item.fawryCode ?? "",
               item.fieldsAutoUpdateEnabled ?? false,
+              item.isMainService ?? false,
+              item.isAllowedService ?? false,
             );
 
             list.add(service);
@@ -432,6 +434,8 @@ class DataBaseRepositry {
             item.serviceVersion ?? 0,
             item.fawryCode ?? "",
             item.fieldsAutoUpdateEnabled ?? false,
+            item.isMainService ?? false,
+            item.isAllowedService ?? false,
           );
 
           list.add(service);
@@ -825,6 +829,8 @@ class DataBaseRepositry {
                 item.serviceVersion ?? 0,
                 item.fawryCode ?? "",
                 item.fieldsAutoUpdateEnabled ?? false,
+                item.isMainService ?? false,
+                item.isAllowedService ?? false,
               );
 
               try {

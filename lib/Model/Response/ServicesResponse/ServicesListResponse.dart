@@ -428,6 +428,8 @@ class Services {
     int? serviceVersion,
     String? fawryCode,
     bool? fieldsAutoUpdateEnabled,
+    bool? isMainService,
+    bool? isAllowedService,
   }) {
     _id = id;
     _nameAr = nameAr;
@@ -440,6 +442,8 @@ class Services {
     _serviceVersion = serviceVersion;
     _fawryCode = fawryCode;
     _fieldsAutoUpdateEnabled = fieldsAutoUpdateEnabled;
+    _isMainService = isMainService;
+    _isAllowedService = isAllowedService;
   }
 
   Services.fromJson(dynamic json) {
@@ -456,6 +460,8 @@ class Services {
     _serviceVersion = json['ServiceVersion'];
     _fawryCode = json['FawryCode'] ?? "";
     _fieldsAutoUpdateEnabled = json['FieldsAutoUpdateEnabled'];
+    _isMainService = json['IsMainService'];
+    _isAllowedService = json['IsAllowedService'];
   }
 
   int? _id;
@@ -469,6 +475,8 @@ class Services {
   int? _serviceVersion;
   String? _fawryCode;
   bool? _fieldsAutoUpdateEnabled;
+  bool? _isMainService;
+  bool? _isAllowedService;
 
   Services copyWith({
     int? id,
@@ -482,6 +490,8 @@ class Services {
     int? serviceVersion,
     String? fawryCode,
     bool? fieldsAutoUpdateEnabled,
+    bool? isMainService,
+    bool? isAllowedService,
   }) =>
       Services(
         id: id ?? _id,
@@ -496,6 +506,8 @@ class Services {
         serviceVersion: serviceVersion ?? _serviceVersion,
         fawryCode: fawryCode ?? _fawryCode,
         fieldsAutoUpdateEnabled: fieldsAutoUpdateEnabled ?? _fieldsAutoUpdateEnabled,
+        isMainService: isMainService ?? _isMainService,
+        isAllowedService: isAllowedService ?? _isAllowedService,
       );
 
   int? get id => _id;
@@ -511,14 +523,14 @@ class Services {
   int? get currentServiceProviderId => _currentServiceProviderId;
 
   bool? get isFav => _isFav;
-
-
   ServiceConfig? get serviceConfig => _serviceConfig;
 
   int? get serviceVersion => _serviceVersion;
 
   String? get fawryCode => _fawryCode;
   bool? get fieldsAutoUpdateEnabled => _fieldsAutoUpdateEnabled;
+  bool? get isMainService => _isMainService;
+  bool? get isAllowedService => _isAllowedService;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -535,6 +547,8 @@ class Services {
     map['ServiceVersion'] = _serviceVersion;
     map['FawryCode'] = _fawryCode ?? "";
     map['FieldsAutoUpdateEnabled'] = _fieldsAutoUpdateEnabled ?? "";
+    map['IsMainService'] = _isMainService ?? "";
+    map['IsAllowedService'] = _isAllowedService ?? "";
 
     return map;
   }

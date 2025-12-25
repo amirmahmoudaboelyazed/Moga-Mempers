@@ -108,13 +108,17 @@ class _Services extends State<Services> {
   }
 
   setServices(List<Service> data) {
+    final filteredData = data
+        .where((e) => e.isMainService == true && e.isAllowedService == true)
+        .toList();
+
     double aspectRatio = .8;
     int itemsCount=3;
     if (MediaQuery.of(context).size.height < 500) {
       aspectRatio = 1.2;
       itemsCount=2;
     }
-    if (data.length==1) {
+    if (filteredData.length==1) {
       aspectRatio = .5;
       itemsCount=1;
     }
@@ -130,14 +134,14 @@ class _Services extends State<Services> {
       padding: EdgeInsets.zero,
       children: [
         // render all the cards with *automatic child placement*
-        for (var i = 0; i < data.length; i++)
+        for (var i = 0; i < filteredData.length; i++)
           Stack(
             children: [
 
               Row(
                 children: [
                   Expanded(
-                    child: ServiceTile(data[i], providerID,ProviderIcon, providerName,
+                    child: ServiceTile(filteredData[i], providerID,ProviderIcon, providerName,
                         categoryID, categoryName),
                   ),
                 ],

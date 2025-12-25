@@ -50,25 +50,33 @@ class Service {
   final String FawryCode;
 
   @ColumnInfo(name: "FieldsAutoUpdateEnabled")
-  final bool fieldsAutoUpdateEnabled ;
+  final bool fieldsAutoUpdateEnabled;
+
+  @ColumnInfo(name: "IsMainService")
+  final bool isMainService;
+
+  @ColumnInfo(name: "IsAllowedService")
+  final bool isAllowedService;
 
   Service(
-      this.id,
-      this.nameAr,
-      this.icon,
-      this.sort,
-      this.providerId,
-      this.currentServiceProviderId,
-      this.descriptionAr,
-      this.poweredByAr,
-      this.priceValue,
-      this.priceMinValue,
-      this.priceMaxValue,
-      this.paymentType,
-      this.isFavourite,
-      this.ExceptionCase,
-      this.ServiceVersion,
-      this.FawryCode,
-      this.fieldsAutoUpdateEnabled
+  this.id,
+  this.nameAr,
+  this.icon,
+  this.sort,
+  this.providerId,
+  this.currentServiceProviderId,
+  this.descriptionAr,
+  this.poweredByAr,
+  this.priceValue,
+  this.priceMinValue,
+  this.priceMaxValue,
+  this.paymentType,
+  this.isFavourite,
+  this.ExceptionCase,
+  this.ServiceVersion,
+  this.FawryCode,
+  this.fieldsAutoUpdateEnabled,
+  this.isMainService,
+  this.isAllowedService
   );
 }

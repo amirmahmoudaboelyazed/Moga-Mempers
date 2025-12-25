@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/Deposits/followDeposit.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/LinkCompanies/LinkNewDevice.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/LinkCompanies/WebActivationCode.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/Other/AddComplaint.dart';
 import 'package:mogapayment/Ui/Screens/SellersServices/Other/UploadDeposit.dart';
 
+import '../../../Cubit/HomeCubit/HomeCubit.dart';
 import '../../../Model/General/MainCategory.dart';
 import '../../../Utils/Colors/GeneralColor.dart';
 import '../../../Utils/Common.dart';
@@ -22,6 +24,9 @@ import '../../Screens/SellersServices/CreditTransfer/AirTimeCreditTransfer.dart'
 import '../../Screens/SellersServices/CreditTransfer/CreditTransfer.dart';
 import '../../Screens/SellersServices/Other/TechnicalSupport.dart';
 import '../../Screens/SellersServices/TermBalance/ResellerRequestedCreditReport.dart';
+import '../../Utils/NetworkHelper.dart';
+import '../../Utils/ServicesProgress.dart';
+import '../../Utils/UtilsFunctions.dart';
 
 class GeneralTile extends StatefulWidget {
   MainCategory mainCategory;
@@ -92,6 +97,20 @@ class _GeneralTileState extends State<GeneralTile> {
       Navigator.push(context, MaterialPageRoute(builder: (context) => AirTimeCreditTransfer()));
     } else if (name == 'كود تفعيل الويب') {
       Navigator.push(context, MaterialPageRoute(builder: (context) => WebActivationCode()));
+    }else if (name == 'تحديث قائمة الخدمات') {
+
+      final networkHelper = NetworkHelper();
+
+      if (await networkHelper.isWifiConnected()) {
+        ServicesProgress.show(context);
+        BlocProvider.of<HomeCubit>(context).getServices(context);
+      } else {
+        UtilsFunctions.createToast(
+          "يجب تشغيل الواي فاي لتحديث الخدمات",
+        );
+      }
+
+
     }else if (name == Translations.of(context)!.printByBillNumber) {
       Navigator.push(context, MaterialPageRoute(builder: (context) => BillsByID()));
     }else if (name == Translations.of(context)!.transactionsReports) {

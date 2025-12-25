@@ -26,6 +26,7 @@ import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Datebase/Entity/Service.dart';
+import '../../Model/Body/ServicesBody/SearchForServiceBody.dart';
 import '../../Ui/Screens/Home/MainHome.dart';
 import 'package:mogapayment/Datebase/Entity/Category.dart' as db;
 
@@ -120,7 +121,6 @@ class HomeCubit extends Cubit<HomeState> {
       } else {
         ServicesProgress.dismiss();
         Common.logout();
-
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
@@ -132,6 +132,66 @@ class HomeCubit extends Cubit<HomeState> {
     } catch (e) {
       Progress.dismiss();
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+    }
+  }
+  downloadServiceFromApi({
+    required BuildContext context,
+    required String searchKey,
+    required Function onSuccess,
+    required Function(String? msg) onError,
+  }) async {
+    try {
+      ServicesProgress.show(context);
+
+      SearchForServiceBody body = SearchForServiceBody(
+        searchText: searchKey,
+      );
+
+      await getServiceBySearchText(context, body);
+
+      ServicesProgress.dismiss();
+
+      onSuccess();
+    } catch (e) {
+      ServicesProgress.dismiss();
+      onError(e.toString());
+    }
+  }
+
+  getServiceBySearchText(
+      BuildContext context, SearchForServiceBody serviceBody) async {
+    try {
+      var response = await getServiceBySearchTextApi(serviceBody);
+      print("ServiceBySearchText.code: ${response.code}");
+
+      ServicesProgress.dismiss();
+      if (response.code == 200&& response.data != null) {
+        final data = response.data!;
+
+        updateOneService(context, data);
+
+      } else if (response.code == 404) {
+        UtilsFunctions.createToast("الخدمة غير متاحة حاليًا");
+
+      } else if (response.code == 401) {
+        UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
+      } else if (response.code == 500) {
+        UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+      } else {
+
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+              (route) => false,
+        );
+      }
+    } catch (e) {
+      print("ServiceBySearchTextEX: ${e.toString()}");
+      ServicesProgress.dismiss();
+      UtilsFunctions.createToast(e.toString());
     }
   }
 

@@ -47,20 +47,12 @@ public class FawryServices {
         if (serviceType != 5) {
             initializeFawryUtilities(serviceType);
         }
-
     }
 
-//    public void initializeAppVerifone() {
-//        Intent intent = new Intent();
-//        intent.setComponent(new ComponentName("com.seegypt.mogafawryservice", "com.seegypt.mogafawryservice.MogaService"));
-//        fawryContext.bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE);
-//    }
 
     public void initializeFawryUtilities(int serviceType) {
         Log.e(TAG, "Inside initializeFawryUtilities: ");
-        Log.e(TAG, "Inside serviceType: " + serviceType);
-//        try {
-//            activity.runOnUiThread(() -> {
+        Log.e(TAG, "Inside serviceType: " + serviceType);//        try {
         Message message = new Message();
 
         message.what = serviceType;
@@ -74,16 +66,6 @@ public class FawryServices {
         } catch (RemoteException e) {
             Log.e(TAG, "FawryUtilitiesRemoteException: " + e.getMessage());
         }
-
-//                countDownLatch.countDown();
-//            });
-//        }
-//        catch (Exception e) {
-//            Log.e("VeriFawry Exception : ", "error" + e.getMessage());
-//            e.printStackTrace();
-//            countDownLatch.countDown();
-//
-//        }
 
     }
 
@@ -113,6 +95,7 @@ public class FawryServices {
 //            isBound = false;
 //        }
 //    }
+
 
     public void readCardMetaData() {
         Log.e(TAG, "Inside readCardMetaData: ");
@@ -201,18 +184,7 @@ public class FawryServices {
     }
 
     private void handleWriteCardChargeResponse(String msg) {
-//        Bundle cardData = msg.getData();
-//        try {
-//            UtilitiesStatus status = getStatusByOrdinal(msg.getData().getInt(Keys.status));
-//            Log.e(TAG, "handleWriteCardChargeResponse: " + status);
-//            if (status == UtilitiesStatus.SUCCESSFUL) {
-//                operations.afterWriteSuccessEleCard();
-//            } else {
-//                operations.afterWriteFailEleCard(-1);
-//            }
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        }
+
 
         try {
 //            String status = cardData.getString(Keys.status);
@@ -226,22 +198,7 @@ public class FawryServices {
             e.printStackTrace();
         }
 
-//        try {
-//            int status = cardData.getInt(Keys.status);
-//            Log.e(TAG, "handleWriteCardChargeResponse: " + status);
-//            Log.e(TAG, "UtilitiesStatus.SUCCESSFUL.ordinal(): " + UtilitiesStatus.SUCCESSFUL.ordinal());
-//            if (status == UtilitiesStatus.SUCCESSFUL.ordinal()) {
-//                operations.afterWriteSuccessEleCard();
-//            } else {
-//                operations.afterWriteFailEleCard(-1);
-//            }
-//        }
-//        catch (Exception e){
-//            e.printStackTrace();
-//        }
 
-//        UtilitiesStatus status = getStatusByOrdinal(cardData.getInt(Keys.status));
-//        Log.e(TAG, "handleMessage: " + status.name());
 
 
     }
@@ -307,39 +264,6 @@ public class FawryServices {
         else
             return INITIALIZE_GAS_UTILS;
     }
-    //handle data of meter
-/*
-    private void checkMeterFeedback(String feedback) {
-//ESCFBTList
-        Log.e("** Feedback", feedback);
-        if (feedback.length() < 1024) {
-            customProperties.add(new CustomPropertiesItem("ESCFBT01", feedback));
-            Log.e("** Feedb length 1024 ", feedback);
-        } else {
-            Log.e("** Feedback", feedback);
-            int chunksNum;
-            if (feedback.length() % 1024 == 0)
-                chunksNum = feedback.length() / 1024;
-            else {
-                chunksNum = (feedback.length() / 1024) + 1;
-            }
-            for (int i = 1; i <= chunksNum; i++) {
-                String meterFeedbackKey = "ESCFBT0";
-                meterFeedbackKey += i;
-                int chunkLength = i * 1024;
-                int previousChunkLength = (i - 1) * 1024;
-                if (chunkLength > feedback.length())
-                    chunkLength = feedback.length();
 
-                String chunkData = feedback.substring(previousChunkLength, chunkLength);
-                Log.e("** Feedback", meterFeedbackKey + chunkData);
-
-                customProperties.add(new CustomPropertiesItem(meterFeedbackKey, chunkData));
-            }
-        }
-
-
-    }
-*/
 
 }

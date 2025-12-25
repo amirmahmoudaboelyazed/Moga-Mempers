@@ -99,7 +99,11 @@ class _$AppDatabase extends AppDatabase {
             '`priceMaxValue` REAL NOT NULL, `paymentType` INTEGER NOT NULL,'
             ' `isFavourite` INTEGER NOT NULL,`ExceptionCase` INTEGER NOT NULL,'
             '`ServiceVersion` INTEGER NOT NULL,`FawryCode` TEXT NOT NULL,'
-            '`FieldsAutoUpdateEnabled` INTEGER NOT NULL, PRIMARY KEY (`id`))');
+            '`FieldsAutoUpdateEnabled` INTEGER NOT NULL,'
+            '`IsMainService` INTEGER NOT NULL,'
+            '`IsAllowedService` INTEGER NOT NULL,'
+                'PRIMARY KEY (`id`))'
+        );
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `Parameter` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `minLength` INTEGER NOT NULL, `maxLength` INTEGER NOT NULL, `controleType` INTEGER NOT NULL, `serviceId` INTEGER NOT NULL, `Key` TEXT NOT NULL, PRIMARY KEY (`id`))');
 
@@ -313,8 +317,9 @@ class _$ServiceDao extends ServiceDao {
                   'ExceptionCase': item.ExceptionCase,
                   'ServiceVersion': item.ServiceVersion,
                   'FawryCode': item.FawryCode,
-                  'FieldsAutoUpdateEnabled':
-                      item.fieldsAutoUpdateEnabled ? 1 : 0,
+                  'FieldsAutoUpdateEnabled': item.fieldsAutoUpdateEnabled ? 1 : 0,
+                  'IsMainService': item.isMainService ? 1 : 0,
+                  'IsAllowedService': item.isAllowedService ? 1 : 0,
                 });
 
   final sqflite.DatabaseExecutor database;
@@ -347,6 +352,8 @@ class _$ServiceDao extends ServiceDao {
                   row['ServiceVersion'] as int,
                   row['FawryCode'] as String,
                   (row['FieldsAutoUpdateEnabled'] as int) != 0,
+                  (row['IsMainService'] as int) != 0,
+                  (row['IsAllowedService'] as int) != 0,
                 ),
             arguments: [providerID]);
   }
@@ -372,6 +379,8 @@ class _$ServiceDao extends ServiceDao {
               row['ServiceVersion'] as int,
               row['FawryCode'] as String,
               (row['FieldsAutoUpdateEnabled'] as int) != 0,
+              (row['IsMainService'] as int) != 0,
+              (row['IsAllowedService'] as int) != 0,
             ));
   }
 
@@ -402,6 +411,8 @@ class _$ServiceDao extends ServiceDao {
               row['ServiceVersion'] as int,
               row['FawryCode'] as String,
               (row['FieldsAutoUpdateEnabled'] as int) != 0,
+              (row['IsMainService'] as int) != 0,
+              (row['IsAllowedService'] as int) != 0,
             ));
   }
 
@@ -426,6 +437,8 @@ class _$ServiceDao extends ServiceDao {
               row['ServiceVersion'] as int,
               row['FawryCode'] as String,
               (row['FieldsAutoUpdateEnabled'] as int) != 0,
+              (row['IsMainService'] as int) != 0,
+              (row['IsAllowedService'] as int) != 0,
             ),
         arguments: [serviceID]);
   }

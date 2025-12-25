@@ -52,7 +52,6 @@ class KhalesCard {
   String billingAcct;
   String cardData;
   String COMPANY_IDENTIFIER;
-
   KhalesCard({
     required this.billingAcct,
     required this.cardData,
