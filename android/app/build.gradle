@@ -134,6 +134,11 @@ dependencies {
     implementation files('libs/Kh_Water_unified.aar')
     implementation files('libs/SW_Lib.aar')
 
+    // Khales Verifone Water
+//    implementation files('libs/khaless_water_IS_handheld-release.aar')
+//    implementation files('libs/khaless_water_SW_handheld-release.aar')
+//    implementation files('libs/khaless_water_UN_handheld-release.aar')
+
     // Sunmi Gas
 //    implementation files('libs/gas_sunmi_damen.aar')
 
@@ -146,7 +151,7 @@ dependencies {
 //    implementation 'com.sunmi:sunmiui:1.1.27'
 //    implementation 'com.sunmi:printerlibrary:1.0.13'
 
-      //Damen water
+    //Damen water
 //    implementation files('libs/damen_water_handheld.aar')
 
 // zxing
