@@ -19,6 +19,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../Utils/Common.dart';
+import '../../Utils/RoundInputFieldLogin.dart';
 import '../SellersServices/Other/TechnicalSupport.dart';
 import 'CreateNewAccount.dart';
 
@@ -71,275 +72,291 @@ class _Login extends State<Login> {
 
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      body: Container(
-        margin: EdgeInsets.only(top: 20),
-        color: GeneralColor.wGrey,
-        width: screenWidth,
-        height: screenHeight,
-        child: Center(
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                Container(
-                  margin: const EdgeInsets.fromLTRB(20, 20, 20, 5),
-                  child: Card(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15.0),
-                    ),
-                    child: Container(
-                      padding: const EdgeInsets.fromLTRB(5, 0, 5, 10),
-                      child: Column(
-                        children: [
-                          Center(
-                            child: Image.asset(
-                              "assets/images/app_logo.png",
-                              height: 120,
-                              width: 250,
-                            ),
-                          ),
-                          Container(
-                            margin: const EdgeInsets.fromLTRB(10, 0, 10, 15),
-                            child: RoundedInputField(
-                              icon: Icons.person,
-                              hintText: Translations.of(context)!.userName,
-                              onChanged: (value) {},
-                              controller: nameTextEditingController,
-                            ),
-                          ),
-                          Container(
-                            margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                            child: RoundedPasswordField(
-                              onChanged: (value) {},
-                              controller: passTextEditingController,
-                            ),
-                          ),
-                          Container(
-                            margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                            child: Row(
-                              children: [
-                                MediaQuery.removePadding(
-                                  context: context,
-                                  removeRight: true,
-                                  removeLeft: true,
-                                  child: Checkbox(
-                                      checkColor: Colors.white,
-                                      activeColor: GeneralColor.appColor,
-                                      value: saveDate,
-                                      onChanged: (val) {
-                                        setState(() {
-                                          saveDate = val!;
-                                          // saveRememberPass(val);
-                                        });
-                                      }),
+      body: Stack(
+        children: [
+          /// 🔹 Background Image
+          Positioned.fill(
+            child: Image.asset(
+              "assets/images/login_background.jpg", // غير المسار حسب الصورة
+              fit: BoxFit.cover,
+            ),
+          ),
+          Center(
+            child: Container(
+              margin: EdgeInsets.only(top: screenHeight*.4),
+              // color: GeneralColor.wGrey,
+              width: screenWidth,
+              height: screenHeight,
+              child: Center(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      Container(
+
+                        margin: const EdgeInsets.fromLTRB(20, 20, 20, 5),
+                        child: Container(
+                          padding: const EdgeInsets.fromLTRB(5, 0, 5, 10),
+                          child: Column(
+                            children: [
+                              // Center(
+                              //   child: Image.asset(
+                              //     "assets/images/app_logo.png",
+                              //     height: 120,
+                              //     width: 250,
+                              //   ),
+                              // ),
+                              Container(
+                                // color: GeneralColor.white,
+                                margin: const EdgeInsets.fromLTRB(10, 0, 10, 15),
+                                child: RoundedInputFieldLogin(
+                                  icon: Icons.person,
+                                  hintText: Translations.of(context)!.userName,
+                                  onChanged: (value) {},
+                                  controller: nameTextEditingController,
                                 ),
-                                Text(
-                                  Translations.of(context)!.saveData,
-                                  style: TextStyle(
-                                    color: GeneralColor.black,
-                                    fontSize: FontSizeFile.s_size,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-
-                          Container(
-                            margin: const EdgeInsets.symmetric(horizontal: 10),
-                            child: RoundedButton(
-                                Translations.of(context)!.login, ()async {
-                              var storageStatus = await storagePermission.status;
-                              var mediaStatus = await mediaPermission.status;
-                              if (storageStatus == PermissionStatus.permanentlyDenied) {
-                                openAppSettings();
-                              }else{
-                                if (storageStatus.isGranted) {
-                                  validateFields();
-                                  // Either the permission was already granted before or the user just granted it.
-
-                                }else if (mediaStatus.isGranted) {
-                                  validateFields();
-                                  // Either the permission was already granted before or the user just granted it.
-
-                                }else {
-
-                                  UtilsFunctions.createToast("برجاء تفعيل صلاحية التخزين");
-
-                                  openAppSettings();
-                                }
-                              }
-                            }, GeneralColor.appColor, GeneralColor.white),
-                          ),
-                          SizedBox(height: 5,),
-                          Center(
-                            child: Text(
-                              Common.version,
-                              style: TextStyle(
-                                fontWeight: FontWeight.w700,
-                                color: GeneralColor.secondColor,
-                                fontSize: FontSizeFile.m_size,
                               ),
-                            ),
-                          ),
-                          // InkWell(
-                          //     child: Container(
-                          //       padding: const EdgeInsets.all(10),
-                          //       child: Text(
-                          //         Translations.of(context)!.createAcc,
-                          //         style: TextStyle(
-                          //             color: GeneralColor.black,
-                          //             fontSize: FontSizeFile.xs_size,
-                          //             fontWeight: FontWeight.bold),
-                          //         textAlign: TextAlign.center,
-                          //       ),
-                          //     ),
-                          //     onTap: () {
-                          //       Navigator.push(
-                          //           context,
-                          //           MaterialPageRoute(
-                          //               builder: (context) =>
-                          //                   CreateNewAccount()));
-                          //     }),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
+                              Container(
+                                margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                                child: RoundedPasswordField(
+                                  onChanged: (value) {},
+                                  controller: passTextEditingController,
+                                ),
+                              ),
+                              Container(
+                                margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                                child: Row(
+                                  children: [
+                                    MediaQuery.removePadding(
+                                      context: context,
+                                      removeRight: true,
+                                      removeLeft: true,
+                                      child: Checkbox(
+                                          checkColor: Colors.white,
+                                          activeColor: GeneralColor.appColor,
+                                          focusColor: Colors.white,
+                                          side: BorderSide(
+                                            color: GeneralColor.appColor, // border في الوضع العادي
+                                            width: 2,
+                                          ),
+                                          value: saveDate,
+                                          onChanged: (val) {
+                                            setState(() {
+                                              saveDate = val!;
+                                              // saveRememberPass(val);
+                                            });
+                                          }),
+                                    ),
+                                    Text(
+                                      Translations.of(context)!.saveData,
+                                      style: TextStyle(
+                                        color: GeneralColor.appColor,
+                                        fontSize: FontSizeFile.s_size,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
 
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        children: [
-                          Container(
-                            margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                            child: InkWell(
-                              onTap: () {
-                                _getId();
-                              },
-                              child: Center(
+                              Container(
+                                margin: const EdgeInsets.symmetric(horizontal: 10),
+                                child: RoundedButton(
+                                    Translations.of(context)!.login, ()async {
+                                  var storageStatus = await storagePermission.status;
+                                  var mediaStatus = await mediaPermission.status;
+                                  if (storageStatus == PermissionStatus.permanentlyDenied) {
+                                    openAppSettings();
+                                  }else{
+                                    if (storageStatus.isGranted) {
+                                      validateFields();
+                                      // Either the permission was already granted before or the user just granted it.
+
+                                    }else if (mediaStatus.isGranted) {
+                                      validateFields();
+                                      // Either the permission was already granted before or the user just granted it.
+
+                                    }else {
+
+                                      UtilsFunctions.createToast("برجاء تفعيل صلاحية التخزين");
+
+                                      openAppSettings();
+                                    }
+                                  }
+                                }, GeneralColor.appColor, GeneralColor.white),
+                              ),
+                              SizedBox(height: 5,),
+                              Center(
                                 child: Text(
-                                  Translations.of(context)!.showAndroidID,
+                                  Common.version,
                                   style: TextStyle(
                                     fontWeight: FontWeight.w700,
-                                    color: GeneralColor.black,
+                                    color: GeneralColor.white,
                                     fontSize: FontSizeFile.m_size,
                                   ),
                                 ),
                               ),
-                            ),
+                              // InkWell(
+                              //     child: Container(
+                              //       padding: const EdgeInsets.all(10),
+                              //       child: Text(
+                              //         Translations.of(context)!.createAcc,
+                              //         style: TextStyle(
+                              //             color: GeneralColor.black,
+                              //             fontSize: FontSizeFile.xs_size,
+                              //             fontWeight: FontWeight.bold),
+                              //         textAlign: TextAlign.center,
+                              //       ),
+                              //     ),
+                              //     onTap: () {
+                              //       Navigator.push(
+                              //           context,
+                              //           MaterialPageRoute(
+                              //               builder: (context) =>
+                              //                   CreateNewAccount()));
+                              //     }),
+                            ],
                           ),
-                          Center(
-                            child: SelectableText(
-                              deviceID,
-                              style: TextStyle(
-                                fontWeight: FontWeight.w700,
-                                color: GeneralColor.black,
-                                fontSize: FontSizeFile.m_size,
-                              ),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
-                    ),
-                    
-                    Expanded(
-                      child: Container(
-                        margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                        child: InkWell(
-                          onTap: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => TechnicalSupport()));
-                          },
-                          child: Center(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Column(
                               children: [
                                 Container(
-                                  decoration: BoxDecoration(
-                                    border: Border.all(
-                                      width: 2,
-                                      color: GeneralColor
-                                          .appColor, // red as border color
+                                  margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                                  child: InkWell(
+                                    onTap: () {
+                                      _getId();
+                                    },
+                                    child: Center(
+                                      child: Text(
+                                        Translations.of(context)!.showAndroidID,
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.w700,
+                                          color: GeneralColor.appColor,
+                                          fontSize: FontSizeFile.m_size,
+                                        ),
+                                      ),
                                     ),
                                   ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(3.0),
-                                    child: Row(
-                                      children: [
-                                        Text(
-                                          Translations.of(context)!.TechnicalSupport,
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.w700,
-                                            color: GeneralColor.black,
-                                            fontSize: FontSizeFile.m_size,
-                                          ),
-                                        ),
-                                        SizedBox(
-                                          width: 10,
-                                        ),
-                                        Icon(
-                                          Icons.info_outline_rounded,
-                                          color: GeneralColor.appColor,
-                                        )
-                                      ],
+                                ),
+                                Center(
+                                  child: SelectableText(
+                                    deviceID,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                      color: GeneralColor.white,
+                                      fontSize: FontSizeFile.m_size,
                                     ),
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
 
-                Row(
-                  children: [
-                    Expanded(
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text(
-                            "جميع الحقوق محفوظة لشركة موجة لخدمات الدفع الالكترونى ",
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              color: GeneralColor.appColor,
-                              fontSize: FontSizeFile.m_size,
+                          Expanded(
+                            child: Container(
+                              margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+                              child: InkWell(
+                                onTap: () {
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => TechnicalSupport()));
+                                },
+                                child: Center(
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Container(
+                                        decoration: BoxDecoration(
+                                          border: Border.all(
+                                            width: 2,
+                                            color: GeneralColor
+                                                .appColor, // red as border color
+                                          ),
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(3.0),
+                                          child: Row(
+                                            children: [
+                                              Text(
+                                                Translations.of(context)!.TechnicalSupport,
+                                                style: TextStyle(
+                                                  fontWeight: FontWeight.w700,
+                                                  color: GeneralColor.white,
+                                                  fontSize: FontSizeFile.m_size,
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                width: 10,
+                                              ),
+                                              Icon(
+                                                Icons.info_outline_rounded,
+                                                color: GeneralColor.appColor,
+                                              )
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
                             ),
-                            textAlign: TextAlign.center,
                           ),
-                        ),
+                        ],
                       ),
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          " Powered By Mogapayment",
-                          style: TextStyle(
-                            fontWeight: FontWeight.w700,
-                            color: GeneralColor.appColor,
-                            fontSize: FontSizeFile.m_size,
+
+                      Row(
+                        children: [
+                          Expanded(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Text(
+                                  "جميع الحقوق محفوظة لشركة موجة لخدمات الدفع الالكترونى ",
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                    color: GeneralColor.appColor,
+                                    fontSize: FontSizeFile.m_size,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ),
                           ),
-                          textAlign: TextAlign.center,
-                        ),
+                        ],
                       ),
-                    ),
-                  ],
+                      Row(
+                        children: [
+                          Expanded(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                " Powered By Mogapayment",
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  color: GeneralColor.appColor,
+                                  fontSize: FontSizeFile.m_size,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ],
+              ),
             ),
           ),
-        ),
+        ],
+
       ),
     );
   }

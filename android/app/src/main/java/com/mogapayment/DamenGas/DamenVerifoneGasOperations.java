@@ -12,7 +12,7 @@ public class DamenVerifoneGasOperations {
     private String companyId;
     private String cardData;
     private Context GasDamenContext;
-    private String cardId;
+    private String cardId,cardType;
     private final Operations operation;
     private ElectrometerVerifoneGas electrometerVerifoneGas;
 
@@ -43,7 +43,8 @@ public class DamenVerifoneGasOperations {
             cardId = cardProperties.getCardId();
             companyId = cardProperties.getCompanyIdentifier();
             cardData = cardProperties.getCardBuffer();
-            Log.e("inquiryDamenGas: ", "cardId: " + cardId + " companyId: " + companyId + " cardData: " + cardData);
+            cardType = cardProperties.getCardType().name();
+            Log.e("inquiryDamenGas: ", "cardId: " + cardId + " companyId: " + companyId + " cardData: " + cardData + " cardType: " + cardType);
         } else {
             handleMagneticCardError(sewedyElectrometerModel.getReason());
             return;

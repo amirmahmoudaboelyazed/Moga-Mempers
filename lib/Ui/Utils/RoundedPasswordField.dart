@@ -23,6 +23,7 @@ class _RoundedPasswordFieldState extends State<RoundedPasswordField> {
     return Container(
       height: 60,
       decoration: BoxDecoration(
+        color:  GeneralColor.white,
         border: Border.all(width: 2, color: GeneralColor.wGrey),
         borderRadius: BorderRadius.circular(10.0),
       ),
@@ -51,7 +52,7 @@ class _RoundedPasswordFieldState extends State<RoundedPasswordField> {
                   padding: EdgeInsets.only(top: 1.0),
                   child: Icon(
                     _obscureText ? Icons.visibility_off : Icons.visibility,
-                    color: GeneralColor.secondColor,
+                    color: GeneralColor.appColor,
                   )),
             ),
           ),

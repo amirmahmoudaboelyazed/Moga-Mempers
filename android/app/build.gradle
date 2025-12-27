@@ -118,18 +118,21 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.cardview:cardview:1.0.0'
 
-    // Verifone Gas
+    // Verifone Khales and Damen Gas
     implementation files('libs/gas-verifonex990.aar')
 
     // Sunmi Electricity
+
+    // Khales
     implementation files('libs/eppclib-release.aar')
+
+    // Fawry
+//    implementation files('libs/fawry-utilities-sdk-release.aar')
 
     // Khales Sunmi Water
     implementation files('libs/IS_Water_unified.aar')
     implementation files('libs/Kh_Water_unified.aar')
     implementation files('libs/SW_Lib.aar')
-
-
 
     // Sunmi Gas
 //    implementation files('libs/gas_sunmi_damen.aar')
@@ -150,7 +153,6 @@ dependencies {
     implementation("com.journeyapps:zxing-android-embedded:3.6.0") {
         exclude group: "com.google.zxing", module: "core"  // Exclude duplicate ZXing core
     }
-
 
 }
 

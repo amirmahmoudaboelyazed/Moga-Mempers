@@ -161,7 +161,7 @@ class _KhalesServicesEnquiry extends State<KhalesServicesEnquiry> {
                                     CardCount: '1',
                                     serviceId: serviceID,
                                     khalesCard: KhalesCard(
-                                            billingAcct: cardId,
+                                            billingAcct: '$companyId-$cardId',
                                             cardData: cardData,
                                             COMPANY_IDENTIFIER: companyId),
 
@@ -205,6 +205,7 @@ class _KhalesServicesEnquiry extends State<KhalesServicesEnquiry> {
       print(value["statusCode"]);
       print(value["cardId"]);
       print(value["cardData"]);
+      print(value["companyId"]);
       print("message : " + value["message"]);
       switch (value["statusCode"]) {
         case 200:

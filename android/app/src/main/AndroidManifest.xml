@@ -49,7 +49,7 @@
     com.center.khaless_water_handheld,com.efinance.eppclibwater,com.vfi.smartpos.deviceservice,
     com.electrometer.gas,io.github.ponnamkarthik.toast.fluttertoast,com.sunmi.library,
     com.electrometer.gas_verifonex990,com.electrometer.gas,
-    com.journeyapps.barcodescanner,net.touchcapture.qr.flutterqr" />
+    com.journeyapps.barcodescanner,net.touchcapture.qr.flutterqr, com.fawry.utilities.sdk" />
 
     <application
         android:name=".BasicClass"
