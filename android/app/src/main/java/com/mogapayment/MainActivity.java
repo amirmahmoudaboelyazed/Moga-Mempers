@@ -15,7 +15,9 @@ import android.util.Log;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
@@ -33,6 +35,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
 
 import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
@@ -65,14 +68,12 @@ public class MainActivity extends FlutterActivity implements Operations {
 //    GasKhalesLib gasKhalesLib;
 
     // Fawry services Sunmi initialization
-//    private FawryServiceSunmi fawryServiceSunmi;
     CountDownLatch countDownLatch;
     // Fawry services initialization
     FawryServices fawryServices;
     private InitBindServiceFawry initBindServiceFawry;
     private ActivityResultLauncher<Intent> launchNFCAppForReading;
     private ActivityResultLauncher<Intent> launchNFCAppForWriting;
-
 
     private CMUtilities cmUtilities;
 
@@ -120,11 +121,9 @@ public class MainActivity extends FlutterActivity implements Operations {
                     if (call.method.contains(Constants.Khales)) {
                         handleElecLib = new HandleElecLib();
                         electricityKhalesLib.inquiryEFinanceElectricity();
+                    }else {
+
                     }
-//                    else if (call.method.contains(Constants.Fawry)){
-//                        fawryServiceSunmi = new FawryServiceSunmi(this, 1, this);
-//                        fawryServiceSunmi.readCardMetadataSunmi();
-//                    }
 
                 }
 
@@ -182,7 +181,6 @@ public class MainActivity extends FlutterActivity implements Operations {
                 else if (call.method.contains("Verifone")) {
                     if (call.method.contains(Constants.Khales)) {
                         Log.e("VerifoneReadGas: ", "Khales");
-//                        gasKhalesLib.inquiryEFinanceGas();
                         damenVerifoneGasOperations.inquiryDamenGas();
                     } else if (call.method.contains(Constants.Damen)) {
                         Log.e("VerifoneReadGas: ", "Damen");
@@ -191,7 +189,6 @@ public class MainActivity extends FlutterActivity implements Operations {
                         Log.e("VerifoneReadGas: ", "Fawry");
                         handleFawryLib = new HandleFawryLib();
                         fawryServices = new FawryServices(this, 3);
-//                        fawryServices.initializeFawryUtilities();
 
                     }
                 }
@@ -214,7 +211,6 @@ public class MainActivity extends FlutterActivity implements Operations {
                 } else if (call.method.contains("Verifone")) {
                     if (call.method.contains(Constants.Khales)) {
                         Log.e("VerifoneWriteGas: ", "Khales");
-//                        gasKhalesLib.writeGasCharge(cardId,charge);
                         damenVerifoneGasOperations.writeGasCharge(charge, cardId);
                     } else if (call.method.contains(Constants.Damen)) {
                         Log.e("VerifoneWriteGas: ", "Damen");
@@ -236,17 +232,14 @@ public class MainActivity extends FlutterActivity implements Operations {
                 if (call.method.contains("Verifone")) {
                     if (call.method.contains(Constants.Khales)) {
                         Log.e("VerifoneReadWater: ", "Khales");
-//                        waterKhalesLibVeri.inquiryEFinanceWater();
                         waterDamenLib.inquiryEFinanceWater();
                     } else if (call.method.contains(Constants.Damen)) {
                         Log.e("VerifoneReadWater: ", "Damen");
-//                        damenVerifoneGasOperations.inquiryDamenGas();
                         waterDamenLib.inquiryEFinanceWater();
                     } else if (call.method.contains(Constants.Fawry)) {
                         Log.e("VerifoneReadWater: ", "Fawry");
                         handleFawryLib = new HandleFawryLib();
                         fawryServices = new FawryServices(this, 2);
-//                        fawryServices.initializeFawryUtilities();
 
                     }
                 } else if (call.method.contains("SUNMI")) {
@@ -265,13 +258,11 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                     if (call.method.contains(Constants.Khales)) {
                         Log.e("VerifoneWriteWater: ", "Khales");
-//                        CurrentData.getInstance().setUnifiedCardcharge(charge);
-//                        waterKhalesLibVeri.writeWaterCharge(cardId, charge);
-                        waterDamenLib.writeWaterCharge(cardId,charge);
+                        CurrentData.getInstance().setUnifiedCardcharge(charge);
+                        waterDamenLib.writeWaterCharge(cardId, charge);
                     } else if (call.method.contains(Constants.Damen)) {
                         Log.e("VerifoneWriteWater: ", "Damen");
                         waterDamenLib.writeWaterCharge(cardId,charge);
-//                                        damenVerifoneGasOperations.writeGasCharge(cardData, cardId);
                     } else if (call.method.contains(Constants.Fawry)) {
                         Log.e("VerifoneWriteWater: ", "Fawry");
                         Log.d("writeFawryWater : ", charge + cardId + cardData);
@@ -628,88 +619,6 @@ public class MainActivity extends FlutterActivity implements Operations {
         }
         return serialNumber;
     }
-
-   /* @Override
-    public void readSuccess(UtilitiesEntity utilitiesEntity) {
-        if (utilitiesEntity.status() == UtilitiesStatus.CHARGE_EXIST) {
-            Map<String, Object> map = new HashMap<>();
-            map.put("statusCode", 300);
-            map.put("message", "الكارت مشحون بالفعل ..يرجي وضع الكارت في العداد اولا ..واعادة شحنه علي الماكينة");
-            pendingResult.success(map);
-        } else if (utilitiesEntity.status() == UtilitiesStatus.UNSUPPORTED_CARD) {
-            Map<String, Object> map = new HashMap<>();
-            map.put("statusCode", 300);
-            map.put("message", "يوجد مشكله بالكارت او الكارت غير موجود , " + utilitiesEntity.status().toString());
-            pendingResult.success(map);
-
-        } else if (utilitiesEntity.status() == UtilitiesStatus.SUCCESSFUL) {
-            String identifierId = utilitiesEntity.identifier();
-            String vendor = utilitiesEntity.vendor();
-            String clientIdentifier = utilitiesEntity.clientIdentifier();
-            String companyIdentifier = utilitiesEntity.companyIdentifier();
-            String metadata = utilitiesEntity.metadata();
-            if (metadata == null) {
-                metadata = "";
-            }
-            String meterFeedback = utilitiesEntity.meterFeedback();
-            String sectorIdentifier = utilitiesEntity.sectorIdentifier();
-            String meterIdentifier = utilitiesEntity.meterIdentifier();
-
-            Map<String, Object> map = new HashMap<>();
-            map.put("statusCode", utilitiesEntity.status().ordinal());
-            map.put("cardId", identifierId);
-            map.put("clientId", clientIdentifier);
-            map.put("companyId", companyIdentifier == null ? "" : companyIdentifier);
-            map.put("vendor", vendor);
-            map.put("cardData", metadata);
-            map.put("sectorId", sectorIdentifier);
-            map.put("meterId", meterIdentifier);
-            map.put("meterFeedback", meterFeedback);
-
-            map.put("message", utilitiesEntity.status().name());
-
-            pendingResult.success(map);
-        } else {
-            Map<String, Object> map = new HashMap<>();
-            map.put("statusCode", 300);
-            map.put("message", utilitiesEntity.status().name());
-            pendingResult.success(map);
-        }
-    }
-
-    @Override
-    public void readFail(String e) {
-        String message = "";
-        if (Objects.equals(e, "CHARGE_EXIST")) {
-            message = "الكارت مشحون بالفعل ..يرجي وضع الكارت في العداد اولا ..واعادة شحنه علي الماكينة";
-        } else if (Objects.equals(e, "UNSUPPORTED_CARD")) {
-            message = "يوجد مشكله بالكارت او الكارت غير موجود , " + e;
-        } else {
-            message = e;
-        }
-        Map<String, Object> map = new HashMap<>();
-        map.put("statusCode", 300);
-        map.put("message", message);
-        pendingResult.success(map);
-
-    }
-
-    @Override
-    public void writeSuccess(UtilitiesStatus status) {
-        Map<String, Object> map = new HashMap<>();
-        map.put("statusCode", 100);
-        pendingResult.success(map);
-    }
-
-    @Override
-    public void writeFail(String message) {
-        Map<String, Object> map = new HashMap<>();
-        map.put("statusCode", -1);
-        map.put("statusMessage", message);
-        pendingResult.success(map);
-
-    }*/
-
 
 //    @Override
 //    protected void onStop() {
