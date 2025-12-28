@@ -2,7 +2,9 @@ package com.mogapayment;
 
 import static android.Manifest.permission.READ_PHONE_STATE;
 import static com.mogapayment.ElectricityKhalesLibVeri.READ_ELEC_CARD_CMD;
+import static com.mogapayment.ElectricityKhalesLibVeri.READ_GAS_CARD_CMD;
 import static com.mogapayment.ElectricityKhalesLibVeri.WRITE_ELEC_CARD_CMD;
+import static com.mogapayment.ElectricityKhalesLibVeri.WRITE_GAS_CARD_CMD;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -178,10 +180,12 @@ public class MainActivity extends FlutterActivity implements Operations {
                         }, 5000);
 
                 }
+
                 else if (call.method.contains("Verifone")) {
                     if (call.method.contains(Constants.Khales)) {
                         Log.e("VerifoneReadGas: ", "Khales");
-                        damenVerifoneGasOperations.inquiryDamenGas();
+//                        damenVerifoneGasOperations.inquiryDamenGas();
+                        electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_GAS_CARD_CMD, "");
                     } else if (call.method.contains(Constants.Damen)) {
                         Log.e("VerifoneReadGas: ", "Damen");
                         damenVerifoneGasOperations.inquiryDamenGas();
@@ -211,7 +215,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                 } else if (call.method.contains("Verifone")) {
                     if (call.method.contains(Constants.Khales)) {
                         Log.e("VerifoneWriteGas: ", "Khales");
-                        damenVerifoneGasOperations.writeGasCharge(charge, cardId);
+//                        damenVerifoneGasOperations.writeGasCharge(charge, cardId);
+                        electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_GAS_CARD_CMD, charge);
                     } else if (call.method.contains(Constants.Damen)) {
                         Log.e("VerifoneWriteGas: ", "Damen");
                         damenVerifoneGasOperations.writeGasCharge(charge, cardId);

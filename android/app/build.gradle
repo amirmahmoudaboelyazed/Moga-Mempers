@@ -118,16 +118,11 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.cardview:cardview:1.0.0'
 
-    // Verifone Khales and Damen Gas
+    // Verifone Gas
     implementation files('libs/gas-verifonex990.aar')
 
     // Sunmi Electricity
-
-    // Khales
     implementation files('libs/eppclib-release.aar')
-
-    // Fawry
-    implementation files('libs/fawry-utilities-sdk-release.aar')
 
     // Khales Sunmi Water
     implementation files('libs/IS_Water_unified.aar')
