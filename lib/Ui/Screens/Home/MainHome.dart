@@ -139,300 +139,333 @@ class _MainHome extends State<MainHome> {
     return WillPopScope(
       onWillPop: () => _onWillPop(),
       child: Scaffold(
-        backgroundColor: GeneralColor.wGrey,
-        body: Container(
-          color: GeneralColor.white,
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                MainHeader(isUpdate),
-                SizedBox(
-                  height: 20,
-                ),
-                offersResponse == null
-                    ? Padding(
-                        padding: const EdgeInsets.only(bottom: 30),
-                        child: Center(
-                          child: CircularProgressIndicator(
-                            color: GeneralColor.secondColor,
-                          ),
-                        ),
-                      )
-                    : offersResponse!.data!.isEmpty
-                        ? SizedBox()
-                        : SizedBox(
-                  height:40,
-                    child: ScrollingBanner(offersResponse!)),
+        // backgroundColor: GeneralColor.wGrey,
 
-             /*   Padding(
-                            padding: const EdgeInsets.only(bottom: 20),
-                            child: Column(
-                              children: [
-                                CarouselSlider(
-                                  carouselController: controller,
-                                  options: CarouselOptions(
-                                      height: 100.0,
-                                      autoPlay: true,
-                                      aspectRatio: 16 / 9,
-                                      viewportFraction: 0.9,
-                                      initialPage: 0,
-                                      enableInfiniteScroll: true,
-                                      reverse: false,
-                                      autoPlayInterval: Duration(seconds: 4),
-                                      autoPlayAnimationDuration:
-                                          Duration(milliseconds: 4000),
-                                      autoPlayCurve: Curves.fastOutSlowIn,
-                                      enlargeCenterPage: true,
-                                      enlargeFactor: 0.3,
-                                      scrollDirection: Axis.horizontal,
-                                      onPageChanged: (val, _) {
-                                        setState(() {
-                                          _current = val;
-                                        });
-                                      }),
-                                  items: images.map((i) {
-                                    return Builder(
-                                      builder: (BuildContext context) {
-                                        return Container(
-                                            width: MediaQuery.of(context)
-                                                .size
-                                                .width,
-                                            child: _imageView(i));
-                                      },
-                                    );
-                                  }).toList(),
-                                ),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: images.map(
-                                    (image) {
-                                      int index = images.indexOf(image);
-                                      return Container(
-                                        width: _current == index ? 10.0 : 8.0,
-                                        height: _current == index ? 10.0 : 8.0,
-                                        margin: EdgeInsets.symmetric(
-                                            vertical: 10.0, horizontal: 2.0),
-                                        decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: _current == index
-                                                ? GeneralColor.appColor
-                                                : Color.fromRGBO(0, 0, 0, 0.3)),
+        body: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              "assets/images/login_background.jpg", // غير المسار حسب الصورة
+              fit: BoxFit.cover,
+            ),
+          ),
+          Positioned.fill(
+            child: Container(
+              color: Colors.white.withOpacity(0.9), // شيلها لو مش محتاج
+            ),
+          ),
+          Container(
+            // color: GeneralColor.white,
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  MainHeader(isUpdate),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  offersResponse == null
+                      ? Padding(
+                    padding: const EdgeInsets.only(bottom: 20),
+                    child: Center(
+                      child: CircularProgressIndicator(
+                        color: GeneralColor.secondColor,
+                      ),
+                    ),
+                  )
+                      : offersResponse!.data!.isEmpty
+                      ? SizedBox()
+                      : SizedBox(
+                      height:30,
+                      child: ScrollingBanner(offersResponse!)),
+
+                  /*   Padding(
+                              padding: const EdgeInsets.only(bottom: 20),
+                              child: Column(
+                                children: [
+                                  CarouselSlider(
+                                    carouselController: controller,
+                                    options: CarouselOptions(
+                                        height: 100.0,
+                                        autoPlay: true,
+                                        aspectRatio: 16 / 9,
+                                        viewportFraction: 0.9,
+                                        initialPage: 0,
+                                        enableInfiniteScroll: true,
+                                        reverse: false,
+                                        autoPlayInterval: Duration(seconds: 4),
+                                        autoPlayAnimationDuration:
+                                            Duration(milliseconds: 4000),
+                                        autoPlayCurve: Curves.fastOutSlowIn,
+                                        enlargeCenterPage: true,
+                                        enlargeFactor: 0.3,
+                                        scrollDirection: Axis.horizontal,
+                                        onPageChanged: (val, _) {
+                                          setState(() {
+                                            _current = val;
+                                          });
+                                        }),
+                                    items: images.map((i) {
+                                      return Builder(
+                                        builder: (BuildContext context) {
+                                          return Container(
+                                              width: MediaQuery.of(context)
+                                                  .size
+                                                  .width,
+                                              child: _imageView(i));
+                                        },
                                       );
-                                    },
-                                  ).toList(), // this was the part the I had to add
+                                    }).toList(),
+                                  ),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: images.map(
+                                      (image) {
+                                        int index = images.indexOf(image);
+                                        return Container(
+                                          width: _current == index ? 10.0 : 8.0,
+                                          height: _current == index ? 10.0 : 8.0,
+                                          margin: EdgeInsets.symmetric(
+                                              vertical: 10.0, horizontal: 2.0),
+                                          decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              color: _current == index
+                                                  ? GeneralColor.appColor
+                                                  : Color.fromRGBO(0, 0, 0, 0.3)),
+                                        );
+                                      },
+                                    ).toList(), // this was the part the I had to add
+                                  ),
+                                ],
+                              ),
+                            ),*/
+
+                  Container(
+
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+
+                          InkWell(
+                            onTap: (){
+                              Navigator.push(context,
+                                  MaterialPageRoute(builder: (context) => PersonalProfile()));
+
+                            },
+                            child: Image.asset(
+                              'assets/images/my_account.png',
+                              width: MediaQuery.of(context).size.width*.15,
+                              height: MediaQuery.of(context).size.height*.17,
+                            ),
+                          ),
+
+                          InkWell(
+                            onTap: (){
+                              moveToPrinterSettings();
+
+                            },
+                            child: Image.asset(
+                              'assets/images/app_settings.png',
+                              width: MediaQuery.of(context).size.width*.15,
+                              height: MediaQuery.of(context).size.height*.17,
+                            ),
+                          ),
+
+                          InkWell(
+                            onTap: (){
+                              Navigator.push(context,
+                                  MaterialPageRoute(builder: (context) => GoldenPoints()));
+                            },
+                            child: Image.asset(
+                              'assets/images/my_points.png',
+                              width: MediaQuery.of(context).size.width*.15,
+                              height: MediaQuery.of(context).size.height*.17,
+                            ),
+                          ),
+
+                        ],),
+                    ),
+                  ),
+
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                    child: MediaQuery.removePadding(
+                      context: context,
+                      removeTop: true,
+                      child: GridView.builder(
+                        physics: const NeverScrollableScrollPhysics(),
+                        shrinkWrap: true,
+                        itemCount: data.length,
+                        itemBuilder: (context, index) =>
+                            MainCategoryTile(data[index]),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: itemsCount,
+                          childAspectRatio: aspectRatio,
+                          mainAxisSpacing: 5,
+                          crossAxisSpacing: 5,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 5,
+                  ),
+
+                  /* InkWell(
+                      child: Container(
+                          width: MediaQuery.of(context).size.width / 2 + 10,
+                          decoration: BoxDecoration(
+                            color: Colors.green,
+                            border: Border.all(width: 2, color: Colors.green),
+                            borderRadius: BorderRadius.circular(15.0),
+                          ),
+                          margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 5),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Container(
+                                    margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
+                                    child: Text(
+                                      Translations.of(context)!.updateApp,
+                                      textAlign: TextAlign.center,
+                                      overflow: TextOverflow.visible,
+                                      style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: FontSizeFile.xs_size,
+                                          fontWeight: FontWeight.w700),
+                                    ),
+                                  ),
+                                ),
+                                Container(
+                                  margin:
+                                      const EdgeInsets.symmetric(horizontal: 10),
+                                  child: Center(
+                                    child: Image.asset(
+                                      "assets/images/update.png",
+                                      height: 40.0,
+                                      width: 40.0,
+                                      fit: BoxFit.fill,
+                                      // color: Colors.red,
+                                    ),
+                                  ),
                                 ),
                               ],
                             ),
-                          ),*/
-
-                Container(
-
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-
-                        InkWell(
-                          onTap: (){
-                            Navigator.push(context,
-                                MaterialPageRoute(builder: (context) => PersonalProfile()));
-
-                          },
-                          child: Image.asset(
-                            'assets/images/my_account.png',
-                            width: MediaQuery.of(context).size.width*.15,
-                            height: MediaQuery.of(context).size.height*.17,
+                          )),
+                      onTap: () async {
+                        // DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                        // AndroidDeviceInfo androidInfo =
+                        //     await deviceInfo.androidInfo;
+                        // String type = androidInfo.brand;
+                        // print(type);
+                        // await Common.platform.invokeMethod('update' + type, []);
+                        Navigator.pushReplacement(
+                            context,MaterialPageRoute(
+                            builder: (context) => RadioButtonListExample()));
+                      }),
+                  SizedBox(
+                    height: 10,
+                  ),*/
+                  /*InkWell(
+                      child: Container(
+                          width: MediaQuery.of(context).size.width/2 ,
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                                width: 2, color: GeneralColor.red),
+                            borderRadius: BorderRadius.circular(15.0),
                           ),
-                        ),
-
-                        InkWell(
-                          onTap: (){
-                        moveToPrinterSettings();
-
-                          },
-                          child: Image.asset(
-                            'assets/images/app_settings.png',
-                            width: MediaQuery.of(context).size.width*.15,
-                            height: MediaQuery.of(context).size.height*.17,
+                          margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
+                          child: Container(
+                            padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Container(
+                                    margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
+                                    child: Text(
+                                      Translations.of(context)!.logout,
+                                      textAlign: TextAlign.center,
+                                      overflow: TextOverflow.visible,
+                                      style: TextStyle(
+                                          color: Colors.red,
+                                          fontSize: FontSizeFile.xs_size,
+                                          fontWeight: FontWeight.w700),
+                                    ),
+                                  ),
+                                ),
+                                Container(
+                                  margin: const EdgeInsets.fromLTRB(5, 10, 0, 5),
+                                  child: Center(
+                                    child: Image.asset(
+                                      "assets/images/logout_icon.png",
+                                      height: 30.0,
+                                      width: 30.0,
+                                      fit: BoxFit.fill,
+                                      // color: Colors.red,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )),
+                      onTap: () {
+                        Common.speak("thanks");
+                        Common.logout();
+                        Navigator.pushAndRemoveUntil<dynamic>(
+                          context,
+                          MaterialPageRoute<dynamic>(
+                            builder: (BuildContext context) => Login(),
                           ),
-                        ),
+                          (route) =>
+                              false, //if you want to disable back feature set to false
+                        );
+                      }),*/
 
-                        InkWell(
-                          onTap: (){
-                            Navigator.push(context,
-                                MaterialPageRoute(builder: (context) => GoldenPoints()));
-                          },
-                          child: Image.asset(
-                            'assets/images/my_points.png',
-                            width: MediaQuery.of(context).size.width*.15,
-                            height: MediaQuery.of(context).size.height*.17,
-                          ),
-                        ),
-
-                      ],),
-                  ),
-                ),
-
-                Container(
-                  margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                  child: MediaQuery.removePadding(
-                    context: context,
-                    removeTop: true,
-                    child: GridView.builder(
-                      physics: const NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      itemCount: data.length,
-                      itemBuilder: (context, index) =>
-                          MainCategoryTile(data[index]),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: itemsCount,
-                          childAspectRatio: aspectRatio,
-                        mainAxisSpacing: 5,
-                        crossAxisSpacing: 5,
-                          ),
+                  Center(
+                    child: Text(
+                      Common.version,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: GeneralColor.secondColor,
+                        fontSize: FontSizeFile.m_size,
+                      ),
                     ),
                   ),
-                ),
-                SizedBox(
-                  height: 5,
-                ),
-
-               /* InkWell(
-                    child: Container(
-                        width: MediaQuery.of(context).size.width / 2 + 10,
-                        decoration: BoxDecoration(
-                          color: Colors.green,
-                          border: Border.all(width: 2, color: Colors.green),
-                          borderRadius: BorderRadius.circular(15.0),
-                        ),
-                        margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 5),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                child: Container(
-                                  margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
-                                  child: Text(
-                                    Translations.of(context)!.updateApp,
-                                    textAlign: TextAlign.center,
-                                    overflow: TextOverflow.visible,
-                                    style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: FontSizeFile.xs_size,
-                                        fontWeight: FontWeight.w700),
-                                  ),
-                                ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 8.0, horizontal: 10),
+                            child: Text(
+                              "جميع الحقوق محفوظة لشركة موجة لخدمات الدفع الالكترونى ",
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: GeneralColor.appColor,
+                                fontSize: FontSizeFile.m_size,
                               ),
-                              Container(
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 10),
-                                child: Center(
-                                  child: Image.asset(
-                                    "assets/images/update.png",
-                                    height: 40.0,
-                                    width: 40.0,
-                                    fit: BoxFit.fill,
-                                    // color: Colors.red,
-                                  ),
-                                ),
-                              ),
-                            ],
+                              textAlign: TextAlign.center,
+                            ),
                           ),
-                        )),
-                    onTap: () async {
-                      // DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-                      // AndroidDeviceInfo androidInfo =
-                      //     await deviceInfo.androidInfo;
-                      // String type = androidInfo.brand;
-                      // print(type);
-                      // await Common.platform.invokeMethod('update' + type, []);
-                      Navigator.pushReplacement(
-                          context,MaterialPageRoute(
-                          builder: (context) => RadioButtonListExample()));
-                    }),
-                SizedBox(
-                  height: 10,
-                ),*/
-                /*InkWell(
-                    child: Container(
-                        width: MediaQuery.of(context).size.width/2 ,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                              width: 2, color: GeneralColor.red),
-                          borderRadius: BorderRadius.circular(15.0),
                         ),
-                        margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
-                        child: Container(
-                          padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                child: Container(
-                                  margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
-                                  child: Text(
-                                    Translations.of(context)!.logout,
-                                    textAlign: TextAlign.center,
-                                    overflow: TextOverflow.visible,
-                                    style: TextStyle(
-                                        color: Colors.red,
-                                        fontSize: FontSizeFile.xs_size,
-                                        fontWeight: FontWeight.w700),
-                                  ),
-                                ),
-                              ),
-                              Container(
-                                margin: const EdgeInsets.fromLTRB(5, 10, 0, 5),
-                                child: Center(
-                                  child: Image.asset(
-                                    "assets/images/logout_icon.png",
-                                    height: 30.0,
-                                    width: 30.0,
-                                    fit: BoxFit.fill,
-                                    // color: Colors.red,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        )),
-                    onTap: () {
-                      Common.speak("thanks");
-                      Common.logout();
-                      Navigator.pushAndRemoveUntil<dynamic>(
-                        context,
-                        MaterialPageRoute<dynamic>(
-                          builder: (BuildContext context) => Login(),
-                        ),
-                        (route) =>
-                            false, //if you want to disable back feature set to false
-                      );
-                    }),*/
-
-                Center(
-                  child: Text(
-                    Common.version,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      color: GeneralColor.greyText,
-                      fontSize: FontSizeFile.m_size,
-                    ),
+                      ),
+                    ],
                   ),
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 8.0, horizontal: 10),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
                           child: Text(
-                            "جميع الحقوق محفوظة لشركة موجة لخدمات الدفع الالكترونى ",
+                            " Powered By Mogapayment",
                             style: TextStyle(
                               fontWeight: FontWeight.w700,
                               color: GeneralColor.appColor,
@@ -442,57 +475,41 @@ class _MainHome extends State<MainHome> {
                           ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          " Powered By Mogapayment",
-                          style: TextStyle(
-                            fontWeight: FontWeight.w700,
-                            color: GeneralColor.appColor,
-                            fontSize: FontSizeFile.m_size,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                    ],
+                  ),
 
-                // Container(
-                //   width: 250,
-                //   child: RoundedButton("writeElectricity", () async {
-                //     var result = await Common.platform
-                //         .invokeMethod('writeElectricityPAX')
-                //         .then((value) {
-                //       print(value["statusCode"]);
-                //       switch (value["statusCode"]) {
-                //         case 100:
-                //           insertIntoTransactionsDB("hgjjkhgjkj=", "kmlnk");
-                //           UtilsFunctions.createToast("WriteSuccess");
-                //           UtilsFunctions.createToast("تمت العملية بنجاح");
-                //           // Navigator.pushReplacement(
-                //           // context,
-                //           // MaterialPageRoute(
-                //           // builder: (context) => PaymentDetails(
-                //           // serviceID, serviceName, paymentResponse.data!)));
-                //           break;
-                //       }
-                //     }).catchError((onError) {
-                //       print(onError);
-                //     });
-                //
-                //     // await Common.platform.invokeMethod('writeElectricity', ["الشحنة","رقم الكارت","بيانات الكارت"]);
-                //   }, GeneralColor.appColor, GeneralColor.white),
-                // ),
-              ],
+                  // Container(
+                  //   width: 250,
+                  //   child: RoundedButton("writeElectricity", () async {
+                  //     var result = await Common.platform
+                  //         .invokeMethod('writeElectricityPAX')
+                  //         .then((value) {
+                  //       print(value["statusCode"]);
+                  //       switch (value["statusCode"]) {
+                  //         case 100:
+                  //           insertIntoTransactionsDB("hgjjkhgjkj=", "kmlnk");
+                  //           UtilsFunctions.createToast("WriteSuccess");
+                  //           UtilsFunctions.createToast("تمت العملية بنجاح");
+                  //           // Navigator.pushReplacement(
+                  //           // context,
+                  //           // MaterialPageRoute(
+                  //           // builder: (context) => PaymentDetails(
+                  //           // serviceID, serviceName, paymentResponse.data!)));
+                  //           break;
+                  //       }
+                  //     }).catchError((onError) {
+                  //       print(onError);
+                  //     });
+                  //
+                  //     // await Common.platform.invokeMethod('writeElectricity', ["الشحنة","رقم الكارت","بيانات الكارت"]);
+                  //   }, GeneralColor.appColor, GeneralColor.white),
+                  // ),
+                ],
+              ),
             ),
           ),
+        ],
+
         ),
       ),
     );
@@ -733,16 +750,16 @@ class ScrollingBanner extends StatelessWidget {
 
     return Marquee(
       text: data.data![0].description?? "",
-      style: TextStyle(fontSize: 18, color: GeneralColor.appColor),
+      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700 ,color: GeneralColor.secondColor),
       scrollAxis: Axis.horizontal,
       crossAxisAlignment: CrossAxisAlignment.center,
       blankSpace: 20.0,
       velocity: 100.0,
       // pauseAfterRound: Duration(seconds: 1),
       startPadding: 10.0,
-      accelerationDuration: Duration(seconds: 1),
+      accelerationDuration: Duration(seconds: 2),
       accelerationCurve: Curves.linear,
-      decelerationDuration: Duration(milliseconds: 600),
+      decelerationDuration: Duration(milliseconds: 800),
       decelerationCurve: Curves.easeOut,
 
     );

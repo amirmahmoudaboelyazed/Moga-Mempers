@@ -120,49 +120,65 @@ class _Home extends State<Home> {
       aspectRatio = .8;
       itemsCount = 3;
     }
-    return Container(
-      child: MediaQuery.removePadding(
-        context: context,
-        removeTop: true,
-        child: GridView(
-          physics: const NeverScrollableScrollPhysics(),
-          shrinkWrap: true,
-          // itemCount: data.length,
-          padding: EdgeInsets.zero,
-          children: [
-            // render all the cards with *automatic child placement*
-            for (var i = 0; i < data.length; i++)
-              Stack(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: Image.asset(
+            "assets/images/login_background.jpg", // غير المسار حسب الصورة
+            fit: BoxFit.cover,
+          ),
+        ),
+        Positioned.fill(
+          child: Container(
+            color: Colors.white.withOpacity(0.7), // شيلها لو مش محتاج
+          ),
+        ),
+        Container(
+          child: MediaQuery.removePadding(
+            context: context,
+            removeTop: true,
+            child: GridView(
+              physics: const NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
+              // itemCount: data.length,
+              padding: EdgeInsets.zero,
+              children: [
+                // render all the cards with *automatic child placement*
+                for (var i = 0; i < data.length; i++)
+                  Stack(
                     children: [
-                      Expanded(child: CategoryTile(data[i])),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Expanded(child: CategoryTile(data[i])),
+                        ],
+                      ),
+                      // i % 2 == 1
+                      //     ? i == data.length - 1
+                      //     ? SizedBox()
+                      //     : Transform.translate(
+                      //   offset: lan == "ar"
+                      //       ? const Offset(15, 100)
+                      //       : const Offset(-15, 106),
+                      //   child: CircleAvatar(
+                      //     backgroundImage: AssetImage(
+                      //       "assets/images/moga_orange.png",
+                      //     ),
+                      //     radius: 15,
+                      //   ),
+                      // )
+                      // : SizedBox(),
                     ],
                   ),
-                  // i % 2 == 1
-                  //     ? i == data.length - 1
-                  //     ? SizedBox()
-                  //     : Transform.translate(
-                  //   offset: lan == "ar"
-                  //       ? const Offset(15, 100)
-                  //       : const Offset(-15, 106),
-                  //   child: CircleAvatar(
-                  //     backgroundImage: AssetImage(
-                  //       "assets/images/moga_orange.png",
-                  //     ),
-                  //     radius: 15,
-                  //   ),
-                  // )
-                  // : SizedBox(),
-                ],
-              ),
-          ],
-          // itemBuilder: (context, index) => CategoryTile(data[index]),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: itemsCount, childAspectRatio: aspectRatio),
+              ],
+              // itemBuilder: (context, index) => CategoryTile(data[index]),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: itemsCount, childAspectRatio: aspectRatio),
+            ),
+          ),
         ),
-      ),
+      ],
+
     );
   }
 

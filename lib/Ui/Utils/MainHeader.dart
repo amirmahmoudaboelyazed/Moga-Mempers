@@ -180,8 +180,8 @@ class _MainHeader extends State<MainHeader> {
                                     fontWeight: FontWeight.bold),
                               ),
 
-                              SizedBox(width: 70,),
-                              InkWell(
+                              // SizedBox(width: 70,),
+                             /* InkWell(
                                 onTap: () {
                                   Navigator.push(
                                       context,
@@ -200,7 +200,7 @@ class _MainHeader extends State<MainHeader> {
                                     width: 28,
                                     height: 28,
                                   ),
-                                ))
+                                ))*/
                             ],
                           ),
 

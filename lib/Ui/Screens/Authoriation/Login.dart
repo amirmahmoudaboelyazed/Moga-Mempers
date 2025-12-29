@@ -81,6 +81,12 @@ class _Login extends State<Login> {
               fit: BoxFit.cover,
             ),
           ),
+          Positioned.fill(
+            child: Container(
+              color: Colors.black.withOpacity(0.3), // شيلها لو مش محتاج
+            ),
+          ),
+
           Center(
             child: Container(
               margin: EdgeInsets.only(top: screenHeight*.4),

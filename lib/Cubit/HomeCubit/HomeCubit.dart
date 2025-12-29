@@ -168,6 +168,7 @@ class HomeCubit extends Cubit<HomeState> {
       if (response.code == 200&& response.data != null) {
         final data = response.data!;
 
+        print('ServiceBySearchTextData: ${response.data!.item!.services!.length}');
         updateOneService(context, data);
 
       } else if (response.code == 404) {

@@ -34,6 +34,7 @@ import '../../Model/Response/ServicesResponse/ServicesListResponse.dart';
 import '../../Repositry/HomeRepositry.dart';
 import '../../Ui/Screens/Authoriation/ConfimCode.dart';
 import '../../Ui/Screens/Home/MainHome.dart';
+import '../../Ui/Utils/NetworkHelper.dart';
 
 part 'AuthState.dart';
 
@@ -74,7 +75,15 @@ class AuthCubit extends Cubit<AuthState> {
         }
         print(type);
         if(!type.contains("SUNMI")){
-          await Common.platform.invokeMethod('update' + type, []);
+          final networkHelper = NetworkHelper();
+          if (await networkHelper.isWifiConnected()) {
+            await Common.platform.invokeMethod('update' + type, []);
+          } else {
+            UtilsFunctions.createToast(
+              "يجب تشغيل الواي فاي لتحديث التطبيق",
+            );
+          }
+
         }else{
           UtilsFunctions.createToast("يجب تحديث التطبيق من الاستور");
         }

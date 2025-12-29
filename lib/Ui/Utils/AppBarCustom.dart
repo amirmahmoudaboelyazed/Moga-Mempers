@@ -34,26 +34,57 @@ class _AppBarCustomState extends State<AppBarCustom> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-
           IconButton(
             onPressed: press,
-            icon:  Icon(
+            icon: Icon(
               Icons.double_arrow_outlined,
               color: Colors.white,
-              size: MediaQuery.of(context).size.height < 500?30:35,
+              size: MediaQuery.of(context).size.height < 500 ? 30 : 35,
             ),
           ),
-          Container(
-            child: Text(
-              title,
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: MediaQuery.of(context).size.height < 500? FontSizeFile.xxxs_size:FontSizeFile.m_size,
-                  fontWeight: FontWeight.bold),
+
+          Text(
+            title,
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: MediaQuery.of(context).size.height < 500
+                  ? FontSizeFile.xxxs_size
+                  : FontSizeFile.m_size,
+              fontWeight: FontWeight.bold,
             ),
-          )
+          ),
+
+          const Spacer(),
+
+          /// 🔹 App Logo Container
+          Container(
+            height: MediaQuery.of(context).size.height < 500 ? 36 : 42,
+            width: MediaQuery.of(context).size.height < 500 ? 36 : 42,
+            margin: EdgeInsets.only(left: 10),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              shape: BoxShape.circle, // ⭕ مدوّر
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.2),
+                  blurRadius: 6,
+                  offset: Offset(0, 3),
+                ),
+              ],
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(5),
+              child: Image.asset(
+                'assets/images/app_logo.png',
+                fit: BoxFit.contain,
+                height:  MediaQuery.of(context).size.height < 500 ? 35 : 40,
+                width:  MediaQuery.of(context).size.height < 500 ? 35 : 40,
+              ),
+            ),
+          ),
         ],
       ),
+
     );
   }
 }
