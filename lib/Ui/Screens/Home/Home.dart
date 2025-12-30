@@ -7,7 +7,6 @@ import 'package:mogapayment/Ui/Utils/NetworkErrorFullPage.dart';
 import 'package:mogapayment/Ui/Utils/ProgressWidget.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Ui/Widgets/Home/CategoryTile.dart';
-import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -41,45 +40,45 @@ class _Home extends State<Home> {
         return false;
       },
       child: Scaffold(
-        body: Stack(
+        body: Column(
           children: [
-            /// 🔹 Background image (FULL PAGE)
-            Positioned.fill(
-              child: Image.asset(
-                'assets/images/login_background.jpg',
-                fit: BoxFit.cover,
+
+            Container(
+              margin: EdgeInsets.fromLTRB(0, marginTop, 0, 0),
+              child: AppBarCustom(
+                Translations.of(context)!.services,
+                    () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => MainHome()),
+                  );
+                },
               ),
             ),
 
-            /// 🔹 Overlay
-            Positioned.fill(
-              child: Container(
-                color: Colors.white.withOpacity(0.6),
-              ),
-            ),
-
-            /// 🔹 Page Content
-            Column(
-              children: [
-                Container(
-                  margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
-                  child: AppBarCustom(
-                    Translations.of(context)!.services,
-                        () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => MainHome()),
-                      );
-                    },
+            Expanded(
+              child: Stack(
+                children: [
+                  // 🔹 Background للجزء اللي تحت AppBar فقط
+                  Positioned.fill(
+                    child: Image.asset(
+                      'assets/images/login_background.jpg',
+                      fit: BoxFit.cover,
+                    ),
                   ),
-                ),
 
-                Expanded(
-                  child: SingleChildScrollView(
+                  /// 🔹 Overlay
+                  Positioned.fill(
+                    child: Container(
+                      color: Colors.white.withOpacity(0.6),
+                    ),
+                  ),
+
+                  /// 🔹 المحتوى اللي موجود بالفعل
+                  SingleChildScrollView(
                     physics: const ClampingScrollPhysics(),
                     child: BlocProvider(
-                      create: (_) =>
-                      HomeCubit()..getLocalCategories(context),
+                      create: (_) => HomeCubit()..getLocalCategories(context),
                       child: BlocConsumer<HomeCubit, HomeState>(
                         listener: (context, state) {},
                         builder: (context, state) {
@@ -97,9 +96,10 @@ class _Home extends State<Home> {
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
+
           ],
         ),
       )
@@ -138,6 +138,7 @@ class _Home extends State<Home> {
       itemsCount = 3;
     }
     return Container(
+      margin: EdgeInsets.only(top: 10),
       child: MediaQuery.removePadding(
         context: context,
         removeTop: true,
@@ -193,4 +194,5 @@ class _Home extends State<Home> {
     }
     return newList;
   }
+
 }

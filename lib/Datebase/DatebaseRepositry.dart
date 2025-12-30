@@ -811,7 +811,6 @@ class DataBaseRepositry {
                 item.id.toString());
 
             if (service == null) {
-              print('isMainService: ${item.isMainService} -- isAllowedService: ${item.isAllowedService}');
               final newService = Service(
                 item.id!,
                 item.nameAr!,

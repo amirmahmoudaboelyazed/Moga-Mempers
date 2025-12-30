@@ -51,7 +51,7 @@ class _MainHeader extends State<MainHeader> {
           Image.asset(
             'assets/images/app_bar.png',
             width: screenWidth,
-            height: screenHeight<500?screenHeight*.25:screenHeight*.17,
+            height: screenHeight<500?screenHeight*.25:110,
             fit: BoxFit.fill,
           ),
          /* Container(

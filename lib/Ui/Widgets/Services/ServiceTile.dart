@@ -56,12 +56,18 @@ class _ServiceTile extends State<ServiceTile> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              ProviderImage(
-                icon: service.icon,
-                providerId: int.tryParse(providerID)!,
-                name: service.nameAr,
-                width: MediaQuery.of(context).size.width * .15,
-                height: MediaQuery.of(context).size.height * .07,
+              // ProviderImage(
+              //   icon: service.icon,
+              //   providerId: int.tryParse(providerID)!,
+              //   name: service.nameAr,
+              //   width: MediaQuery.of(context).size.width * .15,
+              //   height: MediaQuery.of(context).size.height * .07,
+              // ),
+              Image.file(
+                File(ProviderIcon),
+                width: MediaQuery.of(context).size.width*.15,
+                height: MediaQuery.of(context).size.height*.07,
+                fit: BoxFit.fill,
               ),
               const SizedBox(height: 8),
               Container(
