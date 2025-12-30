@@ -18,6 +18,7 @@ import 'package:mogapayment/Repositry/HomeRepositry.dart';
 import 'package:mogapayment/Repositry/ServicesRepositry.dart';
 import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
 import 'package:mogapayment/Ui/Screens/Home/Home.dart';
+import 'package:mogapayment/Ui/Screens/Services/SearchByService.dart';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/ServicesProgress.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
@@ -134,6 +135,7 @@ class HomeCubit extends Cubit<HomeState> {
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
+
   downloadServiceFromApi({
     required BuildContext context,
     required String searchKey,
@@ -164,19 +166,25 @@ class HomeCubit extends Cubit<HomeState> {
       var response = await getServiceBySearchTextApi(serviceBody);
       print("ServiceBySearchText.code: ${response.code}");
 
-      ServicesProgress.dismiss();
+
       if (response.code == 200&& response.data != null) {
         final data = response.data!;
 
-        print('ServiceBySearchTextData: ${response.data!.item!.services!.length}');
-        updateOneService(context, data);
+        // print('ServiceBySearchCategories: ${response.data!.item!.categories!.first.nameAr}');
+        // print('ServiceBySearchProviders: ${response.data!.item!.providers!.first.nameAr}');
+        // print('ServiceBySearchServices: ${response.data!.item!.services!.first.nameAr}');
+        // print('ServiceBySearchParameters: ${response.data!.item!.parameters!.first.nameAr}');
+        saveSearchedService(context, data);
 
       } else if (response.code == 404) {
+        ServicesProgress.dismiss();
         UtilsFunctions.createToast("الخدمة غير متاحة حاليًا");
 
       } else if (response.code == 401) {
+        ServicesProgress.dismiss();
         UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
       } else if (response.code == 500) {
+        ServicesProgress.dismiss();
         UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
       } else {
 
@@ -543,6 +551,40 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
+  saveSearchedService(BuildContext context, serviceListResponse.Data data) async {
+    try {
+      final item = data.item;
+      final hasData = item != null &&
+          ((item.categories?.isNotEmpty ?? false) ||
+              (item.providers?.isNotEmpty ?? false) ||
+              (item.services?.isNotEmpty ?? false) ||
+              (item.parameters?.isNotEmpty ?? false));
+
+      if (hasData) {
+        await DataBaseRepositry.storePartialData(data, context);
+
+        ServicesProgress.dismiss();
+        Common.speak("update_done");
+        UtilsFunctions.createToast(Translations.of(context)!.updateSuccess);
+
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => MainHome(),
+          ),
+              (route) => false,
+        );
+      } else {
+        ServicesProgress.dismiss();
+        UtilsFunctions.createToast("لا توجد بيانات للتحديث");
+      }
+      // }
+    } catch (e) {
+      ServicesProgress.dismiss();
+      print("updateOneService: ${e.toString()}");
+      errorMessage(context);
+    }
+  }
 
 
   updateUnsavedData(

@@ -56,7 +56,7 @@ class _ProviderTile extends State<ProviderTile> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: GeneralColor.appColor,
-                  fontSize: FontSizeFile.xxxs_size,
+                  fontSize: provider.nameAr.length>40?9:FontSizeFile.xxxs_size,
                   fontWeight: FontWeight.w700,
                 ),
               ),

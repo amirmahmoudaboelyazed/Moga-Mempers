@@ -108,7 +108,7 @@ class ServicesCubit extends Cubit<ServicesState> {
   getLocalParameters(String serviceID, BuildContext context, int serviceType) async {
         try {
           var response = await DataBaseRepositry.getParameters(serviceID);
-          print("getLocalParametersResponse: ${response.toString()}");
+          print("getLocalParametersResponse: ${response.length}");
           if ((response.isEmpty && serviceType != 4)) {
               Common.speak("service_is_being_updated");
               response = await HomeCubit().getServiceDetails(context, serviceID);
@@ -253,7 +253,7 @@ class ServicesCubit extends Cubit<ServicesState> {
             ),
             (route) => false,
           );
-        } else {
+        } else if (enquiryResponse.code == 500) {
           if (enquiryResponse.message!.contains("رقم العميل غير صحيح") ||
               enquiryResponse.message!
                   .contains("Bill account is not available")) {
@@ -264,6 +264,10 @@ class ServicesCubit extends Cubit<ServicesState> {
           }
 
           Common.speak("invalid_number");
+        } else {
+            print("enquiryResponse: ${enquiryResponse.toString()}");
+            UtilsFunctions.createToast(enquiryResponse.message!);
+
         }
       } else if (statusCode == 401) {
         Common.logout();

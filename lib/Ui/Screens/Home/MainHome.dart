@@ -749,19 +749,35 @@ class ScrollingBanner extends StatelessWidget {
   Widget build(BuildContext context) {
 
     return Marquee(
-      text: data.data![0].description?? "",
-      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700 ,color: GeneralColor.secondColor),
+      text: data.data![0].description ?? "",
+      style: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w700,
+        color: GeneralColor.secondColor,
+      ),
       scrollAxis: Axis.horizontal,
       crossAxisAlignment: CrossAxisAlignment.center,
-      blankSpace: 20.0,
-      velocity: 100.0,
-      // pauseAfterRound: Duration(seconds: 1),
-      startPadding: 10.0,
-      accelerationDuration: Duration(seconds: 2),
-      accelerationCurve: Curves.linear,
-      decelerationDuration: Duration(milliseconds: 800),
-      decelerationCurve: Curves.easeOut,
 
+      /// المسافة الفاضية بين كل لفة
+      blankSpace: 50.0,
+
+      /// السرعة (كل ما قل الرقم = أنعم)
+      velocity: 70.0,
+
+      /// padding البداية
+      startPadding: 20.0,
+
+      /// بدون تسارع أو تباطؤ (أفضل سلاسة)
+      accelerationDuration: Duration.zero,
+      decelerationDuration: Duration.zero,
+
+      /// منحنى خطي ثابت
+      accelerationCurve: Curves.linear,
+      decelerationCurve: Curves.linear,
+
+      /// توقف بسيط بين كل لفة (اختياري)
+      pauseAfterRound: Duration(milliseconds: 500),
     );
+
   }
 }

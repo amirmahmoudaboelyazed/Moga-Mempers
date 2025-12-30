@@ -49,9 +49,9 @@ class _MainHeader extends State<MainHeader> {
       child: Stack(
         children: [
           Image.asset(
-            'assets/images/new_header.png',
+            'assets/images/app_bar.png',
             width: screenWidth,
-            height: screenHeight<500?screenHeight*.25:screenHeight*.18,
+            height: screenHeight<500?screenHeight*.25:screenHeight*.17,
             fit: BoxFit.fill,
           ),
          /* Container(
