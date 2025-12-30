@@ -109,7 +109,7 @@ class _Services extends State<Services> {
 
   setServices(List<Service> data) {
     final filteredData = data
-        .where((e) => e.isMainService == true && e.isAllowedService == true)
+        .where((e) => e.isMainService == true )
         .toList();
 
     double aspectRatio = .8;

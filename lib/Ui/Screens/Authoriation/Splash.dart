@@ -24,7 +24,7 @@ class _Splash extends State<Splash> with SingleTickerProviderStateMixin{
   bool isLogin;
 
   _Splash(this.isLogin);
-  late AnimationController _controller;
+/*  late AnimationController _controller;
   late Animation<double> _rotationAnimation;
   late Animation<double> _positionAnimation;
 
@@ -59,27 +59,161 @@ class _Splash extends State<Splash> with SingleTickerProviderStateMixin{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: GeneralColor.white,
-      body: Center(
-        child: AnimatedBuilder(
-            animation: _controller,
-            builder: (context, child) {
-              return Transform.translate(
-                offset: Offset(0, _positionAnimation.value),
-                child: Transform.rotate(
-                  angle: _rotationAnimation.value,
-                  child: CircleAvatar(
-                    backgroundColor: Colors.white,
-                    radius: 100,
-                    child: Image.asset("assets/images/app_logo.png"),
+      body: Stack(
+        children: [
+          /// 🔹 Background image
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/login_background.jpg',
+              fit: BoxFit.cover,
+            ),
+          ),
+
+          /// 🔹 Overlay
+          Positioned.fill(
+            child: Container(
+              color: Colors.black.withOpacity(0.25),
+            ),
+          ),
+
+          /// 🔹 Animated logo
+          Center(
+            child: AnimatedBuilder(
+              animation: _controller,
+              builder: (context, child) {
+                return Transform.translate(
+                  offset: Offset(0, _positionAnimation.value),
+                  child: Transform.rotate(
+                    angle: _rotationAnimation.value,
+                    child: CircleAvatar(
+                      backgroundColor: Colors.white, // دايرة بيضا للوجو
+                      radius: 100,
+                      child: Image.asset(
+                        "assets/images/app_logo.png",
+                        fit: BoxFit.contain,
+                      ),
+                    ),
                   ),
-                ),
-              );
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
 
-            }),
-      ));
 
+  }*/
+
+  late AnimationController _controller;
+  late Animation<double> _positionAnimation;
+  late Animation<double> _bounceAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _deleteCacheDir();
+
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 6),
+    );
+
+    /// 🔹 1) الطلوع من تحت لفوق (زي ما هو)
+    _positionAnimation = Tween<double>(begin: 300, end: 0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.0, 0.4, curve: Curves.easeOut),
+      ),
+    );
+
+    /// 🔹 2) Bounce عمودي بدل الـ Rotation (آخر 60%)
+    _bounceAnimation = TweenSequence<double>([
+      // نزول
+      TweenSequenceItem(
+        tween: Tween(begin: 0.0, end: 30.0)
+            .chain(CurveTween(curve: Curves.easeIn)),
+        weight: 1,
+      ),
+      // طلوع
+      TweenSequenceItem(
+        tween: Tween(begin: 30.0, end: 0.0)
+            .chain(CurveTween(curve: Curves.easeOut)),
+        weight: 1,
+      ),
+      // نزول أصغر
+      TweenSequenceItem(
+        tween: Tween(begin: 0.0, end: 15.0)
+            .chain(CurveTween(curve: Curves.easeIn)),
+        weight: 0.6,
+      ),
+      // استقرار
+      TweenSequenceItem(
+        tween: Tween(begin: 15.0, end: 0.0)
+            .chain(CurveTween(curve: Curves.easeOut)),
+        weight: 0.6,
+      ),
+    ]).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.4, 1.0),
+      ),
+    );
+
+    _controller.forward();
   }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: MediaQuery.removePadding(
+        removeTop: true,
+        context: context,
+        child: Stack(
+          children: [
+            /// 🔹 Background image
+            Positioned.fill(
+              child: Image.asset(
+                'assets/images/login_background.jpg',
+                fit: BoxFit.cover,
+              ),
+            ),
+
+            /// 🔹 Overlay
+            Positioned.fill(
+              child: Container(
+                color: Colors.black.withOpacity(0.25),
+              ),
+            ),
+
+            /// 🔹 Animated logo
+            Center(
+              child: AnimatedBuilder(
+                animation: _controller,
+                builder: (context, child) {
+                  final offsetY =
+                      _positionAnimation.value + _bounceAnimation.value;
+
+                  return Transform.translate(
+                    offset: Offset(0, offsetY),
+                    child: CircleAvatar(
+                      backgroundColor: Colors.white,
+                      radius: 100,
+                      child: Image.asset(
+                        "assets/images/app_logo.png",
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
 
   Future<void> _deleteCacheDir() async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
