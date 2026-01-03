@@ -43,6 +43,7 @@ class Data {
   String? paymentBillInfo;
   bool? balancePayable;
   List<BillDetailes>? billDetailes;
+  int? cMTransactionID;
 
   Data(
       {this.date,
@@ -61,7 +62,9 @@ class Data {
       this.commission,
       this.paymentBillInfo,
       this.balancePayable,
-      this.billDetailes});
+      this.billDetailes,
+      this.cMTransactionID,
+      });
 
   Data.fromJson(Map<String, dynamic> json) {
     date = json['Date'];
@@ -94,6 +97,7 @@ class Data {
         cardList!.add(new CardList.fromJson(v));
       });
     }
+    cMTransactionID = json['CMTransactionID'];
   }
 
   Map<String, dynamic> toJson() {
@@ -123,8 +127,11 @@ class Data {
     if (this.cardList != null) {
       data['CardList'] = this.cardList!.map((v) => v.toJson()).toList();
     }
+    data['CMTransactionID'] = this.cMTransactionID;
+
     return data;
   }
+
 }
 
 class CardVM {

@@ -4,6 +4,8 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
+import 'package:mogapayment/Model/Body/CMBody/CMEnquiryBody.dart';
+import 'package:mogapayment/Model/Body/CMBody/CMPaymentBody.dart';
 import 'package:mogapayment/Model/Body/DamenBody/DamenEnquiryBody.dart';
 import 'package:mogapayment/Model/Body/DamenBody/DamenPaymentBody.dart';
 import 'package:mogapayment/Model/Body/FawryBody/FawryEnquiryBody.dart';
@@ -421,6 +423,60 @@ Future<http.Response> enquiryFawryServicesApi(
 
 Future<http.Response> payFawryServicesApi(
     String version, FawryPaymentBody paymentBody) async {
+  try {
+    var url = "api/V1/Transactions/Payment";
+    var header = await Common.requestHeaderWithToken();
+    var machineSerial=await Common.getMachineSerial();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
+        ),
+      body: json.encode(paymentBody),
+      headers: header,
+    )
+        .timeout(const Duration(seconds: 180), onTimeout: () {
+      return http.Response("Request Time Out", 408);
+    }).then((http.Response response) async {
+      return response;
+    });
+  } on TimeoutException catch (_) {
+    throw Exception("Request Time Out");
+  } on SocketException catch (_) {
+    throw Exception("Socket Time Out");
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+
+/// CM Services Enquiry and Payment
+Future<http.Response> enquiryCMServicesApi(
+    String version, CMEnquiryBody enquiryBody) async {
+  try {
+    var url = "api/V1/Transactions/Inquiry";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
+        ),
+      body: json.encode(enquiryBody),
+      headers: header,
+    )
+        .timeout(const Duration(seconds: 180), onTimeout: () {
+      return http.Response("Request Time Out", 408);
+    }).then((http.Response response) async {
+      final int statusCode = response.statusCode;
+
+      print(response.body);
+      return response;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
+
+Future<http.Response> payCMServicesApi(
+    String version, CMPaymentBody paymentBody) async {
   try {
     var url = "api/V1/Transactions/Payment";
     var header = await Common.requestHeaderWithToken();

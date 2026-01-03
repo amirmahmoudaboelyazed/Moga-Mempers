@@ -1,0 +1,44 @@
+import 'dart:convert';
+import 'package:mogapayment/Model/Body/FawryBody/FawryEnquiryBody.dart';
+
+CMPaymentBody cMPaymentBodyFromJson(String str) => CMPaymentBody.fromJson(json.decode(str));
+
+String cMPaymentBodyToJson(CMPaymentBody data) => json.encode(data.toJson());
+
+class CMPaymentBody {
+  dynamic inqueryAmount;
+  dynamic serviceId;
+  dynamic paymentBillInfo;
+  dynamic amount;
+  String machineSerial;
+  int serviceVersion;
+
+  CMPaymentBody({
+    this.inqueryAmount,
+    required this.serviceId,
+    required this.paymentBillInfo,
+    required this.amount,
+    required this.machineSerial,
+    required this.serviceVersion,
+  });
+
+  factory CMPaymentBody.fromJson(Map<String, dynamic> json) => CMPaymentBody(
+    inqueryAmount: json["InqueryAmount"],
+    serviceId: json["ServiceId"],
+    paymentBillInfo: json["PaymentBillInfo"],
+    amount: json["Amount"],
+    machineSerial: json["machineSerial"],
+    serviceVersion: json["ServiceVersion"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "InqueryAmount": inqueryAmount,
+    "ServiceId": serviceId,
+    "PaymentBillInfo": paymentBillInfo,
+    "Amount": amount,
+    "machineSerial": machineSerial,
+    "ServiceVersion": serviceVersion,
+  };
+}
+
+

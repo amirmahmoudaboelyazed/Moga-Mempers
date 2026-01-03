@@ -45,6 +45,7 @@ class Common {
   static const String Khales = 'KHALES';
   static const String Damen = 'DAMEN';
   static const String Fawry = 'FAWRY';
+  static const String CM = 'CM';
   static const String appAlertVoice = 'AppAlertVoice';
 
   static const platform = MethodChannel('mogapay.flutter.dev/print');
@@ -198,5 +199,15 @@ class Common {
     } catch (e) {
       throw e;
     }
+  }
+
+  static String base64EncodeString(String input) {
+    // Convert string to bytes
+    List<int> bytes = utf8.encode(input);
+
+    // Encode bytes to Base64
+    String base64Str = base64.encode(bytes);
+
+    return base64Str;
   }
 }

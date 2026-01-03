@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-FawryEnquiryBody fawryRequestModelFromJson(String str) =>
+FawryEnquiryBody fawryEnquiryBodyFromJson(String str) =>
     FawryEnquiryBody.fromJson(json.decode(str));
 
-String damenEnquiryBodyToJson(FawryEnquiryBody data) =>
+String fawryEnquiryBodyToJson(FawryEnquiryBody data) =>
     json.encode(data.toJson());
 
 class FawryEnquiryBody {
