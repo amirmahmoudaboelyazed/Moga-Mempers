@@ -1,16 +1,12 @@
-import 'dart:convert';
-
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
-import 'package:mogapayment/Model/Body/FawryBody/FawryEnquiryBody.dart';
 import 'package:mogapayment/Ui/Utils/AppBarServices.dart';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
-import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../Model/Body/CMBody/CMEnquiryBody.dart';
@@ -83,7 +79,6 @@ class _CMServicesEnquiry extends State<CMServicesEnquiry> {
   String meterFeedback = "";
   bool isRead = false;
   int serviceVersion;
-  List<ESCFBTList> eSCFBTList = [];
   int? serviceType;
   String machineSerial = "";
 
@@ -137,17 +132,12 @@ class _CMServicesEnquiry extends State<CMServicesEnquiry> {
                   physics: const ClampingScrollPhysics(),
                   child: Column(
                     children: [
-                      isRead ? CircularProgressIndicator() : SizedBox(),
                       Container(
                         margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
                         width: mediaQuery.size.width / 2,
                         child: RoundedButton(
                           "أقرأ",
                           () {
-                            setState(() {
-                              isRead = true;
-                            });
-
                             Future.delayed(Duration(milliseconds: 500), () {
                               validate();
                             });
@@ -181,13 +171,13 @@ class _CMServicesEnquiry extends State<CMServicesEnquiry> {
       switch (value["statusCode"]) {
         case 0:
           print('value["cardData"]: ${value["cardData"]}');
-          String cardData=value["cardData"];
-          print('value["cardData"]B64: $cardData');
+          String cardData = value["cardData"];
+          // print('value["cardData"]B64: $cardData');
           List<Fields> listFields = [];
-          Fields fields = Fields(
-              key: 'Key1', value: cardData);
+          Fields fields = Fields(key: 'Key1', value: cardData);
           listFields.add(fields);
           String? machineSerial = await Common.getMachineSerial();
+
           CMEnquiryBody cMRequestModel = CMEnquiryBody(
               fields: listFields,
               currentServiceProviderId: 1,
@@ -197,7 +187,7 @@ class _CMServicesEnquiry extends State<CMServicesEnquiry> {
               MachineSerial: machineSerial,
               CardCount: '1');
 
-          Progress.show(context);
+          print('Enquiry Object: ${cMRequestModel.serviceId}');
           BlocProvider.of<ServicesCubit>(context).enquiryCMServices(
               context,
               "V1",

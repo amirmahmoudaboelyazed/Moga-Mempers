@@ -72,6 +72,7 @@ class Data {
     transactionNumber = json['TransactionNumber'];
     refTransactionNumber = json['RefTransactionNumber'];
     approvalNumber = json['ApprovalNumber'];
+    cMTransactionID = json['CMTransactionID'];
     CardMetadata = json['CardMetadata'];
     CardData = json['CardData'];
     cardVM =
@@ -97,7 +98,6 @@ class Data {
         cardList!.add(new CardList.fromJson(v));
       });
     }
-    cMTransactionID = json['CMTransactionID'];
   }
 
   Map<String, dynamic> toJson() {
@@ -107,6 +107,7 @@ class Data {
     data['TransactionNumber'] = this.transactionNumber;
     data['RefTransactionNumber'] = this.refTransactionNumber;
     data['ApprovalNumber'] = this.approvalNumber;
+    data['CMTransactionID'] = this.cMTransactionID;
     data['CardMetadata'] = this.CardMetadata;
     data['CardData'] = this.CardData;
     if (this.cardVM != null) {
@@ -127,8 +128,6 @@ class Data {
     if (this.cardList != null) {
       data['CardList'] = this.cardList!.map((v) => v.toJson()).toList();
     }
-    data['CMTransactionID'] = this.cMTransactionID;
-
     return data;
   }
 

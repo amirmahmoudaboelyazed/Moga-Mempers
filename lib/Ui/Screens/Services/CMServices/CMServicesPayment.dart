@@ -9,7 +9,9 @@ import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:mogapayment/Model/Body/CMBody/CMPaymentBody.dart';
 import 'package:mogapayment/Model/General/DetailsPayModel.dart';
 import 'package:mogapayment/Model/Response/ServicesResponse/CalculateFessResponse.dart'
-as calculateFees;
+    as calculateFees;
+import 'package:mogapayment/Model/Body/CMBody/CMEnquiryBody.dart' as c1;
+
 import 'package:mogapayment/Model/Response/ServicesResponse/EnquiryResponse.dart';
 import 'package:mogapayment/Repositry/ServicesRepositry.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
@@ -22,6 +24,7 @@ import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Common.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
+
 class CMServicesPayment extends StatefulWidget {
   String serviceID;
   String serviceName;
@@ -29,25 +32,28 @@ class CMServicesPayment extends StatefulWidget {
   int paymentType;
   String cardType;
   int serviceVersion;
+  List<c1.Fields> fields;
 
   CMServicesPayment(
-      this.serviceID,
-      this.serviceName,
-      this.data,
-      this.paymentType,
-      this.cardType,
-      this.serviceVersion,
-      );
+    this.serviceID,
+    this.serviceName,
+    this.data,
+    this.paymentType,
+    this.cardType,
+    this.serviceVersion,
+    this.fields,
+  );
 
   @override
   _CMServicesPayment createState() => _CMServicesPayment(
-      serviceID,
-      serviceName,
-      data,
-      paymentType,
-      serviceVersion);
+        serviceID,
+        serviceName,
+        data,
+        paymentType,
+        serviceVersion,
+        fields,
+      );
 }
-
 
 class _CMServicesPayment extends State<CMServicesPayment> {
   String serviceID;
@@ -56,7 +62,7 @@ class _CMServicesPayment extends State<CMServicesPayment> {
   bool enabled = true;
   int paymentType;
   int serviceVersion;
-
+  List<c1.Fields> fields;
   bool _showDialog = false;
 
   bool _isClicked = false;
@@ -66,19 +72,21 @@ class _CMServicesPayment extends State<CMServicesPayment> {
   late StreamSubscription<ConnectivityResult> _connectivitySubscription;
 
   _CMServicesPayment(
-      this.serviceID,
-      this.serviceName,
-      this.data,
-      this.paymentType,
-      this.serviceVersion);
-
+    this.serviceID,
+    this.serviceName,
+    this.data,
+    this.paymentType,
+    this.serviceVersion,
+    this.fields,
+  );
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     initConnectivity();
-    _connectivitySubscription=_connectivity.onConnectivityChanged.listen(_updateConnectionStatus);
+    _connectivitySubscription =
+        _connectivity.onConnectivityChanged.listen(_updateConnectionStatus);
   }
 
   @override
@@ -101,7 +109,7 @@ class _CMServicesPayment extends State<CMServicesPayment> {
               margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
               child: AppBarCustom(
                 serviceName,
-                    () {
+                () {
                   Navigator.pop(context);
                 },
               ),
@@ -134,7 +142,7 @@ class _CMServicesPayment extends State<CMServicesPayment> {
                           margin: const EdgeInsets.fromLTRB(0, 20, 0, 5),
                           child: RoundedButton(
                             Translations.of(context)!.payEditValue,
-                                () {
+                            () {
                               // validate(data.amount.toString());
                               _showDialogUpdate(context);
                             },
@@ -157,10 +165,11 @@ class _CMServicesPayment extends State<CMServicesPayment> {
   List<DetailsPayModel> getListDetailsPay() {
     List<DetailsPayModel> list = [];
 
-    double total = (data.amount! + data.serviceCost!) ;
+    double total = (data.amount! + data.serviceCost!);
     if (data.billDetailes != null) {
       for (int i = 0; i < data.billDetailes!.length; i++) {
-        if (!data.billDetailes!.elementAt(i).isSeperator!) {
+        if (!data.billDetailes!.elementAt(i).isSeperator! &&
+            data.billDetailes!.elementAt(i).key != 'cmob') {
           DetailsPayModel detailsPayModel = DetailsPayModel(
               key: data.billDetailes!.elementAt(i).key,
               value: data.billDetailes!.elementAt(i).value);
@@ -192,28 +201,24 @@ class _CMServicesPayment extends State<CMServicesPayment> {
   }
 
   validate(String amount) async {
-
     double currentAmount = double.parse(amount);
 
-    if (currentAmount >= data.minAmount! && currentAmount <= data.maxAmount!) {
-      String? machineSerial =
-          await Common.getMachineSerial();
-      CMPaymentBody cmPaymentBody =
-      CMPaymentBody(
+    // if (currentAmount >= data.minAmount! && currentAmount <= data.maxAmount!) {
+      String? machineSerial = await Common.getMachineSerial();
+      CMPaymentBody cmPaymentBody = CMPaymentBody(
           amount: currentAmount,
           serviceId: serviceID,
           paymentBillInfo: data.paymentBillInfo,
           inqueryAmount: currentAmount,
           serviceVersion: serviceVersion,
-        machineSerial: machineSerial
-
-      );
+          machineSerial: machineSerial,
+          fields: fields);
 
       BlocProvider.of<ServicesCubit>(context).payCMServices(context, "V1",
           cmPaymentBody, serviceID, serviceName, widget.cardType);
-    } else {
-      UtilsFunctions.createToast("قيمة غير متاحة");
-    }
+    // } else {
+    //   UtilsFunctions.createToast("قيمة غير متاحة");
+    // }
   }
 
   _showDialogUpdate(BuildContext context2) {
@@ -237,11 +242,11 @@ class _CMServicesPayment extends State<CMServicesPayment> {
                   children: [
                     Container(
                       margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
-                      child: Text('أقل قيمة للدفع: ${data.minAmount!} وأقصي قيمة للدفع: ${data.maxAmount!}',
+                      child: Text(
+                          'أقل قيمة للدفع: ${data.minAmount!} وأقصي قيمة للدفع: ${data.maxAmount!}',
                           style: TextStyle(
                             color: GeneralColor.appColor,
-                            fontSize:
-                            FontSizeFile.xxs_size,
+                            fontSize: FontSizeFile.xxs_size,
                             fontWeight: FontWeight.w700,
                           )),
                     ),
@@ -256,15 +261,15 @@ class _CMServicesPayment extends State<CMServicesPayment> {
                       margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
                       child: RoundedButton(
                         Translations.of(context2)!.pay,
-                            () {
+                        () {
                           double currentAmount =
-                          double.parse(newValueController.text);
-                          if (currentAmount >= data.minAmount! &&
-                              currentAmount <= data.maxAmount!) {
+                              double.parse(newValueController.text);
+                          // if (currentAmount >= data.minAmount! &&
+                          //     currentAmount <= data.maxAmount!) {
                             Navigator.pop(context);
                             Progress.show(context2);
                             CalculateFeesApi(newValueController.text, serviceID,
-                                paymentBillInfo)
+                                    paymentBillInfo)
                                 .then((value) {
                               Progress.dismiss();
                               if (value.code == 200) {
@@ -273,7 +278,7 @@ class _CMServicesPayment extends State<CMServicesPayment> {
                               } else {
                                 UtilsFunctions.createToast(value.message!);
                                 if (value.message!
-                                    .contains("يجب أن تكون القيمة بين") ||
+                                        .contains("يجب أن تكون القيمة بين") ||
                                     value.message!.contains(
                                         "Payment Amount validation Error")) {
                                   Common.speak("pay_amount_not_avail");
@@ -287,9 +292,9 @@ class _CMServicesPayment extends State<CMServicesPayment> {
                               Progress.dismiss();
                               UtilsFunctions.createToast("يوجد خطا");
                             });
-                          } else {
-                            Common.speak("pay_amount_not_avail");
-                          }
+                          // } else {
+                          //   Common.speak("pay_amount_not_avail");
+                          // }
 
                           // validate(newValueController.text);
                         },
@@ -305,7 +310,8 @@ class _CMServicesPayment extends State<CMServicesPayment> {
         });
   }
 
-  _showDialogConfirmUpdate(BuildContext context2, calculateFees.Data data, amount) {
+  _showDialogConfirmUpdate(
+      BuildContext context2, calculateFees.Data data, amount) {
     TextEditingController newValueController = TextEditingController();
     showDialog(
         context: context,
@@ -352,12 +358,12 @@ class _CMServicesPayment extends State<CMServicesPayment> {
                       margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
                       child: RoundedButton(
                         Translations.of(context2)!.confirm,
-                            () {
+                        () {
                           Navigator.pop(context);
                           // double.parse(amount)<data.amount?
                           // UtilsFunctions.createToast(" اقل قيمة للشحن هي ${data.amount}")
                           //     :
-                          _isClicked=true;
+                          _isClicked = true;
                           validate(amount);
                         },
                         GeneralColor.appColor,
@@ -392,16 +398,14 @@ class _CMServicesPayment extends State<CMServicesPayment> {
     return _updateConnectionStatus(result);
   }
 
-
   Future<void> _updateConnectionStatus(ConnectivityResult result) async {
     setState(() {
-      _connectionResult=result;
+      _connectionResult = result;
       if (result == ConnectivityResult.none) {
         _showNoInternetDialog();
         // No internet connection
         if (!_showDialog) {
           _showDialog = true;
-
         }
       } else {
         // Internet connection restored
@@ -409,56 +413,55 @@ class _CMServicesPayment extends State<CMServicesPayment> {
           _showDialog = false;
           Navigator.pop(dialogContext!); // Close the dialog
           if (_isClicked) {
-             // Call your callback
+            // Call your callback
             // Progress.show(dialogContext!);
           }
         }
       }
     });
-
   }
+
   BuildContext? dialogContext;
 
   void _showNoInternetDialog() {
     print('Inside Network Dialog');
 
     showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (BuildContext context) {
-        dialogContext=context;
-        return AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-          contentPadding: const EdgeInsets.all(24),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: const [
-              Icon(
-                Icons.wifi_off,
-                size: 60,
-                color: Colors.redAccent,
-              ),
-              SizedBox(height: 16),
-              Text(
-                'تعذر استكمال العملية لانقطاع الشبكة\nسيتم الاستكمال عند عودة الشبكة تلقائيا',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 16,
-                  height: 1.5,
+        context: context,
+        barrierDismissible: false,
+        builder: (BuildContext context) {
+          dialogContext = context;
+          return AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+            contentPadding: const EdgeInsets.all(24),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: const [
+                Icon(
+                  Icons.wifi_off,
+                  size: 60,
+                  color: Colors.redAccent,
                 ),
-              ),
-            ],
-          ),
-        );
-      // return AlertDialog(
-      //   title: const Text('Network Disabled'),
-      //   content: const Text('Please enable your internet connection to continue.'),
-      //
-      // );
-
-      } );
+                SizedBox(height: 16),
+                Text(
+                  'تعذر استكمال العملية لانقطاع الشبكة\nسيتم الاستكمال عند عودة الشبكة تلقائيا',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 16,
+                    height: 1.5,
+                  ),
+                ),
+              ],
+            ),
+          );
+          // return AlertDialog(
+          //   title: const Text('Network Disabled'),
+          //   content: const Text('Please enable your internet connection to continue.'),
+          //
+          // );
+        });
   }
 
   @override
@@ -466,5 +469,4 @@ class _CMServicesPayment extends State<CMServicesPayment> {
     super.dispose();
     _connectivitySubscription.cancel();
   }
-
 }

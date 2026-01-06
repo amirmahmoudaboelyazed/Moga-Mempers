@@ -1425,6 +1425,7 @@ class ServicesCubit extends Cubit<ServicesState> {
       int paymentType,
       String cardType) async {
     try {
+      Progress.show(context);
       Common.speak("inquiring");
       http.Response response =
       await enquiryCMServicesApi(version, cmEnquiryBody);
@@ -1456,7 +1457,8 @@ class ServicesCubit extends Cubit<ServicesState> {
                       enquiryResponse.data!,
                       paymentType,
                       cardType,
-                      cmEnquiryBody.serviceVersion)));
+                      cmEnquiryBody.serviceVersion,
+                      cmEnquiryBody.fields)));
         } else if (enquiryResponse.code == 888) {
           UtilsFunctions.createToast("جاري تحديث بيانات الخدمة");
           Future.delayed(Duration(milliseconds: 1200), () {
@@ -1531,6 +1533,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           print("Enter Pay Response ** statusCode == 200");
 
           print("Enter Pay Response.code ** ${paymentResponse.code}");
+          print("Enter Pay Response.cMTransactionID ** ${paymentResponse.data!.cMTransactionID}");
 
           if (paymentResponse.code == 200) {
             print("Enter Pay Response **** paymentResponse.code == 200");
@@ -1553,12 +1556,10 @@ class ServicesCubit extends Cubit<ServicesState> {
             } else {
               print("Before Calling CM Lib:**" + "Invoke CM Lib");
 
-
               await Common.platform
-                  .invokeMethod('write${cardType}' + type + Common.CM, [
-                paymentResponse.data!.cMTransactionID ,
-              ])
-                  .then((value) {
+                  .invokeMethod('write${cardType}' + type + Common.CM, {
+                "transactionId": paymentResponse.data!.cMTransactionID,
+              },).then((value) {
                 print("write  Lib Response **** statusCode: " +
                     "${value["statusCode"]}");
 
@@ -1687,7 +1688,159 @@ class ServicesCubit extends Cubit<ServicesState> {
 
       var response = await DataBaseRepositry.getParameters(serviceID);
       print("fieldsAutoUpdateEnabled $serviceID ::: $fieldsAutoUpdateEnabled");
-      if (response.isNotEmpty) {
+      if (paymentType == 5) {
+        final utilityType = getUtilityType(exceptionCase);
+
+        /// ===== CARD SERVICES =====
+        if (currentProviderID == "8") {
+          navigateToCardService(
+            context: context,
+            page: KhalesServicesEnquiry(
+              serviceID,
+              serviceName,
+              currentProviderID,
+              providerID,
+              providerName,
+              categoryID,
+              categoryName,
+              paymentType,
+              "",
+              5,
+              utilityType,
+              serviceVersion,
+            ),
+          );
+        }
+
+        else if (currentProviderID == "10" || currentProviderID == "11") {
+          navigateToCardService(
+            context: context,
+            page: DamenServicesEnquiry(
+              serviceID,
+              serviceName,
+              currentProviderID,
+              providerID,
+              providerName,
+              categoryID,
+              categoryName,
+              paymentType,
+              "",
+              5,
+              utilityType,
+              serviceVersion,
+            ),
+          );
+        }
+
+        else if (currentProviderID == "2") {
+          navigateToCardService(
+            context: context,
+            page: FawryServicesEnquiry(
+              serviceID,
+              serviceName,
+              currentProviderID,
+              providerID,
+              providerName,
+              categoryID,
+              categoryName,
+              paymentType,
+              "",
+              5,
+              utilityType,
+              serviceVersion,
+            ),
+          );
+        }
+
+        else if (currentProviderID == "1") {
+          navigateToCardService(
+            context: context,
+            page: CMServicesEnquiry(
+              serviceID,
+              serviceName,
+              currentProviderID,
+              providerID,
+              providerName,
+              categoryID,
+              categoryName,
+              paymentType,
+              "",
+              5,
+              utilityType,
+              serviceVersion,
+            ),
+          );
+        }
+      }
+      else {
+        /// ===== NON CARD SERVICES =====
+        // if (response.isNotEmpty) {
+        //   Navigator.push(
+        //     context,
+        //     MaterialPageRoute(
+        //       builder: (_) => ServicesEnquiry(
+        //         serviceID,
+        //         serviceName,
+        //         currentProviderID,
+        //         providerID,
+        //         providerName,
+        //         categoryID,
+        //         categoryName,
+        //         paymentType,
+        //         "",
+        //         -1,
+        //         serviceVersion,
+        //         fieldsAutoUpdateEnabled,
+        //       ),
+        //     ),
+        //   );
+        // }
+        // else
+          if (exceptionCase == 20) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => BelbaeyServiceEnquiry(
+                serviceID,
+                serviceName,
+                currentProviderID,
+                providerID,
+                providerName,
+                categoryID,
+                categoryName,
+                paymentType,
+                "",
+                -1,
+                serviceVersion,
+                fieldsAutoUpdateEnabled,
+              ),
+            ),
+          );
+        }
+        else {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => ServicesEnquiry(
+                serviceID,
+                serviceName,
+                currentProviderID,
+                providerID,
+                providerName,
+                categoryID,
+                categoryName,
+                paymentType,
+                "",
+                -1,
+                serviceVersion,
+                fieldsAutoUpdateEnabled,
+              ),
+            ),
+          );
+        }
+      }
+
+      /* if (response.isNotEmpty) {
         if(response.first.nameAr=='cmob'){
           if (currentProviderID == "1") {
             {
@@ -1752,7 +1905,8 @@ class ServicesCubit extends Cubit<ServicesState> {
               }
             }
           }
-        }else{
+        }
+        else{
           Navigator.push(
               context,
               MaterialPageRoute(
@@ -2076,7 +2230,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           // BlocProvider.of<ServicesCubit>(context).enquiryServices(
           //     context, "V1", enquiryBody, serviceID, serviceName, paymentType);
         }
-      }
+      }*/
     } catch (ex) {
       Progress.dismiss();
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
@@ -2128,6 +2282,26 @@ class ServicesCubit extends Cubit<ServicesState> {
     BlocProvider.of<HomeCubit>(context).getPartialServices(
         context, prefs.getInt(Common.LastServiceID).toString(), true);
   }
+
+
+  // new logic for check direct pay
+  String getUtilityType(int exceptionCase) {
+    if (exceptionCase == 2) return "Water";
+    if (exceptionCase == 3 || exceptionCase == 4 || exceptionCase == 5) {
+      return "Gas";
+    }
+    return "Electricity";
+  }
+  void navigateToCardService({
+    required BuildContext context,
+    required Widget page,
+  }) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => page),
+    );
+  }
+
 
 // getContacts() async {
 //   // try {
