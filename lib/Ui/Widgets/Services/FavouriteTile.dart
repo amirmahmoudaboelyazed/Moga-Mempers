@@ -88,6 +88,8 @@ class _FavouriteTile extends State<FavouriteTile> {
         context,
         service.ExceptionCase,
         service.ServiceVersion,
-      service.fieldsAutoUpdateEnabled,);
+      service.fieldsAutoUpdateEnabled,
+
+    );
   }
 }

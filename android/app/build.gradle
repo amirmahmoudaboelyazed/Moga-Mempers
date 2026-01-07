@@ -139,6 +139,7 @@ dependencies {
     implementation files('libs/efinance_gas.aar')
     implementation files('libs/PayLib-release-1.4.45.aar')
     implementation files('libs/PayLib-release-1.4.45-sources.jar')
+
     // Sunmi
 //    implementation 'com.sunmi:sunmiui:1.1.27'
 //    implementation 'com.sunmi:printerlibrary:1.0.13'
@@ -146,6 +147,8 @@ dependencies {
       //Damen water
 //    implementation files('libs/damen_water_handheld.aar')
 
+    // Pax Pos Sdk
+    implementation files('libs/NeptuneLiteApi_V3.17.00_20200805.jar')
 // zxing
     implementation("com.journeyapps:zxing-android-embedded:3.6.0") {
         exclude group: "com.google.zxing", module: "core"  // Exclude duplicate ZXing core

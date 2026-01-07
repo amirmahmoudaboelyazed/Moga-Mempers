@@ -32,6 +32,8 @@ import com.mogapayment.DamenWater.WaterDamenLib;
 import com.mogapayment.FawryServices.FawryServices;
 import com.mogapayment.FawryServices.InitBindServiceFawry;
 import com.mogapayment.KhalesGas.KhalesSunmiGasOperations;
+import com.pax.dal.IDAL;
+import com.pax.neptunelite.api.NeptuneLiteUser;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -333,7 +335,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                 String brand = Build.BRAND;
 //                                String serial = "";
                 String fullSerial = "";
-                if (brand.equals("SUNMI")||brand.equals("Pax")) {
+                Log.e( "FlutterEngineBrand: ",brand );
+                if (brand.equals("SUNMI")) {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                         // For Android 8.0 (API level 26) and above
                         if (ContextCompat.checkSelfPermission(this, READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED) {
@@ -348,6 +351,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                         // For Android versions prior to 8.0
                         serial = Build.SERIAL;
                     }
+                } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
+                    serial= getPaxSerial();
                 } else {
                     if (brand.equals("MobiWire") || brand.equals("Ciontek")) {
                         try {
@@ -726,6 +731,16 @@ public class MainActivity extends FlutterActivity implements Operations {
 
         }
         return serialNumber;
+    }
+
+    public String getPaxSerial() {
+        try {
+            IDAL dal = NeptuneLiteUser.getInstance().getDal(this);
+            return dal.getSys().getBaseInfo().getSn(); // ✅ السيريال الحقيقي
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "";
+        }
     }
 
 //    @Override

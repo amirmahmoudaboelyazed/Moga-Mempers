@@ -390,6 +390,7 @@ class DataBaseRepositry {
               item.fieldsAutoUpdateEnabled ?? false,
               item.isMainService ?? false,
               item.isAllowedService ?? false,
+              item.isNFCService ?? false,
             );
 
             list.add(service);
@@ -436,6 +437,7 @@ class DataBaseRepositry {
             item.fieldsAutoUpdateEnabled ?? false,
             item.isMainService ?? false,
             item.isAllowedService ?? false,
+            item.isNFCService ?? false,
           );
 
           list.add(service);
@@ -831,6 +833,7 @@ class DataBaseRepositry {
                 item.fieldsAutoUpdateEnabled ?? false,
                 item.isMainService ?? false,
                 item.isAllowedService ?? false,
+                item.isNFCService ?? false,
               );
 
               try {

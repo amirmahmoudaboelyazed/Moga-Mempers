@@ -4,15 +4,11 @@ import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:mogapayment/Model/Body/ServicesBody/EnquiryBody.dart' as c1;
 import 'package:mogapayment/Model/Body/ServicesBody/PaymentBody.dart';
 import 'package:mogapayment/Model/Response/ServicesResponse/EnquiryResponse.dart';
-import 'package:mogapayment/Repositry/ServicesRepositry.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
-import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
-
-import '../../Utils/Progress.dart';
 
 class MasrLifeInsuranceServicePayment extends StatefulWidget {
   String serviceID;
@@ -82,7 +78,8 @@ class _MasrLifeInsuranceServicePayment
     selectedValue = data.bIL![0].billRefNumber;
     amount = data.bIL![0].aVSA!;
     serviceCost = data.bIL![0].serviceCost!;
-    double total = double.parse(data.bIL![0].aVSA!) + double.parse(data.bIL![0].serviceCost!);
+    double total = double.parse(data.bIL![0].aVSA!) +
+        double.parse(data.bIL![0].serviceCost!);
     totalCost = total.toString();
   }
 
@@ -104,7 +101,6 @@ class _MasrLifeInsuranceServicePayment
             ),
           ),
           Card(
-
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(15.0),
             ),
@@ -150,9 +146,7 @@ class _MasrLifeInsuranceServicePayment
                               fontWeight: FontWeight.normal,
                               fontSize: FontSizeFile.s_size),
                         ),
-
                       ],
-
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -173,7 +167,6 @@ class _MasrLifeInsuranceServicePayment
                         ),
                       ],
                     ),
-
                   ],
                 )),
           ),
@@ -246,8 +239,10 @@ class _MasrLifeInsuranceServicePayment
                                     selectedValue = value;
                                     amount = data.bIL![index].aVSA!;
                                     serviceCost = data.bIL![index].serviceCost!;
-                                    double total = double.parse(data.bIL![index].aVSA!) +
-                                        double.parse(data.bIL![index].serviceCost!);
+                                    double total =
+                                        double.parse(data.bIL![index].aVSA!) +
+                                            double.parse(
+                                                data.bIL![index].serviceCost!);
                                     totalCost = total.toString();
                                   });
                                 },
@@ -280,6 +275,8 @@ class _MasrLifeInsuranceServicePayment
     print("selectedValue: $selectedValue");
     print("selectedAmount: ${amount}");
     print("serviceCost: ${serviceCost}");
+
+    bilRefNumbers.clear();
     bilRefNumbers.add(selectedValue!);
     List<Fields> listNewFiled = [];
     for (int i = 0; i < fields.length; i++) {

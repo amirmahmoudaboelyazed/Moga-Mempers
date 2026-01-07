@@ -430,6 +430,7 @@ class Services {
     bool? fieldsAutoUpdateEnabled,
     bool? isMainService,
     bool? isAllowedService,
+    bool? isNFCService,
   }) {
     _id = id;
     _nameAr = nameAr;
@@ -444,6 +445,7 @@ class Services {
     _fieldsAutoUpdateEnabled = fieldsAutoUpdateEnabled;
     _isMainService = isMainService;
     _isAllowedService = isAllowedService;
+    _isNFCService = isNFCService;
   }
 
   Services.fromJson(dynamic json) {
@@ -462,6 +464,7 @@ class Services {
     _fieldsAutoUpdateEnabled = json['FieldsAutoUpdateEnabled'];
     _isMainService = json['IsMainService'];
     _isAllowedService = json['IsAllowedService'];
+    _isNFCService = json['IsNFCService'];
   }
 
   int? _id;
@@ -477,6 +480,7 @@ class Services {
   bool? _fieldsAutoUpdateEnabled;
   bool? _isMainService;
   bool? _isAllowedService;
+  bool? _isNFCService;
 
   Services copyWith({
     int? id,
@@ -492,6 +496,7 @@ class Services {
     bool? fieldsAutoUpdateEnabled,
     bool? isMainService,
     bool? isAllowedService,
+    bool? isNFCService,
   }) =>
       Services(
         id: id ?? _id,
@@ -508,6 +513,7 @@ class Services {
         fieldsAutoUpdateEnabled: fieldsAutoUpdateEnabled ?? _fieldsAutoUpdateEnabled,
         isMainService: isMainService ?? _isMainService,
         isAllowedService: isAllowedService ?? _isAllowedService,
+        isNFCService: isNFCService ?? _isNFCService,
       );
 
   int? get id => _id;
@@ -531,6 +537,7 @@ class Services {
   bool? get fieldsAutoUpdateEnabled => _fieldsAutoUpdateEnabled;
   bool? get isMainService => _isMainService;
   bool? get isAllowedService => _isAllowedService;
+  bool? get isNFCService => _isNFCService;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -549,6 +556,7 @@ class Services {
     map['FieldsAutoUpdateEnabled'] = _fieldsAutoUpdateEnabled ?? "";
     map['IsMainService'] = _isMainService ?? "";
     map['IsAllowedService'] = _isAllowedService ?? "";
+    map['IsNFCService'] = _isNFCService ?? "";
 
     return map;
   }

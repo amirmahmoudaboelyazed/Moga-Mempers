@@ -277,6 +277,7 @@ class EmployeeDataSource extends DataGridSource {
                 e.ExceptionCase,
                 e.ServiceVersion,
                 e.fieldsAutoUpdateEnabled,
+
               );
             },
             child: Text("${i++}", textAlign: TextAlign.center),
@@ -299,6 +300,7 @@ class EmployeeDataSource extends DataGridSource {
                 e.ExceptionCase,
                 e.ServiceVersion,
                 e.fieldsAutoUpdateEnabled,
+
               );
             },
             child: Text(e.nameAr, textAlign: TextAlign.center),

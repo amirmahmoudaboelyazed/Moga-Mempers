@@ -194,7 +194,7 @@ class _CMServicesPayment extends State<CMServicesPayment> {
     //     value: data.commission.toString());
     // list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(
-        key: Translations.of(context)!.totalAmount, value: total.toString());
+        key: Translations.of(context)!.totalAmount, value: data.totalAmount.toString());
     list.add(detailsPayModel);
 
     return list;
@@ -203,7 +203,7 @@ class _CMServicesPayment extends State<CMServicesPayment> {
   validate(String amount) async {
     double currentAmount = double.parse(amount);
 
-    // if (currentAmount >= data.minAmount! && currentAmount <= data.maxAmount!) {
+    if (currentAmount >= data.amount! && currentAmount <= 10000) {
       String? machineSerial = await Common.getMachineSerial();
       CMPaymentBody cmPaymentBody = CMPaymentBody(
           amount: currentAmount,
@@ -216,9 +216,9 @@ class _CMServicesPayment extends State<CMServicesPayment> {
 
       BlocProvider.of<ServicesCubit>(context).payCMServices(context, "V1",
           cmPaymentBody, serviceID, serviceName, widget.cardType);
-    // } else {
-    //   UtilsFunctions.createToast("قيمة غير متاحة");
-    // }
+    } else {
+      UtilsFunctions.createToast("قيمة غير متاحة");
+    }
   }
 
   _showDialogUpdate(BuildContext context2) {
@@ -243,7 +243,7 @@ class _CMServicesPayment extends State<CMServicesPayment> {
                     Container(
                       margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
                       child: Text(
-                          'أقل قيمة للدفع: ${data.minAmount!} وأقصي قيمة للدفع: ${data.maxAmount!}',
+                          'أقل قيمة للدفع: ${data.amount!} وأقصي قيمة للدفع: ${10000}',
                           style: TextStyle(
                             color: GeneralColor.appColor,
                             fontSize: FontSizeFile.xxs_size,
@@ -264,8 +264,8 @@ class _CMServicesPayment extends State<CMServicesPayment> {
                         () {
                           double currentAmount =
                               double.parse(newValueController.text);
-                          // if (currentAmount >= data.minAmount! &&
-                          //     currentAmount <= data.maxAmount!) {
+                          if (currentAmount >= data.amount! &&
+                              currentAmount <= 10000) {
                             Navigator.pop(context);
                             Progress.show(context2);
                             CalculateFeesApi(newValueController.text, serviceID,
@@ -283,18 +283,18 @@ class _CMServicesPayment extends State<CMServicesPayment> {
                                         "Payment Amount validation Error")) {
                                   Common.speak("pay_amount_not_avail");
                                 }
-                                // else{
-                                //    UtilsFunctions.createToast(value.message!);
-                                //  }
+                                else{
+                                   UtilsFunctions.createToast(value.message!);
+                                 }
                               }
                             }).catchError((onError) {
                               print(onError);
                               Progress.dismiss();
                               UtilsFunctions.createToast("يوجد خطا");
                             });
-                          // } else {
-                          //   Common.speak("pay_amount_not_avail");
-                          // }
+                          } else {
+                            Common.speak("pay_amount_not_avail");
+                          }
 
                           // validate(newValueController.text);
                         },

@@ -39,23 +39,25 @@ class _Login extends State<Login> {
   final Permission storagePermission = Permission.storage;
   final Permission mediaPermission = Permission.photos;
 
-
   setPermissions() async {
     final status = await storagePermission.status;
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String type = androidInfo.brand;
     int androidVersion = androidInfo.version.sdkInt;
-    if(androidVersion<31){
+    if (androidVersion < 31) {
       await storagePermission.request();
-    }else{
+    } else {
       await mediaPermission.request();
     }
-    if(!type.contains("Verifone") && !type.contains("MobiWire")&& !type.contains("SUNMI")){
-      type="Mobile";
+    if (!type.contains("Verifone") &&
+        !type.contains("MobiWire") &&
+        !type.contains("SUNMI")) {
+      type = "Mobile";
     }
     print("deviceInfo: $type");
   }
+
   @override
   void initState() {
     // TODO: implement initState
@@ -89,7 +91,7 @@ class _Login extends State<Login> {
 
           Center(
             child: Container(
-              margin: EdgeInsets.only(top: screenHeight*.4),
+              margin: EdgeInsets.only(top: screenHeight * .4),
               // color: GeneralColor.wGrey,
               width: screenWidth,
               height: screenHeight,
@@ -98,7 +100,6 @@ class _Login extends State<Login> {
                   child: Column(
                     children: [
                       Container(
-
                         margin: const EdgeInsets.fromLTRB(20, 20, 20, 5),
                         child: Container(
                           padding: const EdgeInsets.fromLTRB(5, 0, 5, 10),
@@ -113,7 +114,8 @@ class _Login extends State<Login> {
                               // ),
                               Container(
                                 // color: GeneralColor.white,
-                                margin: const EdgeInsets.fromLTRB(10, 0, 10, 15),
+                                margin:
+                                    const EdgeInsets.fromLTRB(10, 0, 10, 15),
                                 child: RoundedInputFieldLogin(
                                   icon: Icons.person,
                                   hintText: Translations.of(context)!.userName,
@@ -141,7 +143,8 @@ class _Login extends State<Login> {
                                           activeColor: GeneralColor.appColor,
                                           focusColor: Colors.white,
                                           side: BorderSide(
-                                            color: GeneralColor.appColor, // border في الوضع العادي
+                                            color: GeneralColor.appColor,
+                                            // border في الوضع العادي
                                             width: 2,
                                           ),
                                           value: saveDate,
@@ -164,32 +167,36 @@ class _Login extends State<Login> {
                               ),
 
                               Container(
-                                margin: const EdgeInsets.symmetric(horizontal: 10),
+                                margin:
+                                    const EdgeInsets.symmetric(horizontal: 10),
                                 child: RoundedButton(
-                                    Translations.of(context)!.login, ()async {
-                                  var storageStatus = await storagePermission.status;
-                                  var mediaStatus = await mediaPermission.status;
-                                  if (storageStatus == PermissionStatus.permanentlyDenied) {
+                                    Translations.of(context)!.login, () async {
+                                  var storageStatus =
+                                      await storagePermission.status;
+                                  var mediaStatus =
+                                      await mediaPermission.status;
+                                  if (storageStatus ==
+                                      PermissionStatus.permanentlyDenied) {
                                     openAppSettings();
-                                  }else{
+                                  } else {
                                     if (storageStatus.isGranted) {
                                       validateFields();
                                       // Either the permission was already granted before or the user just granted it.
-
-                                    }else if (mediaStatus.isGranted) {
+                                    } else if (mediaStatus.isGranted) {
                                       validateFields();
                                       // Either the permission was already granted before or the user just granted it.
-
-                                    }else {
-
-                                      UtilsFunctions.createToast("برجاء تفعيل صلاحية التخزين");
+                                    } else {
+                                      UtilsFunctions.createToast(
+                                          "برجاء تفعيل صلاحية التخزين");
 
                                       openAppSettings();
                                     }
                                   }
                                 }, GeneralColor.appColor, GeneralColor.white),
                               ),
-                              SizedBox(height: 5,),
+                              SizedBox(
+                                height: 5,
+                              ),
                               Center(
                                 child: Text(
                                   Common.version,
@@ -223,7 +230,6 @@ class _Login extends State<Login> {
                           ),
                         ),
                       ),
-
                       Row(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
@@ -261,7 +267,6 @@ class _Login extends State<Login> {
                               ],
                             ),
                           ),
-
                           Expanded(
                             child: Container(
                               margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
@@ -270,7 +275,8 @@ class _Login extends State<Login> {
                                   Navigator.push(
                                       context,
                                       MaterialPageRoute(
-                                          builder: (context) => TechnicalSupport()));
+                                          builder: (context) =>
+                                              TechnicalSupport()));
                                 },
                                 child: Center(
                                   child: Row(
@@ -289,7 +295,8 @@ class _Login extends State<Login> {
                                           child: Row(
                                             children: [
                                               Text(
-                                                Translations.of(context)!.TechnicalSupport,
+                                                Translations.of(context)!
+                                                    .TechnicalSupport,
                                                 style: TextStyle(
                                                   fontWeight: FontWeight.w700,
                                                   color: GeneralColor.white,
@@ -315,7 +322,6 @@ class _Login extends State<Login> {
                           ),
                         ],
                       ),
-
                       Row(
                         children: [
                           Expanded(
@@ -362,7 +368,6 @@ class _Login extends State<Login> {
             ),
           ),
         ],
-
       ),
     );
   }
@@ -512,8 +517,6 @@ class _Login extends State<Login> {
   }
 
   void _getId() async {
-
-
     var deviceInfo = DeviceInfoPlugin();
     if (Platform.isIOS) {
       // import 'dart:io'
@@ -527,8 +530,12 @@ class _Login extends State<Login> {
       String type = androidInfo.brand;
       String? deviceId;
       var androidDeviceInfo = await deviceInfo.androidInfo;
-
-      if(type.contains("SUNMI")||type.contains("Verifone")||type.contains("Ciontek")){
+      print('type:: $type');
+      if (type.contains("SUNMI") ||
+          type.contains("Verifone") ||
+          type.contains("Ciontek") ||
+          type.contains("PAX") ||
+          type.contains("qcom")) {
         await Common.platform.invokeMethod('getSerial').then((value) {
           setState(() async {
             if (value == "unknown") {
@@ -543,34 +550,28 @@ class _Login extends State<Login> {
                 String? deviceId = await PlatformDeviceId.getDeviceId;
                 setState(() {
                   deviceID = deviceId!;
-
                 });
               }
             } else {
               setState(() {
                 deviceID = value.toString();
               });
-
-               Common.setMachineSerial(deviceID);
             }
           });
         }).catchError((onError) {});
-      }
-      else{
-         deviceId = await PlatformDeviceId.getDeviceId;
+      } else {
+        deviceId = await PlatformDeviceId.getDeviceId;
         setState(() {
-          if(type.contains("MobiWire")){
-            deviceID="MP3$deviceId";
-          }else{
+          if (type.contains("MobiWire")) {
+            deviceID = "MP3$deviceId";
+          } else {
             deviceID = deviceId!;
           }
-          Common.setMachineSerial(deviceID);
+
         });
       }
-
+      Common.setMachineSerial(deviceID);
     }
-
-
   }
 
   getUserPassword() async {

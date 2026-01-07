@@ -58,6 +58,9 @@ class Service {
   @ColumnInfo(name: "IsAllowedService")
   final bool isAllowedService;
 
+  @ColumnInfo(name: "IsNFCService")
+  final bool isNFCService;
+
   Service(
   this.id,
   this.nameAr,
@@ -77,6 +80,7 @@ class Service {
   this.FawryCode,
   this.fieldsAutoUpdateEnabled,
   this.isMainService,
-  this.isAllowedService
+  this.isAllowedService,
+  this.isNFCService
   );
 }

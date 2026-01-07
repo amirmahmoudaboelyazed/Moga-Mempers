@@ -73,6 +73,7 @@ class Data {
   Data({
     int? serviceListVersion,
     double? amount,
+    double? totalAmount,
     double? minAmount,
     double? maxAmount,
     double? serviceCost,
@@ -83,6 +84,7 @@ class Data {
   }) {
     _serviceListVersion = serviceListVersion;
     _amount = amount;
+    _totalAmount = totalAmount;
     _minAmount = minAmount;
     _maxAmount = maxAmount;
     _serviceCost = serviceCost;
@@ -95,6 +97,7 @@ class Data {
   Data.fromJson(dynamic json) {
     _serviceListVersion = json['ServiceListVersion'];
     _amount = json['Amount'];
+    _totalAmount = json['TotalAmount'];
     _minAmount = json['MinAmount'];
     _maxAmount = json['MaxAmount'];
     _serviceCost = json['ServiceCost'];
@@ -116,6 +119,7 @@ class Data {
 
   int? _serviceListVersion;
   double? _amount;
+  double? _totalAmount;
   double? _minAmount;
   double? _maxAmount;
   double? _serviceCost;
@@ -127,6 +131,7 @@ class Data {
   Data copyWith({
     int? serviceListVersion,
     double? amount,
+    double? totalAmount,
     double? minAmount,
     double? maxAmount,
     double? serviceCost,
@@ -138,6 +143,7 @@ class Data {
       Data(
         serviceListVersion: serviceListVersion ?? _serviceListVersion,
         amount: amount ?? _amount,
+        totalAmount: totalAmount ?? _totalAmount,
         minAmount: minAmount ?? _minAmount,
         maxAmount: maxAmount ?? _maxAmount,
         serviceCost: serviceCost ?? _serviceCost,
@@ -149,6 +155,7 @@ class Data {
 
   int? get serviceListVersion => _serviceListVersion;
   double? get amount => _amount;
+  double? get totalAmount => _totalAmount;
   double? get minAmount => _minAmount;
   double? get maxAmount => _maxAmount;
 
@@ -165,6 +172,7 @@ class Data {
     final map = <String, dynamic>{};
     map['ServiceListVersion'] = _serviceListVersion;
     map['Amount'] = _amount;
+    map['TotalAmount'] = _totalAmount;
     map['MinAmount'] = _minAmount;
     map['MaxAmount'] = _maxAmount;
     map['ServiceCost'] = _serviceCost;

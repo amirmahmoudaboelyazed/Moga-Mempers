@@ -49,8 +49,8 @@ class _AppBarCustomState extends State<AppBarCustom> {
               color: Colors.white,
               fontSize: MediaQuery.of(context).size.height < 500
                   ? FontSizeFile.xxxs_size
-                  : FontSizeFile.m_size,
-              fontWeight: FontWeight.bold,
+                  : FontSizeFile.xs_size,
+              fontWeight: FontWeight.w700,
             ),
           ),
 

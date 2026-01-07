@@ -124,7 +124,8 @@ class _ServiceTile extends State<ServiceTile> {
             context,
             service.ExceptionCase,
             service.ServiceVersion,
-            service.fieldsAutoUpdateEnabled);
+            service.fieldsAutoUpdateEnabled,
+        );
 
       },
     );
