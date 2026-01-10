@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -161,7 +163,6 @@ class _CMServicesEnquiry extends State<CMServicesEnquiry> {
     String type = androidInfo.brand;
     SharedPreferences prefs = await SharedPreferences.getInstance();
     machineSerial = prefs.getString(Common.MachineSerial) ?? "machineSerial";
-    print('machineSerial:: $machineSerial');
     print('CMServices: read${widget.cardType}' + type + Common.CM);
 
     await Common.platform
@@ -187,7 +188,9 @@ class _CMServicesEnquiry extends State<CMServicesEnquiry> {
               MachineSerial: machineSerial,
               CardCount: '1');
 
-          print('Enquiry Object: ${cMRequestModel.serviceId}');
+          debugPrint(
+            'ENQUIRY BODY => ${jsonEncode(cMRequestModel.toJson())}',
+          );
           BlocProvider.of<ServicesCubit>(context).enquiryCMServices(
               context,
               "V1",

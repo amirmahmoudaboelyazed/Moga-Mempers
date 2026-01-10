@@ -22,6 +22,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../Model/Body/ServicesBody/SearchForServiceBody.dart';
 import '../Model/Response/ServicesResponse/CalculateFessResponse.dart';
+import '../Model/Response/ServicesResponse/CurrentServiceProviderResponse.dart';
 import '../Ui/Screens/Services/SearchByService.dart';
 
 /// Electricity logs Api ////
@@ -270,6 +271,35 @@ Future<http.Response> payServicesApi(
     });
   } catch (e) {
     throw Exception("Error while fetching data");
+  }
+}
+
+/// Utilities Cards Get Current Provider before enquiry
+Future<CurrentServiceProviderResponse> getCurrentServiceProviderApi(String serviceIed) async {
+  // type 1 send category id to get providers, 2 send provider id to get services
+  try {
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(
+        scheme: "https",
+        host: AppUrl.AppDomain,
+        path: "api/Services/GetCurrentServiceProvider/ServiceId/$serviceIed",
+        ),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+
+      print("getCurrentServiceProvider**: " + response.body.toString());
+
+      CurrentServiceProviderResponse currentServiceProviderResponse =
+      CurrentServiceProviderResponse.fromJson(json.decode(response.body));
+
+      return currentServiceProviderResponse;
+    });
+  } catch (e) {
+    throw Exception("getCurrentServiceProviderEx**: ${e.toString()}");
   }
 }
 

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
@@ -292,7 +294,9 @@ class _MasrLifeInsuranceServicePayment
         CardCount: CardCount,
         serviceVersion: serviceVersion,
         billRefNumber: bilRefNumbers);
-
+    debugPrint(
+      'PAYMENT BODY => ${jsonEncode(paymentBody.toJson())}',
+    );
     BlocProvider.of<ServicesCubit>(context).payServices(
         context, "V1", paymentBody, serviceID, serviceName, widget.cardType);
   }

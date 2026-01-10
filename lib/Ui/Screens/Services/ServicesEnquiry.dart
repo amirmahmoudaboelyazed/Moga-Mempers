@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -507,7 +509,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
     );
   }
 
-  validate(List<Parameter> list) async {
+  /*validate(List<Parameter> list) async {
     String? deviceId = await PlatformDeviceId.getDeviceId;
     List<Fields> listFields = [];
     if (paymentType != 4) {
@@ -544,11 +546,6 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
           CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
           serviceVersion: serviceVersion);
 
-      // enquiryBody.fields.forEach((element) {
-      //   // print(element.id);
-      //   print("element.key: ${element.key}");
-      //   print("element.value: ${element.value}");
-      // });
       _savePhone(serviceID, listFields[0].value);
       Progress.show(context);
       BlocProvider.of<ServicesCubit>(context).enquiryServices(
@@ -568,20 +565,160 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
           CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
           serviceVersion: serviceVersion);
 
-
-      // enquiryBody.fields.forEach((element) {
-      //   // print(element.id);
-      //   print("element.key: ${element.key}");
-      //   print("element.value: ${element.value}");
-      //
-      // });
       Progress.show(context);
       BlocProvider.of<ServicesCubit>(context).enquiryServices(
           context, "V1", enquiryBody, serviceID, serviceName, paymentType, "");
     }
+  }*/
+  Future<void> validate(List<Parameter> list) async {
+    String? deviceId = await PlatformDeviceId.getDeviceId;
+
+    List<Fields> listFields = [];
+    String inqueryAmount = "0";
+
+    /// ======================
+    /// VALIDATION + FIELDS
+    /// ======================
+    if (paymentType != 4) {
+      for (int i = 0; i < list.length; i++) {
+        final controllerText = _controllers!.elementAt(i).text;
+
+        if (controllerText.isEmpty || dropDownMenuCountValue.isEmpty) {
+          UtilsFunctions.createToast(
+              Translations.of(context)!.fillAllData);
+          return;
+        }
+
+        if (controllerText.length < list[i].minLength) {
+          UtilsFunctions.createToast("رقم العميل غير صحيح");
+          return;
+        }
+
+        listFields.add(
+          Fields(
+            key: list[i].key,
+            value: controllerText,
+          ),
+        );
+      }
+
+      if (paymentType == 3) {
+        inqueryAmount = amountController.text;
+      }
+    }
+
+    /// ======================
+    /// BUILD BODY
+    /// ======================
+    EnquiryBody enquiryBody = EnquiryBody(
+      fields: listFields,
+      MachineSerial: deviceId ?? "0000",
+      currentServiceProviderId: 0,
+      inqueryAmount: inqueryAmount,
+      serviceId: serviceID,
+      CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
+      serviceVersion: serviceVersion,
+    );
+
+    /// ======================
+    /// SIDE EFFECTS
+    /// ======================
+    if (listFields.isNotEmpty) {
+      _savePhone(serviceID, listFields.first.value);
+    }
+
+    /// ======================
+    /// API CALL (ONCE)
+    /// ======================
+
+    debugPrint(
+      'ENQUIRY BODY => ${jsonEncode(enquiryBody.toJson())}',
+    );
+    Progress.show(context);
+    BlocProvider.of<ServicesCubit>(context).enquiryServices(
+      context,
+      "V1",
+      enquiryBody,
+      serviceID,
+      serviceName,
+      paymentType,
+      "",
+    );
+  }
+  Future<void> validateDynamic(List<Parameters> list) async {
+    String? deviceId = await PlatformDeviceId.getDeviceId;
+
+    List<Fields> listFields = [];
+    String inquryAmount = "0";
+
+    /// ======================
+    /// VALIDATION + FIELDS
+    /// ======================
+    if (paymentType != 4) {
+      for (int i = 0; i < list.length; i++) {
+        final controllerText = _controllers!.elementAt(i).text;
+
+        if (controllerText.isEmpty || dropDownMenuCountValue.isEmpty) {
+          UtilsFunctions.createToast(
+              Translations.of(context)!.fillAllData);
+          return;
+        }
+
+        if (controllerText.length < (list[i].minLength ?? 0)) {
+          UtilsFunctions.createToast("رقم العميل غير صحيح");
+          return;
+        }
+
+        listFields.add(
+          Fields(
+            key: list[i].key!,
+            value: controllerText,
+          ),
+        );
+      }
+
+      if (paymentType == 3) {
+        inquryAmount = amountController.text;
+      }
+    }
+
+    /// ======================
+    /// BUILD BODY
+    /// ======================
+    EnquiryBody enquiryBody = EnquiryBody(
+      fields: listFields,
+      MachineSerial: deviceId ?? "0000",
+      currentServiceProviderId: 0,
+      inqueryAmount: inquryAmount,
+      serviceId: serviceID,
+      CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
+      serviceVersion: serviceVersion,
+    );
+
+    /// ======================
+    /// SIDE EFFECT
+    /// ======================
+    if (listFields.isNotEmpty) {
+      _savePhone(serviceID, listFields.first.value);
+    }
+
+    /// ======================
+    /// API CALL (ONCE)
+    /// ======================
+    Progress.show(context);
+    BlocProvider.of<ServicesCubit>(context).enquiryServices(
+      context,
+      "V1",
+      enquiryBody,
+      serviceID,
+      serviceName,
+      paymentType,
+      "",
+    );
   }
 
-  validateDynamic(List<Parameters> list) async {
+
+ /* validateDynamic(List<Parameters> list) async {
     String? deviceId = await PlatformDeviceId.getDeviceId;
     List<Fields> listFields = [];
     if (paymentType != 4) {
@@ -643,18 +780,12 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
           serviceVersion: serviceVersion);
 
 
-      // enquiryBody.fields.forEach((element) {
-      //   // print(element.id);
-      //   print("element.key: ${element.key}");
-      //   print("element.value: ${element.value}");
-      //
-      // });
 
       Progress.show(context);
       BlocProvider.of<ServicesCubit>(context).enquiryServices(
           context, "V1", enquiryBody, serviceID, serviceName, paymentType, "");
     }
-  }
+  }*/
 
   void _savePhone(serviceId,number) async {
       await PhoneStorage.savePhone(number, serviceId);
