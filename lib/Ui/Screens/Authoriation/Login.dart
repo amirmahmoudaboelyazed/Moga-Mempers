@@ -570,6 +570,7 @@ class _Login extends State<Login> {
 
         });
       }
+      print('deviceID: $deviceID');
       Common.setMachineSerial(deviceID);
     }
   }

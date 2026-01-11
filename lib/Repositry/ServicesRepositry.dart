@@ -52,8 +52,8 @@ Future<http.Response> createLogApi(CreateLogBody createLogBody) async {
 Future<ServicesListResponse> getServicesListApi() async {
   try {
     var header = await Common.requestHeaderWithToken();
-    var machineSerial=await Common.getMachineSerial();
-
+    var machineSerial = await Common.getMachineSerial();
+    print('machineSerial:: $machineSerial');
     return http
         .post(
       Uri(
@@ -67,10 +67,6 @@ Future<ServicesListResponse> getServicesListApi() async {
       headers: header,
     )
         .then((http.Response response) async {
-      final int statusCode = response.statusCode;
-
-      print("statusCode" + statusCode.toString());
-
       ServicesListResponse servicesListResponse =
           ServicesListResponse.fromJson(json.decode(response.body));
 
@@ -81,19 +77,19 @@ Future<ServicesListResponse> getServicesListApi() async {
   }
 }
 
-Future<ServicesListResponse> getServiceBySearchTextApi(SearchForServiceBody serviceBody) async {
+Future<ServicesListResponse> getServiceBySearchTextApi(
+    SearchForServiceBody serviceBody) async {
   try {
     var header = await Common.requestHeaderWithToken();
     return http
         .post(
-      Uri(
-        scheme: "https",
-        host: AppUrl.AppDomain,
-        path: "api/Services/GetServiceBySearchText",
-       ),
-      headers: header,
-      body: json.encode(serviceBody)
-    )
+            Uri(
+              scheme: "https",
+              host: AppUrl.AppDomain,
+              path: "api/Services/GetServiceBySearchText",
+            ),
+            headers: header,
+            body: json.encode(serviceBody))
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
       //
@@ -101,7 +97,7 @@ Future<ServicesListResponse> getServiceBySearchTextApi(SearchForServiceBody serv
       // print("resPartial**: " + response.body.toString());
 
       ServicesListResponse servicesListResponse =
-      ServicesListResponse.fromJson(json.decode(response.body));
+          ServicesListResponse.fromJson(json.decode(response.body));
 
       return servicesListResponse;
     });
@@ -110,20 +106,20 @@ Future<ServicesListResponse> getServiceBySearchTextApi(SearchForServiceBody serv
   }
 }
 
-
 Future<ServicesListResponse> getServiceDetailsListApi(String serviceId) async {
   try {
     var header = await Common.requestHeaderWithToken();
-    var machineSerial=await Common.getMachineSerial();
+    var machineSerial = await Common.getMachineSerial();
     return http
         .post(
       Uri(
-          scheme: "https",
-          host: AppUrl.AppDomain,
-          path: "api/Services/GetPartialServiceList/ServiceId/$serviceId",
+        scheme: "https",
+        host: AppUrl.AppDomain,
+        path: "api/Services/GetPartialServiceList/ServiceId/$serviceId",
         queryParameters: {
           "machineSerial": machineSerial,
-        },),
+        },
+      ),
       headers: header,
     )
         .then((http.Response response) async {
@@ -146,18 +142,18 @@ Future<ServicesListResponse> getPartialServicesListApi(
     String serviceId, bool isBulk) async {
   try {
     var header = await Common.requestHeaderWithToken();
-    var machineSerial=await Common.getMachineSerial();
+    var machineSerial = await Common.getMachineSerial();
     return http
         .post(
       Uri(
-          scheme: "https",
-          host: AppUrl.AppDomain,
-          path:
-              "api/Services/GetPartialServiceList/ServiceId/$serviceId/ISBulk/$isBulk",
+        scheme: "https",
+        host: AppUrl.AppDomain,
+        path:
+            "api/Services/GetPartialServiceList/ServiceId/$serviceId/ISBulk/$isBulk",
         queryParameters: {
           "machineSerial": machineSerial,
-        },),
-
+        },
+      ),
       headers: header,
     )
         .then((http.Response response) async {
@@ -176,16 +172,17 @@ Future<ServicesListResponse> getUnsavedItemsApi(String itemId, int type) async {
   // type 1 send category id to get providers, 2 send provider id to get services
   try {
     var header = await Common.requestHeaderWithToken();
-    var machineSerial=await Common.getMachineSerial();
+    var machineSerial = await Common.getMachineSerial();
     return http
         .post(
       Uri(
-          scheme: "https",
-          host: AppUrl.AppDomain,
-          path: "api/Services/GetPartialServiceList/ItemId/$itemId/Type/$type",
+        scheme: "https",
+        host: AppUrl.AppDomain,
+        path: "api/Services/GetPartialServiceList/ItemId/$itemId/Type/$type",
         queryParameters: {
           "machineSerial": machineSerial,
-        },),
+        },
+      ),
       headers: header,
     )
         .then((http.Response response) async {
@@ -213,13 +210,17 @@ Future<http.Response> enquiryServicesApi(
     String version = prefs.getString(Common.Version) ?? "V1";
     var url = "api/V1/Transactions/Inquiry";
     var header = await Common.requestHeaderWithToken();
-    var machineSerial=await Common.getMachineSerial();
+    var machineSerial = await Common.getMachineSerial();
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
+      Uri(
+        scheme: "https",
+        host: AppUrl.AppDomain,
+        path: url,
         queryParameters: {
           "machineSerial": machineSerial,
-        },),
+        },
+      ),
       body: json.encode(enquiryBody),
       headers: header,
     )
@@ -248,13 +249,17 @@ Future<http.Response> payServicesApi(
     String version = prefs.getString(Common.Version) ?? "V1";
     var url = "api/V1/Transactions/Payment";
     var header = await Common.requestHeaderWithToken();
-    var machineSerial=await Common.getMachineSerial();
+    var machineSerial = await Common.getMachineSerial();
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
+      Uri(
+        scheme: "https",
+        host: AppUrl.AppDomain,
+        path: url,
         queryParameters: {
           "machineSerial": machineSerial,
-        },),
+        },
+      ),
       body: json.encode(paymentBody),
       headers: header,
     )
@@ -275,17 +280,19 @@ Future<http.Response> payServicesApi(
 }
 
 /// Utilities Cards Get Current Provider before enquiry
-Future<CurrentServiceProviderResponse> getCurrentServiceProviderApi(String serviceIed) async {
+Future<CurrentServiceProviderResponse> getCurrentServiceProviderApi(
+    String serviceIed) async {
   // type 1 send category id to get providers, 2 send provider id to get services
   try {
     var header = await Common.requestHeaderWithToken();
+    var machineSerial = await Common.getMachineSerial();
     return http
         .post(
       Uri(
         scheme: "https",
         host: AppUrl.AppDomain,
-        path: "api/Services/GetCurrentServiceProvider/ServiceId/$serviceIed",
-        ),
+        path: "api/Services/GetCurrentServiceProvider/ServiceId/$serviceIed/MachineSerial/$machineSerial",
+      ),
       headers: header,
     )
         .then((http.Response response) async {
@@ -294,7 +301,7 @@ Future<CurrentServiceProviderResponse> getCurrentServiceProviderApi(String servi
       print("getCurrentServiceProvider**: " + response.body.toString());
 
       CurrentServiceProviderResponse currentServiceProviderResponse =
-      CurrentServiceProviderResponse.fromJson(json.decode(response.body));
+          CurrentServiceProviderResponse.fromJson(json.decode(response.body));
 
       return currentServiceProviderResponse;
     });
@@ -307,17 +314,19 @@ Future<CurrentServiceProviderResponse> getCurrentServiceProviderApi(String servi
 Future<http.Response> enquiryKhalesServicesApi(
     String version, KhalesEnquiryBody enquiryBody) async {
   try {
-    print(enquiryBody.currentServiceProviderId);
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version = prefs.getString(Common.Version) ?? "V1";
     var url = "api/V1/Transactions/Inquiry";
     var header = await Common.requestHeaderWithToken();
-    var machineSerial=await Common.getMachineSerial();
+    var machineSerial = await Common.getMachineSerial();
     print('machineSerial:: $machineSerial');
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
-        ),
+      Uri(
+        scheme: "https",
+        host: AppUrl.AppDomain,
+        path: url,
+      ),
       body: json.encode(enquiryBody),
       headers: header,
     )
@@ -346,11 +355,14 @@ Future<http.Response> payKhalesServicesApi(
     String version = prefs.getString(Common.Version) ?? "V1";
     var url = "api/V1/Transactions/Payment";
     var header = await Common.requestHeaderWithToken();
-    var machineSerial=await Common.getMachineSerial();
+    var machineSerial = await Common.getMachineSerial();
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
-        ),
+      Uri(
+        scheme: "https",
+        host: AppUrl.AppDomain,
+        path: url,
+      ),
       body: json.encode(paymentBody),
       headers: header,
     )
@@ -376,11 +388,14 @@ Future<http.Response> enquiryDamenServicesApi(
   try {
     var url = "api/V1/Transactions/Inquiry";
     var header = await Common.requestHeaderWithToken();
-    var machineSerial=await Common.getMachineSerial();
+    var machineSerial = await Common.getMachineSerial();
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
-        ),
+      Uri(
+        scheme: "https",
+        host: AppUrl.AppDomain,
+        path: url,
+      ),
       body: json.encode(enquiryBody),
       headers: header,
     )
@@ -401,11 +416,14 @@ Future<http.Response> payDamenServicesApi(
   try {
     var url = "api/V1/Transactions/Payment";
     var header = await Common.requestHeaderWithToken();
-    var machineSerial=await Common.getMachineSerial();
+    var machineSerial = await Common.getMachineSerial();
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
-       ),
+      Uri(
+        scheme: "https",
+        host: AppUrl.AppDomain,
+        path: url,
+      ),
       body: json.encode(paymentBody),
       headers: header,
     )
@@ -430,11 +448,14 @@ Future<http.Response> enquiryFawryServicesApi(
   try {
     var url = "api/V1/Transactions/Inquiry";
     var header = await Common.requestHeaderWithToken();
-    var machineSerial=await Common.getMachineSerial();
+    var machineSerial = await Common.getMachineSerial();
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
-        ),
+      Uri(
+        scheme: "https",
+        host: AppUrl.AppDomain,
+        path: url,
+      ),
       body: json.encode(enquiryBody),
       headers: header,
     )
@@ -456,11 +477,14 @@ Future<http.Response> payFawryServicesApi(
   try {
     var url = "api/V1/Transactions/Payment";
     var header = await Common.requestHeaderWithToken();
-    var machineSerial=await Common.getMachineSerial();
+    var machineSerial = await Common.getMachineSerial();
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
-        ),
+      Uri(
+        scheme: "https",
+        host: AppUrl.AppDomain,
+        path: url,
+      ),
       body: json.encode(paymentBody),
       headers: header,
     )
@@ -478,7 +502,6 @@ Future<http.Response> payFawryServicesApi(
   }
 }
 
-
 /// CM Services Enquiry and Payment
 Future<http.Response> enquiryCMServicesApi(
     String version, CMEnquiryBody enquiryBody) async {
@@ -487,8 +510,11 @@ Future<http.Response> enquiryCMServicesApi(
     var header = await Common.requestHeaderWithToken();
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
-        ),
+      Uri(
+        scheme: "https",
+        host: AppUrl.AppDomain,
+        path: url,
+      ),
       body: json.encode(enquiryBody),
       headers: header,
     )
@@ -510,11 +536,14 @@ Future<http.Response> payCMServicesApi(
   try {
     var url = "api/V1/Transactions/Payment";
     var header = await Common.requestHeaderWithToken();
-    var machineSerial=await Common.getMachineSerial();
+    var machineSerial = await Common.getMachineSerial();
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
-        ),
+      Uri(
+        scheme: "https",
+        host: AppUrl.AppDomain,
+        path: url,
+      ),
       body: json.encode(paymentBody),
       headers: header,
     )
@@ -539,13 +568,17 @@ Future<CalculateFessResponse> CalculateFeesApi(
     print(ServiceId);
     var url = "/api/V1/Transactions/CalculateFess";
     var header = await Common.requestHeaderWithToken();
-    var machineSerial=await Common.getMachineSerial();
+    var machineSerial = await Common.getMachineSerial();
     return http
         .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url,
+      Uri(
+        scheme: "https",
+        host: AppUrl.AppDomain,
+        path: url,
         queryParameters: {
           "machineSerial": machineSerial,
-        },),
+        },
+      ),
       body: jsonEncode(<String, String>{
         'Amount': Amount,
         'ServiceId': ServiceId,
@@ -582,7 +615,6 @@ Future<http.Response> reversalCardEelectricityApi(
         .timeout(const Duration(seconds: 120), onTimeout: () {
       return http.Response("Request Time Out", 408);
     }).then((http.Response response) async {
-
       return response;
     });
   } catch (e) {

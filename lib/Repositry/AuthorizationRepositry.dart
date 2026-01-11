@@ -25,7 +25,8 @@ Future<LoginResponse> loginApi(LoginBody loginBody) async {
     )
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
-      print(response.body);
+      print('response.Code:: $statusCode');
+      print('response.body:: ${response.body}');
       LoginResponse loginResponse =
           LoginResponse.fromJson(json.decode(response.body));
 

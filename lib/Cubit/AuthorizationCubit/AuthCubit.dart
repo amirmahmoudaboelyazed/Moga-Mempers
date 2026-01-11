@@ -48,8 +48,6 @@ class AuthCubit extends Cubit<AuthState> {
 
     try {
       var response = await loginApi(loginBody);
-      print(response.code);
-
       if (response.code == 200) {
         _prefs.setString(Common.OldMessage, loginBody.OldSmsCode!);
         saveUserPassword(
@@ -70,10 +68,9 @@ class AuthCubit extends Cubit<AuthState> {
         DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
         AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
         String type = androidInfo.brand;
-        if(!type.contains("Verifone") && !type.contains("MobiWire")&& !type.contains("SUNMI")){
+        if(!type.contains("Verifone") && !type.contains("MobiWire")&& !type.contains("SUNMI")&& !type.contains("PAX")){
           type="Mobile";
         }
-        print(type);
         if(!type.contains("SUNMI")){
           final networkHelper = NetworkHelper();
           if (await networkHelper.isWifiConnected()) {
@@ -200,6 +197,8 @@ class AuthCubit extends Cubit<AuthState> {
   getServices(BuildContext context, c1.Data loginData) async {
     try {
       var response = await getServicesListApi();
+      print('response.code:: ${response.code}');
+      print('response.data:: ${response.data}');
       if (response.code == 200) {
         updateServices(context, loginData, response.data!);
       } else if (response.code == 401) {
@@ -226,6 +225,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   checkDatebase(BuildContext context, c1.Data loginData) async {
     var response = await DataBaseRepositry.getCategories();
+    print('checkDatebase:: $response');
     if (response.isEmpty) {
       updateApp(context, loginData);
     } else {
