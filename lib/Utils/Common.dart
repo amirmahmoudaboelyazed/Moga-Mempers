@@ -23,7 +23,6 @@ class Common {
   static const String CheckCloseApp = 'checkCloseApp';
   static const String CheckRememberPass = 'checkRememberPass';
   static const String isLogin = 'isLogin';
-
   static const String isDataSaved = 'isDataSaved';
   static const String PrinterType = 'printerType';
   static const String Version = 'version';

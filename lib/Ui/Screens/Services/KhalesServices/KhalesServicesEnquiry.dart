@@ -155,7 +155,7 @@ class _KhalesServicesEnquiry extends State<KhalesServicesEnquiry> {
                                     await Common.getMachineSerial();
 
                                 KhalesEnquiryBody enquiryBody = KhalesEnquiryBody(
-                                    currentServiceProviderId: int.parse(currentProviderID),
+                                    // currentServiceProviderId: 0,
                                     inqueryAmount: "0",
                                     machineSerial: machineSerial,
                                     CardCount: '1',

@@ -25,7 +25,7 @@ class DamenServicesPayment extends StatefulWidget {
   String serviceID;
   String serviceName;
   Data data;
-  int? currentServiceProviderId;
+  // int? currentServiceProviderId;
   int paymentType;
   DamenCard damenCard;
   String CardCount;
@@ -36,7 +36,7 @@ class DamenServicesPayment extends StatefulWidget {
     this.serviceID,
     this.serviceName,
     this.data,
-    this.currentServiceProviderId,
+    // this.currentServiceProviderId,
     this.paymentType,
     this.damenCard,
     this.CardCount,
@@ -49,7 +49,7 @@ class DamenServicesPayment extends StatefulWidget {
       serviceID,
       serviceName,
       data,
-      currentServiceProviderId,
+      // currentServiceProviderId,
       paymentType,
       CardCount,
       serviceVersion);
@@ -60,7 +60,7 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
   String serviceName;
   Data data;
   bool enabled = true;
-  int? currentServiceProviderId;
+  // int? currentServiceProviderId;
   int paymentType;
   String CardCount;
   int serviceVersion;
@@ -69,7 +69,7 @@ class _DamenServicesPayment extends State<DamenServicesPayment> {
       this.serviceID,
       this.serviceName,
       this.data,
-      this.currentServiceProviderId,
+      // this.currentServiceProviderId,
       this.paymentType,
       this.CardCount,
       this.serviceVersion);

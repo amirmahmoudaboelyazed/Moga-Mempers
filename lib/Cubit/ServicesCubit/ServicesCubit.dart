@@ -417,7 +417,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                       serviceID,
                       serviceName,
                       enquiryResponse.data!,
-                      khalesEnquiryBody.currentServiceProviderId,
+                      // khalesEnquiryBody.currentServiceProviderId,
                       paymentType,
                       khalesEnquiryBody.khalesCard,
                       khalesEnquiryBody.CardCount,
@@ -777,7 +777,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                       serviceID,
                       serviceName,
                       enquiryResponse.data!,
-                      damenEnquiryBody.currentServiceProviderId,
+                      // damenEnquiryBody.currentServiceProviderId,
                       paymentType,
                       damenEnquiryBody.damenCard,
                       damenEnquiryBody.CardCount,
@@ -1653,7 +1653,7 @@ class ServicesCubit extends Cubit<ServicesState> {
     } catch (e) {
       Progress.dismiss();
       UtilsFunctions.createToast(e.toString());
-      print('FawryException: ${e.toString()}');
+      print('CMException: ${e.toString()}');
       // if (e is SocketException) {
       //   _networkHelper.onReconnect(() {
       //     reversalCardElectricityFawry(

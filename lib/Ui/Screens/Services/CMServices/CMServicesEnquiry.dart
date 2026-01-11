@@ -181,7 +181,7 @@ class _CMServicesEnquiry extends State<CMServicesEnquiry> {
 
           CMEnquiryBody cMRequestModel = CMEnquiryBody(
               fields: listFields,
-              currentServiceProviderId: 1,
+              // currentServiceProviderId: 0,
               inqueryAmount: "0",
               serviceId: serviceID,
               serviceVersion: serviceVersion,

@@ -9,7 +9,7 @@ KhalesEnquiryBody khalesEnquiryBodyFromJson(String str) => KhalesEnquiryBody.fro
 String khalesEnquiryBodyToJson(KhalesEnquiryBody data) => json.encode(data.toJson());
 
 class KhalesEnquiryBody {
-  int currentServiceProviderId;
+  // int currentServiceProviderId;
   String inqueryAmount;
   String machineSerial;
   String CardCount;
@@ -18,7 +18,7 @@ class KhalesEnquiryBody {
   int serviceVersion;
 
   KhalesEnquiryBody({
-    required this.currentServiceProviderId,
+    // required this.currentServiceProviderId,
     required this.inqueryAmount,
     required this.machineSerial,
     required this.CardCount,
@@ -28,7 +28,7 @@ class KhalesEnquiryBody {
   });
 
   factory KhalesEnquiryBody.fromJson(Map<String, dynamic> json) => KhalesEnquiryBody(
-    currentServiceProviderId: json["CurrentServiceProviderId"],
+    // currentServiceProviderId: json["CurrentServiceProviderId"],
     inqueryAmount: json["InqueryAmount"],
     machineSerial: json["machineSerial"],
     CardCount: json["CardCount"],
@@ -38,7 +38,7 @@ class KhalesEnquiryBody {
   );
 
   Map<String, dynamic> toJson() => {
-    "CurrentServiceProviderId": currentServiceProviderId,
+    // "CurrentServiceProviderId": currentServiceProviderId,
     "InqueryAmount": inqueryAmount,
     "machineSerial": machineSerial,
     "CardCount": CardCount,

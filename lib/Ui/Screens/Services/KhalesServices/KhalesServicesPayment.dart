@@ -25,7 +25,7 @@ class KhalesServicesPayment extends StatefulWidget {
   Data data;
 
   // List<c1.Fields> fields;
-  int? currentServiceProviderId;
+  // int? currentServiceProviderId;
   int paymentType;
   KhalesCard khalesCard;
   String CardCount;
@@ -37,7 +37,7 @@ class KhalesServicesPayment extends StatefulWidget {
     this.serviceName,
     this.data,
     // this.fields,
-    this.currentServiceProviderId,
+    // this.currentServiceProviderId,
     this.paymentType,
     this.khalesCard,
     this.CardCount,
@@ -50,7 +50,7 @@ class KhalesServicesPayment extends StatefulWidget {
       serviceID,
       serviceName,
       data,
-      currentServiceProviderId,
+      // currentServiceProviderId,
       paymentType,
       CardCount,
       serviceVersion);
@@ -63,7 +63,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
   bool enabled = true;
 
   // List<c1.Fields> fields;
-  int? currentServiceProviderId;
+  // int? currentServiceProviderId;
   int paymentType;
   String CardCount;
   int serviceVersion;
@@ -72,7 +72,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
       this.serviceID,
       this.serviceName,
       this.data,
-      this.currentServiceProviderId,
+      // this.currentServiceProviderId,
       this.paymentType,
       this.CardCount,
       this.serviceVersion);

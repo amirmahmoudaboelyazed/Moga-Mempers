@@ -9,7 +9,7 @@ DamenEnquiryBody damenEnquiryBodyFromJson(String str) => DamenEnquiryBody.fromJs
 String damenEnquiryBodyToJson(DamenEnquiryBody data) => json.encode(data.toJson());
 
 class DamenEnquiryBody {
-  int currentServiceProviderId;
+  // int currentServiceProviderId;
   String inqueryAmount;
   String MachineSerial;
   String CardCount;
@@ -18,7 +18,7 @@ class DamenEnquiryBody {
   int serviceVersion;
 
   DamenEnquiryBody({
-    required this.currentServiceProviderId,
+    // required this.currentServiceProviderId,
     required this.inqueryAmount,
     required this.MachineSerial,
     required this.CardCount,
@@ -28,7 +28,7 @@ class DamenEnquiryBody {
   });
 
   factory DamenEnquiryBody.fromJson(Map<String, dynamic> json) => DamenEnquiryBody(
-    currentServiceProviderId: json["CurrentServiceProviderId"],
+    // currentServiceProviderId: json["CurrentServiceProviderId"],
     inqueryAmount: json["InqueryAmount"],
     MachineSerial: json["MachineSerial"],
     CardCount: json["CardCount"],
@@ -38,7 +38,7 @@ class DamenEnquiryBody {
   );
 
   Map<String, dynamic> toJson() => {
-    "CurrentServiceProviderId": currentServiceProviderId,
+    // "CurrentServiceProviderId": currentServiceProviderId,
     "InqueryAmount": inqueryAmount,
     "MachineSerial": MachineSerial,
     "CardCount": CardCount,

@@ -6,7 +6,7 @@ String cMEnquiryBodyToJson(CMEnquiryBody data) => json.encode(data.toJson());
 
 class CMEnquiryBody {
   List<Fields> fields;
-  int currentServiceProviderId;
+  // int currentServiceProviderId;
   String inqueryAmount;
   String MachineSerial;
   String CardCount;
@@ -15,7 +15,7 @@ class CMEnquiryBody {
 
   CMEnquiryBody({
     required this.fields,
-    required this.currentServiceProviderId,
+    // required this.currentServiceProviderId,
     required this.inqueryAmount,
     required this.MachineSerial,
     required this.CardCount,
@@ -25,7 +25,7 @@ class CMEnquiryBody {
 
   factory CMEnquiryBody.fromJson(Map<String, dynamic> json) => CMEnquiryBody(
     fields: List<Fields>.from(json["Fields"].map((x) => Fields.fromJson(x))),
-    currentServiceProviderId: json["CurrentServiceProviderId"],
+    // currentServiceProviderId: json["CurrentServiceProviderId"],
     inqueryAmount: json["InqueryAmount"],
     MachineSerial: json["MachineSerial"],
     CardCount: json["CardCount"],
@@ -35,7 +35,7 @@ class CMEnquiryBody {
 
   Map<String, dynamic> toJson() => {
     "Fields": List<dynamic>.from(fields.map((x) => x.toJson())),
-    "CurrentServiceProviderId": currentServiceProviderId,
+    // "CurrentServiceProviderId": currentServiceProviderId,
     "InqueryAmount": inqueryAmount,
     "MachineSerial": MachineSerial,
     "CardCount": CardCount,

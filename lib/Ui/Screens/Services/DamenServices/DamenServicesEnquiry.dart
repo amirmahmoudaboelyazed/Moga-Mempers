@@ -162,8 +162,7 @@ class _DamenServicesEnquiry extends State<DamenServicesEnquiry> {
 
                                 DamenEnquiryBody damenEnquiryBody =
                                     DamenEnquiryBody(
-                                        currentServiceProviderId:
-                                            int.parse(currentProviderID),
+                                        // currentServiceProviderId: 0,
                                         inqueryAmount: "0",
                                         MachineSerial: deviceId ?? "0000",
                                         CardCount: '1',
