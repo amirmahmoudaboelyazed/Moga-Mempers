@@ -7,7 +7,7 @@ PrintResponse printResponseFromJson(String str) => PrintResponse.fromJson(json.d
 String printResponseToJson(PrintResponse data) => json.encode(data.toJson());
 class PrintResponse {
   PrintResponse({
-      Data? data, 
+      PrintResponseData? data,
       int? code, 
       String? message,}){
     _data = data;
@@ -16,21 +16,21 @@ class PrintResponse {
 }
 
   PrintResponse.fromJson(dynamic json) {
-    _data = json['Data'] != null ? Data.fromJson(json['Data']) : null;
+    _data = json['Data'] != null ? PrintResponseData.fromJson(json['Data']) : null;
     _code = json['Code'];
     _message = json['Message'];
   }
-  Data? _data;
+  PrintResponseData? _data;
   int? _code;
   String? _message;
-PrintResponse copyWith({  Data? data,
+PrintResponse copyWith({  PrintResponseData? data,
   int? code,
   String? message,
 }) => PrintResponse(  data: data ?? _data,
   code: code ?? _code,
   message: message ?? _message,
 );
-  Data? get data => _data;
+  PrintResponseData? get data => _data;
   int? get code => _code;
   String? get message => _message;
 
@@ -63,215 +63,136 @@ PrintResponse copyWith({  Data? data,
 /// Date : "2022-12-14"
 /// Time : "15:37:11"
 
-Data dataFromJson(String str) => Data.fromJson(json.decode(str));
-String dataToJson(Data data) => json.encode(data.toJson());
-class Data {
-  Data({
-      int? id, 
-      int? transactionId, 
-      int? serviceId,
-      double? amount,
-      double? serviceCost, 
-      double? commission, 
-      String? refNumber, 
-      List<PrintServiceDetailes>? printServiceDetailes, 
-      String? transactionStatus, 
-      int? userCode, 
-      String? fullName, 
-      String? phoneNumber, 
-      String? QRCodeValue,
-      String? serviceName,
-      String? descriptionAr, 
-      String? poweredByAr, 
-      String? date, 
-      String? time,}){
-    _id = id;
-    _serviceId = serviceId;
-    _transactionId = transactionId;
-    _amount = amount;
-    _serviceCost = serviceCost;
-    _commission = commission;
-    _refNumber = refNumber;
-    _printServiceDetailes = printServiceDetailes;
-    _transactionStatus = transactionStatus;
-    _userCode = userCode;
-    _fullName = fullName;
-    _phoneNumber = phoneNumber;
-    _QRCodeValue = QRCodeValue;
-    _serviceName = serviceName;
-    _descriptionAr = descriptionAr;
-    _poweredByAr = poweredByAr;
-    _date = date;
-    _time = time;
-}
+PrintResponseData dataFromJson(String str) => PrintResponseData.fromJson(json.decode(str));
+String dataToJson(PrintResponseData data) => json.encode(data.toJson());
+class PrintResponseData {
+  final int? id;
+  final int? transactionId;
+  final int? serviceId;
+  final double? amount;
+  final double? serviceCost;
+  final double? commission;
+  final String? refNumber;
+  final List<PrintServiceDetails>? printServiceDetailes;
+  final String? transactionStatus;
+  final int? userCode;
+  final String? fullName;
+  final String? phoneNumber;
+  final String? qrCodeValue;
+  final String? serviceName;
+  final String? descriptionAr;
+  final String? poweredByAr;
+  final String? date;
+  final String? time;
+  final bool? isReprintDisabled; // ✅ الجديد
 
-  Data.fromJson(dynamic json) {
-    _id = json['Id'];
-    _serviceId = json['serviceId'];
-    _transactionId = json['TransactionId'];
-    _amount = json['Amount'];
-    _serviceCost = json['ServiceCost'];
-    _commission = json['Commission'];
-    _refNumber = json['RefNumber'];
-    if (json['PrintServiceDetailes'] != null) {
-      _printServiceDetailes = [];
-      json['PrintServiceDetailes'].forEach((v) {
-        _printServiceDetailes?.add(PrintServiceDetailes.fromJson(v));
-      });
-    }
-    _transactionStatus = json['TransactionStatus'];
-    _userCode = json['UserCode'];
-    _fullName = json['FullName'];
-    _phoneNumber = json['PhoneNumber'];
-    _QRCodeValue = json['QRCodeValue'];
-    _serviceName = json['ServiceName'];
-    _descriptionAr = json['DescriptionAr'];
-    _poweredByAr = json['PoweredByAr'];
-    _date = json['Date'];
-    _time = json['Time'];
+  PrintResponseData({
+    this.id,
+    this.transactionId,
+    this.serviceId,
+    this.amount,
+    this.serviceCost,
+    this.commission,
+    this.refNumber,
+    this.printServiceDetailes,
+    this.transactionStatus,
+    this.userCode,
+    this.fullName,
+    this.phoneNumber,
+    this.qrCodeValue,
+    this.serviceName,
+    this.descriptionAr,
+    this.poweredByAr,
+    this.date,
+    this.time,
+    this.isReprintDisabled, // ✅
+  });
+
+  factory PrintResponseData.fromJson(Map<String, dynamic> json) {
+    return PrintResponseData(
+      id: json['Id'],
+      serviceId: json['serviceId'],
+      transactionId: json['TransactionId'],
+      amount: (json['Amount'] as num?)?.toDouble(),
+      serviceCost: (json['ServiceCost'] as num?)?.toDouble(),
+      commission: (json['Commission'] as num?)?.toDouble(),
+      refNumber: json['RefNumber'],
+      printServiceDetailes: json['PrintServiceDetailes'] != null
+          ? (json['PrintServiceDetailes'] as List)
+          .map((e) => PrintServiceDetails.fromJson(e))
+          .toList()
+          : null,
+      transactionStatus: json['TransactionStatus'],
+      userCode: json['UserCode'],
+      fullName: json['FullName'],
+      phoneNumber: json['PhoneNumber'],
+      qrCodeValue: json['QRCodeValue'],
+      serviceName: json['ServiceName'],
+      descriptionAr: json['DescriptionAr'],
+      poweredByAr: json['PoweredByAr'],
+      date: json['Date'],
+      time: json['Time'],
+      isReprintDisabled: json['IsReprintDisabled'], // ✅
+    );
   }
-  int? _id;
-  int? _transactionId;
-  int? _serviceId;
-  double? _amount;
-  double? _serviceCost;
-  double? _commission;
-  String? _refNumber;
-  List<PrintServiceDetailes>? _printServiceDetailes;
-  String? _transactionStatus;
-  int? _userCode;
-  String? _fullName;
-  String? _phoneNumber;
-  String? _QRCodeValue;
-  String? _serviceName;
-  String? _descriptionAr;
-  String? _poweredByAr;
-  String? _date;
-  String? _time;
-Data copyWith({  int? id,
-  int? transactionId,
-  int? serviceId,
-  double? amount,
-  double? serviceCost,
-  double? commission,
-  String? refNumber,
-  List<PrintServiceDetailes>? printServiceDetailes,
-  String? transactionStatus,
-  int? userCode,
-  String? fullName,
-  String? phoneNumber,
-  String? QRCodeValue,
-  String? serviceName,
-  String? descriptionAr,
-  String? poweredByAr,
-  String? date,
-  String? time,
-}) => Data(  id: id ?? _id,
-  transactionId: transactionId ?? _transactionId,
-  serviceId: serviceId ?? _serviceId,
-  amount: amount ?? _amount,
-  serviceCost: serviceCost ?? _serviceCost,
-  commission: commission ?? _commission,
-  refNumber: refNumber ?? _refNumber,
-  printServiceDetailes: printServiceDetailes ?? _printServiceDetailes,
-  transactionStatus: transactionStatus ?? _transactionStatus,
-  userCode: userCode ?? _userCode,
-  fullName: fullName ?? _fullName,
-  phoneNumber: phoneNumber ?? _phoneNumber,
-  QRCodeValue: QRCodeValue ?? _QRCodeValue,
-  serviceName: serviceName ?? _serviceName,
-  descriptionAr: descriptionAr ?? _descriptionAr,
-  poweredByAr: poweredByAr ?? _poweredByAr,
-  date: date ?? _date,
-  time: time ?? _time,
-);
-  int? get id => _id;
-  int? get transactionId => _transactionId;
-  int? get serviceId => _serviceId;
-  double? get amount => _amount;
-  double? get serviceCost => _serviceCost;
-  double? get commission => _commission;
-  String? get refNumber => _refNumber;
-  List<PrintServiceDetailes>? get printServiceDetailes => _printServiceDetailes;
-  String? get transactionStatus => _transactionStatus;
-  int? get userCode => _userCode;
-  String? get fullName => _fullName;
-  String? get phoneNumber => _phoneNumber;
-  String? get QRCodeValue => _QRCodeValue;
-  String? get serviceName => _serviceName;
-  String? get descriptionAr => _descriptionAr;
-  String? get poweredByAr => _poweredByAr;
-  String? get date => _date;
-  String? get time => _time;
 
   Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['Id'] = _id;
-    map['serviceId'] = _serviceId;
-    map['TransactionId'] = _transactionId;
-    map['Amount'] = _amount;
-    map['ServiceCost'] = _serviceCost;
-    map['Commission'] = _commission;
-    map['RefNumber'] = _refNumber;
-    if (_printServiceDetailes != null) {
-      map['PrintServiceDetailes'] = _printServiceDetailes?.map((v) => v.toJson()).toList();
-    }
-    map['TransactionStatus'] = _transactionStatus;
-    map['UserCode'] = _userCode;
-    map['FullName'] = _fullName;
-    map['PhoneNumber'] = _phoneNumber;
-    map['QRCodeValue'] = _QRCodeValue;
-    map['ServiceName'] = _serviceName;
-    map['DescriptionAr'] = _descriptionAr;
-    map['PoweredByAr'] = _poweredByAr;
-    map['Date'] = _date;
-    map['Time'] = _time;
-    return map;
+    return {
+      'Id': id,
+      'serviceId': serviceId,
+      'TransactionId': transactionId,
+      'Amount': amount,
+      'ServiceCost': serviceCost,
+      'Commission': commission,
+      'RefNumber': refNumber,
+      'PrintServiceDetailes':
+      printServiceDetailes?.map((e) => e.toJson()).toList(),
+      'TransactionStatus': transactionStatus,
+      'UserCode': userCode,
+      'FullName': fullName,
+      'PhoneNumber': phoneNumber,
+      'QRCodeValue': qrCodeValue,
+      'ServiceName': serviceName,
+      'DescriptionAr': descriptionAr,
+      'PoweredByAr': poweredByAr,
+      'Date': date,
+      'Time': time,
+      'IsReprintDisabled': isReprintDisabled, // ✅
+    };
   }
-
 }
+
 
 /// Key : "المبلغ"
 /// Value : "3600"
 /// IsSeperator : false
 
-PrintServiceDetailes printServiceDetailesFromJson(String str) => PrintServiceDetailes.fromJson(json.decode(str));
-String printServiceDetailesToJson(PrintServiceDetailes data) => json.encode(data.toJson());
-class PrintServiceDetailes {
-  PrintServiceDetailes({
-      String? key, 
-      String? value, 
-      bool? isSeperator,}){
-    _key = key;
-    _value = value;
-    _isSeperator = isSeperator;
-}
+PrintServiceDetails printServiceDetailesFromJson(String str) => PrintServiceDetails.fromJson(json.decode(str));
+String printServiceDetailesToJson(PrintServiceDetails data) => json.encode(data.toJson());
+class PrintServiceDetails {
+  final String? key;
+  final String? value;
+  final bool? isSeperator;
 
-  PrintServiceDetailes.fromJson(dynamic json) {
-    _key = json['Key'];
-    _value = json['Value'];
-    _isSeperator = json['IsSeperator'];
+  PrintServiceDetails({
+    this.key,
+    this.value,
+    this.isSeperator,
+  });
+
+  factory PrintServiceDetails.fromJson(Map<String, dynamic> json) {
+    return PrintServiceDetails(
+      key: json['Key'],
+      value: json['Value'],
+      isSeperator: json['IsSeperator'],
+    );
   }
-  String? _key;
-  String? _value;
-  bool? _isSeperator;
-PrintServiceDetailes copyWith({  String? key,
-  String? value,
-  bool? isSeperator,
-}) => PrintServiceDetailes(  key: key ?? _key,
-  value: value ?? _value,
-  isSeperator: isSeperator ?? _isSeperator,
-);
-  String? get key => _key;
-  String? get value => _value;
-  bool? get isSeperator => _isSeperator;
 
   Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['Key'] = _key;
-    map['Value'] = _value;
-    map['IsSeperator'] = _isSeperator;
-    return map;
+    return {
+      'Key': key,
+      'Value': value,
+      'IsSeperator': isSeperator,
+    };
   }
-
 }

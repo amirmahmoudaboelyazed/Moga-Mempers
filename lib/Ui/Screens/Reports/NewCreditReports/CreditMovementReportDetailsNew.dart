@@ -26,7 +26,7 @@ import '../../Home/MainHome.dart';
 import '../../SellersServices/Tickets/AddTicket.dart';
 
 class CreditMovementReportDetailsNew extends StatefulWidget {
-  Data data;
+  PrintResponseData data;
 
   CreditMovementReportDetailsNew(this.data);
 
@@ -37,7 +37,7 @@ class CreditMovementReportDetailsNew extends StatefulWidget {
 
 class _CreditMovementReportDetailsNew
     extends State<CreditMovementReportDetailsNew> {
-  Data data;
+  PrintResponseData data;
   List? availableBluetoothDevices = [];
   ScreenshotController screenshotController = ScreenshotController();
   ScreenshotController screenshotShareController = ScreenshotController();
@@ -99,9 +99,9 @@ class _CreditMovementReportDetailsNew
     // printList.add("/line/");
     printList.add("/center/" + "Powered by " + data.poweredByAr!);
 
-    data.QRCodeValue == null || data.QRCodeValue!.isEmpty
+    data.qrCodeValue == null || data.qrCodeValue!.isEmpty
         ? null
-        : await Common.toQrImageData(data.QRCodeValue.toString())
+        : await Common.toQrImageData(data.qrCodeValue.toString())
             .then((value) async {
             printList.add("/base64Qr/" + value);
           });
@@ -221,9 +221,9 @@ class _CreditMovementReportDetailsNew
     printList.add("/line/");
     printList.add("/center/" + "Powered by " + data.poweredByAr!);
     printCardList.add(printList);
-    data.QRCodeValue == null || data.QRCodeValue!.isEmpty
+    data.qrCodeValue == null || data.qrCodeValue!.isEmpty
         ? null
-        : await Common.toQrImageData(data.QRCodeValue.toString())
+        : await Common.toQrImageData(data.qrCodeValue.toString())
             .then((value) async {
             printList.add("/base64Qr/" + value);
           });
@@ -380,6 +380,7 @@ class _CreditMovementReportDetailsNew
                         fontWeight: FontWeight.w700,
                         fontSize: FontSizeFile.s_size),
                   ),
+                  !data.isReprintDisabled!?
                   Container(
                     margin: const EdgeInsets.fromLTRB(15, 10, 15, 0),
                     child: Row(
@@ -397,21 +398,26 @@ class _CreditMovementReportDetailsNew
                               color: Colors.transparent,
                               child: InkWell(
                                 onTap: () {
-                                  print("Prepare Print: ${data.serviceName} - ${data.serviceId}");
-                                  getPrinterType().then((value) {
-                                    value == "bluetooth"
-                                        ? getBluetooth()
-                                        : data.serviceName!.contains("كهرباء")
-                                        ? _printToElecPos()
-                                        : data.serviceName!.contains("كروت غاز")||
-                                        data.serviceId! == "752"||
-                                        data.serviceId! == "753"||
-                                        data.serviceId! == "754"||
-                                        data.serviceId! == "2559"||
-                                        data.serviceId! == "2560"
-                                        ? _printToGasPos()
-                                        : _printToPos();
-                                  });
+                                  if(data.isReprintDisabled!){
+                                    UtilsFunctions.createToast('غير مسموح بطباعة هذه العملية');
+                                  }else{
+                                    print("Prepare Print: ${data.serviceName} - ${data.serviceId}");
+                                    getPrinterType().then((value) {
+                                      value == "bluetooth"
+                                          ? getBluetooth()
+                                          : data.serviceName!.contains("كهرباء")
+                                          ? _printToElecPos()
+                                          : data.serviceName!.contains("كروت غاز")||
+                                          data.serviceId! == "752"||
+                                          data.serviceId! == "753"||
+                                          data.serviceId! == "754"||
+                                          data.serviceId! == "2559"||
+                                          data.serviceId! == "2560"
+                                          ? _printToGasPos()
+                                          : _printToPos();
+                                    });
+                                  }
+
                                 },
                                 child: Center(
                                   child: Text(Translations.of(context)!.print,
@@ -483,7 +489,8 @@ class _CreditMovementReportDetailsNew
                         ),
                       ],
                     ),
-                  ),
+                  )
+                  :SizedBox(),
                   printLayout(listPrint),
                 ],
               ),

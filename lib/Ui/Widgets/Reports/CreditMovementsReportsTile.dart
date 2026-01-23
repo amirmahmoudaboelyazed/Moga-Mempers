@@ -65,7 +65,7 @@ class _CreditMovementsReportsTile extends State<CreditMovementsReportsTile> {
                   Container(
                     width: (screenWidth / 2) - 40,
                     child: Text(
-                      data.ServiceName??data.printServiceDetailes![0].value??"",
+                      data.serviceName??data.printServiceDetailes![0].value??"",
                       style: TextStyle(
                         color: GeneralColor.greyText,
                         fontSize: FontSizeFile.xs_size,

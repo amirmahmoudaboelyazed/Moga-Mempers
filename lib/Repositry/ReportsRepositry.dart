@@ -277,7 +277,7 @@ Future<http.Response> getDailyCreditApi(
     DailyCreditBody body) async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    var url = "api/V1/Reports/GetDailyTransactions";
+    var url = "api/V1/Reports/GetDailyTransactionsV2";
     var header = await Common.requestHeaderWithToken();
     return http
         .post(

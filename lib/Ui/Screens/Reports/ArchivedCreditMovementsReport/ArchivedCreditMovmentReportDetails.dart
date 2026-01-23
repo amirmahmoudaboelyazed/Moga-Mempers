@@ -26,7 +26,7 @@ import '../../Home/MainHome.dart';
 import '../../SellersServices/Tickets/AddTicket.dart';
 
 class ArchivedCreditMovmentReportDetails extends StatefulWidget {
-  Data data;
+  PrintResponseData data;
 
   ArchivedCreditMovmentReportDetails(this.data);
 
@@ -37,7 +37,7 @@ class ArchivedCreditMovmentReportDetails extends StatefulWidget {
 
 class _ArchivedCreditMovmentReportDetails
     extends State<ArchivedCreditMovmentReportDetails> {
-  Data data;
+  PrintResponseData data;
   List? availableBluetoothDevices = [];
   ScreenshotController screenshotController = ScreenshotController();
   ScreenshotController screenshotShareController = ScreenshotController();

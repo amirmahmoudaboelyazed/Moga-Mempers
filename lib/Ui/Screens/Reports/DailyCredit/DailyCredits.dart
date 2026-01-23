@@ -9,6 +9,9 @@ import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:mogapayment/Model/Body/ReportsBody/DailyCreditBody.dart';
 
+import '../../../../Model/Response/HomeResponse/credit_response.dart';
+import '../../../../Repositry/SellersRepositry.dart';
+import '../../../Utils/UtilsFunctions.dart';
 import 'DailyCreditResult.dart';
 
 class DailyCredit extends StatefulWidget {
@@ -19,10 +22,40 @@ class DailyCredit extends StatefulWidget {
 class _DailyCredit extends State<DailyCredit> {
   String fromDate = "";
   String toDate = "";
+  CreditResponse? creditResponse;
+  String dropDownTypeId = '';
+  String dropDownPayType = '';
+
+  getCredit() {
+    getCreditApi().then((value) {
+      setState(() {
+        creditResponse = value;
+
+        /// ✅ إضافة عنصر "الكل" في أول الليست
+        creditResponse!.data.insert(
+          0,
+          CreditResponseData(
+            key: "الكل",
+            value: "-1",
+          ),
+        );
+
+        dropDownPayType = creditResponse!.data[0].key;
+        dropDownTypeId = creditResponse!.data[0].value;
+
+        print(creditResponse);
+      });
+    }).catchError((onError) {
+      getCredit();
+      print(onError);
+    });
+  }
+
 
   @override
   void initState() {
     super.initState();
+    getCredit();
     DateTime now = DateTime.now();
     String month = now.month.toString();
     if (month.length == 1) {
@@ -39,7 +72,7 @@ class _DailyCredit extends State<DailyCredit> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
-
+    Size size = MediaQuery.of(context).size;
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     return  Scaffold(
@@ -156,6 +189,75 @@ class _DailyCredit extends State<DailyCredit> {
                             ],
                           ),
                         ),
+                        Column(
+                          children: [
+                            Container(
+                              width: size.width,
+                              child: Text(
+                                Translations.of(context)!.creditType,
+                                style: TextStyle(
+                                  color: Colors.black,
+                                  fontSize: FontSizeFile.s_size,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              margin: const EdgeInsets.fromLTRB(2, 0, 2, 5),
+                            ),
+                            Container(
+                              height: 50,
+                              decoration: BoxDecoration(
+                                color: GeneralColor.white,
+                                borderRadius: BorderRadius.circular(10.0),
+                                shape: BoxShape.rectangle,
+                                border: Border.all(
+                                    width: 2, color: GeneralColor.secondColor),
+                              ),
+                              child: Center(
+                                child: creditResponse == null
+                                    ? const CircularProgressIndicator()
+                                    : Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: 10, right: 10),
+                                  child: DropdownButton(
+                                      underline: const SizedBox(),
+                                      hint: Center(
+                                        child: Text(
+                                          dropDownPayType,
+                                          style: TextStyle(
+                                              color: GeneralColor.black,
+                                              fontSize:
+                                              FontSizeFile.xs_size,
+                                              fontWeight:
+                                              FontWeight.bold),
+                                        ),
+                                      ),
+                                      isExpanded: true,
+                                      items: creditResponse!.data
+                                          .map((data) {
+                                        return DropdownMenuItem(
+                                          onTap: () {
+                                            setState(() {
+                                              dropDownPayType = data.key;
+                                            });
+                                          },
+                                          child: Center(
+                                              child: Text(
+                                                data.key,
+                                              )),
+                                          value: data.value,
+                                        );
+                                      }).toList(),
+                                      onChanged: (value) {
+                                        setState(() {
+                                          dropDownTypeId =
+                                              value.toString();
+                                        });
+                                      }),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                         Container(
                           margin: const EdgeInsets.fromLTRB(0, 20, 0, 10),
                           child: RoundedButton(
@@ -256,11 +358,17 @@ class _DailyCredit extends State<DailyCredit> {
   }
 
   moveToResult(){
-    DailyCreditBody dailyCreditBody=DailyCreditBody(dateFrom: fromDate,dateTo: toDate);
-    Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) =>
-                DailyCreditResult(dailyCreditBody)));
+    if (dropDownTypeId.isEmpty) {
+      UtilsFunctions.createToast("أختر نوع الرصيد");
+    }else{
+      print('Selected Credit: ${dropDownTypeId} - ${dropDownPayType}');
+      DailyCreditBody dailyCreditBody=DailyCreditBody(dateFrom: fromDate,dateTo: toDate,creditType: dropDownTypeId);
+      Navigator.push(
+          context,
+          MaterialPageRoute(
+              builder: (context) =>
+                  DailyCreditResult(dailyCreditBody)));
+    }
+
   }
 }

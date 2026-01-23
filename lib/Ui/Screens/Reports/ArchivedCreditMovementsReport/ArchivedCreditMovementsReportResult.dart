@@ -146,7 +146,7 @@ class _ArchivedCreditMovementsReportResult extends State<ArchivedCreditMovements
                                   Container(
                                     width: (screenWidth / 2) - 40,
                                     child: Text(
-                                      searchedOperationList[index].printServiceDetailes!.isEmpty?"-":   searchedOperationList[index].ServiceName??searchedOperationList[index].printServiceDetailes![0].value??"",
+                                      searchedOperationList[index].printServiceDetailes!.isEmpty?"-":   searchedOperationList[index].serviceName??searchedOperationList[index].printServiceDetailes![0].value??"",
                                       style: TextStyle(
                                         color: GeneralColor.greyText,
                                         fontSize: FontSizeFile.xs_size,

@@ -26,7 +26,7 @@ import '../../Home/MainHome.dart';
 import '../../SellersServices/Tickets/AddTicket.dart';
 
 class CreditMovementsReportDetails extends StatefulWidget {
-  Data data;
+  PrintResponseData data;
 
   CreditMovementsReportDetails(this.data);
 
@@ -37,7 +37,7 @@ class CreditMovementsReportDetails extends StatefulWidget {
 
 class _CreditMovementsReportDetails
     extends State<CreditMovementsReportDetails> {
-  Data data;
+  PrintResponseData data;
   List? availableBluetoothDevices = [];
   ScreenshotController screenshotController = ScreenshotController();
   ScreenshotController screenshotShareController = ScreenshotController();
@@ -70,10 +70,7 @@ class _CreditMovementsReportDetails
       if (list[i].key == "كود الشحن") {
         printList.add(list[i].key!);
         printList.add("/chargeCard/" +
-            " ${list[i].value!.replaceAllMapped(RegExp(r".{4}"),
-                    (match) => "${match.group(0)}-").endsWith("-") ? list[i].value!.replaceAllMapped(RegExp(r".{4}"),
-                    (match) => "${match.group(0)}-").substring(0, list[i].value!.replaceAllMapped(RegExp(r".{4}"),
-                    (match) => "${match.group(0)}-").length - 1) : list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-")}");
+            " ${list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").endsWith("-") ? list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").substring(0, list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").length - 1) : list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-")}");
       } else if (list[i].key == "العمولة") {
       } else if (list[i].value!.contains("الاسم")) {
         printList.add("${list[i].value}");
@@ -221,23 +218,24 @@ class _CreditMovementsReportDetails
     printList.add("/line/");
     printList.add("/center/" + "Powered by " + data.poweredByAr!);
     printCardList.add(printList);
-    data.QRCodeValue == null || data.QRCodeValue!.isEmpty
+    data.qrCodeValue == null || data.qrCodeValue!.isEmpty
         ? null
-        : await Common.toQrImageData(data.QRCodeValue.toString())
+        : await Common.toQrImageData(data.qrCodeValue.toString())
             .then((value) async {
             printList.add("/base64Qr/" + value);
           });
     await Common.platform.invokeMethod('print' + type, printCardList);
   }
+
   Future<void> _printToGasPos() async {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String s1 = "";
     String s2 = "";
-    String discounts="";
-    String pensions="";
-    String payment="";
-    double chargeNetValue=0;
+    String discounts = "";
+    String pensions = "";
+    String payment = "";
+    double chargeNetValue = 0;
     String type = androidInfo.brand;
     print(type);
     List<List<String>> printCardList = [];
@@ -254,31 +252,38 @@ class _CreditMovementsReportDetails
         if (!data.printServiceDetailes!.elementAt(i).isSeperator!) {
           printList.add(
               "${data.printServiceDetailes!.elementAt(i).key} : ${data.printServiceDetailes!.elementAt(i).value}");
-          if (data.printServiceDetailes!.elementAt(i).key!.contains("الخصومات") ){
-            discounts=data.printServiceDetailes!.elementAt(i).value!;
-
-          }else {
-            discounts="0.0";
+          if (data.printServiceDetailes!
+              .elementAt(i)
+              .key!
+              .contains("الخصومات")) {
+            discounts = data.printServiceDetailes!.elementAt(i).value!;
+          } else {
+            discounts = "0.0";
           }
-            if(data.printServiceDetailes!.elementAt(i).key!.contains("الدفعات")){
-              payment=data.printServiceDetailes!.elementAt(i).value!;
-
-
-            }else {
-              payment="0.0";
-            }
-            if(data.printServiceDetailes!.elementAt(i).key!.contains("الغرامات")){
-              pensions=data.printServiceDetailes!.elementAt(i).value!;
-
-            }else {
-              pensions="0.0";
-            }
-
+          if (data.printServiceDetailes!
+              .elementAt(i)
+              .key!
+              .contains("الدفعات")) {
+            payment = data.printServiceDetailes!.elementAt(i).value!;
+          } else {
+            payment = "0.0";
+          }
+          if (data.printServiceDetailes!
+              .elementAt(i)
+              .key!
+              .contains("الغرامات")) {
+            pensions = data.printServiceDetailes!.elementAt(i).value!;
+          } else {
+            pensions = "0.0";
+          }
         }
       }
     }
 
-    chargeNetValue=data.amount!-double.parse(discounts)-double.parse(pensions)+double.parse(payment);
+    chargeNetValue = data.amount! -
+        double.parse(discounts) -
+        double.parse(pensions) +
+        double.parse(payment);
     printList.add("/line/");
     printList.add(
         "${Translations.of(context)!.refNumber} : ${data.refNumber.toString()}");
@@ -286,7 +291,8 @@ class _CreditMovementsReportDetails
       "${"التوقيت"} : ${data.date!} ${data.time!}",
     );
     printList.add("/line/");
-    printList.add("${Translations.of(context)!.operNumber} : ${data.transactionId}");
+    printList
+        .add("${Translations.of(context)!.operNumber} : ${data.transactionId}");
     printList.add("${"صافي رصيد الكارت"} : ${chargeNetValue}");
 
     printList.add("/line/");
@@ -335,7 +341,6 @@ class _CreditMovementsReportDetails
     await Common.platform.invokeMethod('print' + type, printCardList);
   }
 
-
   @override
   Widget build(BuildContext context) {
     List<DetailsPayModel> listPrint = getListDetailsPay(true);
@@ -379,109 +384,128 @@ class _CreditMovementsReportDetails
                         fontWeight: FontWeight.w700,
                         fontSize: FontSizeFile.s_size),
                   ),
-                  Container(
-                    margin: const EdgeInsets.fromLTRB(15, 10, 15, 0),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        InkWell(
-                          child: Container(
-                            height: 45,
-                            width: (screenWidth / 3) - 30,
-                            decoration: BoxDecoration(
-                              color: GeneralColor.appColor,
-                              borderRadius: BorderRadius.circular(10.0),
-                            ),
-                            child: Material(
-                              color: Colors.transparent,
-                              child: InkWell(
-                                onTap: () {
-                                  getPrinterType().then((value) {
-                                    value == "bluetooth"
-                                        ? getBluetooth()
-                                        : data.serviceName!.contains("كهرباء")
-                                        ? _printToElecPos()
-                                        : data.serviceName!.contains("كروت غاز")||
-                                        data.serviceId! == "752"||
-                                        data.serviceId! == "753"||
-                                        data.serviceId! == "754"||
-                                        data.serviceId! == "2559"||
-                                        data.serviceId! == "2560"
-                                        ? _printToGasPos()
-                                        : _printToPos();
-                                  });
-                                },
-                                child: Center(
-                                  child: Text(Translations.of(context)!.print,
-                                      style: TextStyle(
-                                        color: GeneralColor.white,
-                                        fontSize: FontSizeFile.xs_size,
-                                        fontWeight: FontWeight.w700,
-                                      )),
+                  !data.isReprintDisabled!
+                      ? Container(
+                          margin: const EdgeInsets.fromLTRB(15, 10, 15, 0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              InkWell(
+                                child: Container(
+                                  height: 45,
+                                  width: (screenWidth / 3) - 30,
+                                  decoration: BoxDecoration(
+                                    color: GeneralColor.appColor,
+                                    borderRadius: BorderRadius.circular(10.0),
+                                  ),
+                                  child: Material(
+                                    color: Colors.transparent,
+                                    child: InkWell(
+                                      onTap: () {
+                                        if (data.isReprintDisabled!) {
+                                          UtilsFunctions.createToast(
+                                              'غير مسموح بطباعة هذه العملية');
+                                        } else {
+                                          getPrinterType().then((value) {
+                                            value == "bluetooth"
+                                                ? getBluetooth()
+                                                : data.serviceName!
+                                                        .contains("كهرباء")
+                                                    ? _printToElecPos()
+                                                    : data.serviceName!
+                                                                .contains(
+                                                                    "كروت غاز") ||
+                                                            data.serviceId! ==
+                                                                "752" ||
+                                                            data.serviceId! ==
+                                                                "753" ||
+                                                            data.serviceId! ==
+                                                                "754" ||
+                                                            data.serviceId! ==
+                                                                "2559" ||
+                                                            data.serviceId! ==
+                                                                "2560"
+                                                        ? _printToGasPos()
+                                                        : _printToPos();
+                                          });
+                                        }
+                                      },
+                                      child: Center(
+                                        child: Text(
+                                            Translations.of(context)!.print,
+                                            style: TextStyle(
+                                              color: GeneralColor.white,
+                                              fontSize: FontSizeFile.xs_size,
+                                              fontWeight: FontWeight.w700,
+                                            )),
+                                      ),
+                                    ),
+                                  ),
                                 ),
                               ),
-                            ),
-                          ),
-                        ),
-                        InkWell(
-                          child: Container(
-                            height: 45,
-                            width: (screenWidth / 3) - 30,
-                            decoration: BoxDecoration(
-                              color: GeneralColor.blue,
-                              borderRadius: BorderRadius.circular(10.0),
-                            ),
-                            child: Material(
-                              color: Colors.transparent,
-                              child: InkWell(
-                                onTap: () {
-                                  saveAndShare();
-                                },
-                                child: Center(
-                                  child: Text(Translations.of(context)!.share,
-                                      style: TextStyle(
-                                        color: GeneralColor.white,
-                                        fontSize: FontSizeFile.xs_size,
-                                        fontWeight: FontWeight.w700,
-                                      )),
+                              InkWell(
+                                child: Container(
+                                  height: 45,
+                                  width: (screenWidth / 3) - 30,
+                                  decoration: BoxDecoration(
+                                    color: GeneralColor.blue,
+                                    borderRadius: BorderRadius.circular(10.0),
+                                  ),
+                                  child: Material(
+                                    color: Colors.transparent,
+                                    child: InkWell(
+                                      onTap: () {
+                                        saveAndShare();
+                                      },
+                                      child: Center(
+                                        child: Text(
+                                            Translations.of(context)!.share,
+                                            style: TextStyle(
+                                              color: GeneralColor.white,
+                                              fontSize: FontSizeFile.xs_size,
+                                              fontWeight: FontWeight.w700,
+                                            )),
+                                      ),
+                                    ),
+                                  ),
                                 ),
                               ),
-                            ),
-                          ),
-                        ),
-                        InkWell(
-                          child: Container(
-                            height: 45,
-                            width: (screenWidth / 3) - 30,
-                            decoration: BoxDecoration(
-                              color: Colors.red,
-                              borderRadius: BorderRadius.circular(10.0),
-                            ),
-                            child: Material(
-                              color: Colors.transparent,
-                              child: InkWell(
-                                onTap: () {
-                                  Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => AddTicket()));
-                                },
-                                child: Center(
-                                  child:
-                                      Text(Translations.of(context)!.addComplaint,
-                                          style: TextStyle(
-                                            color: GeneralColor.white,
-                                            fontSize: FontSizeFile.xs_size,
-                                            fontWeight: FontWeight.w700,
-                                          )),
+                              InkWell(
+                                child: Container(
+                                  height: 45,
+                                  width: (screenWidth / 3) - 30,
+                                  decoration: BoxDecoration(
+                                    color: Colors.red,
+                                    borderRadius: BorderRadius.circular(10.0),
+                                  ),
+                                  child: Material(
+                                    color: Colors.transparent,
+                                    child: InkWell(
+                                      onTap: () {
+                                        Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                                builder: (context) =>
+                                                    AddTicket()));
+                                      },
+                                      child: Center(
+                                        child: Text(
+                                            Translations.of(context)!
+                                                .addComplaint,
+                                            style: TextStyle(
+                                              color: GeneralColor.white,
+                                              fontSize: FontSizeFile.xs_size,
+                                              fontWeight: FontWeight.w700,
+                                            )),
+                                      ),
+                                    ),
+                                  ),
                                 ),
                               ),
-                            ),
+                            ],
                           ),
-                        ),
-                      ],
-                    ),
-                  ),
+                        )
+                      : SizedBox(),
                   printLayout(listPrint),
                 ],
               ),
@@ -501,7 +525,8 @@ class _CreditMovementsReportDetails
           child: Container(
             color: GeneralColor.white,
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5.0,horizontal: 15),
+              padding:
+                  const EdgeInsets.symmetric(vertical: 5.0, horizontal: 15),
               child: Container(
                 color: Colors.white,
                 child: Column(
@@ -700,7 +725,6 @@ class _CreditMovementsReportDetails
       // detailsPayModel = DetailsPayModel(key: "", value: "", isSeperator: true);
       // list.add(detailsPayModel);
 
-
       DetailsPayModel detailsPayModel = DetailsPayModel(
           key: Translations.of(context)!.centerNumber,
           value: "${data.userCode}",
@@ -798,13 +822,13 @@ class _CreditMovementsReportDetails
 
       detailsPayModel = DetailsPayModel(
           key: Translations.of(context)!.operTime,
-          value: "${data.time}" ,
+          value: "${data.time}",
           isSeperator: false);
       list.add(detailsPayModel);
 
-    detailsPayModel = DetailsPayModel(
+      detailsPayModel = DetailsPayModel(
           key: Translations.of(context)!.operDate,
-          value: "${data.date}" ,
+          value: "${data.date}",
           isSeperator: false);
       list.add(detailsPayModel);
 
@@ -961,7 +985,8 @@ class _CreditMovementsReportDetails
     await Permission.accessMediaLocation.request();
     // await Permission.manageExternalStorage.request();
 
-    RenderRepaintBoundary bound = _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
+    RenderRepaintBoundary bound =
+        _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
 
     ui.Image image = await bound.toImage(pixelRatio: 4.0);
     ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.png);

@@ -77,244 +77,151 @@ CreditMovementsReportResponse copyWith({  List<CreditMovementData>? data,
 CreditMovementData dataFromJson(String str) => CreditMovementData.fromJson(json.decode(str));
 String dataToJson(CreditMovementData data) => json.encode(data.toJson());
 class CreditMovementData {
-  CreditMovementData({
-      int? userCode, 
-      String? fullName, 
-      dynamic phoneNumber, 
-      int? id, 
-      String? date, 
-      String? time, 
-      String? ServiceName,
-      String? creditProcessType,
-      bool? isTotalCommission, 
-      double? netBefore, 
-      double? amount,
-    double? netAfter,
-    double? serviceCost,
-    double? commission,
-      double? amountInServiceProvider, 
-      String? message, 
-      List<PrintServiceDetailes>? printServiceDetailes, 
-      String? approvalNumber, 
-      dynamic actionUserId, 
-      dynamic userId, 
-      int? transactionId, 
-      String? transactionStatus,}){
-    _userCode = userCode;
-    _fullName = fullName;
-    _phoneNumber = phoneNumber;
-    _id = id;
-    _date = date;
-    _time = time;
-    _ServiceName = ServiceName;
-    _creditProcessType = creditProcessType;
-    _isTotalCommission = isTotalCommission;
-    _netBefore = netBefore;
-    _amount = amount;
-    _netAfter = netAfter;
-    _serviceCost = serviceCost;
-    _commission = commission;
-    _amountInServiceProvider = amountInServiceProvider;
-    _message = message;
-    _printServiceDetailes = printServiceDetailes;
-    _approvalNumber = approvalNumber;
-    _actionUserId = actionUserId;
-    _userId = userId;
-    _transactionId = transactionId;
-    _transactionStatus = transactionStatus;
-}
+  final int? userCode;
+  final String? fullName;
+  final String? phoneNumber;
+  final int? id;
+  final String? date;
+  final String? time;
+  final String? serviceName;
+  final String? creditProcessType;
+  final bool? isTotalCommission;
+  final bool? isReprintDisabled; // ✅ الجديد
+  final double? netBefore;
+  final double? amount;
+  final double? netAfter;
+  final double? serviceCost;
+  final double? commission;
+  final double? amountInServiceProvider;
+  final String? message;
+  final List<PrintServiceDetails>? printServiceDetailes;
+  final String? approvalNumber;
+  final int? actionUserId;
+  final int? userId;
+  final int? transactionId;
+  final String? transactionStatus;
 
-  CreditMovementData.fromJson(dynamic json) {
-    _userCode = json['UserCode'];
-    _fullName = json['FullName'];
-    _phoneNumber = json['PhoneNumber'];
-    _id = json['Id'];
-    _date = json['Date'];
-    _time = json['Time'];
-    _ServiceName = json['ServiceName'];
-    _creditProcessType = json['CreditProcessType'];
-    _isTotalCommission = json['IsTotalCommission'];
-    _netBefore = json['NetBefore'];
-    _amount = json['Amount'];
-    _netAfter = json['NetAfter'];
-    _serviceCost = json['ServiceCost'];
-    _commission = json['Commission'];
-    _amountInServiceProvider = json['AmountInServiceProvider'];
-    _message = json['Message'];
-    if (json['PrintServiceDetailes'] != null) {
-      _printServiceDetailes = [];
-      json['PrintServiceDetailes'].forEach((v) {
-        _printServiceDetailes?.add(PrintServiceDetailes.fromJson(v));
-      });
-    }
-    _approvalNumber = json['ApprovalNumber'];
-    _actionUserId = json['ActionUserId'];
-    _userId = json['UserId'];
-    _transactionId = json['TransactionId'];
-    _transactionStatus = json['TransactionStatus'];
+  CreditMovementData({
+    this.userCode,
+    this.fullName,
+    this.phoneNumber,
+    this.id,
+    this.date,
+    this.time,
+    this.serviceName,
+    this.creditProcessType,
+    this.isTotalCommission,
+    this.isReprintDisabled, // ✅
+    this.netBefore,
+    this.amount,
+    this.netAfter,
+    this.serviceCost,
+    this.commission,
+    this.amountInServiceProvider,
+    this.message,
+    this.printServiceDetailes,
+    this.approvalNumber,
+    this.actionUserId,
+    this.userId,
+    this.transactionId,
+    this.transactionStatus,
+  });
+
+  factory CreditMovementData.fromJson(Map<String, dynamic> json) {
+    return CreditMovementData(
+      userCode: json['UserCode'],
+      fullName: json['FullName'],
+      phoneNumber: json['PhoneNumber']?.toString(),
+      id: json['Id'],
+      date: json['Date'],
+      time: json['Time'],
+      serviceName: json['ServiceName'],
+      creditProcessType: json['CreditProcessType'],
+      isTotalCommission: json['IsTotalCommission'],
+      isReprintDisabled: json['IsReprintDisabled'], // ✅
+      netBefore: (json['NetBefore'] as num?)?.toDouble(),
+      amount: (json['Amount'] as num?)?.toDouble(),
+      netAfter: (json['NetAfter'] as num?)?.toDouble(),
+      serviceCost: (json['ServiceCost'] as num?)?.toDouble(),
+      commission: (json['Commission'] as num?)?.toDouble(),
+      amountInServiceProvider:
+      (json['AmountInServiceProvider'] as num?)?.toDouble(),
+      message: json['Message'],
+      printServiceDetailes: json['PrintServiceDetailes'] == null
+          ? []
+          : (json['PrintServiceDetailes'] as List)
+          .map((e) => PrintServiceDetails.fromJson(e))
+          .toList(),
+      approvalNumber: json['ApprovalNumber'],
+      actionUserId: json['ActionUserId'],
+      userId: json['UserId'],
+      transactionId: json['TransactionId'],
+      transactionStatus: json['TransactionStatus'],
+    );
   }
-  int? _userCode;
-  String? _fullName;
-  dynamic _phoneNumber;
-  int? _id;
-  String? _date;
-  String? _time;
-  String? _ServiceName;
-  String? _creditProcessType;
-  bool? _isTotalCommission;
-  double? _netBefore;
-  double? _amount;
-  double? _netAfter;
-  double? _serviceCost;
-  double? _commission;
-  double? _amountInServiceProvider;
-  String? _message;
-  List<PrintServiceDetailes>? _printServiceDetailes;
-  String? _approvalNumber;
-  dynamic _actionUserId;
-  dynamic _userId;
-  int? _transactionId;
-  String? _transactionStatus;
-CreditMovementData copyWith({  int? userCode,
-  String? fullName,
-  dynamic phoneNumber,
-  int? id,
-  String? date,
-  String? time,
-  String? ServiceName,
-  String? creditProcessType,
-  bool? isTotalCommission,
-  double? netBefore,
-  double? amount,
-  double? netAfter,
-  double? serviceCost,
-  double? commission,
-  double? amountInServiceProvider,
-  String? message,
-  List<PrintServiceDetailes>? printServiceDetailes,
-  String? approvalNumber,
-  dynamic actionUserId,
-  dynamic userId,
-  int? transactionId,
-  String? transactionStatus,
-}) => CreditMovementData(  userCode: userCode ?? _userCode,
-  fullName: fullName ?? _fullName,
-  phoneNumber: phoneNumber ?? _phoneNumber,
-  id: id ?? _id,
-  date: date ?? _date,
-  time: time ?? _time,
-  ServiceName: ServiceName ?? _ServiceName,
-  creditProcessType: creditProcessType ?? _creditProcessType,
-  isTotalCommission: isTotalCommission ?? _isTotalCommission,
-  netBefore: netBefore ?? _netBefore,
-  amount: amount ?? _amount,
-  netAfter: netAfter ?? _netAfter,
-  serviceCost: serviceCost ?? _serviceCost,
-  commission: commission ?? _commission,
-  amountInServiceProvider: amountInServiceProvider ?? _amountInServiceProvider,
-  message: message ?? _message,
-  printServiceDetailes: printServiceDetailes ?? _printServiceDetailes,
-  approvalNumber: approvalNumber ?? _approvalNumber,
-  actionUserId: actionUserId ?? _actionUserId,
-  userId: userId ?? _userId,
-  transactionId: transactionId ?? _transactionId,
-  transactionStatus: transactionStatus ?? _transactionStatus,
-);
-  int? get userCode => _userCode;
-  String? get fullName => _fullName;
-  dynamic get phoneNumber => _phoneNumber;
-  int? get id => _id;
-  String? get date => _date;
-  String? get time => _time;
-  String? get ServiceName => _ServiceName;
-  String? get creditProcessType => _creditProcessType;
-  bool? get isTotalCommission => _isTotalCommission;
-  double? get netBefore => _netBefore;
-  double? get amount => _amount;
-  double? get netAfter => _netAfter;
-  double? get serviceCost => _serviceCost;
-  double? get commission => _commission;
-  double? get amountInServiceProvider => _amountInServiceProvider;
-  String? get message => _message;
-  List<PrintServiceDetailes>? get printServiceDetailes => _printServiceDetailes;
-  String? get approvalNumber => _approvalNumber;
-  dynamic get actionUserId => _actionUserId;
-  dynamic get userId => _userId;
-  int? get transactionId => _transactionId;
-  String? get transactionStatus => _transactionStatus;
 
   Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['UserCode'] = _userCode;
-    map['FullName'] = _fullName;
-    map['PhoneNumber'] = _phoneNumber;
-    map['Id'] = _id;
-    map['Date'] = _date;
-    map['Time'] = _time;
-    map['ServiceName'] = _ServiceName;
-    map['CreditProcessType'] = _creditProcessType;
-    map['IsTotalCommission'] = _isTotalCommission;
-    map['NetBefore'] = _netBefore;
-    map['Amount'] = _amount;
-    map['NetAfter'] = _netAfter;
-    map['ServiceCost'] = _serviceCost;
-    map['Commission'] = _commission;
-    map['AmountInServiceProvider'] = _amountInServiceProvider;
-    map['Message'] = _message;
-    if (_printServiceDetailes != null) {
-      map['PrintServiceDetailes'] = _printServiceDetailes?.map((v) => v.toJson()).toList();
-    }
-    map['ApprovalNumber'] = _approvalNumber;
-    map['ActionUserId'] = _actionUserId;
-    map['UserId'] = _userId;
-    map['TransactionId'] = _transactionId;
-    map['TransactionStatus'] = _transactionStatus;
-    return map;
+    return {
+      'UserCode': userCode,
+      'FullName': fullName,
+      'PhoneNumber': phoneNumber,
+      'Id': id,
+      'Date': date,
+      'Time': time,
+      'ServiceName': serviceName,
+      'CreditProcessType': creditProcessType,
+      'IsTotalCommission': isTotalCommission,
+      'IsReprintDisabled': isReprintDisabled, // ✅
+      'NetBefore': netBefore,
+      'Amount': amount,
+      'NetAfter': netAfter,
+      'ServiceCost': serviceCost,
+      'Commission': commission,
+      'AmountInServiceProvider': amountInServiceProvider,
+      'Message': message,
+      'PrintServiceDetailes':
+      printServiceDetailes?.map((e) => e.toJson()).toList(),
+      'ApprovalNumber': approvalNumber,
+      'ActionUserId': actionUserId,
+      'UserId': userId,
+      'TransactionId': transactionId,
+      'TransactionStatus': transactionStatus,
+    };
   }
-
 }
+
+
 
 /// Key : "اسم الخدمه"
 /// Value : "فودافون - فكة - 2.5ج"
 /// IsSeperator : false
 
-PrintServiceDetailes printServiceDetailesFromJson(String str) => PrintServiceDetailes.fromJson(json.decode(str));
-String printServiceDetailesToJson(PrintServiceDetailes data) => json.encode(data.toJson());
-class PrintServiceDetailes {
-  PrintServiceDetailes({
-      String? key, 
-      String? value, 
-      bool? isSeperator,}){
-    _key = key;
-    _value = value;
-    _isSeperator = isSeperator;
-}
+PrintServiceDetails printServiceDetailesFromJson(String str) => PrintServiceDetails.fromJson(json.decode(str));
+String printServiceDetailesToJson(PrintServiceDetails data) => json.encode(data.toJson());
+class PrintServiceDetails {
+  final String? key;
+  final String? value;
+  final bool? isSeperator;
 
-  PrintServiceDetailes.fromJson(dynamic json) {
-    _key = json['Key'];
-    _value = json['Value'];
-    _isSeperator = json['IsSeperator'];
+  PrintServiceDetails({
+    this.key,
+    this.value,
+    this.isSeperator,
+  });
+
+  factory PrintServiceDetails.fromJson(Map<String, dynamic> json) {
+    return PrintServiceDetails(
+      key: json['Key'],
+      value: json['Value'],
+      isSeperator: json['IsSeperator'],
+    );
   }
-  String? _key;
-  String? _value;
-  bool? _isSeperator;
-PrintServiceDetailes copyWith({  String? key,
-  String? value,
-  bool? isSeperator,
-}) => PrintServiceDetailes(  key: key ?? _key,
-  value: value ?? _value,
-  isSeperator: isSeperator ?? _isSeperator,
-);
-  String? get key => _key;
-  String? get value => _value;
-  bool? get isSeperator => _isSeperator;
 
   Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['Key'] = _key;
-    map['Value'] = _value;
-    map['IsSeperator'] = _isSeperator;
-    return map;
+    return {
+      'Key': key,
+      'Value': value,
+      'IsSeperator': isSeperator,
+    };
   }
-
 }

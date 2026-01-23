@@ -27,6 +27,7 @@ public class DamenVerifoneGasOperations {
         cardId = "";
         companyId = "";
         cardData = "";
+        cardType = "";
     }
 
     /**
@@ -43,7 +44,9 @@ public class DamenVerifoneGasOperations {
             cardId = cardProperties.getCardId();
             companyId = cardProperties.getCompanyIdentifier();
             cardData = cardProperties.getCardBuffer();
-            cardType = cardProperties.getCardType().name();
+            cardType = cardProperties.getCardType() == null
+                    ? "UNKNOWN"
+                    : cardProperties.getCardType().name();
             Log.e("inquiryDamenGas: ", "cardId: " + cardId + " companyId: " + companyId + " cardData: " + cardData + " cardType: " + cardType);
         } else {
             handleMagneticCardError(sewedyElectrometerModel.getReason());
