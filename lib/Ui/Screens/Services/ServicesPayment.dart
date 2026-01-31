@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
@@ -81,8 +83,33 @@ class _ServicesPayment extends State<ServicesPayment> {
       this.CardCount,
       this.serviceVersion);
 
+  TextEditingController referenceNoController = TextEditingController();
+
+  Timer? smallTimer;
+  Timer? bigTimer;
+
+  int smallSeconds = 60;
+  int bigSeconds = 300;
+
+  bool canPress = false;   // الزرار متاح ولا لا
+  bool expired = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (currentServiceProviderId == 23) {
+      startBigTimer();
+      startSmallTimer();
+    }
+
+
+  } // انتهى الـ 300 ولا لا
+
+
+
   @override
   Widget build(BuildContext context) {
+    print("inside Services Payment:: $currentServiceProviderId");
     List<DetailsPayModel> list = getListDetailsPay();
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
@@ -124,6 +151,51 @@ class _ServicesPayment extends State<ServicesPayment> {
                               DetailsPayTile(list[index]),
                         ),
                       ),
+                     /* currentServiceProviderId == 23
+                          ? Column(
+                        children: [
+                          Container(
+                            width: screenWidth,
+                            margin: const EdgeInsets.fromLTRB(2, 10, 2, 5),
+                            child: Text(
+                              "الرقم المرجعي",
+                              style: TextStyle(
+                                color: Colors.black,
+                                fontSize: FontSizeFile.xs_size,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          Container(
+                            height: 50,
+                            decoration: BoxDecoration(
+                              color: GeneralColor.white,
+                              borderRadius: BorderRadius.circular(10.0),
+                              shape: BoxShape.rectangle,
+                              border: Border.all(
+                                width: 2,
+                                color: GeneralColor.appColor,
+                              ),
+                            ),
+                            child: Center(
+                              child: TextField(
+                                controller: referenceNoController,
+                                textAlign: TextAlign.center,
+                                keyboardType: TextInputType.number,
+                                style: TextStyle(
+                                  color: GeneralColor.black,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: FontSizeFile.l_size,
+                                ),
+                                decoration: const InputDecoration(
+                                  border: InputBorder.none,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      )
+                          : Container(),*/
                       paymentType == 1 || paymentType == 5
                           ? Container(
                               margin: const EdgeInsets.fromLTRB(0, 20, 0, 5),
@@ -193,6 +265,30 @@ class _ServicesPayment extends State<ServicesPayment> {
                                 ],
                               ),
                             )
+                          : currentServiceProviderId == 23
+                          ? Column(
+                        children: [
+                          Text("الوقت المتبقي: $bigSeconds ثانية"),
+                          SizedBox(height: 5),
+                          ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: expired
+                                  ? Colors.grey
+                                  : canPress
+                                  ? Colors.green
+                                  : Colors.red,
+                            ),
+                            onPressed: canPress && !expired ? onRedButtonPressed : null,
+                            child: Text(
+                              expired
+                                  ? "انتهى الوقت"
+                                  : canPress
+                                  ? "تنفيذ العملية"
+                                  : "انتظر $smallSeconds ثانية",
+                            ),
+                          ),
+                        ],
+                      )
                           : Container(
                               margin: const EdgeInsets.fromLTRB(0, 20, 0, 5),
                               child: RoundedButton(
@@ -268,21 +364,32 @@ class _ServicesPayment extends State<ServicesPayment> {
       if(currentAmount > data.maxAmount!){
         UtilsFunctions.createToast("لا يمكن دفع قيمة أكبر من ${data.minAmount}");
       }
-    }else{
-      PaymentBody paymentBody = PaymentBody(
-          amount: currentAmount,
-          serviceId: serviceID,
-          currentServiceProviderId: 0,
-          fields: listNewFiled,
-          paymentBillInfo: data.paymentBillInfo,
-          inqueryAmount: "0",
-          CardCount: CardCount,
-          serviceVersion: serviceVersion,
-          billRefNumber: bilRefNumbers
-      );
+    } else {
+        // if (currentServiceProviderId==23 &&referenceNoController.text.isEmpty ) {
+        //   UtilsFunctions.createToast("يجب ادخال الرقم المرجعي لاتمام عملية الشحن");
+        // }else{
+          PaymentBody paymentBody = PaymentBody(
+              amount: currentAmount,
+              serviceId: serviceID,
+              currentServiceProviderId: currentServiceProviderId,
+              fields: listNewFiled,
+              paymentBillInfo: data.paymentBillInfo,
+              inqueryAmount: "0",
+              CardCount: CardCount,
+              serviceVersion: serviceVersion,
+              billRefNumber: bilRefNumbers,
+              // ReferenceNo: currentServiceProviderId == 23
+              //     ? referenceNoController.text.trim()
+              //     : ''
+          );
 
-      BlocProvider.of<ServicesCubit>(context).payServices(
-          context, "V1", paymentBody, serviceID, serviceName, widget.cardType);
+          BlocProvider.of<ServicesCubit>(context).payServices(
+              context, "V1", paymentBody, serviceID, serviceName,
+              widget.cardType);
+
+
+
+      // }
     }
     // PaymentBody paymentBody = PaymentBody(
     //     amount: double.parse(amount),
@@ -431,4 +538,57 @@ class _ServicesPayment extends State<ServicesPayment> {
           );
         });
   }
+
+  void onRedButtonPressed() {
+    if (!canPress || expired) return;
+
+    validate(data.amount.toString());
+
+    startSmallTimer(); // يرجع 60 تاني
+  }
+
+
+  void startBigTimer() {
+    bigTimer = Timer.periodic(Duration(seconds: 1), (timer) {
+      if (bigSeconds == 0) {
+        timer.cancel();
+        setState(() {
+          expired = true;
+          canPress = false;
+          smallSeconds = 0;
+        });
+      } else {
+        setState(() {
+          bigSeconds--;
+        });
+      }
+    });
+  }
+
+  void startSmallTimer() {
+    canPress = false;
+    smallSeconds = 60;
+
+    smallTimer?.cancel();
+    smallTimer = Timer.periodic(Duration(seconds: 1), (timer) {
+      if (smallSeconds == 0) {
+        timer.cancel();
+        setState(() {
+          canPress = true; // الزرار بقى متاح
+        });
+      } else {
+        setState(() {
+          smallSeconds--;
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    smallTimer?.cancel();
+    bigTimer?.cancel();
+    super.dispose();
+  }
+
 }

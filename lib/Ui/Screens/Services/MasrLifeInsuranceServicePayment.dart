@@ -293,7 +293,7 @@ class _MasrLifeInsuranceServicePayment
         inqueryAmount: "0",
         CardCount: CardCount,
         serviceVersion: serviceVersion,
-        billRefNumber: bilRefNumbers);
+        billRefNumber: bilRefNumbers,);
     debugPrint(
       'PAYMENT BODY => ${jsonEncode(paymentBody.toJson())}',
     );

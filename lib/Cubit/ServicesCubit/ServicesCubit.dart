@@ -312,11 +312,20 @@ class ServicesCubit extends Cubit<ServicesState> {
             PaymentResponse.fromJson(json.decode(response.body));
         if (paymentResponse.code == 200) {
           Common.speak("payment_success");
-          Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => PaymentDetails(
-                      serviceID, serviceName, "", paymentResponse.data!)));
+          // if(paymentBody.currentServiceProviderId=='23'||paymentBody.ReferenceNo.isNotEmpty ){
+          //   UtilsFunctions.createToast('تمت عملية الشحن بنجاح');
+          //   Navigator.pushReplacement(
+          //       context,
+          //       MaterialPageRoute(
+          //           builder: (context) => MainHome()));
+          // }else{
+            Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => PaymentDetails(
+                        serviceID, serviceName, "", paymentResponse.data!)));
+          // }
+
         } else if (paymentResponse.code == 500) {
           UtilsFunctions.createToast(paymentResponse.message!);
           PrintBody body =
@@ -1824,6 +1833,7 @@ class ServicesCubit extends Cubit<ServicesState> {
           );
         }
         else {
+
           Navigator.push(
             context,
             MaterialPageRoute(

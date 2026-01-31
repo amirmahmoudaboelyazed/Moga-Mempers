@@ -376,7 +376,7 @@ class _BelbaeyServiceEnquiry extends State<BelbaeyServiceEnquiry> {
           // khalesElectricityCard: KhalesElectricityCard(
           //     billingAcct: "", cardData: "", COMPANY_IDENTIFIER: ''),
           CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
-          serviceVersion: serviceVersion);
+          serviceVersion: serviceVersion,);
 
       // enquiryBody.fields.forEach((element) {
       //   // print(element.id);
@@ -401,7 +401,7 @@ class _BelbaeyServiceEnquiry extends State<BelbaeyServiceEnquiry> {
           // khalesElectricityCard: KhalesElectricityCard(
           //     billingAcct: "", cardData: "", COMPANY_IDENTIFIER: ''),
           CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
-          serviceVersion: serviceVersion);
+          serviceVersion: serviceVersion,);
 
       enquiryBody.fields.forEach((element) {
         // print(element.id);

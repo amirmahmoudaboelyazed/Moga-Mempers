@@ -5,7 +5,7 @@ import 'package:mogapayment/Model/Body/ServicesBody/EnquiryBody.dart' as c1;
 import 'package:mogapayment/Model/Body/ServicesBody/PaymentBody.dart';
 import 'package:mogapayment/Model/General/DetailsPayModel.dart';
 import 'package:mogapayment/Model/Response/ServicesResponse/CalculateFessResponse.dart'
-as CF;
+    as CF;
 import 'package:mogapayment/Model/Response/ServicesResponse/EnquiryResponse.dart';
 import 'package:mogapayment/Repositry/ServicesRepositry.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
@@ -18,7 +18,6 @@ import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Common.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
-
 
 class BelbaeyServicePayment extends StatefulWidget {
   String serviceID;
@@ -71,7 +70,6 @@ class _BelbaeyServicePayment extends State<BelbaeyServicePayment> {
   int serviceVersion;
   List<String> bilRefNumbers = [];
   TextEditingController otpController = TextEditingController();
-
 
   _BelbaeyServicePayment(
       this.serviceID,
@@ -150,7 +148,7 @@ class _BelbaeyServicePayment extends State<BelbaeyServicePayment> {
                           ),
                         ),
                       ),
-                     /* paymentType == 1 || paymentType == 5
+                      /* paymentType == 1 || paymentType == 5
                           ? Container(
                               margin: const EdgeInsets.fromLTRB(0, 20, 0, 5),
                               child: Row(
@@ -221,16 +219,16 @@ class _BelbaeyServicePayment extends State<BelbaeyServicePayment> {
                             )
                           :*/
                       Container(
-                              margin: const EdgeInsets.fromLTRB(0, 20, 0, 5),
-                              child: RoundedButton(
-                                Translations.of(context)!.pay,
-                                () {
-                                  validate(data.amount!,otpController.text);
-                                },
-                                GeneralColor.appColor,
-                                GeneralColor.white,
-                              ),
-                            ),
+                        margin: const EdgeInsets.fromLTRB(0, 20, 0, 5),
+                        child: RoundedButton(
+                          Translations.of(context)!.pay,
+                          () {
+                            validate(data.amount!, otpController.text);
+                          },
+                          GeneralColor.appColor,
+                          GeneralColor.white,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -280,27 +278,23 @@ class _BelbaeyServicePayment extends State<BelbaeyServicePayment> {
     return list;
   }
 
-  validate(double amount,String otp) {
-    if(otp.isEmpty){
+  validate(double amount, String otp) {
+    if (otp.isEmpty) {
       UtilsFunctions.createToast("برجاء ادخال رمز ال OTP للمتابعة");
-    }else{
-      String billingAccount  = "";
+    } else {
+      String billingAccount = "";
       List<Fields> listNewFiled = [];
       for (int i = 0; i < fields.length; i++) {
-        if(i==0){
-          billingAccount=fields[0].value+"-"+otp;
+        if (i == 0) {
+          billingAccount = fields[0].value + "-" + otp;
           listNewFiled.add(Fields(key: fields[i].key, value: billingAccount));
-        }else{
+        } else {
           listNewFiled.add(Fields(key: fields[i].key, value: fields[i].value));
         }
-
-
       }
       for (int i = 0; i < listNewFiled.length; i++) {
-
-          print("listNewFiled: ${listNewFiled[i].key } - ${listNewFiled[i].value }");
-
-
+        print(
+            "listNewFiled: ${listNewFiled[i].key} - ${listNewFiled[i].value}");
       }
 
       PaymentBody paymentBody = PaymentBody(
@@ -312,12 +306,11 @@ class _BelbaeyServicePayment extends State<BelbaeyServicePayment> {
           inqueryAmount: amount,
           CardCount: CardCount,
           serviceVersion: serviceVersion,
-          billRefNumber: bilRefNumbers);
+          billRefNumber: bilRefNumbers,);
 
       BlocProvider.of<ServicesCubit>(context).payServices(
           context, "V1", paymentBody, serviceID, serviceName, widget.cardType);
     }
-
   }
 
   _showDialogUpdate(BuildContext context2) {
@@ -440,7 +433,7 @@ class _BelbaeyServicePayment extends State<BelbaeyServicePayment> {
                         Translations.of(context2)!.confirm,
                         () {
                           Navigator.pop(context);
-                          validate(amount,otpController.text);
+                          validate(amount, otpController.text);
                         },
                         GeneralColor.appColor,
                         GeneralColor.white,

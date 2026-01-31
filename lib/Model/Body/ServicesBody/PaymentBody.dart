@@ -21,6 +21,7 @@ class PaymentBody {
   dynamic CardCount;
   int serviceVersion;
   List<String> billRefNumber;
+  // String ReferenceNo;
 
   PaymentBody({
     required this.fields,
@@ -33,6 +34,7 @@ class PaymentBody {
     required this.CardCount,
     required this.serviceVersion,
     required this.billRefNumber,
+    // required this.ReferenceNo,
 
   });
 
@@ -47,6 +49,7 @@ class PaymentBody {
     CardCount: json["CardCount"],
     serviceVersion: json["ServiceVersion"],
     billRefNumber: List<String>.from(json['BillRefNumber'] ?? []),
+    // ReferenceNo: json["ReferenceNo"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -60,6 +63,7 @@ class PaymentBody {
     "CardCount": CardCount,
     "ServiceVersion": serviceVersion,
     'BillRefNumber': billRefNumber,
+    // "ReferenceNo": ReferenceNo,
   };
 }
 

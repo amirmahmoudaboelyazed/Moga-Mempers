@@ -117,6 +117,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
 
   @override
   Widget build(BuildContext context) {
+    print("inside Services Enquiry:: $currentProviderID");
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     return Scaffold(
@@ -183,6 +184,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
   }
 
   setParameters(List<Parameter> list) {
+    print("inside Default Parameters");
     Size size = MediaQuery.of(context).size;
     return Card(
       shape: RoundedRectangleBorder(
@@ -328,6 +330,52 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
                     ],
                   )
                 : Container(),
+           /* currentProviderID == "23"
+                ? Column(
+              children: [
+                Container(
+                  width: size.width,
+                  margin: const EdgeInsets.fromLTRB(2, 10, 2, 5),
+                  child: Text(
+                    "الرقم المرجعي",
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontSize: FontSizeFile.xs_size,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                Container(
+                  height: 50,
+                  decoration: BoxDecoration(
+                    color: GeneralColor.white,
+                    borderRadius: BorderRadius.circular(10.0),
+                    shape: BoxShape.rectangle,
+                    border: Border.all(
+                      width: 2,
+                      color: GeneralColor.appColor,
+                    ),
+                  ),
+                  child: Center(
+                    child: TextField(
+                      controller: referenceNoController,
+                      textAlign: TextAlign.center,
+                      keyboardType: TextInputType.number,
+                      style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.bold,
+                        fontSize: FontSizeFile.l_size,
+                      ),
+                      decoration: const InputDecoration(
+                        border: InputBorder.none,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            )
+                : Container(),*/
+
             Container(
               margin: const EdgeInsets.fromLTRB(0, 20, 0, 10),
               child: RoundedButton(
@@ -347,6 +395,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
 
 
   setDynamicParameters(List<Parameters> list) {
+    print("inside Auto Parameters");
     Size size = MediaQuery.of(context).size;
     return Card(
       shape: RoundedRectangleBorder(
@@ -613,11 +662,12 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
     EnquiryBody enquiryBody = EnquiryBody(
       fields: listFields,
       MachineSerial: deviceId ?? "0000",
-      currentServiceProviderId: 0,
+      currentServiceProviderId: int.tryParse(currentProviderID)!,
       inqueryAmount: inqueryAmount,
       serviceId: serviceID,
       CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
       serviceVersion: serviceVersion,
+
     );
 
     /// ======================
@@ -645,6 +695,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
       "",
     );
   }
+
   Future<void> validateDynamic(List<Parameters> list) async {
     String? deviceId = await PlatformDeviceId.getDeviceId;
 
@@ -688,12 +739,11 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
     EnquiryBody enquiryBody = EnquiryBody(
       fields: listFields,
       MachineSerial: deviceId ?? "0000",
-      currentServiceProviderId: 0,
+      currentServiceProviderId:int.tryParse(currentProviderID)!,
       inqueryAmount: inquryAmount,
       serviceId: serviceID,
       CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
-      serviceVersion: serviceVersion,
-    );
+      serviceVersion: serviceVersion,);
 
     /// ======================
     /// SIDE EFFECT
