@@ -18,7 +18,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
 # version: +1
-version: 10.2.4+10.2.4
+version: 10.2.5+10.2.5
 
 environment:
   sdk: '>=2.16.2 <3.0.0'
@@ -88,6 +88,7 @@ dependencies:
   flutter_typeahead : any
   signalr_core: ^1.1.0
   flutter_local_notifications: ^9.9.0
+  uuid: ^3.0.7
 #  qr_code_scanner: ^1.0.1
 #  super_easy_permissions: ^0.1.1
 #  permission_handler: ^8.3.0

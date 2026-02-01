@@ -286,6 +286,7 @@ Future<CurrentServiceProviderResponse> getCurrentServiceProviderApi(
   try {
     var header = await Common.requestHeaderWithToken();
     var machineSerial = await Common.getMachineSerial();
+    print("getMachineSerial: " + machineSerial);
     return http
         .post(
       Uri(
@@ -306,6 +307,7 @@ Future<CurrentServiceProviderResponse> getCurrentServiceProviderApi(
       return currentServiceProviderResponse;
     });
   } catch (e) {
+    print("getCurrentServiceProvider**: " + e.toString());
     throw Exception("getCurrentServiceProviderEx**: ${e.toString()}");
   }
 }
