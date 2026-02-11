@@ -516,7 +516,7 @@ class _Login extends State<Login> {
       throw 'Could not launch $url';
     }
   }
-  Future<void> _getId() async {
+ /* Future<void> _getId() async {
     final deviceInfo = DeviceInfoPlugin();
 
     if (Platform.isIOS) {
@@ -582,11 +582,11 @@ class _Login extends State<Login> {
      Common.setMachineSerial(shortId);
 
     return shortId;
-  }
+  }*/
 
 
 
-  /*void _getId() async {
+  void _getId() async {
     var deviceInfo = DeviceInfoPlugin();
     if (Platform.isIOS) {
       // import 'dart:io'
@@ -643,7 +643,7 @@ class _Login extends State<Login> {
       print('deviceID: $deviceID');
       Common.setMachineSerial(deviceID);
     }
-  }*/
+  }
 
   getUserPassword() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();

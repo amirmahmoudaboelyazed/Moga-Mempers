@@ -371,7 +371,8 @@ class _ServicesPayment extends State<ServicesPayment> {
           PaymentBody paymentBody = PaymentBody(
               amount: currentAmount,
               serviceId: serviceID,
-              currentServiceProviderId: currentServiceProviderId,
+              // currentServiceProviderId: currentServiceProviderId,
+              currentServiceProviderId: 0,
               fields: listNewFiled,
               paymentBillInfo: data.paymentBillInfo,
               inqueryAmount: "0",

@@ -739,7 +739,8 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
     EnquiryBody enquiryBody = EnquiryBody(
       fields: listFields,
       MachineSerial: deviceId ?? "0000",
-      currentServiceProviderId:int.tryParse(currentProviderID)!,
+      // currentServiceProviderId:int.tryParse(currentProviderID)!,
+      currentServiceProviderId:0,
       inqueryAmount: inquryAmount,
       serviceId: serviceID,
       CardCount: paymentType == 4 ? dropDownMenuCountValue : "1",
