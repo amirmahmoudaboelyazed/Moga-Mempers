@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:mogapayment/Ui/Screens/Home/Home.dart';
-import 'package:mogapayment/Ui/Screens/Reports/ReportsCategory.dart';
+import 'package:mogapayment/Model/Body/ReportsBody/DailyCreditBody.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
-import 'package:mogapayment/Ui/Utils/GeneralInputField.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
-import 'package:mogapayment/Model/Body/ReportsBody/DailyCreditBody.dart';
 
 import '../../../../Model/Response/HomeResponse/credit_response.dart';
 import '../../../../Repositry/SellersRepositry.dart';
@@ -109,38 +106,38 @@ class _DailyCredit extends State<DailyCredit> {
                             ),
                           ),
                         ),
-                        Container(
-                          margin: const EdgeInsets.fromLTRB(0, 2, 0, 20),
-                          width: screenWidth,
-                          decoration: BoxDecoration(
-                            color: GeneralColor.white,
-                            borderRadius: BorderRadius.circular(10.0),
-                            shape: BoxShape.rectangle,
-                            border: Border.all(
-                                width: 2, color: GeneralColor.secondColor),
-                          ),
-                          padding: const EdgeInsets.all(10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                fromDate,
-                                style: TextStyle(
-                                  color: GeneralColor.black,
-                                  fontSize: FontSizeFile.s_size,
+                        InkWell(
+                          onTap: () {
+                            _selectedDateFrom(context);
+                          },
+                          child: Container(
+                            margin: const EdgeInsets.fromLTRB(0, 2, 0, 20),
+                            width: screenWidth,
+                            decoration: BoxDecoration(
+                              color: GeneralColor.white,
+                              borderRadius: BorderRadius.circular(10.0),
+                              shape: BoxShape.rectangle,
+                              border: Border.all(
+                                  width: 2, color: GeneralColor.secondColor),
+                            ),
+                            padding: const EdgeInsets.all(10),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  fromDate,
+                                  style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontSize: FontSizeFile.s_size,
+                                  ),
                                 ),
-                              ),
-                              InkWell(
-                                child: Image.asset(
+                                Image.asset(
                                   'assets/images/calendar.png',
                                   width: 20,
                                   height: 20,
-                                ),
-                                onTap: () {
-                                  _selectedDateFrom(context);
-                                },
-                              )
-                            ],
+                                )
+                              ],
+                            ),
                           ),
                         ),
                         Container(
@@ -155,38 +152,38 @@ class _DailyCredit extends State<DailyCredit> {
                             ),
                           ),
                         ),
-                        Container(
-                          margin: const EdgeInsets.fromLTRB(0, 2, 0, 20),
-                          width: screenWidth,
-                          decoration: BoxDecoration(
-                            color: GeneralColor.white,
-                            borderRadius: BorderRadius.circular(10.0),
-                            shape: BoxShape.rectangle,
-                            border: Border.all(
-                                width: 2, color: GeneralColor.secondColor),
-                          ),
-                          padding: const EdgeInsets.all(10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                toDate,
-                                style: TextStyle(
-                                  color: GeneralColor.black,
-                                  fontSize: FontSizeFile.s_size,
+                        InkWell(
+                          onTap: () {
+                            _selectedDateTo(context);
+                          },
+                          child: Container(
+                            margin: const EdgeInsets.fromLTRB(0, 2, 0, 20),
+                            width: screenWidth,
+                            decoration: BoxDecoration(
+                              color: GeneralColor.white,
+                              borderRadius: BorderRadius.circular(10.0),
+                              shape: BoxShape.rectangle,
+                              border: Border.all(
+                                  width: 2, color: GeneralColor.secondColor),
+                            ),
+                            padding: const EdgeInsets.all(10),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  toDate,
+                                  style: TextStyle(
+                                    color: GeneralColor.black,
+                                    fontSize: FontSizeFile.s_size,
+                                  ),
                                 ),
-                              ),
-                              InkWell(
-                                child: Image.asset(
+                                Image.asset(
                                   'assets/images/calendar.png',
                                   width: 20,
                                   height: 20,
-                                ),
-                                onTap: () {
-                                  _selectedDateTo(context);
-                                },
-                              )
-                            ],
+                                )
+                              ],
+                            ),
                           ),
                         ),
                         Column(

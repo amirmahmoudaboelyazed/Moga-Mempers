@@ -16,6 +16,7 @@ public class Constants {
     static final String OPERATION_WRITE = "write";
     static final int OPERATION_READ_REQUEST_CODE = 1111;
     static final int OPERATION_WRITE_REQUEST_CODE = 11111;
+    static final int OPERATION_PRINT_REQUEST_CODE = 111111;
     //ServiceConstants
     static final String SERVICE_TYPE_KEY = "SRV";
     static final String ELECTRICITY = "elecd";
@@ -28,6 +29,10 @@ public class Constants {
     //ResultConstants
     static final String READ_CARD_RESULT = "read-card-result";
     static final String WRITE_CARD_RESULT = "write-result";
+
+    //PrintConstants
+    static final String PRINT_INVOICE_ACTION = "com.emisr.app.action.PRINT_INVOICE";
+    static final String PRINT_BODY = "base64Json";
 
 
 }

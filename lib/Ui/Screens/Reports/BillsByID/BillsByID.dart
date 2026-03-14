@@ -522,8 +522,8 @@ class _BillsByID extends State<BillsByID> {
           ],
         ));
   }
-  _getDetails(transactionId) {
-    PrintBody body = PrintBody(transactionNumber: transactionId);
+    _getDetails(transactionId) {
+      PrintBody body = PrintBody(transactionNumber: transactionId);
     Progress.show(context);
     BlocProvider.of<ReportsCubit>(context).reportDetails(
       context,

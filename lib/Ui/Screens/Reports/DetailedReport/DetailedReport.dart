@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mogapayment/Model/Body/ReportsBody/DetailedReportBody.dart';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
-import 'package:mogapayment/Model/Body/ReportsBody/DetailedReportBody.dart';
 
 import '../../../../Cubit/ReportsCubit/ReportsCubit.dart';
 import '../../../../Utils/Colors/GeneralColor.dart';
 import '../../../../Utils/FontSizeFile.dart';
 import '../../../../Utils/Language/translation_strings.dart';
 import '../../../Utils/AppBarCustom.dart';
-import '../ReportsCategory.dart';
 
 class DetailedReport extends StatefulWidget {
   @override
@@ -83,38 +82,38 @@ class _DetailedReport extends State<DetailedReport> {
                           ),
                         ),
                       ),
-                      Container(
-                        margin: const EdgeInsets.fromLTRB(0, 2, 0, 20),
-                        width: screenWidth,
-                        decoration: BoxDecoration(
-                          color: GeneralColor.white,
-                          borderRadius: BorderRadius.circular(10.0),
-                          shape: BoxShape.rectangle,
-                          border: Border.all(
-                              width: 2, color: GeneralColor.secondColor),
-                        ),
-                        padding: const EdgeInsets.all(10),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              fromDate,
-                              style: TextStyle(
-                                color: GeneralColor.black,
-                                fontSize: FontSizeFile.s_size,
+                      InkWell(
+                        onTap: () {
+                          _selectedDateFrom(context);
+                        },
+                        child: Container(
+                          margin: const EdgeInsets.fromLTRB(0, 2, 0, 20),
+                          width: screenWidth,
+                          decoration: BoxDecoration(
+                            color: GeneralColor.white,
+                            borderRadius: BorderRadius.circular(10.0),
+                            shape: BoxShape.rectangle,
+                            border: Border.all(
+                                width: 2, color: GeneralColor.secondColor),
+                          ),
+                          padding: const EdgeInsets.all(10),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                fromDate,
+                                style: TextStyle(
+                                  color: GeneralColor.black,
+                                  fontSize: FontSizeFile.s_size,
+                                ),
                               ),
-                            ),
-                            InkWell(
-                              child: Image.asset(
+                              Image.asset(
                                 'assets/images/calendar.png',
                                 width: 20,
                                 height: 20,
-                              ),
-                              onTap: () {
-                                _selectedDateFrom(context);
-                              },
-                            )
-                          ],
+                              )
+                            ],
+                          ),
                         ),
                       ),
                       Container(
@@ -129,38 +128,38 @@ class _DetailedReport extends State<DetailedReport> {
                           ),
                         ),
                       ),
-                      Container(
-                        margin: const EdgeInsets.fromLTRB(0, 2, 0, 20),
-                        width: screenWidth,
-                        decoration: BoxDecoration(
-                          color: GeneralColor.white,
-                          borderRadius: BorderRadius.circular(10.0),
-                          shape: BoxShape.rectangle,
-                          border: Border.all(
-                              width: 2, color: GeneralColor.secondColor),
-                        ),
-                        padding: const EdgeInsets.all(10),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              toDate,
-                              style: TextStyle(
-                                color: GeneralColor.black,
-                                fontSize: FontSizeFile.s_size,
+                      InkWell(
+                        onTap: () {
+                          _selectedDateTo(context);
+                        },
+                        child: Container(
+                          margin: const EdgeInsets.fromLTRB(0, 2, 0, 20),
+                          width: screenWidth,
+                          decoration: BoxDecoration(
+                            color: GeneralColor.white,
+                            borderRadius: BorderRadius.circular(10.0),
+                            shape: BoxShape.rectangle,
+                            border: Border.all(
+                                width: 2, color: GeneralColor.secondColor),
+                          ),
+                          padding: const EdgeInsets.all(10),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                toDate,
+                                style: TextStyle(
+                                  color: GeneralColor.black,
+                                  fontSize: FontSizeFile.s_size,
+                                ),
                               ),
-                            ),
-                            InkWell(
-                              child: Image.asset(
+                              Image.asset(
                                 'assets/images/calendar.png',
                                 width: 20,
                                 height: 20,
-                              ),
-                              onTap: () {
-                                _selectedDateTo(context);
-                              },
-                            )
-                          ],
+                              )
+                            ],
+                          ),
                         ),
                       ),
                       Container(

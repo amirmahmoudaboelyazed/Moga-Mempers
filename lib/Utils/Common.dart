@@ -5,6 +5,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../Model/Response/ServicesResponse/MainPrintResponse.dart';
 import 'Colors/HexColor.dart';
 
 class Common {
@@ -28,9 +29,9 @@ class Common {
   static const String Version = 'version';
   static const String OldMessage = 'OldMessage';
   static const String StorageGranted = 'StorageGranted';
-  static  String version = 'V$VersionId  01-02-2026';
-  static  String VersionId = '10.2.4';
-  static const String AppVersion = '24';
+  static  String version = 'V$VersionId  15-03-2026';
+  static  String VersionId = '10.2.6';
+  static const String AppVersion = '26';
   static const String ServiceListVersion = 'ServiceListVersion';
   static const String LastServiceID = 'LastServiceID ';
   static const String isNewServices = 'isNewServices';
@@ -210,4 +211,6 @@ class Common {
 
     return base64Str;
   }
+
+
 }

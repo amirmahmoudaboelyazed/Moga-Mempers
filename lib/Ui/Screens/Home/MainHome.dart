@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -46,7 +47,9 @@ class _MainHome extends State<MainHome> {
   getOffersList() {
     getOffersApi().then((value) {
       setState(() {
+        if (!mounted) return;
         offersResponse = value;
+        images.clear();
         offersResponse!.data!.forEach((element) {
           element.imageFile!.forEach((e) {
             images.add(e.path!);
@@ -64,7 +67,7 @@ class _MainHome extends State<MainHome> {
     print('lastServiceListVersion:: ${prefs.getInt(Common.ServiceListVersion)}');
     isUpdate=prefs.getBool(Common.isNewServices) == null ? false : prefs.getBool(Common.isNewServices)!;
     Future.delayed(Duration(seconds: 1), ()  {
-
+      if (!mounted) return;
       if (isUpdate) {
         int lastServiceId=prefs.getInt(Common.LastServiceID)! ;
         Common.speak("services_update_wait");
@@ -76,20 +79,30 @@ class _MainHome extends State<MainHome> {
 
   }
 
-  setPermissions() async {
-    final Permission bluetoothPermission = Permission.bluetoothAdvertise;
-    final Permission bluetooth = Permission.bluetoothConnect;
-    final Permission bluetoothScan = Permission.bluetoothScan;
-    final Permission audio = Permission.audio;
-    await bluetoothPermission.request();
-    await bluetooth.request();
-    await bluetoothScan.request();
-    await audio.request();
+  Future<void> setPermissions() async {
+
+    List<Permission> permissions = [
+      Permission.bluetoothAdvertise,
+      Permission.bluetoothConnect,
+      Permission.bluetoothScan,
+      Permission.audio,
+    ];
+
+    List<Permission> toRequest = [];
+
+    for (var permission in permissions) {
+      if (!await permission.isGranted) {
+        toRequest.add(permission);
+      }
+    }
+
+    if (toRequest.isNotEmpty) {
+      await toRequest.request();
+    }
   }
 
   int _current = 0;
   List<String> images = [];
-  CarouselController controller = CarouselController();
   bool isUpdate=false;
 
   Widget _imageView(String image) {
@@ -98,7 +111,7 @@ class _MainHome extends State<MainHome> {
       child: ClipRRect(
         clipBehavior: Clip.antiAlias,
         borderRadius: BorderRadius.circular(8),
-        child: Image.network("https://${AppUrl.AppDomain}${image}",
+        child: CachedNetworkImage(imageUrl: "https://${AppUrl.AppDomain}${image}",
             fit: BoxFit.fill),
       ),
     );
@@ -163,67 +176,6 @@ class _MainHome extends State<MainHome> {
                     : SizedBox(
                     height:30,
                     child: ScrollingBanner(offersResponse!)),
-
-                /*   Padding(
-                            padding: const EdgeInsets.only(bottom: 20),
-                            child: Column(
-                              children: [
-                                CarouselSlider(
-                                  carouselController: controller,
-                                  options: CarouselOptions(
-                                      height: 100.0,
-                                      autoPlay: true,
-                                      aspectRatio: 16 / 9,
-                                      viewportFraction: 0.9,
-                                      initialPage: 0,
-                                      enableInfiniteScroll: true,
-                                      reverse: false,
-                                      autoPlayInterval: Duration(seconds: 4),
-                                      autoPlayAnimationDuration:
-                                          Duration(milliseconds: 4000),
-                                      autoPlayCurve: Curves.fastOutSlowIn,
-                                      enlargeCenterPage: true,
-                                      enlargeFactor: 0.3,
-                                      scrollDirection: Axis.horizontal,
-                                      onPageChanged: (val, _) {
-                                        setState(() {
-                                          _current = val;
-                                        });
-                                      }),
-                                  items: images.map((i) {
-                                    return Builder(
-                                      builder: (BuildContext context) {
-                                        return Container(
-                                            width: MediaQuery.of(context)
-                                                .size
-                                                .width,
-                                            child: _imageView(i));
-                                      },
-                                    );
-                                  }).toList(),
-                                ),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: images.map(
-                                    (image) {
-                                      int index = images.indexOf(image);
-                                      return Container(
-                                        width: _current == index ? 10.0 : 8.0,
-                                        height: _current == index ? 10.0 : 8.0,
-                                        margin: EdgeInsets.symmetric(
-                                            vertical: 10.0, horizontal: 2.0),
-                                        decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: _current == index
-                                                ? GeneralColor.appColor
-                                                : Color.fromRGBO(0, 0, 0, 0.3)),
-                                      );
-                                    },
-                                  ).toList(), // this was the part the I had to add
-                                ),
-                              ],
-                            ),
-                          ),*/
 
                Stack(
                  children: [
@@ -367,122 +319,6 @@ class _MainHome extends State<MainHome> {
                    )
 
 
-                   /* InkWell(
-                    child: Container(
-                        width: MediaQuery.of(context).size.width / 2 + 10,
-                        decoration: BoxDecoration(
-                          color: Colors.green,
-                          border: Border.all(width: 2, color: Colors.green),
-                          borderRadius: BorderRadius.circular(15.0),
-                        ),
-                        margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 5),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                child: Container(
-                                  margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
-                                  child: Text(
-                                    Translations.of(context)!.updateApp,
-                                    textAlign: TextAlign.center,
-                                    overflow: TextOverflow.visible,
-                                    style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: FontSizeFile.xs_size,
-                                        fontWeight: FontWeight.w700),
-                                  ),
-                                ),
-                              ),
-                              Container(
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 10),
-                                child: Center(
-                                  child: Image.asset(
-                                    "assets/images/update.png",
-                                    height: 40.0,
-                                    width: 40.0,
-                                    fit: BoxFit.fill,
-                                    // color: Colors.red,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        )),
-                    onTap: () async {
-                      // DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-                      // AndroidDeviceInfo androidInfo =
-                      //     await deviceInfo.androidInfo;
-                      // String type = androidInfo.brand;
-                      // print(type);
-                      // await Common.platform.invokeMethod('update' + type, []);
-                      Navigator.pushReplacement(
-                          context,MaterialPageRoute(
-                          builder: (context) => RadioButtonListExample()));
-                    }),
-                SizedBox(
-                  height: 10,
-                ),*/
-                   /*InkWell(
-                    child: Container(
-                        width: MediaQuery.of(context).size.width/2 ,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                              width: 2, color: GeneralColor.red),
-                          borderRadius: BorderRadius.circular(15.0),
-                        ),
-                        margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
-                        child: Container(
-                          padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                child: Container(
-                                  margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
-                                  child: Text(
-                                    Translations.of(context)!.logout,
-                                    textAlign: TextAlign.center,
-                                    overflow: TextOverflow.visible,
-                                    style: TextStyle(
-                                        color: Colors.red,
-                                        fontSize: FontSizeFile.xs_size,
-                                        fontWeight: FontWeight.w700),
-                                  ),
-                                ),
-                              ),
-                              Container(
-                                margin: const EdgeInsets.fromLTRB(5, 10, 0, 5),
-                                child: Center(
-                                  child: Image.asset(
-                                    "assets/images/logout_icon.png",
-                                    height: 30.0,
-                                    width: 30.0,
-                                    fit: BoxFit.fill,
-                                    // color: Colors.red,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        )),
-                    onTap: () {
-                      Common.speak("thanks");
-                      Common.logout();
-                      Navigator.pushAndRemoveUntil<dynamic>(
-                        context,
-                        MaterialPageRoute<dynamic>(
-                          builder: (BuildContext context) => Login(),
-                        ),
-                        (route) =>
-                            false, //if you want to disable back feature set to false
-                      );
-                    }),*/
-
-
                  ],
                )
 
@@ -596,47 +432,38 @@ class _MainHome extends State<MainHome> {
     ));
   }
 
-  getAllTransactions() async {
-    Future.delayed(const Duration(milliseconds: 500), () async {
-      // Progress.show(context);
-      var database = await openDatabase('db.db');
-      var items = await database.rawQuery('SELECT * FROM transactions');
-      items.forEach((element) {
-        if (element["type"] == Common.Khales) {
-          if (element["status"] == "PaySuccess" ||
-              element["status"] == "CancelFailed" ||
-              element["status"] == "Pending" ||
-              element["status"] == "PayFailed" ||
-              element["status"] == "WriteFailed") {
-            reversalCardElectricity(element["transactionsId"]);
-          } else {
-            deleteFromTransactionsDB(element["transactionsId"]);
-          }
-        } else if (element["type"] == Common.Damen){
-          if (element["status"] == "WriteSuccess") {
-            reversalDamenCard(element["transactionsId"], true);
-          } else if (element["status"] != "CancelSuccess") {
-            reversalDamenCard(element["transactionsId"], false);
-          }
-          deleteFromTransactionsDB(element["transactionsId"]);
-        }else if (element["type"] == Common.Fawry){
-          // element["status"] == "PaySuccess" ||
-          // element["status"] == "PayFailed" ||
-          // element["status"] == "TimeOut" ||
-          if (
-              element["status"] == "CancelFailed" ||
-              element["status"] == "Pending" ||
-              element["status"] == "PayFailed" ||
-              element["status"] == "TimeOut" ||
-              element["status"] == "WriteFailed") {
-            reversalCardElectricityFawry(element["transactionsId"]);
-          } else {
-            deleteFromTransactionsDB(element["transactionsId"]);
-          }
-        }
-      });
+  Future<void> getAllTransactions() async {
+    await Future.delayed(const Duration(milliseconds: 500));
 
-    });
+    final database = await openDatabase('db.db');
+    final items = await database.rawQuery('SELECT * FROM transactions');
+
+    for (var element in items) {
+      final transactionId = element["transactionsId"];
+      final type = element["type"];
+      final status = element["status"];
+
+      if (type == Common.Khales) {
+        if (["PaySuccess", "CancelFailed", "Pending", "PayFailed", "WriteFailed"].contains(status)) {
+          await reversalCardElectricity(transactionId);
+        } else {
+          await deleteFromTransactionsDB(transactionId);
+        }
+      } else if (type == Common.Damen) {
+        if (status == "WriteSuccess") {
+          await reversalDamenCard(transactionId, true);
+        } else if (status != "CancelSuccess") {
+          await reversalDamenCard(transactionId, false);
+        }
+        await deleteFromTransactionsDB(transactionId);
+      } else if (type == Common.Fawry) {
+        if (["CancelFailed", "Pending", "PayFailed", "TimeOut", "WriteFailed"].contains(status)) {
+          await reversalCardElectricityFawry(transactionId);
+        } else {
+          await deleteFromTransactionsDB(transactionId);
+        }
+      }
+    }
   }
 
   reversalCardElectricity(PaymentBillInfo) async {
@@ -707,7 +534,7 @@ class _MainHome extends State<MainHome> {
     } catch (e) {
       // insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", "Gas");
       UtilsFunctions.createToast("CancelFailed");
-      reversalDamenCard(PaymentBillInfo,chargeStatus);
+      // reversalDamenCard(PaymentBillInfo,chargeStatus);
       // UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
@@ -739,7 +566,7 @@ class _MainHome extends State<MainHome> {
       }
     } catch (e) {
       insertIntoTransactionsDB(PaymentBillInfo, "CancelFailed", Common.Fawry);
-      reversalCardElectricityFawry( PaymentBillInfo);
+      // reversalCardElectricityFawry( PaymentBillInfo);
 
     }
   }

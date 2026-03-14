@@ -20,10 +20,45 @@ import 'package:mogapayment/Utils/AppUrl.dart';
 import 'package:mogapayment/Utils/Common.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../Model/Body/ReportsBody/PrintBody.dart';
 import '../Model/Body/ServicesBody/SearchForServiceBody.dart';
 import '../Model/Response/ServicesResponse/CalculateFessResponse.dart';
 import '../Model/Response/ServicesResponse/CurrentServiceProviderResponse.dart';
 import '../Ui/Screens/Services/SearchByService.dart';
+
+
+/// New Print API
+Future<http.Response> mainPrintApi(PrintBody body) async {
+  try {
+    var urlPath = "api/V1/Transactions/PrintV2";
+    var headers = await Common.requestHeaderWithToken();
+    var uri = Uri(scheme: "https", host: AppUrl.AppDomain, path: urlPath);
+    var bodyJson = jsonEncode(body);
+
+    // هنا بنعمل print للـ request كامل
+    print("===== API Request =====");
+    print("URL: $uri");
+    print("Headers: $headers");
+    print("Body: $bodyJson");
+    print("=======================");
+
+    final response = await http.post(
+      uri,
+      headers: headers,
+      body: bodyJson,
+    );
+
+    // print("===== API Response =====");
+    // print("Status Code: ${response.statusCode}");
+    // print("Response Body: ${response.body}");
+    // print("========================");
+
+    return response;
+  } catch (e) {
+    print("API Error: $e");
+    throw Exception("Error while fetching data");
+  }
+}
 
 /// Electricity logs Api ////
 

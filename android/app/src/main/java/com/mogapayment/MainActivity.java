@@ -332,6 +332,89 @@ public class MainActivity extends FlutterActivity implements Operations {
 
             // Serial Functions
             else if (call.method.contains("getSerial")) {
+
+                String brand = Build.BRAND;
+                Log.e("FlutterEngineBrand: ", brand);
+
+                pendingResult = result; // نخزن النتيجة علشان نرجعها بعد permission
+
+                if (brand.equalsIgnoreCase("SUNMI")) {
+
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+
+                        if (ContextCompat.checkSelfPermission(this, READ_PHONE_STATE)
+                                != PackageManager.PERMISSION_GRANTED) {
+
+                            ActivityCompat.requestPermissions(
+                                    this,
+                                    new String[]{READ_PHONE_STATE},
+                                    PERMISSION_REQUEST_READ_PHONE_STATE
+                            );
+
+                            return; // مهم جداً علشان ما يكملش الكود
+
+                        } else {
+
+                            try {
+                                serial = Build.getSerial();
+                            } catch (Exception e) {
+                                serial = "unknown";
+                            }
+                        }
+
+                    } else {
+                        serial = Build.SERIAL;
+                    }
+
+                } else if (brand.contains("PAX") || brand.contains("qcom")) {
+
+                    serial = getPaxSerial();
+
+                } else {
+
+                    if (brand.equalsIgnoreCase("MobiWire") || brand.equalsIgnoreCase("Ciontek")) {
+
+                        try {
+                            Class<?> c = Class.forName("android.os.SystemProperties");
+                            Method get = c.getMethod("get", String.class);
+                            serial = (String) get.invoke(c, "gsm.serial");
+
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                            serial = "unknown";
+                        }
+
+                    } else {
+
+                        try {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                serial = Build.getSerial();
+                            } else {
+                                serial = Build.SERIAL;
+                            }
+                        } catch (Exception e) {
+                            serial = "unknown";
+                        }
+
+                    }
+                }
+
+                if (serial == null || serial.isEmpty()) {
+                    serial = "unknown";
+                }
+
+                Log.e("Device serial number: ", serial);
+
+                if (pendingResult != null) {
+                    pendingResult.success(serial);
+                    pendingResult = null;
+                }
+
+                System.out.println(serial + "");
+                System.out.println(brand + "");
+            }
+
+            /*else if (call.method.contains("getSerial")) {
                 String brand = Build.BRAND;
 //                                String serial = "";
                 String fullSerial = "";
@@ -375,7 +458,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                 System.out.println(fullSerial+"");
                 System.out.println(brand+"");
 
-            }
+            }*/
 
             // QR Functions
             else if (call.method.contains("scanQRCode")) {
@@ -394,32 +477,38 @@ public class MainActivity extends FlutterActivity implements Operations {
             else {
                 // This method is invoked on the main thread.
                 if (call.method.contains("print")) {
-                    String type = "";
-                    if (call.method.contains("Verifone")) {
-                        type = "Verifone";
-                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
-                    } else if (call.method.contains("MobiWire")) {
-                        type = "MobiWire";
-                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
 
-                    } else if (call.method.contains("SUNMI")) {
-                        type = "Sunmi";
-                        Log.e("Sunmi Printer Call: ", "Sunmi");
-                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+                    Map<String, Object> args = (Map<String, Object>) call.arguments;
+                    String PrintBody = (String) args.get("PrintBody");
+                    Log.e( "PrintBody: ", PrintBody);
+                    startCMPrinterInvoiceBase64(PrintBody);
 
-                    } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
-                        type = "Pax";
-                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
-
-                    } else if (call.method.contains("Ciontek")) {
-                        type = "Ciontek";
-                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
-
-                    } else {
-
-                        Toast.makeText(MainActivity.this, "غير متاح الطباعة ", Toast.LENGTH_SHORT).show();
-
-                    }
+//                    String type = "";
+//                    if (call.method.contains("Verifone")) {
+//                        type = "Verifone";
+//                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+//                    } else if (call.method.contains("MobiWire")) {
+//                        type = "MobiWire";
+//                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+//
+//                    } else if (call.method.contains("SUNMI")) {
+//                        type = "Sunmi";
+//                        Log.e("Sunmi Printer Call: ", "Sunmi");
+//                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+//
+//                    } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
+//                        type = "Pax";
+//                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+//
+//                    } else if (call.method.contains("Ciontek")) {
+//                        type = "Ciontek";
+//                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+//
+//                    } else {
+//
+//                        Toast.makeText(MainActivity.this, "غير متاح الطباعة ", Toast.LENGTH_SHORT).show();
+//
+//                    }
 
                 }
                 else if (call.method.contains("update")) {
@@ -508,6 +597,21 @@ public class MainActivity extends FlutterActivity implements Operations {
             startActivityForResult(outIntent, Constants.OPERATION_WRITE_REQUEST_CODE);
         } catch (Throwable t) {
             t.printStackTrace();
+        }
+    }
+    private void startCMPrinterInvoiceBase64(String printBody) {
+
+        Intent intent = new Intent(Constants.PRINT_INVOICE_ACTION);
+        intent.setPackage(Constants.NFC_APP_PACKAGE);
+
+        intent.putExtra(Constants.PRINT_BODY, printBody);
+        intent.putExtra(Constants.AUTH, Constants.AUTH_VALUE);
+
+        try {
+            startActivityForResult(intent,Constants.OPERATION_PRINT_REQUEST_CODE);
+        } catch (Throwable t) {
+            t.printStackTrace();
+            Toast.makeText(this, "Failed to launch print base64 invoice", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -700,11 +804,49 @@ public class MainActivity extends FlutterActivity implements Operations {
                 }
 
             }
+        }else if (requestCode == Constants.OPERATION_PRINT_REQUEST_CODE) {
+                    Map<String, Object> map = new HashMap<>();
+                            map.put("statusCode", 100);
+                        pendingResult.success(map);
+
         }
     }
 
-
     @Override
+    public void onRequestPermissionsResult(int requestCode,
+                                           @NonNull String[] permissions,
+                                           @NonNull int[] grantResults) {
+
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        if (requestCode == PERMISSION_REQUEST_READ_PHONE_STATE) {
+
+            if (grantResults.length > 0 &&
+                    grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+
+                try {
+
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        serial = Build.getSerial();
+                    } else {
+                        serial = Build.SERIAL;
+                    }
+
+                } catch (Exception e) {
+                    serial = "unknown";
+                }
+
+            } else {
+                serial = "unknown";
+            }
+
+            if (pendingResult != null) {
+                pendingResult.success(serial);
+//                pendingResult = null;
+            }
+        }
+    }
+   /* @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == PERMISSION_REQUEST_READ_PHONE_STATE) {
@@ -716,7 +858,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                 Toast.makeText(this, "لم يتم السماح للتطبيق بقراءه سيريال الجهاز", Toast.LENGTH_SHORT).show();
             }
         }
-    }
+    }*/
 
     private String getDeviceSerialNumber() {
         String serialNumber = "";

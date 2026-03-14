@@ -1,9 +1,7 @@
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mogapayment/Cubit/HomeCubit/HomeCubit.dart';
 import 'package:mogapayment/Model/Response/ServicesResponse/ServicesListResponse.dart';
 import 'package:mogapayment/Ui/Widgets/Services/ParameterTileDynamic.dart';
 import 'package:platform_device_id/platform_device_id.dart';
@@ -18,11 +16,444 @@ import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Ui/Widgets/Services/ParameterTile.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
-
 import '../../../Utils/FontSizeFile.dart';
 import '../../../Utils/PhoneStorage.dart';
 
 class ServicesEnquiry extends StatefulWidget {
+  String serviceID;
+  String serviceName;
+  String currentProviderID;
+  String providerID;
+  String providerName;
+  String categoryID;
+  String categoryName;
+  int paymentType;
+  String phone;
+  int indexValue;
+  int serviceVersion;
+  bool fieldsAutoUpdateEnabled;
+
+  ServicesEnquiry(
+      this.serviceID,
+      this.serviceName,
+      this.currentProviderID,
+      this.providerID,
+      this.providerName,
+      this.categoryID,
+      this.categoryName,
+      this.paymentType,
+      this.phone,
+      this.indexValue,
+      this.serviceVersion,
+      this.fieldsAutoUpdateEnabled,
+      );
+
+  @override
+  State<ServicesEnquiry> createState() => _ServicesEnquiry();
+}
+
+class _ServicesEnquiry extends State<ServicesEnquiry> {
+
+  List<TextEditingController> _controllers = [];
+  List<TextInputControl> _calenderControllers = [];
+
+  List countList = [];
+  String dropDownMenuCountValue = '1';
+
+  TextEditingController amountController = TextEditingController();
+
+  FocusNode firstFieldFocus = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+
+    for (int i = 1; i <= 20; i++) {
+      if (i <= 5 || i == 10 || i == 15 || i == 20) {
+        countList.add(i.toString());
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+
+    MediaQueryData mediaQuery = MediaQuery.of(context);
+    double marginTop = mediaQuery.padding.top;
+
+    return Scaffold(
+      backgroundColor: GeneralColor.wGrey,
+      body: Column(
+        children: [
+
+          Container(
+            margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
+            child: AppBarServices(
+              widget.serviceID,
+              widget.serviceName,
+                  () {
+                Navigator.pop(context);
+              },
+            ),
+          ),
+
+          Expanded(
+            child: SingleChildScrollView(
+              physics: const ClampingScrollPhysics(),
+              child: widget.fieldsAutoUpdateEnabled
+                  ? BlocProvider(
+                create: (_) => ServicesCubit()
+                  ..getServiceParametersDynamic(
+                      context, widget.serviceID),
+                child: BlocConsumer<ServicesCubit, ServicesState>(
+                  listener: (context, state) {},
+                  builder: (context, state) {
+
+                    if (state is ParameterDynamicSuccessState) {
+                      return setDynamicParameters(state.dynamicList);
+                    }
+
+                    if (state is ErrorState) {
+                      UtilsFunctions.createToast(state.message);
+                      return NetworkErrorFullPage();
+                    }
+
+                    return const Center(
+                        child: CircularProgressIndicator(
+                          color: Colors.deepOrangeAccent,
+                        ));
+                  },
+                ),
+              )
+                  : BlocProvider(
+                create: (_) => ServicesCubit()
+                  ..getLocalParameters(
+                      widget.serviceID,
+                      context,
+                      widget.paymentType),
+                child: BlocConsumer<ServicesCubit, ServicesState>(
+                  listener: (context, state) {},
+                  builder: (context, state) {
+
+                    if (state is ParameterSuccessState) {
+                      return setParameters(state.dataList);
+                    }
+
+                    if (state is ErrorState) {
+                      UtilsFunctions.createToast(state.message);
+                      return NetworkErrorFullPage();
+                    }
+
+                    return const Center(
+                        child: CircularProgressIndicator(
+                          color: Colors.deepOrangeAccent,
+                        ));
+                  },
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget setParameters(List<Parameter> list) {
+
+    Size size = MediaQuery.of(context).size;
+
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(15),
+      ),
+      margin: const EdgeInsets.fromLTRB(20, 10, 20, 10),
+      child: Padding(
+        padding: const EdgeInsets.all(15),
+        child: Column(
+          children: [
+
+            ListView.builder(
+              physics: const NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
+              itemCount: list.length,
+              itemBuilder: (context, index) {
+
+                if (_controllers.length <= index) {
+                  _controllers.add(TextEditingController());
+                }
+
+                if (widget.indexValue != -1) {
+                  _controllers[widget.indexValue].text = widget.phone;
+                }
+
+                return ParameterTile(
+                  list[index],
+                  _controllers[index],
+                  widget.serviceID,
+                  widget.serviceName,
+                  widget.currentProviderID,
+                  widget.providerID,
+                  widget.providerName,
+                  widget.categoryID,
+                  widget.categoryName,
+                  index,
+                  widget.paymentType,
+                );
+              },
+            ),
+
+            if (widget.paymentType == 3)
+              Column(
+                children: [
+
+                  Container(
+                    width: size.width,
+                    margin: const EdgeInsets.only(bottom: 5),
+                    child: Text(
+                      Translations.of(context)!.amount,
+                      style: TextStyle(
+                        fontSize: FontSizeFile.xs_size,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+
+                  Container(
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: GeneralColor.white,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        width: 2,
+                        color: GeneralColor.appColor,
+                      ),
+                    ),
+                    child: TextField(
+                      controller: amountController,
+                      textAlign: TextAlign.center,
+                      keyboardType: TextInputType.number,
+                      decoration:
+                      const InputDecoration(border: InputBorder.none),
+                    ),
+                  )
+                ],
+              ),
+
+            if (widget.paymentType == 4)
+              Column(
+                children: [
+
+                  Container(
+                    width: size.width,
+                    margin: const EdgeInsets.only(bottom: 5),
+                    child: Text(
+                      Translations.of(context)!.num,
+                      style: TextStyle(
+                        fontSize: FontSizeFile.xs_size,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+
+                  Container(
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: GeneralColor.white,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        width: 2,
+                        color: GeneralColor.appColor,
+                      ),
+                    ),
+                    child: DropdownButton(
+                      underline: const SizedBox(),
+                      isExpanded: true,
+                      value: dropDownMenuCountValue,
+                      items: countList.map((data) {
+                        return DropdownMenuItem(
+                          value: data,
+                          child: Center(child: Text(data)),
+                        );
+                      }).toList(),
+                      onChanged: (value) {
+                        setState(() {
+                          dropDownMenuCountValue = value.toString();
+                        });
+                      },
+                    ),
+                  )
+                ],
+              ),
+
+            Container(
+              margin: const EdgeInsets.only(top: 20),
+              child: RoundedButton(
+                Translations.of(context)!.enquiry,
+                    () {
+                      validateFields(list: list,isDynamic: false);
+                },
+                GeneralColor.appColor,
+                GeneralColor.white,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget setDynamicParameters(List<Parameters> list) {
+
+    Size size = MediaQuery.of(context).size;
+
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(15),
+      ),
+      margin: const EdgeInsets.fromLTRB(20, 10, 20, 10),
+      child: Padding(
+        padding: const EdgeInsets.all(15),
+        child: Column(
+          children: [
+
+            ListView.builder(
+              physics: const NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
+              itemCount: list.length,
+              itemBuilder: (context, index) {
+
+                if (_controllers.length <= index) {
+                  _controllers.add(TextEditingController());
+                }
+
+                if (widget.indexValue != -1) {
+                  _controllers[widget.indexValue].text = widget.phone;
+                }
+
+                return ParameterTileDynamic(
+                  list[index],
+                  _controllers[index],
+                  widget.serviceID,
+                  widget.serviceName,
+                  widget.currentProviderID,
+                  widget.providerID,
+                  widget.providerName,
+                  widget.categoryID,
+                  widget.categoryName,
+                  index,
+                  widget.paymentType,
+                );
+              },
+            ),
+
+            Container(
+              margin: const EdgeInsets.only(top: 20),
+              child: RoundedButton(
+                Translations.of(context)!.enquiry,
+                    () {
+                      validateFields(list: list,isDynamic: true);
+                },
+                GeneralColor.appColor,
+                GeneralColor.white,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+  Future<void> validateFields({
+    required List list,
+    required bool isDynamic,
+  }) async {
+
+    String? deviceId = await PlatformDeviceId.getDeviceId;
+
+    List<Fields> listFields = [];
+    String inqueryAmount = "0";
+
+    /// VALIDATION
+    if (widget.paymentType != 4) {
+
+      for (int i = 0; i < list.length; i++) {
+
+        final controllerText = _controllers[i].text;
+
+        if (controllerText.isEmpty || dropDownMenuCountValue.isEmpty) {
+          UtilsFunctions.createToast(
+              Translations.of(context)!.fillAllData);
+          return;
+        }
+
+        int minLength = isDynamic
+            ? (list[i].minLength ?? 0)
+            : list[i].minLength;
+
+        if (controllerText.length < minLength) {
+          UtilsFunctions.createToast("رقم العميل غير صحيح");
+          return;
+        }
+
+        String key = isDynamic
+            ? (list[i].key ?? "")
+            : list[i].key;
+
+        listFields.add(
+          Fields(
+            key: key,
+            value: controllerText,
+          ),
+        );
+      }
+
+      if (widget.paymentType == 3) {
+        inqueryAmount = amountController.text;
+      }
+    }
+
+    /// BUILD BODY
+    EnquiryBody enquiryBody = EnquiryBody(
+      fields: listFields,
+      MachineSerial: deviceId ?? "0000",
+      currentServiceProviderId: isDynamic
+          ? 0
+          : int.tryParse(widget.currentProviderID) ?? 0,
+      inqueryAmount: inqueryAmount,
+      serviceId: widget.serviceID,
+      CardCount:
+      widget.paymentType == 4 ? dropDownMenuCountValue : "1",
+      serviceVersion: widget.serviceVersion,
+    );
+
+    /// SAVE PHONE
+    if (listFields.isNotEmpty) {
+      _savePhone(widget.serviceID, listFields.first.value);
+    }
+
+    /// DEBUG REQUEST
+    debugPrint(
+        "ENQUIRY BODY => ${jsonEncode(enquiryBody.toJson())}");
+
+    /// CALL API
+    Progress.show(context);
+
+    BlocProvider.of<ServicesCubit>(context).enquiryServices(
+      context,
+      "V1",
+      enquiryBody,
+      widget.serviceID,
+      widget.serviceName,
+      widget.paymentType,
+      "",
+    );
+  }
+
+  void _savePhone(serviceId, number) async {
+    await PhoneStorage.savePhone(number, serviceId);
+  }
+}
+
+/*class ServicesEnquiry extends StatefulWidget {
   String serviceID;
   String serviceName;
   String currentProviderID;
@@ -87,6 +518,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
   TextEditingController amountController = TextEditingController();
   int serviceVersion;
   bool fieldsAutoUpdateEnabled;
+  FocusNode firstFieldFocus = FocusNode();
 
   _ServicesEnquiry(
     this.serviceID,
@@ -105,14 +537,17 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
+
     for (int i = 1; i <= 20; i++) {
-      // countList.add(i.toString());
       if (i <= 5 || i == 10 || i == 15 || i == 20) {
         countList.add(i.toString());
       }
     }
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FocusScope.of(context).requestFocus(firstFieldFocus);
+    });
   }
 
   @override
@@ -203,7 +638,9 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
                 shrinkWrap: true,
                 itemCount: list.length,
                 itemBuilder: (context, index) {
-                  _controllers!.add(TextEditingController());
+                  if (_controllers!.length <= index) {
+                    _controllers!.add(TextEditingController());
+                  }
                   if (indexValue != -1) {
                     _controllers![indexValue].text = phone;
                   }
@@ -330,7 +767,8 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
                     ],
                   )
                 : Container(),
-           /* currentProviderID == "23"
+           */
+/* currentProviderID == "23"
                 ? Column(
               children: [
                 Container(
@@ -375,6 +813,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
               ],
             )
                 : Container(),*/
+/*
 
             Container(
               margin: const EdgeInsets.fromLTRB(0, 20, 0, 10),
@@ -414,7 +853,9 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
                 shrinkWrap: true,
                 itemCount: list.length,
                 itemBuilder: (context, index) {
-                  _controllers!.add(TextEditingController());
+                  if (_controllers!.length <= index) {
+                    _controllers!.add(TextEditingController());
+                  }
                   if (indexValue != -1) {
                     _controllers![indexValue].text = phone;
                   }
@@ -558,7 +999,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
     );
   }
 
-  /*validate(List<Parameter> list) async {
+  *//*validate(List<Parameter> list) async {
     String? deviceId = await PlatformDeviceId.getDeviceId;
     List<Fields> listFields = [];
     if (paymentType != 4) {
@@ -619,6 +1060,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
           context, "V1", enquiryBody, serviceID, serviceName, paymentType, "");
     }
   }*/
+/*
   Future<void> validate(List<Parameter> list) async {
     String? deviceId = await PlatformDeviceId.getDeviceId;
 
@@ -769,7 +1211,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
   }
 
 
- /* validateDynamic(List<Parameters> list) async {
+ *//* validateDynamic(List<Parameters> list) async {
     String? deviceId = await PlatformDeviceId.getDeviceId;
     List<Fields> listFields = [];
     if (paymentType != 4) {
@@ -836,11 +1278,11 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
       BlocProvider.of<ServicesCubit>(context).enquiryServices(
           context, "V1", enquiryBody, serviceID, serviceName, paymentType, "");
     }
-  }*/
+  }*//*
 
   void _savePhone(serviceId,number) async {
       await PhoneStorage.savePhone(number, serviceId);
 
     }
 
-}
+}*/

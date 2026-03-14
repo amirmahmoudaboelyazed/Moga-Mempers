@@ -52,6 +52,8 @@ import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Datebase/TransactionsDio.dart';
+import '../../Model/Response/ReportsResponse/PrintResponse.dart';
+import '../../Model/Response/ServicesResponse/MainPrintResponse.dart';
 import '../../Model/Response/ServicesResponse/ServicesListResponse.dart';
 import '../../Ui/Screens/Home/MainHome.dart';
 import '../../Ui/Screens/Services/CMServices/CMServicesEnquiry.dart';
@@ -70,6 +72,54 @@ class ServicesCubit extends Cubit<ServicesState> {
   bool _isClicked = false;
 
   static ServicesCubit get(context) => BlocProvider.of(context);
+
+  mainPrint(BuildContext context, PrintBody body) async {
+    try {
+      http.Response response = await mainPrintApi( body);
+      int statusCode = response.statusCode;
+      Progress.dismiss();
+      if (statusCode == 200) {
+        MainPrintResponse printResponse =
+        MainPrintResponse.fromJson(json.decode(response.body));
+        if (printResponse.code == 200) {
+          // String printBodyBase64 = Common.convertBodyToBase64(printResponse.data?.body);
+          print('printBodyBase64:: ${printResponse.data}');
+
+          await Common.platform.invokeMethod('print' , {
+            "PrintBody": printResponse.data,
+          }).then((value) {
+            if (value["statusCode"] == 100) {
+              Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) =>
+                          MainHome()));
+            }
+            });
+
+        } else {
+          UtilsFunctions.createToast(printResponse.message!);
+        }
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+              (route) => false,
+        );
+      } else {
+        print(response.body);
+        UtilsFunctions.createToast(statusCode.toString());
+      }
+    } catch (e) {
+      print("e" + e.toString());
+      Progress.dismiss();
+      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+    }
+  }
+
 
 
 

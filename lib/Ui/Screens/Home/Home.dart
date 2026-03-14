@@ -1,17 +1,19 @@
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mogapayment/Cubit/HomeCubit/HomeCubit.dart';
-import 'package:mogapayment/Datebase/Entity/Category.dart';
-import 'package:mogapayment/Ui/Screens/Home/MainHome.dart';
-import 'package:mogapayment/Ui/Utils/NetworkErrorFullPage.dart';
-import 'package:mogapayment/Ui/Utils/ProgressWidget.dart';
-import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
-import 'package:mogapayment/Ui/Widgets/Home/CategoryTile.dart';
-import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../../../Utils/Common.dart';
+import 'package:mogapayment/Utils/Common.dart';
+import '../../../Cubit/HomeCubit/HomeCubit.dart';
+import '../../../Datebase/Entity/Category.dart';
+import '../../../Utils/Language/translation_strings.dart';
 import '../../Utils/AppBarCustom.dart';
+import '../../Utils/NetworkErrorFullPage.dart';
+import '../../Utils/ProgressWidget.dart';
+import '../../Utils/UtilsFunctions.dart';
+import '../../Widgets/Home/CategoryTile.dart';
+import 'MainHome.dart';
 
 class Home extends StatefulWidget {
   @override
@@ -19,30 +21,64 @@ class Home extends StatefulWidget {
 }
 
 class _Home extends State<Home> {
-  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey(); // Create a key
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey();
   String lan = "";
+  Map<String, Uint8List> imageCache = {};
+  double? tileWidth;
+  double? tileHeight;
 
-  getLan() async {
+  @override
+  void initState() {
+    super.initState();
+    _loadLanguage();
+  }
+
+  Future<void> _loadLanguage() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     setState(() {
       lan = prefs.getString(Common.LANGUAGE) ?? "ar";
     });
   }
 
+  /// Preload images into memory
+  Future<void> preloadImages(List<Category> categories) async {
+    for (var category in categories) {
+      if (category.icon.isNotEmpty && !imageCache.containsKey(category.icon)) {
+        try {
+          final bytes = await File(category.icon).readAsBytes();
+          imageCache[category.icon] = bytes;
+        } catch (e) {
+          print("Failed to load ${category.icon}: $e");
+        }
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    getLan();
     double marginTop = MediaQuery.of(context).padding.top;
 
+    // Calculate tile size once
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
+    int itemsCount = 4;
+    double aspectRatio = 0.9;
+
+    if (screenHeight < 500) {
+      itemsCount = 3;
+      aspectRatio = 0.8;
+    }
+
+    tileWidth = (screenWidth - 10 * (itemsCount + 1)) / itemsCount;
+    tileHeight = tileWidth! * aspectRatio;
+
     return WillPopScope(
-      onWillPop: () async {
-        // Return false to disable the back button
-        return false;
-      },
+      onWillPop: () async => false,
       child: Scaffold(
+        key: scaffoldKey,
         body: Column(
           children: [
-
+            // Custom AppBar
             Container(
               margin: EdgeInsets.fromLTRB(0, marginTop, 0, 0),
               child: AppBarCustom(
@@ -56,10 +92,11 @@ class _Home extends State<Home> {
               ),
             ),
 
+            // Content
             Expanded(
               child: Stack(
                 children: [
-                  // 🔹 Background للجزء اللي تحت AppBar فقط
+                  // Background
                   Positioned.fill(
                     child: Image.asset(
                       'assets/images/login_background.jpg',
@@ -67,132 +104,66 @@ class _Home extends State<Home> {
                     ),
                   ),
 
-                  /// 🔹 Overlay
+                  // Overlay
                   Positioned.fill(
                     child: Container(
                       color: Colors.white.withOpacity(0.6),
                     ),
                   ),
 
-                  /// 🔹 المحتوى اللي موجود بالفعل
-                  SingleChildScrollView(
-                    physics: const ClampingScrollPhysics(),
-                    child: BlocProvider(
-                      create: (_) => HomeCubit()..getLocalCategories(context),
-                      child: BlocConsumer<HomeCubit, HomeState>(
-                        listener: (context, state) {},
-                        builder: (context, state) {
-                          if (state is CategoriesLoadState) {
-                            return ProgressWidget();
-                          } else if (state is CategoriesSuccessState) {
-                            return setCategories(state.dataList);
-                          } else if (state is CategoriesErrorState) {
-                            UtilsFunctions.createToast(state.message);
-                            return NetworkErrorFullPage();
-                          } else {
-                            return const SizedBox();
-                          }
-                        },
-                      ),
+                  // Bloc content
+                  BlocProvider(
+                    create: (_) => HomeCubit()..getLocalCategories(context),
+                    child: BlocConsumer<HomeCubit, HomeState>(
+                      listener: (context, state) {},
+                      builder: (context, state) {
+                        if (state is CategoriesLoadState) {
+                          return ProgressWidget();
+                        } else if (state is CategoriesSuccessState) {
+                          final dataList = state.dataList;
+                          preloadImages(dataList); // preload images
+                          return _buildCategoriesGrid(dataList, itemsCount, aspectRatio);
+                        } else if (state is CategoriesErrorState) {
+                          UtilsFunctions.createToast(state.message);
+                          return NetworkErrorFullPage();
+                        } else {
+                          return const SizedBox();
+                        }
+                      },
                     ),
                   ),
                 ],
               ),
             ),
-
           ],
-        ),
-      )
-
-    );
-  }
-
-  // setCategories(List<Category> data) {
-  //   data = addFavItem(data);
-  //   double aspectRatio = 1.2;
-  //   if (MediaQuery.of(context).size.height < 500) {
-  //     aspectRatio = 1.0;
-  //   }
-  //   return Container(
-  //     margin: const EdgeInsets.fromLTRB(5, 0, 5, 0),
-  //     child: MediaQuery.removePadding(
-  //       context: context,
-  //       removeTop: true,
-  //       child: GridView.builder(
-  //         physics: const NeverScrollableScrollPhysics(),
-  //         shrinkWrap: true,
-  //         itemCount: data.length,
-  //         itemBuilder: (context, index) => CategoryTile(data[index]),
-  //         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-  //             crossAxisCount: 2, childAspectRatio: aspectRatio),
-  //       ),
-  //     ),
-  //   );
-  // }
-
-  setCategories(List<Category> data) {
-    double aspectRatio = .9;
-    int itemsCount = 4;
-    if (MediaQuery.of(context).size.height < 500) {
-      aspectRatio = .8;
-      itemsCount = 3;
-    }
-    return Container(
-      margin: EdgeInsets.only(top: 10),
-      child: MediaQuery.removePadding(
-        context: context,
-        removeTop: true,
-        child: GridView(
-          physics: const NeverScrollableScrollPhysics(),
-          shrinkWrap: true,
-          // itemCount: data.length,
-          padding: EdgeInsets.zero,
-          children: [
-            // render all the cards with *automatic child placement*
-            for (var i = 0; i < data.length; i++)
-              Stack(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Expanded(child: CategoryTile(data[i])),
-                    ],
-                  ),
-                  // i % 2 == 1
-                  //     ? i == data.length - 1
-                  //     ? SizedBox()
-                  //     : Transform.translate(
-                  //   offset: lan == "ar"
-                  //       ? const Offset(15, 100)
-                  //       : const Offset(-15, 106),
-                  //   child: CircleAvatar(
-                  //     backgroundImage: AssetImage(
-                  //       "assets/images/moga_orange.png",
-                  //     ),
-                  //     radius: 15,
-                  //   ),
-                  // )
-                  // : SizedBox(),
-                ],
-              ),
-          ],
-          // itemBuilder: (context, index) => CategoryTile(data[index]),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: itemsCount, childAspectRatio: aspectRatio),
         ),
       ),
     );
   }
 
-  List<Category> addFavItem(List<Category> data) {
-    List<Category> newList = [];
-    Category category = Category(-1, Translations.of(context)!.favourite, "",
-        "assets/images/favorite.png", -1);
-    newList.add(category);
-    for (int i = 0; i < data.length; i++) {
-      newList.add(data[i]);
-    }
-    return newList;
+  Widget _buildCategoriesGrid(List<Category> categories, int crossAxisCount, double aspectRatio) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
+      child: GridView.builder(
+        physics: const ClampingScrollPhysics(),
+        shrinkWrap: true,
+        itemCount: categories.length,
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: crossAxisCount,
+          childAspectRatio: aspectRatio,
+          mainAxisSpacing: 5,
+          crossAxisSpacing: 5,
+        ),
+        itemBuilder: (context, index) {
+          final category = categories[index];
+          return CategoryTile(
+            category: category,
+            width: tileWidth!,
+            height: tileHeight!,
+            imageCache: imageCache,
+          );
+        },
+      ),
+    );
   }
-
 }

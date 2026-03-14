@@ -76,7 +76,7 @@ class _DailyCreditSection extends State<DailyCreditSection> {
             ),
           ),
         ),
-        Container(
+        /*Container(
           margin: const EdgeInsets.fromLTRB(5, 10, 5, 0),
           child: Container(
             height: 45,
@@ -104,7 +104,7 @@ class _DailyCreditSection extends State<DailyCreditSection> {
               ),
             ),
           ),
-        ),
+        ),*/
         printLayout(list),
       ],
     );

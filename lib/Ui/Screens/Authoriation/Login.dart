@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,7 +8,6 @@ import 'package:mogapayment/Model/Body/AuthorizationBody/LoginBody.dart';
 import 'package:mogapayment/Model/Response/HomeResponse/AppInfoResponse.dart';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
-import 'package:mogapayment/Ui/Utils/RoundedInputField.dart';
 import 'package:mogapayment/Ui/Utils/RoundedPasswordField.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
@@ -17,12 +17,10 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:platform_device_id/platform_device_id.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../../Utils/Common.dart';
 import '../../Utils/RoundInputFieldLogin.dart';
 import '../SellersServices/Other/TechnicalSupport.dart';
-import 'CreateNewAccount.dart';
 
 class Login extends StatefulWidget {
   @override
@@ -516,75 +514,6 @@ class _Login extends State<Login> {
       throw 'Could not launch $url';
     }
   }
- /* Future<void> _getId() async {
-    final deviceInfo = DeviceInfoPlugin();
-
-    if (Platform.isIOS) {
-      final iosDeviceInfo = await deviceInfo.iosInfo;
-      deviceID = iosDeviceInfo.identifierForVendor ?? "";
-    } else if (Platform.isAndroid) {
-      final androidInfo = await deviceInfo.androidInfo;
-      final int sdkInt = androidInfo.version.sdkInt;
-      final String brand = androidInfo.brand ?? "";
-
-      print("SDK: $sdkInt");
-      print("Brand: $brand");
-
-      // ✅ Android 11 أو أحدث → استخدم ANDROID_ID
-      if (sdkInt >= 30) {
-        deviceID = await getOrCreateDeviceId();
-      } else {
-        // ✅ Android أقل من 11 → نفّذ اللوجيك القديم بتاعك
-        String? deviceId;
-
-        if (brand.contains("SUNMI") ||
-            brand.contains("Verifone") ||
-            brand.contains("Ciontek") ||
-            brand.contains("PAX") ||
-            brand.contains("qcom")) {
-          try {
-            final value =
-            await Common.platform.invokeMethod<String>('getSerial');
-
-            if (value == null || value.toLowerCase() == "unknown") {
-              deviceId = await PlatformDeviceId.getDeviceId;
-              deviceID = deviceId ?? "";
-            } else {
-              deviceID = value;
-            }
-          } catch (e) {
-            deviceId = await PlatformDeviceId.getDeviceId;
-            deviceID = deviceId ?? "";
-          }
-        } else {
-          deviceId = await PlatformDeviceId.getDeviceId;
-          if (brand.contains("MobiWire")) {
-            deviceID = "MP3$deviceId";
-          } else {
-            deviceID = deviceId ?? "";
-          }
-        }
-      }
-    }
-
-    print('deviceID: $deviceID');
-     Common.setMachineSerial(deviceID);
-
-    if (mounted) {
-      setState(() {});
-    }
-  }
-  Future<String> getOrCreateDeviceId() async {
-
-    final raw = const Uuid().v4();
-    final shortId = raw.replaceAll('-', '').substring(0, 16);
-
-     Common.setMachineSerial(shortId);
-
-    return shortId;
-  }*/
-
-
 
   void _getId() async {
     var deviceInfo = DeviceInfoPlugin();

@@ -110,7 +110,7 @@ class _DetailedReportResult extends State<DetailedReportResult> {
                       )
                     ],
                   ),
-                  InkWell(
+                 /* InkWell(
                     child: Container(
                       margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
                       child: Text(
@@ -129,7 +129,7 @@ class _DetailedReportResult extends State<DetailedReportResult> {
                       });
 
                     },
-                  )
+                  )*/
                 ],
               ),
             ),

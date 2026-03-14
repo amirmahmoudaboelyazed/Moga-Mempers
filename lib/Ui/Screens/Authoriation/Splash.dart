@@ -1,16 +1,15 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
-import 'package:mogapayment/Utils/Common.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
-
-import '../../../Datebase/Datebase/datebase.dart';
+import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
+import '../../../Utils/Common.dart';
 import '../Home/MainHome.dart';
+import '../../../Datebase/Datebase/datebase.dart';
+import 'package:flutter/scheduler.dart';
 
 class Splash extends StatefulWidget {
-  bool isLogin;
+  final bool isLogin;
 
   Splash(this.isLogin);
 
@@ -18,179 +17,134 @@ class Splash extends StatefulWidget {
   _Splash createState() => _Splash(isLogin);
 }
 
-class _Splash extends State<Splash> with SingleTickerProviderStateMixin{
-  bool isLogin;
-
-  _Splash(this.isLogin);
-
+class _Splash extends State<Splash> with SingleTickerProviderStateMixin {
+  final bool isLogin;
   late AnimationController _controller;
   late Animation<double> _positionAnimation;
   late Animation<double> _bounceAnimation;
 
+  _Splash(this.isLogin);
+
   @override
   void initState() {
     super.initState();
-    _deleteCacheDir();
 
+    // Animation Controller مع مدة أقصر عشان POS
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 6),
+      duration: const Duration(seconds: 2),
     );
 
-    /// 🔹 1) الطلوع من تحت لفوق (زي ما هو)
-    _positionAnimation = Tween<double>(begin: 300, end: 0).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0.0, 0.4, curve: Curves.easeOut),
-      ),
+    _positionAnimation = Tween<double>(begin: 150, end: 0).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeOut),
     );
 
-    /// 🔹 2) Bounce عمودي بدل الـ Rotation (آخر 60%)
     _bounceAnimation = TweenSequence<double>([
-      // نزول
-      TweenSequenceItem(
-        tween: Tween(begin: 0.0, end: 30.0)
-            .chain(CurveTween(curve: Curves.easeIn)),
-        weight: 1,
-      ),
-      // طلوع
-      TweenSequenceItem(
-        tween: Tween(begin: 30.0, end: 0.0)
-            .chain(CurveTween(curve: Curves.easeOut)),
-        weight: 1,
-      ),
-      // نزول أصغر
-      TweenSequenceItem(
-        tween: Tween(begin: 0.0, end: 15.0)
-            .chain(CurveTween(curve: Curves.easeIn)),
-        weight: 0.6,
-      ),
-      // استقرار
-      TweenSequenceItem(
-        tween: Tween(begin: 15.0, end: 0.0)
-            .chain(CurveTween(curve: Curves.easeOut)),
-        weight: 0.6,
-      ),
+      TweenSequenceItem(tween: Tween(begin: 0.0, end: 15.0).chain(CurveTween(curve: Curves.easeIn)), weight: 1),
+      TweenSequenceItem(tween: Tween(begin: 15.0, end: 0.0).chain(CurveTween(curve: Curves.easeOut)), weight: 1),
     ]).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0.4, 1.0),
-      ),
+      CurvedAnimation(parent: _controller, curve: Interval(0.5, 1.0)),
     );
 
     _controller.forward();
+
+    // بعد أول frame، نفحص النسخة والمسح
+    SchedulerBinding.instance.addPostFrameCallback((_) => _checkVersionAndNavigate());
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: MediaQuery.removePadding(
-        removeTop: true,
-        context: context,
-        child: Stack(
-          children: [
-            /// 🔹 Background image
-            Positioned.fill(
-              child: Image.asset(
-                'assets/images/login_background.jpg',
-                fit: BoxFit.cover,
-              ),
-            ),
+  Future<void> _checkVersionAndNavigate() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String currentVersion = prefs.getString("AppVersion") ?? "";
 
-            /// 🔹 Overlay
-            Positioned.fill(
-              child: Container(
-                color: Colors.black.withOpacity(0.25),
-              ),
-            ),
-
-            /// 🔹 Animated logo
-            Center(
-              child: AnimatedBuilder(
-                animation: _controller,
-                builder: (context, child) {
-                  final offsetY =
-                      _positionAnimation.value + _bounceAnimation.value;
-
-                  return Transform.translate(
-                    offset: Offset(0, offsetY),
-                    child: CircleAvatar(
-                      backgroundColor: Colors.white,
-                      radius: 100,
-                      child: Image.asset(
-                        "assets/images/app_logo.png",
-                        fit: BoxFit.contain,
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-
-  Future<void> _deleteCacheDir() async {
-    SharedPreferences _prefs = await SharedPreferences.getInstance();
-
-    String currentVersion = _prefs.getString("AppVersion") ?? "";
-    if (currentVersion == Common.VersionId) {
-      Future.delayed(
-          const Duration(seconds: 6),
-          () => Navigator.pushAndRemoveUntil<dynamic>(
-                context,
-                MaterialPageRoute<dynamic>(builder: (BuildContext context) {
-                  if (isLogin) {
-                    return MainHome();
-                  } else {
-                    return Login();
-                  }
-                }),
-                (route) => false,
-              ));
-    } else {
-      await closeDatabaseConnections();
-      await deleteDatabaseFile();
-      _prefs.setString("AppVersion", Common.VersionId);
+    if (currentVersion != Common.VersionId) {
+      // مسح قاعدة البيانات القديمة فقط لو النسخة تغيرت
+      await _deleteOldDatabase();
+      prefs.setString("AppVersion", Common.VersionId);
       Common.logout();
-      // _prefs.setString(Common.OldMessage, "");
-      // _prefs.setString(Common.LoginName, "");
-      // _prefs.setString(Common.Password, "");
-      // _prefs.setBool(Common.isSave, false);
-      Navigator.pushAndRemoveUntil<dynamic>(
-        context,
-        MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => Login(),
-        ),
-        (route) => false,
-      );
-    }
-  }
-
-  Future<void> closeDatabaseConnections() async {
-    final database =
-        await $FloorAppDatabase.databaseBuilder('app_database.db').build();
-    await database.close();
-  }
-
-  Future<void> deleteDatabaseFile() async {
-    final dbPath = await getDatabasesPath();
-    final dbFile = File('$dbPath/app_database.db');
-
-    if (await dbFile.exists()) {
-      await dbFile.delete();
-      print('Database file deleted.');
+      _navigateTo(Login());
     } else {
-      print('Database file does not exist.');
+      // النسخة نفسها، ننقل مباشرة بعد 2 ثانية للـSplash animation
+      Future.delayed(const Duration(milliseconds: 2000), () {
+        if (isLogin) {
+          _navigateTo(MainHome());
+        } else {
+          _navigateTo(Login());
+        }
+      });
     }
+  }
+
+  Future<void> _deleteOldDatabase() async {
+    try {
+      final database = await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+      await database.close();
+
+      final dbPath = await getDatabasesPath();
+      final dbFile = File('$dbPath/app_database.db');
+
+      if (await dbFile.exists()) {
+        await dbFile.delete();
+        print('Database file deleted.');
+      }
+    } catch (e) {
+      print('Error deleting old database: $e');
+    }
+  }
+
+  void _navigateTo(Widget page) {
+    Navigator.pushAndRemoveUntil<dynamic>(
+      context,
+      MaterialPageRoute<dynamic>(builder: (_) => page),
+          (route) => false,
+    );
   }
 
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Stack(
+        children: [
+          /// Background image
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/login_background.jpg',
+              fit: BoxFit.cover,
+            ),
+          ),
+
+          /// Overlay
+          Positioned.fill(
+            child: Container(color: Colors.black.withOpacity(0.25)),
+          ),
+
+          /// Animated logo
+          Center(
+            child: AnimatedBuilder(
+              animation: _controller,
+              builder: (context, child) {
+                final offsetY = _positionAnimation.value + _bounceAnimation.value;
+                return Transform.translate(
+                  offset: Offset(0, offsetY),
+                  child: CircleAvatar(
+                    backgroundColor: Colors.white,
+                    radius: 80, // قللت الحجم شوي لتوفير RAM
+                    child: Image.asset(
+                      "assets/images/app_logo.png",
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

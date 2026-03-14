@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:mogapayment/Datebase/Entity/Category.dart';
@@ -7,155 +8,114 @@ import 'package:mogapayment/Ui/Screens/Services/Providers.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
-class CategoryTile extends StatefulWidget {
-  Category category;
+class CategoryTile extends StatelessWidget {
+  final Category category;
+  final double width;
+  final double height;
+  final Map<String, Uint8List> imageCache;
 
-  CategoryTile(this.category);
-
-  @override
-  _CategoryTile createState() => _CategoryTile(category);
-}
-
-class _CategoryTile extends State<CategoryTile> {
-  Category category;
-
-  _CategoryTile(this.category);
+  CategoryTile({
+    required this.category,
+    required this.width,
+    required this.height,
+    required this.imageCache,
+  });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-        child: Directionality(
-            textDirection: TextDirection.rtl, // For RTL languages like Arabic
-            child: Container(
-              width: MediaQuery.of(context).size.width*.18,
-              height: MediaQuery.of(context).size.height*.18,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                border: Border.all(width:1, color: GeneralColor.appColor),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              margin: const EdgeInsets.all(5),
-              padding: const EdgeInsets.all(4),
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    // Header with icon
-                    Container(
-                      margin: const EdgeInsets.only(top: 5),
-                      child:
-                          category.icon.isNotEmpty
-                              ? Image.file(
-                                  File(category.icon),
-                            width: MediaQuery.of(context).size.width*.14,
-                            height: MediaQuery.of(context).size.height*.10,
-                                  fit: BoxFit.fill,
-                                )
-                              : Column(
-                                children: [
-                                  Image.asset(
-                                      "assets/images/app_logo.png",
-                            width: MediaQuery.of(context).size.width*.14,
-                            height: MediaQuery.of(context).size.height*.06,
-                                      fit: BoxFit.fill,
-                                    ),
+      onTap: () {
+        if (category.nameAr != Translations.of(context)!.favourite) {
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) =>
+                      Providers(category.id.toString(), category.nameAr)));
+        } else {
+          Navigator.push(
+              context, MaterialPageRoute(builder: (context) => Favourite()));
+        }
+      },
+      child: Container(
+        width: width,
+        height: height,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border.all(width: 1, color: GeneralColor.appColor),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        margin: const EdgeInsets.all(5),
+        padding: const EdgeInsets.all(4),
 
-                                  Container(
-                                    alignment: Alignment.center,
-                                    child: Text(
-                                      category.nameAr,
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                          color: GeneralColor.appColor,
-                                          fontSize: 9,
-                                          fontWeight: FontWeight.w700),
-                                    ),
-                                  ),
-                                ],
-                              )
+        child:category.icon.isNotEmpty?
 
-                    ),
-
-
-                  ]) ,
-            ))
-
-        /*  Card(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(15.0),
-            ),
-            margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
-            child: Container(
-              width: 30,
-              height: 200,
-              padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
-              child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      category.nameAr !=
-                              Translations.of(context)!.favourite
-                          ?
-                          // Image.network("https://${AppUrl.AppDomain}${category.icon}",
-                          //   height: 60,
-                          //   fit: BoxFit.fill,
-                          //   errorBuilder: (context, error, stackTrace) {
-                          //     // print(error); //do something
-                          //     return const SizedBox(
-                          //       height: 60,
-                          //       width: 60,
-                          //     );
-                          //   },
-                          //
-                          //   // width: screenWidth.width,
-                          // )
-
-                          category.icon.isNotEmpty
-                              ? Image.file(
-                                  File(category.icon),
-                                  height: 30,
-                                  width: 30,
-                                  fit: BoxFit.fill,
-                                )
-                              : Image.asset(
-                                  "assets/images/app_logo.png",
-                                  height: 30,
-                                  width: 30,
-                                  fit: BoxFit.fill,
-                                )
-                          : Image.asset(
-                              "assets/images/favorite.png",
-                              height: 30,
-                              width: 30,
-                              fit: BoxFit.fill,
-                            ),
-
-                      Container(
-                        alignment: Alignment.center,
-                        margin: const EdgeInsets.fromLTRB(5, 10, 5, 0),
-                        child: Text(
-                          category.nameAr,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              color: GeneralColor.appColor,
-                              fontSize: FontSizeFile.xxxs_size,
-                              fontWeight: FontWeight.w700),
+        Column(
+          children: [
+            Expanded(
+              child:FutureBuilder<Uint8List>(
+                future: _loadImage(category.icon),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.done &&
+                      snapshot.hasData) {
+                    return Image.memory(
+                      snapshot.data!,
+                      width: double.infinity,
+                      fit: BoxFit.contain,
+                    );
+                  } else {
+                    // تحميل الصورة أو placeholder
+                    return Container(
+                      color: Colors.grey.shade200,
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          strokeWidth: 1.5,
+                          color: GeneralColor.appColor,
                         ),
                       ),
-                    ],
-                  ),
+                    );
+                  }
+                },
+              )
 
-            )),*/
-        ,
-        onTap: () {
-          if (category.nameAr != Translations.of(context)!.favourite) {
-            Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (context) =>
-                        Providers(category.id.toString(), category.nameAr)));
-          } else {
-            Navigator.push(
-                context, MaterialPageRoute(builder: (context) => Favourite()));
-          }
-        });
+            ),
+          ],
+        ):Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Flexible(
+              flex: 7,
+              child: Image.asset(
+                "assets/images/app_logo.png",
+                fit: BoxFit.contain,
+                width: width * 0.6,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Flexible(
+              flex: 3,
+              child: Center(
+                child: Text(
+                  category.nameAr,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: GeneralColor.appColor,
+                      fontSize: 9,
+                      fontWeight: FontWeight.w700),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<Uint8List> _loadImage(String path) async {
+    if (imageCache.containsKey(path)) return imageCache[path]!;
+    final bytes = await File(path).readAsBytes();
+    imageCache[path] = bytes;
+    return bytes;
   }
 }

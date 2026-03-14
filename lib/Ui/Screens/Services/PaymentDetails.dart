@@ -6,18 +6,22 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:esc_pos_utils/esc_pos_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image/image.dart' as im;
+import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mogapayment/Utils/Common.dart';
+import '../../../Model/Body/ReportsBody/PrintBody.dart';
 import '../../../Model/General/DetailsPayModel.dart';
 import '../../../Model/Response/ServicesResponse/PaymentResponse.dart';
 import '../../../Utils/Colors/GeneralColor.dart';
 import '../../../Utils/FontSizeFile.dart';
 import '../../../Utils/Language/translation_strings.dart';
 import '../../Utils/AppBarCustom.dart';
+import '../../Utils/Progress.dart';
 import '../../Widgets/Services/DetailsPrintTile.dart';
 import '../Home/MainHome.dart';
 
@@ -519,19 +523,22 @@ class _PaymentDetails extends State<PaymentDetails> {
                           color: Colors.transparent,
                           child: InkWell(
                             onTap: () {
-                              getPrinterType().then((value) {
+                              getPrinterType().then((value) async {
                                 value == "bluetooth"
                                     ? getBluetooth()
-                                    : serviceName.contains("كهرباء")
-                                        ? _printToElecPos()
-                                        : serviceName.contains("كروت غاز") ||
-                                                serviceID == "752"||
-                                                serviceID == "753"||
-                                                serviceID == "754"||
-                                                serviceID == "2559"||
-                                                serviceID == "2560"
-                                            ? _printToGasPos()
-                                            : _printToPos();
+                                    :
+                                _getPrintDetails(int.parse(data.transactionNumber!));
+                                // await Common.platform.invokeMethod('print' + 'PrintBody', '');
+                                // serviceName.contains("كهرباء")
+                                //         ? _printToElecPos()
+                                //         : serviceName.contains("كروت غاز") ||
+                                //                 serviceID == "752"||
+                                //                 serviceID == "753"||
+                                //                 serviceID == "754"||
+                                //                 serviceID == "2559"||
+                                //                 serviceID == "2560"
+                                //             ? _printToGasPos()
+                                //             : _printToPos();
                               });
                             },
                             child: Center(
@@ -1902,5 +1909,16 @@ class _PaymentDetails extends State<PaymentDetails> {
     imagePath.writeAsBytes(pngBytes);
 
     await Share.shareFiles([imagePath.path]);
+  }
+
+  _getPrintDetails(int transactionId) {
+    PrintBody body = PrintBody(transactionNumber: transactionId);
+
+    Progress.show(context);
+    BlocProvider.of<ServicesCubit>(context).mainPrint(
+      context,
+      body,
+
+    );
   }
 }

@@ -7,6 +7,7 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:esc_pos_utils/esc_pos_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image/image.dart' as im;
 import 'package:mogapayment/Model/General/DetailsPayModel.dart';
 import 'package:mogapayment/Model/Response/ReportsResponse/PrintResponse.dart';
@@ -22,6 +23,9 @@ import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../../Cubit/ServicesCubit/ServicesCubit.dart';
+import '../../../../Model/Body/ReportsBody/PrintBody.dart';
+import '../../../Utils/Progress.dart';
 import '../../Home/MainHome.dart';
 import '../../SellersServices/Tickets/AddTicket.dart';
 
@@ -393,17 +397,18 @@ class _ArchivedCreditMovmentReportDetails
                                   getPrinterType().then((value) {
                                     value == "bluetooth"
                                         ? getBluetooth()
-                                        : data.serviceName!.contains("كهرباء")
-                                        ? _printToElecPos()
-                                        : data.serviceName!.contains("كروت غاز")||
-                                        data.serviceId! == "752"||
-                                        data.serviceId! == "753"||
-                                        data.serviceId! == "754"||
-                                        data.serviceId! == "2559"||
-                                        data.serviceId! == "2560"
-
-                                        ? _printToGasPos()
-                                        : _printToPos();
+                                        : _getPrintDetails(data.transactionId!);
+                                    // data.serviceName!.contains("كهرباء")
+                                    //     ? _printToElecPos()
+                                    //     : data.serviceName!.contains("كروت غاز")||
+                                    //     data.serviceId! == "752"||
+                                    //     data.serviceId! == "753"||
+                                    //     data.serviceId! == "754"||
+                                    //     data.serviceId! == "2559"||
+                                    //     data.serviceId! == "2560"
+                                    //
+                                    //     ? _printToGasPos()
+                                    //     : _printToPos();
                                   });
                                 },
                                 child: Center(
@@ -959,6 +964,16 @@ class _ArchivedCreditMovmentReportDetails
     imagePath.writeAsBytes(pngBytes);
 
     await Share.shareFiles([imagePath.path]);
+  }
+
+  _getPrintDetails(int transactionId) {
+    PrintBody body = PrintBody(transactionNumber: transactionId);
+    Progress.show(context);
+    BlocProvider.of<ServicesCubit>(context).mainPrint(
+      context,
+      body,
+
+    );
   }
 // Future<bool> _hasAcceptedPermissions() async {
 //   if (Platform.isAndroid) {
