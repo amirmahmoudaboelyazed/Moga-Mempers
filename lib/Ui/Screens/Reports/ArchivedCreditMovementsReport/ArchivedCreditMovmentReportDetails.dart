@@ -152,7 +152,7 @@ class _ArchivedCreditMovmentReportDetails
     //   printCardList.add(printList);
     // }
 
-    await Common.platform.invokeMethod('print' + type, printCardList);
+    await Common.platform.invokeMethod(Common.Print + type, printCardList);
   }
 
   Future<void> _printToElecPos() async {
@@ -226,7 +226,7 @@ class _ArchivedCreditMovmentReportDetails
     //         .then((value) async {
     //         printList.add("/base64Qr/" + value);
     //       });
-    await Common.platform.invokeMethod('print' + type, printCardList);
+    await Common.platform.invokeMethod(Common.Print + type, printCardList);
   }
 
   Future<void> _printToGasPos() async {
@@ -331,7 +331,7 @@ class _ArchivedCreditMovmentReportDetails
 
     printCardList.add(printList);
 
-    await Common.platform.invokeMethod('print' + type, printCardList);
+    await Common.platform.invokeMethod(Common.Print + type, printCardList);
   }
 
   @override
@@ -393,23 +393,29 @@ class _ArchivedCreditMovmentReportDetails
                             child: Material(
                               color: Colors.transparent,
                               child: InkWell(
-                                onTap: () {
-                                  getPrinterType().then((value) {
-                                    value == "bluetooth"
-                                        ? getBluetooth()
-                                        : _getPrintDetails(data.transactionId!);
-                                    // data.serviceName!.contains("كهرباء")
-                                    //     ? _printToElecPos()
-                                    //     : data.serviceName!.contains("كروت غاز")||
-                                    //     data.serviceId! == "752"||
-                                    //     data.serviceId! == "753"||
-                                    //     data.serviceId! == "754"||
-                                    //     data.serviceId! == "2559"||
-                                    //     data.serviceId! == "2560"
-                                    //
-                                    //     ? _printToGasPos()
-                                    //     : _printToPos();
-                                  });
+                                onTap: () async{
+                                  var type =await Common.getMachineType();
+                                  if(type.contains('MobiWire')){
+                                    _printToPos();
+                                  }else{
+                                    _getPrintDetails(data.transactionId!);
+                                  }
+                                  // getPrinterType().then((value) {
+                                  //   value == "bluetooth"
+                                  //       ? getBluetooth()
+                                  //       : _getPrintDetails(data.transactionId!);
+                                  //   // data.serviceName!.contains("كهرباء")
+                                  //   //     ? _printToElecPos()
+                                  //   //     : data.serviceName!.contains("كروت غاز")||
+                                  //   //     data.serviceId! == "752"||
+                                  //   //     data.serviceId! == "753"||
+                                  //   //     data.serviceId! == "754"||
+                                  //   //     data.serviceId! == "2559"||
+                                  //   //     data.serviceId! == "2560"
+                                  //   //
+                                  //   //     ? _printToGasPos()
+                                  //   //     : _printToPos();
+                                  // });
                                 },
                                 child: Center(
                                   child: Text(Translations.of(context)!.print,

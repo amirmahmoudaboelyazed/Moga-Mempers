@@ -253,7 +253,7 @@ class _PaymentDetails extends State<PaymentDetails> {
       }
     } else {}
 
-    await Common.platform.invokeMethod('print' + type, printCardList);
+    await Common.platform.invokeMethod(Common.Print + type, printCardList);
   }
 
   Future<void> _printToElecPos() async {
@@ -344,7 +344,7 @@ class _PaymentDetails extends State<PaymentDetails> {
     });*/
     printCardList.add(printList);
 
-    await Common.platform.invokeMethod('print' + type, printCardList);
+    await Common.platform.invokeMethod(Common.Print + type, printCardList);
   }
 
   Future<void> _printToGasPos() async {
@@ -459,7 +459,7 @@ class _PaymentDetails extends State<PaymentDetails> {
     });*/
     printCardList.add(printList);
     print("Calling Printer");
-    await Common.platform.invokeMethod('print' + type, printCardList);
+    await Common.platform.invokeMethod(Common.Print + type, printCardList);
   }
 
   @override
@@ -522,24 +522,31 @@ class _PaymentDetails extends State<PaymentDetails> {
                         child: Material(
                           color: Colors.transparent,
                           child: InkWell(
-                            onTap: () {
-                              getPrinterType().then((value) async {
-                                value == "bluetooth"
-                                    ? getBluetooth()
-                                    :
+                            onTap: () async {
+
+                              var type =await Common.getMachineType();
+                              if(type.contains('MobiWire')){
+                                _printToPos();
+                              }else{
                                 _getPrintDetails(int.parse(data.transactionNumber!));
-                                // await Common.platform.invokeMethod('print' + 'PrintBody', '');
-                                // serviceName.contains("كهرباء")
-                                //         ? _printToElecPos()
-                                //         : serviceName.contains("كروت غاز") ||
-                                //                 serviceID == "752"||
-                                //                 serviceID == "753"||
-                                //                 serviceID == "754"||
-                                //                 serviceID == "2559"||
-                                //                 serviceID == "2560"
-                                //             ? _printToGasPos()
-                                //             : _printToPos();
-                              });
+                              }
+                              // getPrinterType().then((value) async {
+                              //   value == "bluetooth"
+                              //       ? getBluetooth()
+                              //       :
+                              //
+                              //   // await Common.platform.invokeMethod('print' + 'PrintBody', '');
+                              //   // serviceName.contains("كهرباء")
+                              //   //         ? _printToElecPos()
+                              //   //         : serviceName.contains("كروت غاز") ||
+                              //   //                 serviceID == "752"||
+                              //   //                 serviceID == "753"||
+                              //   //                 serviceID == "754"||
+                              //   //                 serviceID == "2559"||
+                              //   //                 serviceID == "2560"
+                              //   //             ? _printToGasPos()
+                              //   //             : _printToPos();
+                              // });
                             },
                             child: Center(
                               child: Text(Translations.of(context)!.print,

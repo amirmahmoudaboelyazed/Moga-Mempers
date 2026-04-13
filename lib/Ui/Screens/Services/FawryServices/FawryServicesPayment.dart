@@ -28,6 +28,8 @@ import 'package:mogapayment/Utils/Common.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:http/http.dart' as http;
+
+import 'FawryServiceManager.dart';
 class FawryServicesPayment extends StatefulWidget {
   String serviceID;
   String serviceName;
@@ -85,9 +87,14 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    Common.platform.invokeMethod('Bind' + Common.Fawry).then((value) {});
+    init();
     initConnectivity();
-    _connectivitySubscription=_connectivity.onConnectivityChanged.listen(_updateConnectionStatus);
+    _connectivitySubscription =
+        _connectivity.onConnectivityChanged.listen(_updateConnectionStatus);
+  }
+
+  Future<void> init() async {
+    await FawryServiceManager.bind(); // 👈 مهم جدًا await
   }
 
   @override
@@ -111,7 +118,6 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
               child: AppBarCustom(
                 serviceName,
                     () {
-                      unBindFawry();
                   Navigator.pop(context);
                 },
               ),
@@ -202,7 +208,9 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
   }
 
   validate(String amount) async {
-
+    // if (!FawryServiceManager.isBound) {
+    //   await FawryServiceManager.bind();
+    // }
     double currentAmount = double.parse(amount);
 
     if (currentAmount >= data.minAmount! && currentAmount <= data.maxAmount!) {
@@ -219,6 +227,7 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
         machineSerial: machineSerial
 
       );
+      _isClicked = true; // 👈 مهم
 
       BlocProvider.of<ServicesCubit>(context).payFawryServices(context, "V1",
           fawryPaymentBody, serviceID, serviceName, widget.cardType);
@@ -368,7 +377,8 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
                           // double.parse(amount)<data.amount?
                           // UtilsFunctions.createToast(" اقل قيمة للشحن هي ${data.amount}")
                           //     :
-                          _isClicked=true;
+                          // _isClicked=true;
+                          if (_isClicked) return;
                           validate(amount);
                         },
                         GeneralColor.appColor,
@@ -382,13 +392,7 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
           );
         });
   }
-  unBindFawry() async {
-    await Common.platform.invokeMethod('UnBind' + Common.Fawry).then((value) {
-      print("UnBind Success");
-    }).catchError((onError) {
-      print(onError);
-    });
-  }
+
   Future<void> initConnectivity() async {
     late ConnectivityResult result;
     // Platform messages may fail, so we use a try/catch PlatformException.
@@ -410,8 +414,8 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
   }
 
 
-  Future<void> _updateConnectionStatus(ConnectivityResult result) async {
-    setState(() {
+  Future<void> _updateConnectionStatus(ConnectivityResult result)  async {
+    setState(()  {
       _connectionResult=result;
       if (result == ConnectivityResult.none) {
         _showNoInternetDialog();
@@ -428,6 +432,7 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
           if (_isClicked) {
              // Call your callback
             // Progress.show(dialogContext!);
+
             reversalCardElectricityFawry(context, data.paymentBillInfo);
           }
         }
@@ -493,6 +498,7 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
         deleteFromTransactionsDB(PaymentBillInfo);
         Common.speak("retrieved_process");
         UtilsFunctions.createToast("تم الغاء الشحنة");
+        await FawryServiceManager.unbind(); // 🔥 مهم جدًا
         Future.delayed(Duration(milliseconds: 2000), () {
           Navigator.pushAndRemoveUntil<dynamic>(
             context,
@@ -541,7 +547,7 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
   @override
   void dispose() {
     super.dispose();
-    unBindFawry();
+    FawryServiceManager.unbind(); // 👈 بدل القديمة
     _connectivitySubscription.cancel();
   }
 

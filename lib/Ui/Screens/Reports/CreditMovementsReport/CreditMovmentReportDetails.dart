@@ -153,7 +153,7 @@ class _CreditMovementsReportDetails
     //   printCardList.add(printList);
     // }
 
-    await Common.platform.invokeMethod('print' + type, printCardList);
+    await Common.platform.invokeMethod(Common.Print + type, printCardList);
   }
 
   Future<void> _printToElecPos() async {
@@ -228,7 +228,7 @@ class _CreditMovementsReportDetails
             .then((value) async {
             printList.add("/base64Qr/" + value);
           });
-    await Common.platform.invokeMethod('print' + type, printCardList);
+    await Common.platform.invokeMethod(Common.Print + type, printCardList);
   }
 
   Future<void> _printToGasPos() async {
@@ -342,7 +342,7 @@ class _CreditMovementsReportDetails
     });*/
 
     printCardList.add(printList);
-    await Common.platform.invokeMethod('print' + type, printCardList);
+    await Common.platform.invokeMethod(Common.Print + type, printCardList);
   }
 
   @override
@@ -405,12 +405,18 @@ class _CreditMovementsReportDetails
                                   child: Material(
                                     color: Colors.transparent,
                                     child: InkWell(
-                                      onTap: () {
+                                      onTap: () async {
                                         if (data.isReprintDisabled!) {
                                           UtilsFunctions.createToast(
                                               'غير مسموح بطباعة هذه العملية');
                                         } else {
-                                          _getPrintDetails(data.transactionId!);
+                                          var type =await Common.getMachineType();
+                                          if(type.contains('MobiWire')){
+                                            _printToPos();
+                                          }else{
+                                            _getPrintDetails(data.transactionId!);
+                                          }
+                                          // _getPrintDetails(data.transactionId!);
                                         }
 
                                         //   getPrinterType().then((value) {

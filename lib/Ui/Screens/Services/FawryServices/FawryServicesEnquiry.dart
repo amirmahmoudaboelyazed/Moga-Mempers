@@ -12,6 +12,7 @@ import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../Utils/Common.dart';
+import 'FawryServiceManager.dart';
 
 class FawryServicesEnquiry extends StatefulWidget {
   String serviceID;
@@ -102,16 +103,19 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    bindFawry();
-    Common.speak("insert_card");
-  }
+    // bindFawry();
+    // Common.speak("insert_card");
 
-  void bindFawry()async{
-    await Common.platform.invokeMethod('Bind' + Common.Fawry).then((value) {print("Bind Success");
-    }).catchError((onError) {
-      print(onError);
-    });
-  }
+  init();
+    Common.speak("insert_card");
+}
+
+Future<void> init() async {
+  print("inside Fawry Bind");
+  await FawryServiceManager.bind(); // مهم await
+
+}
+
 
   @override
   Widget build(BuildContext context) {
@@ -133,7 +137,6 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
                 serviceID,
                 serviceName,
                 () async {
-                  unBindFawry();
                   Navigator.pop(context);
                 },
               ),
@@ -152,14 +155,15 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
                               width: mediaQuery.size.width / 2,
                               child: RoundedButton(
                                 "أقرأ",
-                                () {
+                                () async {
                                   setState(() {
                                     isRead = true;
                                   });
 
-                                  Future.delayed(Duration(milliseconds: 500), () {
-                                    validate();
-                                  });
+                                  await validate();
+                                  // Future.delayed(Duration(milliseconds: 500), () {
+                                  //   validate();
+                                  // });
                                 },
                                 GeneralColor.appColor,
                                 GeneralColor.white,
@@ -266,7 +270,7 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     machineSerial=prefs.getString(Common.MachineSerial)?? "machineSerial";
     print('machineSerial:: $machineSerial');
-    print('FawryServices: read${widget.cardType}' + type + Common.Fawry);
+
     switch (widget.cardType) {
       case "Electricity":
         serviceType = 1;
@@ -278,6 +282,10 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
         serviceType = 3;
         break;
     }
+    // if (!FawryServiceManager.isBound) {
+    //   await FawryServiceManager.bind();
+    // }
+    print('FawryServices: read${widget.cardType}' + type + Common.Fawry);
     await Common.platform
         .invokeMethod('read${widget.cardType}' + type + Common.Fawry)
         .then((value) async {
@@ -315,10 +323,13 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
           }
 
           UtilsFunctions.createToast(value["message"]);
-          await Common.platform.invokeMethod('Bind' + Common.Fawry).then((value) {print("Bind Success after error");
-          }).catchError((onError) {
-            print(onError);
+          Future.delayed(Duration(seconds: 1), () {
+            validate(); // retry read فقط
           });
+          // await Common.platform.invokeMethod('Bind' + Common.Fawry).then((value) {print("Bind Success after error");
+          // }).catchError((onError) {
+          //   print(onError);
+          // });
           break;
       }
     }).catchError((onError) {
@@ -329,18 +340,12 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
     });
   }
 
-  unBindFawry() async {
-    await Common.platform.invokeMethod('UnBind' + Common.Fawry).then((value) {
-      print("UnBind Success");
-    }).catchError((onError) {
-      print(onError);
-    });
-  }
 
   @override
   void dispose() {
+    FawryServiceManager.unbind();
     super.dispose();
-    unBindFawry();
+
   }
 
 

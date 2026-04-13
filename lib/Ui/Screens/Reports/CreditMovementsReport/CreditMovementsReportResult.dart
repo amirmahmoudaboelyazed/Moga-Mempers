@@ -7,9 +7,11 @@ import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Ui/Utils/RoundedButton.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../Cubit/ReportsCubit/ReportsCubit.dart';
 import '../../../../Model/Body/ReportsBody/PrintBody.dart';
+import '../../../../Utils/Common.dart';
 import '../../../../Utils/FontSizeFile.dart';
 import '../../../Utils/Progress.dart';
 import 'CreditMovementsReportsTransferDetails.dart';
@@ -42,14 +44,23 @@ class _CreditMovementsReportResult extends State<CreditMovementsReportResult> {
   int currentMax = 10;
 
   Timer? _debounce;
+  bool reportsDisplay=false;
 
   @override
-  void initState() {
+  void initState()  {
     super.initState();
     setData();
     _scrollController.addListener(_scrollListener);
+    _initPrefs(); // 👈 استدعاء async method
   }
+  Future<void> _initPrefs() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
 
+    reportsDisplay =
+        prefs.getBool(Common.ReportsDisplay) ?? false;
+
+    setState(() {}); // 👈 عشان تعمل rebuild بعد ما البيانات تيجي
+  }
   setData() {
     operationIDList = data;
     searchedOperationList = data;
@@ -148,7 +159,7 @@ class _CreditMovementsReportResult extends State<CreditMovementsReportResult> {
               margin: const EdgeInsets.fromLTRB(15, 0, 15, 0),
               child: ListView.builder(
                 controller: _scrollController,
-                // reverse: true,
+                reverse: reportsDisplay,
                 physics: const ClampingScrollPhysics(),
                 itemCount: visibleList.length,
                 itemBuilder: (context, index) {

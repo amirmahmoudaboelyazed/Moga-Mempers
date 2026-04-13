@@ -57,6 +57,7 @@ import '../../Model/Response/ServicesResponse/MainPrintResponse.dart';
 import '../../Model/Response/ServicesResponse/ServicesListResponse.dart';
 import '../../Ui/Screens/Home/MainHome.dart';
 import '../../Ui/Screens/Services/CMServices/CMServicesEnquiry.dart';
+import '../../Ui/Screens/Services/FawryServices/FawryServiceManager.dart';
 import '../../Ui/Screens/Services/KhalesServices/KhalesServicesEnquiry.dart';
 
 part 'ServicesState.dart';
@@ -85,17 +86,9 @@ class ServicesCubit extends Cubit<ServicesState> {
           // String printBodyBase64 = Common.convertBodyToBase64(printResponse.data?.body);
           print('printBodyBase64:: ${printResponse.data}');
 
-          await Common.platform.invokeMethod('print' , {
+          await Common.platform.invokeMethod(Common.PrintCM , {
             "PrintBody": printResponse.data,
-          }).then((value) {
-            if (value["statusCode"] == 100) {
-              Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) =>
-                          MainHome()));
-            }
-            });
+          });
 
         } else {
           UtilsFunctions.createToast(printResponse.message!);
@@ -1285,7 +1278,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                   fawryPaymentBody.cardData.billingAcct ?? "",
                   paymentResponse.data!.CardMetadata ?? ""
                 ])
-                    .then((value) {
+                    .then((value) async {
                   print("write  Lib Response **** statusCode: " +
                       "${value["statusCode"]}");
 
@@ -1305,6 +1298,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                     Progress.dismiss();
 
                     Common.speak("payment_success");
+                    await FawryServiceManager.unbind();
                     Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(

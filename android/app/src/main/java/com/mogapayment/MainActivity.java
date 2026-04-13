@@ -476,39 +476,41 @@ public class MainActivity extends FlutterActivity implements Operations {
             // POS Functions
             else {
                 // This method is invoked on the main thread.
-                if (call.method.contains("print")) {
+                if (call.method.contains("printCM")) {
 
                     Map<String, Object> args = (Map<String, Object>) call.arguments;
                     String PrintBody = (String) args.get("PrintBody");
                     Log.e( "PrintBody: ", PrintBody);
                     startCMPrinterInvoiceBase64(PrintBody);
 
-//                    String type = "";
-//                    if (call.method.contains("Verifone")) {
-//                        type = "Verifone";
-//                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
-//                    } else if (call.method.contains("MobiWire")) {
-//                        type = "MobiWire";
-//                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
-//
-//                    } else if (call.method.contains("SUNMI")) {
-//                        type = "Sunmi";
-//                        Log.e("Sunmi Printer Call: ", "Sunmi");
-//                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
-//
-//                    } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
-//                        type = "Pax";
-//                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
-//
-//                    } else if (call.method.contains("Ciontek")) {
-//                        type = "Ciontek";
-//                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
-//
-//                    } else {
-//
-//                        Toast.makeText(MainActivity.this, "غير متاح الطباعة ", Toast.LENGTH_SHORT).show();
-//
-//                    }
+                }
+                else if (call.method.contains("print")) {
+                    String type = "";
+                    if (call.method.contains("Verifone")) {
+                        type = "Verifone";
+                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+                    } else if (call.method.contains("MobiWire")) {
+                        type = "MobiWire";
+                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+
+                    } else if (call.method.contains("SUNMI")) {
+                        type = "Sunmi";
+                        Log.e("Sunmi Printer Call: ", "Sunmi");
+                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+
+                    } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
+                        type = "Pax";
+                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+
+                    } else if (call.method.contains("Ciontek")) {
+                        type = "Ciontek";
+                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+
+                    } else {
+
+                        Toast.makeText(MainActivity.this, "غير متاح الطباعة ", Toast.LENGTH_SHORT).show();
+
+                    }
 
                 }
                 else if (call.method.contains("update")) {

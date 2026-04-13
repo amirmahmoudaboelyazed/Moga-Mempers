@@ -527,6 +527,7 @@ class _Login extends State<Login> {
       DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
       AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
       String type = androidInfo.brand;
+       Common.setMachineType(type);
       String? deviceId;
       var androidDeviceInfo = await deviceInfo.androidInfo;
       print('type:: $type');

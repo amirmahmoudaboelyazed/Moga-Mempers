@@ -24,6 +24,7 @@ class _PrinterSettings extends State<PrinterSettings> {
 
   String printer;
   bool appAlertVoice = false;
+  bool reportsDisplay = false;
   _PrinterSettings(this.printer);
 
   @override
@@ -45,6 +46,18 @@ class _PrinterSettings extends State<PrinterSettings> {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
     await _prefs.setBool(Common.appAlertVoice, appAlertVoice);
   }
+
+  getReportsOptions() async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+    reportsDisplay = await _prefs.getBool(Common.ReportsDisplay) ?? false;
+    setState(() {});
+  }
+
+  setReportsOption(reportsDisplay) async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+    await _prefs.setBool(Common.ReportsDisplay, reportsDisplay);
+  }
+
   @override
   Widget build(BuildContext context) {
     MediaQueryData mediaQuery = MediaQuery.of(context);
@@ -64,88 +77,88 @@ class _PrinterSettings extends State<PrinterSettings> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text(
-                  'إعدادات الطباعة',
-                  style: TextStyle(
-                      color: GeneralColor.black,
-                      fontWeight: FontWeight.w700,
-                      fontSize: FontSizeFile.m_size),
-                ),
-                Container(
-                  width: MediaQuery.of(context).size.width,
-                  padding: const EdgeInsets.all(15),
-                  child: Column(
-                    children: [
-                      Container(
-                        width: MediaQuery.of(context).size.width,
-                        child: Text(
-                          Translations.of(context)!.choosePrinter,
-                          style: TextStyle(
-                              color: GeneralColor.appColor,
-                              fontWeight: FontWeight.w700,
-                              fontSize: FontSizeFile.s_size),
-                        ),
-                      ),
-                      Row(
-                        children: [
-                          Radio(
-                            value: 1,
-                            groupValue: val,
-                            onChanged: (int? value) {
-                              setState(() {
-                                val = value!;
-                              });
-                            },
-                            activeColor: GeneralColor.appColor,
-                          ),
-                          Text(
-                            Translations.of(context)!.bluetoothPrinter,
-                            style: TextStyle(
-                                color: GeneralColor.black,
-                                fontWeight: FontWeight.w700,
-                                fontSize: FontSizeFile.xs_size),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Radio(
-                            value: 2,
-                            groupValue: val,
-                            onChanged: (int? value) {
-                              setState(() {
-                                val = value!;
-                              });
-                            },
-                            activeColor: GeneralColor.appColor,
-                          ),
-                          Text(
-                            Translations.of(context)!.mobiwirePrinter,
-                            style: TextStyle(
-                                color: GeneralColor.black,
-                                fontWeight: FontWeight.w700,
-                                fontSize: FontSizeFile.xs_size),
-                          ),
-                        ],
-                      ),
-                      const Padding(padding: EdgeInsets.fromLTRB(0, 25, 0, 0)),
-                      Container(
-                        width: mediaQuery.size.width/2,
-                        child: RoundedButton(Translations.of(context)!.confirm, () {
-                          changePrinter();
-                        },  GeneralColor.appColor, GeneralColor.white),
-                      ),
-                    ],
-                  ),
-                ),
+                // Text(
+                //   'إعدادات الطباعة',
+                //   style: TextStyle(
+                //       color: GeneralColor.black,
+                //       fontWeight: FontWeight.w700,
+                //       fontSize: FontSizeFile.m_size),
+                // ),
+                // Container(
+                //   width: MediaQuery.of(context).size.width,
+                //   padding: const EdgeInsets.all(15),
+                //   child: Column(
+                //     children: [
+                //       Container(
+                //         width: MediaQuery.of(context).size.width,
+                //         child: Text(
+                //           Translations.of(context)!.choosePrinter,
+                //           style: TextStyle(
+                //               color: GeneralColor.appColor,
+                //               fontWeight: FontWeight.w700,
+                //               fontSize: FontSizeFile.s_size),
+                //         ),
+                //       ),
+                //       Row(
+                //         children: [
+                //           Radio(
+                //             value: 1,
+                //             groupValue: val,
+                //             onChanged: (int? value) {
+                //               setState(() {
+                //                 val = value!;
+                //               });
+                //             },
+                //             activeColor: GeneralColor.appColor,
+                //           ),
+                //           Text(
+                //             Translations.of(context)!.bluetoothPrinter,
+                //             style: TextStyle(
+                //                 color: GeneralColor.black,
+                //                 fontWeight: FontWeight.w700,
+                //                 fontSize: FontSizeFile.xs_size),
+                //           ),
+                //         ],
+                //       ),
+                //       Row(
+                //         children: [
+                //           Radio(
+                //             value: 2,
+                //             groupValue: val,
+                //             onChanged: (int? value) {
+                //               setState(() {
+                //                 val = value!;
+                //               });
+                //             },
+                //             activeColor: GeneralColor.appColor,
+                //           ),
+                //           Text(
+                //             Translations.of(context)!.mobiwirePrinter,
+                //             style: TextStyle(
+                //                 color: GeneralColor.black,
+                //                 fontWeight: FontWeight.w700,
+                //                 fontSize: FontSizeFile.xs_size),
+                //           ),
+                //         ],
+                //       ),
+                //       const Padding(padding: EdgeInsets.fromLTRB(0, 25, 0, 0)),
+                //       Container(
+                //         width: mediaQuery.size.width/2,
+                //         child: RoundedButton(Translations.of(context)!.confirm, () {
+                //           changePrinter();
+                //         },  GeneralColor.appColor, GeneralColor.white),
+                //       ),
+                //     ],
+                //   ),
+                // ),
 
-                Text(
-                  'إعدادات عامة',
-                  style: TextStyle(
-                      color: GeneralColor.black,
-                      fontWeight: FontWeight.w700,
-                      fontSize: FontSizeFile.m_size),
-                ),
+                // Text(
+                //   'إعدادات عامة',
+                //   style: TextStyle(
+                //       color: GeneralColor.black,
+                //       fontWeight: FontWeight.w700,
+                //       fontSize: FontSizeFile.m_size),
+                // ),
 
                 Container(
                   margin: const EdgeInsets.fromLTRB(25, 10, 25, 15),
@@ -186,6 +199,46 @@ class _PrinterSettings extends State<PrinterSettings> {
                     ),
                   ),
                 ),
+
+                // Container(
+                //   margin: const EdgeInsets.fromLTRB(25, 10, 25, 15),
+                //   decoration: BoxDecoration(
+                //     color: GeneralColor.appColor,
+                //     borderRadius: BorderRadius.circular(25.0),
+                //   ),
+                //   child: Container(
+                //     margin: const EdgeInsets.fromLTRB(30, 1, 1, 1),
+                //     decoration: BoxDecoration(
+                //       color: GeneralColor.white,
+                //       borderRadius: BorderRadius.circular(25.0),
+                //     ),
+                //     child: Container(
+                //       child: Row(
+                //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                //         children: [
+                //           Text(
+                //             'اظهار التقارير اليوم اولا',
+                //             textAlign: TextAlign.center,
+                //             style: TextStyle(
+                //                 color: GeneralColor.appColor,
+                //                 fontWeight: FontWeight.w700,
+                //                 fontSize: FontSizeFile.xs_size),
+                //           ),
+                //           Switch(
+                //             value: reportsDisplay,
+                //             onChanged: (bool value) {
+                //               setState(() {
+                //                 reportsDisplay = value;
+                //                 setReportsOption(value);
+                //               });
+                //             },
+                //           ),
+                //         ],
+                //       ),
+                //       margin: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+                //     ),
+                //   ),
+                // ),
               ],
             ),
           ),

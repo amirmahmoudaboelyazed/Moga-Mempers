@@ -29,9 +29,9 @@ class Common {
   static const String Version = 'version';
   static const String OldMessage = 'OldMessage';
   static const String StorageGranted = 'StorageGranted';
-  static  String version = 'V$VersionId  15-03-2026';
-  static  String VersionId = '10.2.6';
-  static const String AppVersion = '26';
+  static  String version = 'V$VersionId  05-04-2026';
+  static  String VersionId = '10.2.8';
+  static const String AppVersion = '28';
   static const String ServiceListVersion = 'ServiceListVersion';
   static const String LastServiceID = 'LastServiceID ';
   static const String isNewServices = 'isNewServices';
@@ -39,6 +39,7 @@ class Common {
   static const String CurrentBalance = 'CurrentBalance';
   static const String CurrentServiceBalance = 'CurrentServiceBalance';
   static const String MachineSerial = 'MachineSerial';
+  static const String MachineType = 'MachineType';
   static const _removedServicesKey = "removed_services_cache";
   static const _removedProvidersKey = "removed_providers_cache";
   static const _removedCategoriesKey = "removed_categories_cache";
@@ -47,6 +48,9 @@ class Common {
   static const String Damen = 'DAMEN';
   static const String Fawry = 'FAWRY';
   static const String CM = 'CM';
+  static const String Print = 'print';
+  static const String PrintCM = 'printCM';
+  static const String ReportsDisplay = 'ReportsDisplay';
   static const String appAlertVoice = 'AppAlertVoice';
 
   static const platform = MethodChannel('mogapay.flutter.dev/print');
@@ -128,6 +132,16 @@ class Common {
   static Future<String> getMachineSerial() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     return  prefs.getString(Common.MachineSerial)?? '';
+  }
+
+  static void setMachineType(String machineType)async{
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setString(Common.MachineType, machineType);
+  }
+
+  static Future<String> getMachineType() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    return  prefs.getString(Common.MachineType)?? '';
   }
 
   static Future<void> logout() async {
