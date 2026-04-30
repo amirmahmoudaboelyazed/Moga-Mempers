@@ -449,13 +449,13 @@ class _MainHome extends State<MainHome> {
         } else {
           await deleteFromTransactionsDB(transactionId);
         }
-      } else if (type == Common.Damen) {
-        if (status == "WriteSuccess") {
-          await reversalDamenCard(transactionId, true);
-        } else if (status != "CancelSuccess") {
-          await reversalDamenCard(transactionId, false);
-        }
-        await deleteFromTransactionsDB(transactionId);
+      // } else if (type == Common.Damen) {
+      //   if (status == "WriteSuccess") {
+      //     await reversalDamenCard(transactionId, true);
+      //   } else if (status != "CancelSuccess") {
+      //     await reversalDamenCard(transactionId, false);
+      //   }
+      //   await deleteFromTransactionsDB(transactionId);
       } else if (type == Common.Fawry) {
         if (["CancelFailed", "Pending", "PayFailed", "TimeOut", "WriteFailed"].contains(status)) {
           await reversalCardElectricityFawry(transactionId);

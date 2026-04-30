@@ -8,6 +8,13 @@ class InitialHomeState extends HomeState {}
 
 ////////// Categories ////////////
 
+class CategoriesReadyState extends HomeState {
+  final List<Category> dataList;
+  final Map<String, Uint8List> imageCache;
+
+  CategoriesReadyState(this.dataList, this.imageCache);
+}
+
 class CategoriesLoadState extends HomeState {}
 
 class CategoriesSuccessState extends HomeState {

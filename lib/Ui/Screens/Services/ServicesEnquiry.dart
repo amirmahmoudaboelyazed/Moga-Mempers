@@ -999,7 +999,8 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
     );
   }
 
-  *//*validate(List<Parameter> list) async {
+  */
+/*validate(List<Parameter> list) async {
     String? deviceId = await PlatformDeviceId.getDeviceId;
     List<Fields> listFields = [];
     if (paymentType != 4) {
@@ -1211,7 +1212,8 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
   }
 
 
- *//* validateDynamic(List<Parameters> list) async {
+ */
+/* validateDynamic(List<Parameters> list) async {
     String? deviceId = await PlatformDeviceId.getDeviceId;
     List<Fields> listFields = [];
     if (paymentType != 4) {
@@ -1278,7 +1280,8 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
       BlocProvider.of<ServicesCubit>(context).enquiryServices(
           context, "V1", enquiryBody, serviceID, serviceName, paymentType, "");
     }
-  }*//*
+  }*/
+/*
 
   void _savePhone(serviceId,number) async {
       await PhoneStorage.savePhone(number, serviceId);

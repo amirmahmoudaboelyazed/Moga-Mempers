@@ -112,8 +112,11 @@ public class MainActivity extends FlutterActivity implements Operations {
                             electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_ELEC_CARD_CMD, "");
                         } else if (call.method.contains(Constants.Fawry)) {
                             Log.e("VeriReadFawryElec: ", "Fawry");
-                            handleFawryLib = new HandleFawryLib();
-                            fawryServices = new FawryServices(this, 1);
+//                            handleFawryLib = new HandleFawryLib();
+                            new Handler().postDelayed(() -> {
+                                fawryServices = new FawryServices(this, 1);
+                            },500);
+
 //                        fawryServices.readCardMetaData();
 
                         }
@@ -152,12 +155,16 @@ public class MainActivity extends FlutterActivity implements Operations {
                             electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_ELEC_CARD_CMD, charge);
                         } else if (call.method.contains(Constants.Fawry)) {
                             Log.e("VeriReadFawryElec: ", "Fawry");
-                            fawryServices = new FawryServices(this, 5);
+                            new Handler().postDelayed(() -> {
+                                fawryServices = new FawryServices(this, 5);
+                                fawryServices.writeCardCharge(charge, cardData);
+                            },500);
+
                             // count down try with one and try read
 //                                        CountDownLatch countDownLatch = new CountDownLatch(1);
 //                                        fawryServices.initializeFawryUtilities(countDownLatch);
 
-                            fawryServices.writeCardCharge(charge, cardData);
+
 
 
                         }
@@ -201,8 +208,8 @@ public class MainActivity extends FlutterActivity implements Operations {
                             damenVerifoneGasOperations.inquiryDamenGas();
                         } else if (call.method.contains(Constants.Fawry)) {
                             Log.e("VerifoneReadGas: ", "Fawry");
-                            handleFawryLib = new HandleFawryLib();
-                            fawryServices = new FawryServices(this, 3);
+                            new Handler().postDelayed(() -> fawryServices = new FawryServices(this, 3),500);
+//                            fawryServices = new FawryServices(this, 3);
 
                         }
                     }
@@ -244,8 +251,12 @@ public class MainActivity extends FlutterActivity implements Operations {
                         else if (call.method.contains(Constants.Fawry)) {
                             Log.e("VerifoneWriteGas: ", "Fawry");
                             Log.d("writeFawryGas : ", charge + cardId + cardData);
-                            fawryServices = new FawryServices(this, 5);
-                            fawryServices.writeCardCharge(charge, cardData);
+//                            fawryServices = new FawryServices(this, 5);
+                            new Handler().postDelayed(() -> {
+                                fawryServices = new FawryServices(this, 5);
+                                fawryServices.writeCardCharge(charge, cardData);
+                            },500);
+
 
                         }
                     }
@@ -268,8 +279,9 @@ public class MainActivity extends FlutterActivity implements Operations {
                             waterDamenLib.inquiryEFinanceWater();
                         } else if (call.method.contains(Constants.Fawry)) {
                             Log.e("VerifoneReadWater: ", "Fawry");
-                            handleFawryLib = new HandleFawryLib();
-                            fawryServices = new FawryServices(this, 2);
+//                            handleFawryLib = new HandleFawryLib();
+//                            fawryServices = new FawryServices(this, 2);
+                            new Handler().postDelayed(() -> fawryServices = new FawryServices(this, 2),500);
 
                         }
                     }
@@ -306,8 +318,12 @@ public class MainActivity extends FlutterActivity implements Operations {
                         } else if (call.method.contains(Constants.Fawry)) {
                             Log.e("VerifoneWriteWater: ", "Fawry");
                             Log.d("writeFawryWater : ", charge + cardId + cardData);
-                            fawryServices = new FawryServices(this, 5);
-                            fawryServices.writeCardCharge(charge, cardData);
+                            new Handler().postDelayed(() -> {
+                                fawryServices = new FawryServices(this, 5);
+                                fawryServices.writeCardCharge(charge, cardData);
+                            },500);
+//                            fawryServices = new FawryServices(this, 5);
+//                            fawryServices.writeCardCharge(charge, cardData);
 
                         }
                     } else if (call.method.contains("SUNMI")) {
@@ -368,7 +384,8 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                 } else if (brand.contains("PAX") || brand.contains("qcom")) {
 
-                    serial = getPaxSerial();
+                    serial = PaxService.getInstance().getPaxSerial().toString();
+                    Log.e("Pax serial number: ", serial);
 
                 } else {
 
@@ -405,10 +422,8 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                 Log.e("Device serial number: ", serial);
 
-                if (pendingResult != null) {
                     pendingResult.success(serial);
-                    pendingResult = null;
-                }
+
 
                 System.out.println(serial + "");
                 System.out.println(brand + "");
@@ -723,6 +738,7 @@ public class MainActivity extends FlutterActivity implements Operations {
 
     @Override
     public void afterReadSuccessFawryCard(String cardID, String clientId, String companyId, String vendor, String cardData, String sectorId, String meterId, String meterFeedback) {
+        handleFawryLib = new HandleFawryLib();
         handleFawryLib.setStatusCode(200);
         handleFawryLib.setCardId(cardID);
         handleFawryLib.setClientId(clientId);
@@ -771,8 +787,6 @@ public class MainActivity extends FlutterActivity implements Operations {
               String resultData=  data.getStringExtra(Constants.READ_CARD_RESULT);
                 CMResponseModel model = JsonParserUtil.parseJson(resultData);
                 if (resultData != null) {
-//                    Log.e( "onActivityResult: ",resultData.toString() );
-//                    Log.e( "onActivityResult: ",model.getData() );
                     Map<String, Object> map = new HashMap<>();
                     if (model.getSt()==0){
                         map.put("statusCode", model.getSt());
@@ -844,94 +858,7 @@ public class MainActivity extends FlutterActivity implements Operations {
 
             if (pendingResult != null) {
                 pendingResult.success(serial);
-//                pendingResult = null;
             }
         }
     }
-   /* @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == PERMISSION_REQUEST_READ_PHONE_STATE) {
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                // Permission granted, retrieve serial number
-                serial = getDeviceSerialNumber();
-            } else {
-                // Permission denied, handle it accordingly
-                Toast.makeText(this, "لم يتم السماح للتطبيق بقراءه سيريال الجهاز", Toast.LENGTH_SHORT).show();
-            }
-        }
-    }*/
-
-    private String getDeviceSerialNumber() {
-        String serialNumber = "";
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            // For Android 8.0 (API level 26) and above
-            serialNumber = Build.getSerial();
-            Log.e("Device serial number: ", serialNumber);
-        } else {
-            // For Android versions prior to 8.0
-            serialNumber = Build.SERIAL;
-            Log.e("Device serial number: ", serialNumber);
-
-        }
-        return serialNumber;
-    }
-
-    public String getPaxSerial() {
-        try {
-            IDAL dal = NeptuneLiteUser.getInstance().getDal(this);
-            return dal.getSys().getBaseInfo().getSn(); // ✅ السيريال الحقيقي
-        } catch (Exception e) {
-            e.printStackTrace();
-            return "";
-        }
-    }
-
-//    @Override
-//    protected void onStop() {
-//        super.onStop();
-//        fawryServices.closeConnection();
-//    }
-
-
-//    @Override
-//    protected void onCreate(@Nullable Bundle savedInstanceState) {
-//        super.onCreate(savedInstanceState);
-//        launchNFCAppForReading = registerForActivityResult(
-//                new ActivityResultContracts.StartActivityForResult(),
-//                result -> {
-//                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-//                        String readResult = result.getData().getStringExtra(
-//                                CMUtilities.ResultConstants.READ_CARD_RESULT
-//                        );
-//                        Log.d("XYZ", "readResult = " + readResult);
-//                    }
-//                }
-//        );
-//
-//        launchNFCAppForWriting = registerForActivityResult(
-//                new ActivityResultContracts.StartActivityForResult(),
-//                result -> {
-//                    if (result.getData() != null) {
-//                        String writeResult = result.getData().getStringExtra(
-//                                CMUtilities.ResultConstants.WRITE_CARD_RESULT
-//                        );
-//                        Log.d("XYZ", "writeResult = " + writeResult);
-//                    }
-//                }
-//        );
-//    }
-
-//    @Override
-//    protected void onStart() {
-//        super.onStart();
-//        fawryServices.initializeAppVerifone();
-//        System.out.println("Hawash*** onStart Android Main activity");
-//    }
-
-//    @Override
-//    protected void onDestroy() {
-//        super.onDestroy();
-//        fawryServices.closeConnection();
-//    }
 }

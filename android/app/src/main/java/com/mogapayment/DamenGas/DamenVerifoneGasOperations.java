@@ -64,7 +64,16 @@ public class DamenVerifoneGasOperations {
 
 
     public void writeGasCharge(String charge, String returnedCardId) {
-        SewedyElectrometerModel sewedyElectrometerModel = electrometerVerifoneGas.writeData(charge, returnedCardId);
+        Log.d("returnedCardId : ", returnedCardId);
+        String cardId = "";
+
+        if (returnedCardId != null && returnedCardId.contains("-")) {
+            String[] parts = returnedCardId.split("-");
+            if (parts.length > 1) {
+                cardId = parts[1];
+            }
+        }
+        SewedyElectrometerModel sewedyElectrometerModel = electrometerVerifoneGas.writeData(charge, cardId);
 
         int iRet = sewedyElectrometerModel.getStatusCode();
 

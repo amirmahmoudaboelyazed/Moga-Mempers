@@ -161,7 +161,7 @@ class _KhalesServicesEnquiry extends State<KhalesServicesEnquiry> {
                                     CardCount: '1',
                                     serviceId: serviceID,
                                     khalesCard: KhalesCard(
-                                            billingAcct:widget.cardType=='Gas'? companyId.isNotEmpty?'$companyId-$cardId':cardId:cardId,
+                                            billingAcct:widget.cardType!='Electricity'? companyId.isNotEmpty?'$companyId-$cardId':cardId:cardId,
                                             cardData: cardData,
                                             COMPANY_IDENTIFIER: companyId),
 

@@ -105,7 +105,10 @@ class _$AppDatabase extends AppDatabase {
             '`IsNFCService` INTEGER NOT NULL,'
             'PRIMARY KEY (`id`))');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `Parameter` (`id` INTEGER NOT NULL, `nameAr` TEXT NOT NULL, `minLength` INTEGER NOT NULL, `maxLength` INTEGER NOT NULL, `controleType` INTEGER NOT NULL, `serviceId` INTEGER NOT NULL, `Key` TEXT NOT NULL, PRIMARY KEY (`id`))');
+            'CREATE TABLE IF NOT EXISTS `Parameter` (`id` INTEGER NOT NULL,'
+                ' `nameAr` TEXT NOT NULL, `minLength` INTEGER NOT NULL, '
+                '`maxLength` INTEGER NOT NULL, `controleType` INTEGER NOT NULL, '
+                '`serviceId` INTEGER NOT NULL, `Key` TEXT NOT NULL, PRIMARY KEY (`id`))');
 
         await callback?.onCreate?.call(database, version);
       },

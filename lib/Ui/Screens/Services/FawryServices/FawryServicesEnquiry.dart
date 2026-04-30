@@ -103,15 +103,13 @@ class _FawryServicesEnquiry extends State<FawryServicesEnquiry> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    // bindFawry();
-    // Common.speak("insert_card");
-
   init();
-    Common.speak("insert_card");
+
 }
 
 Future<void> init() async {
   print("inside Fawry Bind");
+  Common.speak("insert_card");
   await FawryServiceManager.bind(); // مهم await
 
 }
@@ -282,9 +280,6 @@ Future<void> init() async {
         serviceType = 3;
         break;
     }
-    // if (!FawryServiceManager.isBound) {
-    //   await FawryServiceManager.bind();
-    // }
     print('FawryServices: read${widget.cardType}' + type + Common.Fawry);
     await Common.platform
         .invokeMethod('read${widget.cardType}' + type + Common.Fawry)
@@ -323,13 +318,6 @@ Future<void> init() async {
           }
 
           UtilsFunctions.createToast(value["message"]);
-          Future.delayed(Duration(seconds: 1), () {
-            validate(); // retry read فقط
-          });
-          // await Common.platform.invokeMethod('Bind' + Common.Fawry).then((value) {print("Bind Success after error");
-          // }).catchError((onError) {
-          //   print(onError);
-          // });
           break;
       }
     }).catchError((onError) {

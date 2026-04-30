@@ -160,6 +160,14 @@ public class WaterDamenLib {
 
 //        prgDialog.get().show();
         CardResponse cardResponse = new CardResponse();
+        String cardID = "";
+
+        if (returnedCardId != null && returnedCardId.contains("-")) {
+            String[] parts = returnedCardId.split("-");
+            if (parts.length > 1) {
+                cardID = parts[1];
+            }
+        }
 
         try {
             //prePaidCard = PrePaidCard.createCardObject();
@@ -189,7 +197,7 @@ public class WaterDamenLib {
                     cardId = cardResponse.responseData;
 
                     // handle card is changed
-                    if (!cardId.equals(returnedCardId)) {
+                    if (!cardId.equals(cardID)) {
 
                         // Show error dialog
                         // Start Cancellation

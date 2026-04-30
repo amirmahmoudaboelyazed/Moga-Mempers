@@ -39,6 +39,8 @@ class HomeCubit extends Cubit<HomeState> {
   static HomeCubit get(context) => BlocProvider.of(context);
   List<Service> searchedList = [];
 
+
+
 //////get all services /////////
   getAllServices(BuildContext context, id) async {
     try {

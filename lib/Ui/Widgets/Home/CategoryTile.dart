@@ -12,13 +12,11 @@ class CategoryTile extends StatelessWidget {
   final Category category;
   final double width;
   final double height;
-  final Map<String, Uint8List> imageCache;
 
-  CategoryTile({
+  const CategoryTile({
     required this.category,
     required this.width,
     required this.height,
-    required this.imageCache,
   });
 
   @override
@@ -27,13 +25,17 @@ class CategoryTile extends StatelessWidget {
       onTap: () {
         if (category.nameAr != Translations.of(context)!.favourite) {
           Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) =>
-                      Providers(category.id.toString(), category.nameAr)));
+            context,
+            MaterialPageRoute(
+              builder: (context) =>
+                  Providers(category.id.toString(), category.nameAr),
+            ),
+          );
         } else {
           Navigator.push(
-              context, MaterialPageRoute(builder: (context) => Favourite()));
+            context,
+            MaterialPageRoute(builder: (context) => Favourite()),
+          );
         }
       },
       child: Container(
@@ -47,75 +49,22 @@ class CategoryTile extends StatelessWidget {
         margin: const EdgeInsets.all(5),
         padding: const EdgeInsets.all(4),
 
-        child:category.icon.isNotEmpty?
-
-        Column(
+        child: Column(
           children: [
             Expanded(
-              child:FutureBuilder<Uint8List>(
-                future: _loadImage(category.icon),
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.done &&
-                      snapshot.hasData) {
-                    return Image.memory(
-                      snapshot.data!,
-                      width: double.infinity,
-                      fit: BoxFit.contain,
-                    );
-                  } else {
-                    // تحميل الصورة أو placeholder
-                    return Container(
-                      color: Colors.grey.shade200,
-                      child: Center(
-                        child: CircularProgressIndicator(
-                          strokeWidth: 1.5,
-                          color: GeneralColor.appColor,
-                        ),
-                      ),
-                    );
-                  }
-                },
-              )
-
-            ),
-          ],
-        ):Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Flexible(
-              flex: 7,
-              child: Image.asset(
-                "assets/images/app_logo.png",
+              child: category.icon.isNotEmpty
+                  ? Image.file(
+                File(category.icon),
                 fit: BoxFit.contain,
-                width: width * 0.6,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Flexible(
-              flex: 3,
-              child: Center(
-                child: Text(
-                  category.nameAr,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      color: GeneralColor.appColor,
-                      fontSize: 9,
-                      fontWeight: FontWeight.w700),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
+              )
+                  : Image.asset(
+                "assets/images/app_logo.png", // غيرها باسم صورتك
+                fit: BoxFit.contain,
+              )
             ),
           ],
         ),
       ),
     );
-  }
-
-  Future<Uint8List> _loadImage(String path) async {
-    if (imageCache.containsKey(path)) return imageCache[path]!;
-    final bytes = await File(path).readAsBytes();
-    imageCache[path] = bytes;
-    return bytes;
   }
 }

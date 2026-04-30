@@ -87,9 +87,16 @@ public void setupSunmiApplication(CountDownLatch countDownLatch){
 
     }
     public void writeDamenSunmiGasCharge(String charge, String returnedCardId) {
+        String cardId = "";
 
+        if (returnedCardId != null && returnedCardId.contains("-")) {
+            String[] parts = returnedCardId.split("-");
+            if (parts.length > 1) {
+                cardId = parts[1];
+            }
+        }
         try{
-            sewedyElectrometerModel = ElectrometerGas.getInstance(GasDamenContext, readCardOptV2).writeData(charge, returnedCardId);
+            sewedyElectrometerModel = ElectrometerGas.getInstance(GasDamenContext, readCardOptV2).writeData(charge, cardId);
 
             int iRet = sewedyElectrometerModel.getStatusCode();
 

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mogapayment/Utils/Common.dart';
 import '../../../Cubit/HomeCubit/HomeCubit.dart';
@@ -23,7 +24,7 @@ class Home extends StatefulWidget {
 class _Home extends State<Home> {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey();
   String lan = "";
-  Map<String, Uint8List> imageCache = {};
+
   double? tileWidth;
   double? tileHeight;
 
@@ -40,27 +41,14 @@ class _Home extends State<Home> {
     });
   }
 
-  /// Preload images into memory
-  Future<void> preloadImages(List<Category> categories) async {
-    for (var category in categories) {
-      if (category.icon.isNotEmpty && !imageCache.containsKey(category.icon)) {
-        try {
-          final bytes = await File(category.icon).readAsBytes();
-          imageCache[category.icon] = bytes;
-        } catch (e) {
-          print("Failed to load ${category.icon}: $e");
-        }
-      }
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     double marginTop = MediaQuery.of(context).padding.top;
 
-    // Calculate tile size once
+    // Calculate tile size
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
+
     int itemsCount = 4;
     double aspectRatio = 0.9;
 
@@ -78,7 +66,7 @@ class _Home extends State<Home> {
         key: scaffoldKey,
         body: Column(
           children: [
-            // Custom AppBar
+            /// 🔹 AppBar
             Container(
               margin: EdgeInsets.fromLTRB(0, marginTop, 0, 0),
               child: AppBarCustom(
@@ -92,11 +80,11 @@ class _Home extends State<Home> {
               ),
             ),
 
-            // Content
+            /// 🔹 Content
             Expanded(
               child: Stack(
                 children: [
-                  // Background
+                  /// Background
                   Positioned.fill(
                     child: Image.asset(
                       'assets/images/login_background.jpg',
@@ -104,25 +92,31 @@ class _Home extends State<Home> {
                     ),
                   ),
 
-                  // Overlay
+                  /// Overlay
                   Positioned.fill(
                     child: Container(
                       color: Colors.white.withOpacity(0.6),
                     ),
                   ),
 
-                  // Bloc content
+                  /// Bloc
                   BlocProvider(
                     create: (_) => HomeCubit()..getLocalCategories(context),
                     child: BlocConsumer<HomeCubit, HomeState>(
                       listener: (context, state) {},
                       builder: (context, state) {
                         if (state is CategoriesLoadState) {
-                          return ProgressWidget();
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
                         } else if (state is CategoriesSuccessState) {
                           final dataList = state.dataList;
-                          preloadImages(dataList); // preload images
-                          return _buildCategoriesGrid(dataList, itemsCount, aspectRatio);
+
+                          return _buildCategoriesGrid(
+                            dataList,
+                            itemsCount,
+                            aspectRatio,
+                          );
                         } else if (state is CategoriesErrorState) {
                           UtilsFunctions.createToast(state.message);
                           return NetworkErrorFullPage();
@@ -141,12 +135,16 @@ class _Home extends State<Home> {
     );
   }
 
-  Widget _buildCategoriesGrid(List<Category> categories, int crossAxisCount, double aspectRatio) {
+  /// 🔹 Grid
+  Widget _buildCategoriesGrid(
+      List<Category> categories,
+      int crossAxisCount,
+      double aspectRatio,
+      ) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
       child: GridView.builder(
         physics: const ClampingScrollPhysics(),
-        shrinkWrap: true,
         itemCount: categories.length,
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: crossAxisCount,
@@ -156,11 +154,11 @@ class _Home extends State<Home> {
         ),
         itemBuilder: (context, index) {
           final category = categories[index];
+
           return CategoryTile(
             category: category,
             width: tileWidth!,
             height: tileHeight!,
-            imageCache: imageCache,
           );
         },
       ),

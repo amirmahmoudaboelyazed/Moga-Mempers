@@ -1740,16 +1740,19 @@ class ServicesCubit extends Cubit<ServicesState> {
         final utilityType = getUtilityType(exceptionCase);
 
         /// 🔥 NEW: get current provider from API
-        Progress.show(context);
 
-        final response =
-        await getCurrentServiceProviderApi(serviceID);
+        print('currentProviderID: $currentProviderID' );
+        print('exceptionCase: $exceptionCase' );
 
-        Progress.dismiss();
+if(utilityType.contains('Electricity')){
+  Progress.show(context);
+  final response =
+  await getCurrentServiceProviderApi(serviceID);
 
-        currentProviderID=
-            response.data?.toString() ?? currentProviderID;
-
+  Progress.dismiss();
+  currentProviderID=
+      response.data?.toString() ?? currentProviderID;
+}
         /// ===== CARD SERVICES =====
         if (currentProviderID == "8") {
           navigateToCardService(
