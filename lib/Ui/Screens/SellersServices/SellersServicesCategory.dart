@@ -96,6 +96,9 @@ class _SellersServicesCategory extends State<SellersServicesCategory> {
     list.add(MainCategory(
         name: 'تحديث قائمة الخدمات', img: "assets/images/update_Service_list.png"));
 
+    // list.add(MainCategory(
+    //     name: 'تحديث قائمة الايقونات', img: "assets/images/photo-download.png"));
+
     return list;
   }
 

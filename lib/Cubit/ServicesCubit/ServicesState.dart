@@ -16,7 +16,19 @@ class ErrorState extends ServicesState {
 class LoadState extends ServicesState {
 }
 
+class CategoriesLoadState extends HomeState {}
 
+class CategoriesSuccessState extends HomeState {
+  final List<db.Category> dataList;
+
+  const CategoriesSuccessState(this.dataList);
+}
+
+class CategoriesErrorState extends HomeState {
+  final String message;
+
+  const CategoriesErrorState(this.message);
+}
 class ProvidersSuccessState extends ServicesState {
   final List<Provider> dataList;
 

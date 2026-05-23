@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_native_contact_picker/flutter_native_contact_picker.dart';
@@ -69,7 +68,7 @@ class _ParameterTile extends State<ParameterTile> {
   final FlutterContactPicker _contactPicker = new FlutterContactPicker();
   Contact? _contact;
 
-   late String toDate ;
+  late String toDate;
 
   _ParameterTile(
       this.parameter,
@@ -102,8 +101,9 @@ class _ParameterTile extends State<ParameterTile> {
     toDate = "${now.year}$month$day";
     print("serviceID: ${serviceID}");
     print("controleType: ${parameter.controleType}");
-    if (parameter.controleType == 0 || parameter.controleType == 3
-        || parameter.controleType == 5) {
+    if (parameter.controleType == 0 ||
+        parameter.controleType == 3 ||
+        parameter.controleType == 5) {
       textInputType = TextInputType.number;
     } else {
       textInputType = TextInputType.text;
@@ -111,26 +111,29 @@ class _ParameterTile extends State<ParameterTile> {
     _loadSuggestions();
     super.initState();
   }
+
   void _checkInput(String value) {
     setState(() {
       _hasInput = value.isNotEmpty;
-      _isCorrect = value.length == parameter.minLength
-          || value.length <= parameter.maxLength
-              && value.length >= parameter.minLength ;
+      _isCorrect = value.length == parameter.minLength ||
+          value.length <= parameter.maxLength &&
+              value.length >= parameter.minLength;
     });
   }
+
   Future<void> _loadSuggestions() async {
     final phones = await PhoneStorage.getPhones(serviceID);
     setState(() {
       _suggestions = phones;
     });
   }
+
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
 
     return Container(
-      margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+      margin: const EdgeInsets.fromLTRB(0, 10, 0, 3),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -148,8 +151,8 @@ class _ParameterTile extends State<ParameterTile> {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                parameter.controleType == 3||
-                    parameter.nameAr == "رقم الموبايل"
+                parameter.controleType == 3 ||
+                        parameter.nameAr == "رقم الموبايل"
                     ? InkWell(
                         child: Image.asset(
                           'assets/images/contact.png',
@@ -184,117 +187,112 @@ class _ParameterTile extends State<ParameterTile> {
             ),
           ),
 
-          parameter.controleType == 4?
-          Container(
-            height: 50,
-            decoration: BoxDecoration(
-              color: GeneralColor.white,
-              borderRadius: BorderRadius.circular(10.0),
-              shape: BoxShape.rectangle,
-              border: Border.all(
-                  width: 2,
-                  color: (max == parameter.maxLength) ||
-                      (max == parameter.minLength)
-                      ? Colors.green
-                      : GeneralColor.appColor),
-            ),
-            child:Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-
-                Expanded(
-                  child: TextField(
-                    onChanged: _checkInput,
-                    maxLength: parameter.maxLength,
-                    style: TextStyle(
-                        color: GeneralColor.black,
-                        fontWeight: FontWeight.bold,
-                        fontSize: FontSizeFile.l_size),
-                    textAlign: TextAlign.center,
-                    controller: controller,
-                    keyboardType: textInputType,
-                    readOnly: true,
-                    decoration: const InputDecoration(
-                      counterText: "",
-                      border: InputBorder.none,
-                    ),
+          parameter.controleType == 4
+              ? Container(
+                  height: 50,
+                  decoration: BoxDecoration(
+                    color: GeneralColor.white,
+                    borderRadius: BorderRadius.circular(10.0),
+                    shape: BoxShape.rectangle,
+                    border: Border.all(
+                        width: 2,
+                        color: (max == parameter.maxLength) ||
+                                (max == parameter.minLength)
+                            ? Colors.green
+                            : GeneralColor.appColor),
                   ),
-                ),
-                Container(
-                  margin: EdgeInsetsDirectional.only(end: 15),
-                  child: InkWell(
-
-                    child: Image.asset(
-                      'assets/images/calendar.png',
-                      width: 20,
-                      height: 20,
-                    ),
-                    onTap: () {
-                      _selectedDateTo(context);
-                    },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          onChanged: _checkInput,
+                          maxLength: parameter.maxLength,
+                          style: TextStyle(
+                              color: GeneralColor.black,
+                              fontWeight: FontWeight.bold,
+                              fontSize: FontSizeFile.l_size),
+                          textAlign: TextAlign.center,
+                          controller: controller,
+                          keyboardType: textInputType,
+                          readOnly: true,
+                          decoration: const InputDecoration(
+                            counterText: "",
+                            border: InputBorder.none,
+                          ),
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsetsDirectional.only(end: 15),
+                        child: InkWell(
+                          child: Image.asset(
+                            'assets/images/calendar.png',
+                            width: 20,
+                            height: 20,
+                          ),
+                          onTap: () {
+                            _selectedDateTo(context);
+                          },
+                        ),
+                      )
+                    ],
                   ),
                 )
-              ],
-            ),
-          )
-
-          :
-          Container(
-            height: 50,
-            decoration: BoxDecoration(
-              color: GeneralColor.white,
-              borderRadius: BorderRadius.circular(10.0),
-              shape: BoxShape.rectangle,
-              border: Border.all(
-                  width: 2,
-                  color: (max == parameter.maxLength) ||
-                          (max == parameter.minLength)
-                      ? Colors.green
-                      : GeneralColor.appColor),
-            ),
-            child:Center(
-              child: TypeAheadField(
-                minCharsForSuggestions: 3,
-                hideOnEmpty: true,
-                hideOnLoading: true,
-                textFieldConfiguration: TextFieldConfiguration(
-                  // autofocus: true,
-                  controller: controller,
-                  textAlign: TextAlign.center,
-                  maxLength: parameter.maxLength,
-                  keyboardType: textInputType,
-                  onChanged: (v) {
-                    _checkInput(v);
-                  },
-
-                  style: TextStyle(
-                    color: GeneralColor.black,
-                    fontWeight: FontWeight.bold,
-                    fontSize: FontSizeFile.l_size,
+              : Container(
+                  height: 50,
+                  decoration: BoxDecoration(
+                    color: GeneralColor.white,
+                    borderRadius: BorderRadius.circular(10.0),
+                    shape: BoxShape.rectangle,
+                    border: Border.all(
+                        width: 2,
+                        color: (max == parameter.maxLength) ||
+                                (max == parameter.minLength)
+                            ? Colors.green
+                            : GeneralColor.appColor),
                   ),
-                  decoration: const InputDecoration(
-                    border: InputBorder.none,
-                    counterText: "",
-                  ),
-                ),
-                suggestionsCallback: (pattern) {
-                  return _suggestions
-                      .where((suggestion) =>
-                      suggestion
-                          .toLowerCase()
-                          .contains(pattern.toLowerCase()))
-                      .toList();
-                },
-                itemBuilder: (context, suggestion) {
-                  return ListTile(
-                    title: Text(suggestion.toString()),
-                  );
-                },
-                onSuggestionSelected: (suggestion) {
-                  controller.text = suggestion.toString();
-                },
-              ),
-              /*child: TextField(
+                  child: Center(
+                    child: TypeAheadField(
+                      minCharsForSuggestions: 3,
+                      hideOnEmpty: true,
+                      hideOnLoading: true,
+                      textFieldConfiguration: TextFieldConfiguration(
+                        // autofocus: true,
+                        controller: controller,
+                        textAlign: TextAlign.center,
+                        maxLength: parameter.maxLength,
+                        keyboardType: textInputType,
+                        onChanged: (v) {
+                          _checkInput(v);
+                        },
+
+                        style: TextStyle(
+                          color: GeneralColor.black,
+                          fontWeight: FontWeight.bold,
+                          fontSize: FontSizeFile.l_size,
+                        ),
+                        decoration: const InputDecoration(
+                          border: InputBorder.none,
+                          counterText: "",
+                        ),
+                      ),
+                      suggestionsCallback: (pattern) {
+                        return _suggestions
+                            .where((suggestion) => suggestion
+                                .toLowerCase()
+                                .contains(pattern.toLowerCase()))
+                            .toList();
+                      },
+                      itemBuilder: (context, suggestion) {
+                        return ListTile(
+                          title: Text(suggestion.toString()),
+                        );
+                      },
+                      onSuggestionSelected: (suggestion) {
+                        controller.text = suggestion.toString();
+                      },
+                    ),
+                    /*child: TextField(
                 onChanged: _checkInput,
                 maxLength: parameter.maxLength,
                 // inputFormatters: <TextInputFormatter>[
@@ -312,11 +310,10 @@ class _ParameterTile extends State<ParameterTile> {
                   border: InputBorder.none,
                 ),
               ),*/
-            ),
-          ),
-          SizedBox(height: 8.0),
+                  ),
+                ),
+          // SizedBox(height: 8.0),
 
-          // Row for the score indicators
           if (_hasInput)
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
@@ -327,11 +324,10 @@ class _ParameterTile extends State<ParameterTile> {
                 ),
                 SizedBox(width: 4.0),
                 Text(
-                  "${controller.text.length}/${controller.text.length>parameter.minLength ? parameter.maxLength:parameter.minLength}",
-                  style: TextStyle(color: _isCorrect ? Colors.green : Colors.red),
+                  "${controller.text.length}/${controller.text.length > parameter.minLength ? parameter.maxLength : parameter.minLength}",
+                  style:
+                      TextStyle(color: _isCorrect ? Colors.green : Colors.red),
                 ),
-
-
               ],
             ),
         ],
@@ -343,7 +339,7 @@ class _ParameterTile extends State<ParameterTile> {
     showDatePicker(
         context: context,
         initialDate: DateTime.now(),
-         firstDate: DateTime(2000, 1),
+        firstDate: DateTime(2000, 1),
         lastDate: DateTime(2050, 1),
         builder: (context, picker) {
           return Theme(
@@ -371,8 +367,8 @@ class _ParameterTile extends State<ParameterTile> {
             day = "0" + day;
           }
 
-           toDate = pickedDate.year.toString()  + month +  day;
-          controller.text=toDate;
+          toDate = pickedDate.year.toString() + month + day;
+          controller.text = toDate;
         });
       }
       //do whatever you want

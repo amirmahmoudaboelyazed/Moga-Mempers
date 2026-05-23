@@ -15,6 +15,7 @@ import '../../Screens/Reports/CreditMovementsReport/CreditMovementsReport.dart';
 import '../../Screens/Reports/DailyCredit/DailyCredits.dart';
 import '../../Screens/Reports/DetailedReport/DetailedReport.dart';
 import '../../Screens/Reports/PendingBills.dart';
+import '../../Screens/Reports/PrintByID.dart';
 import '../../Screens/Reports/ReportsCategory.dart';
 import '../../Screens/SellersServices/Agents/CreateNewAgentUnderAgent.dart';
 import '../../Screens/SellersServices/CreditTransfer/CreditTransfer.dart';
@@ -100,6 +101,12 @@ class _MainCategoryTile extends State<MainCategoryTile> {
               builder: (context) => CreditMovementsReport(
                     userCode: '',
                   )));
+    }
+    else if (name == "طباعه برقم العمليه") {
+      Navigator.push(
+          context,
+          MaterialPageRoute(
+              builder: (context) => PrintByID()));
     } else if (name == Translations.of(context)!.billsReports) {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => BillsReports()));

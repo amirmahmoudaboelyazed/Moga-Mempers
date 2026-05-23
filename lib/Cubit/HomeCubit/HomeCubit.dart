@@ -26,8 +26,10 @@ import 'package:mogapayment/Utils/Common.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../Datebase/DatebaseRepositry2.dart';
 import '../../Datebase/Entity/Service.dart';
 import '../../Model/Body/ServicesBody/SearchForServiceBody.dart';
+import '../../Ui/Screens/Authoriation/DownloadPhotos.dart';
 import '../../Ui/Screens/Home/MainHome.dart';
 import 'package:mogapayment/Datebase/Entity/Category.dart' as db;
 
@@ -57,7 +59,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   getLocalCategories(BuildContext context) async {
     try {
-      var response = await DataBaseRepositry.getCategories();
+      var response = await DataBaseRepositry2.getCategories();
       emit(CategoriesSuccessState(response));
     } catch (ex) {
       emit(CategoriesErrorState(ex.toString()));
@@ -68,12 +70,13 @@ class HomeCubit extends Cubit<HomeState> {
     try {
       emit(FavouritesLoadState());
 
-      var response = await DataBaseRepositry.getFavServices();
+      var response = await DataBaseRepositry2.getFavServices();
       emit(FavouritesSuccessState(response));
     } catch (ex) {
       emit(FavouritesErrorState(ex.toString()));
     }
   }
+
 
   //////////////// Update Fav ////////////////////
 
@@ -88,7 +91,7 @@ class HomeCubit extends Cubit<HomeState> {
         if (res.code == 200) {
           BlocProvider.of<ServicesCubit>(context)
               .updateFavServices(context, isFav, serviceID);
-          UtilsFunctions.createToast(res.message!);
+          // UtilsFunctions.createToast(res.message!);
         } else {
           UtilsFunctions.createToast(res.message!);
         }
@@ -119,10 +122,10 @@ class HomeCubit extends Cubit<HomeState> {
       if (response.code == 200) {
         updateApp(context, response.data!);
       } else if (response.code == 401) {
-        ServicesProgress.dismiss();
+        // ServicesProgress.dismiss();
         UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
       } else {
-        ServicesProgress.dismiss();
+        // ServicesProgress.dismiss();
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
@@ -133,7 +136,7 @@ class HomeCubit extends Cubit<HomeState> {
         );
       }
     } catch (e) {
-      Progress.dismiss();
+      // Progress.dismiss();
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
@@ -435,35 +438,37 @@ class HomeCubit extends Cubit<HomeState> {
 
   Future<bool> removeAllData(BuildContext context) async {
     try {
-      bool deleteParameters =
-          await DataBaseRepositry.removeParametersFromDateBase();
-      if (deleteParameters) {
-        bool deleteProviders =
-            await DataBaseRepositry.removeProvidersFromDateBase();
-        if (deleteProviders) {
-          bool deleteServices =
-              await DataBaseRepositry.removeServicesFromDateBase();
-          if (deleteServices) {
-            bool deleteCategories =
-                await DataBaseRepositry.removeCategoriesFromDateBase();
-            if (deleteCategories) {
-              return true;
-            } else {
-              errorMessage(context);
-              return false;
-            }
-          } else {
-            errorMessage(context);
-            return false;
-          }
-        } else {
-          errorMessage(context);
-          return false;
-        }
-      } else {
-        errorMessage(context);
-        return false;
-      }
+      // bool deleteParameters =
+      //     await DataBaseRepositry2.removeParametersFromDateBase();
+      // if (deleteParameters) {
+      //   bool deleteProviders =
+      //       await DataBaseRepositry2.removeProvidersFromDateBase();
+      //   if (deleteProviders) {
+      //     bool deleteServices =
+      //         await DataBaseRepositry2.removeServicesFromDateBase();
+      //     if (deleteServices) {
+      //       bool deleteCategories =
+      //           await DataBaseRepositry2.removeCategoriesFromDateBase();
+      //       if (deleteCategories) {
+      //         return true;
+      //       } else {
+      //         errorMessage(context);
+      //         return false;
+      //       }
+      //     } else {
+      //       errorMessage(context);
+      //       return false;
+      //     }
+      //   } else {
+      //     errorMessage(context);
+      //     return false;
+      //   }
+      // } else {
+      //   errorMessage(context);
+      //   return false;
+      // }
+
+      return  await DataBaseRepositry2.clearAllDatabase();
     } catch (e) {
       errorMessage(context);
       return false;
@@ -502,56 +507,98 @@ class HomeCubit extends Cubit<HomeState> {
       return false;
     }
   }
-
-  updateServices(
-      BuildContext context,
-      serviceListResponse.Data servicesData,
-      ) async {
+  updateServices(BuildContext context, serviceListResponse.Data servicesData) async {
     try {
-      final item = servicesData.item;
-
-      // check if item موجود و فيه بيانات
-      final hasData = item != null &&
-          ((item.categories?.isNotEmpty ?? false) ||
-              (item.providers?.isNotEmpty ?? false) ||
-              (item.services?.isNotEmpty ?? false) ||
-              (item.parameters?.isNotEmpty ?? false));
-
+      await DataBaseRepositry2.storeData(servicesData, context);
       SharedPreferences prefs = await SharedPreferences.getInstance();
-      prefs.setString(Common.Version, servicesData.version?.api ?? "");
-      prefs.setBool(Common.isNewServices, false);
-      if(servicesData.lastServiceID !=null){
-        prefs.setInt(Common.LastServiceID, servicesData.lastServiceID!);
-      }
-      if (servicesData.serviceListVersion != null) {
-        prefs.setInt(Common.ServiceListVersion, servicesData.serviceListVersion! );
-      }
+          prefs.setString(Common.Version, servicesData.version?.api ?? "");
+          prefs.setBool(Common.isNewServices, false);
+          if(servicesData.lastServiceID !=null){
+            prefs.setInt(Common.LastServiceID, servicesData.lastServiceID!);
+          }
+          if (servicesData.serviceListVersion != null) {
+            prefs.setInt(Common.ServiceListVersion, servicesData.serviceListVersion! );
+          }
 
-
-
-      if (hasData) {
-        await DataBaseRepositry.storePartialData(servicesData, context);
-
-        ServicesProgress.dismiss();
-        Common.speak("update_done");
-        UtilsFunctions.createToast(Translations.of(context)!.updateSuccess);
-
-        Navigator.pushAndRemoveUntil<dynamic>(
-          context,
-          MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(),
-          ),
-              (route) => false,
-        );
-      } else {
-        ServicesProgress.dismiss();
-        UtilsFunctions.createToast("لا توجد بيانات للتحديث");
-      }
+      // ServicesProgress.dismiss();
+      Common.speak("update_done");
+      Navigator.pushAndRemoveUntil<dynamic>(
+        context,
+        MaterialPageRoute<dynamic>(
+          builder: (BuildContext context) => MainHome(),
+        ),
+            (route) => false,
+      );
+      // Navigator.pushAndRemoveUntil<dynamic>(
+      //   context,
+      //   MaterialPageRoute<dynamic>(
+      //     builder: (BuildContext context) => DownloadPhotos(),
+      //   ),
+      //       (route) => false, //if you want to disable back feature set to false
+      // );
     } catch (e) {
-      ServicesProgress.dismiss();
       errorMessage(context);
     }
   }
+
+
+
+
+
+
+
+
+  // updateServices(
+  //     BuildContext context,
+  //     serviceListResponse.Data servicesData,
+  //     ) async {
+  //   try {
+  //
+  //
+  //     final item = servicesData.item;
+  //
+  //     // check if item موجود و فيه بيانات
+  //     final hasData = item != null &&
+  //         ((item.categories?.isNotEmpty ?? false) ||
+  //             (item.providers?.isNotEmpty ?? false) ||
+  //             (item.services?.isNotEmpty ?? false) ||
+  //             (item.parameters?.isNotEmpty ?? false));
+  //
+  //     SharedPreferences prefs = await SharedPreferences.getInstance();
+  //     prefs.setString(Common.Version, servicesData.version?.api ?? "");
+  //     prefs.setBool(Common.isNewServices, false);
+  //     if(servicesData.lastServiceID !=null){
+  //       prefs.setInt(Common.LastServiceID, servicesData.lastServiceID!);
+  //     }
+  //     if (servicesData.serviceListVersion != null) {
+  //       prefs.setInt(Common.ServiceListVersion, servicesData.serviceListVersion! );
+  //     }
+  //
+  //
+  //
+  //     if (hasData) {
+  //       await DataBaseRepositry.storePartialData(servicesData, context);
+  //
+  //       ServicesProgress.dismiss();
+  //       Common.speak("update_done");
+  //       UtilsFunctions.createToast(Translations.of(context)!.updateSuccess);
+  //
+  //       Navigator.pushAndRemoveUntil<dynamic>(
+  //         context,
+  //         MaterialPageRoute<dynamic>(
+  //           builder: (BuildContext context) => MainHome(),
+  //         ),
+  //             (route) => false,
+  //       );
+  //     } else {
+  //       ServicesProgress.dismiss();
+  //       UtilsFunctions.createToast("لا توجد بيانات للتحديث");
+  //     }
+  //   } catch (e) {
+  //     ServicesProgress.dismiss();
+  //     errorMessage(context);
+  //   }
+  // }
 
   saveSearchedService(BuildContext context, serviceListResponse.Data data) async {
     try {

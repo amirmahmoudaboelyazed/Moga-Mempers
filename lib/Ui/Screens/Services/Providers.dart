@@ -12,7 +12,9 @@ import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Ui/Widgets/Services/ProviderTile.dart';
 
+import '../../../Utils/AppUrl.dart';
 import '../../../Utils/Common.dart';
+import '../../Widgets/Home/CategoryTile.dart';
 
 class Providers extends StatefulWidget {
   String categoryID;
@@ -155,4 +157,6 @@ class _Providers extends State<Providers> {
     );
 
   }
+
+
 }

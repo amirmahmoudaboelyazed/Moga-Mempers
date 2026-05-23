@@ -7,8 +7,11 @@ import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:mogapayment/Datebase/Entity/Service.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../../../Utils/AppUrl.dart';
+import '../../../Utils/Common.dart';
+import '../Home/CategoryTile.dart';
 import 'ProviderImage.dart';
 
 class ServiceTile extends StatefulWidget {
@@ -38,8 +41,13 @@ class _ServiceTile extends State<ServiceTile> {
   _ServiceTile(this.service, this.providerID, this.ProviderIcon,
       this.providerName, this.categoryID, this.categoryName);
 
+
+
+
+
   @override
   Widget build(BuildContext context) {
+
     return InkWell(
       child: Directionality(
         textDirection: TextDirection.rtl, // For RTL languages like Arabic
@@ -63,12 +71,13 @@ class _ServiceTile extends State<ServiceTile> {
               //   width: MediaQuery.of(context).size.width * .15,
               //   height: MediaQuery.of(context).size.height * .07,
               // ),
-              Image.file(
-                File(ProviderIcon),
-                width: MediaQuery.of(context).size.width*.15,
-                height: MediaQuery.of(context).size.height*.07,
-                fit: BoxFit.fill,
-              ),
+              // Image.file(
+              //   File("${Common.path}/${widget.ProviderIcon.split("/").last}"),
+              //   width: MediaQuery.of(context).size.width*.15,
+              //   height: MediaQuery.of(context).size.height*.07,
+              //   fit: BoxFit.fill,
+              // ),
+              _buildImage(ProviderIcon ),
               const SizedBox(height: 8),
               Container(
                 alignment: Alignment.center,
@@ -124,10 +133,59 @@ class _ServiceTile extends State<ServiceTile> {
             context,
             service.ExceptionCase,
             service.ServiceVersion,
-            service.fieldsAutoUpdateEnabled,
+            service.fieldsAutoUpdateEnabled,service.ExceptionCase
         );
 
       },
     );
   }
+
+  Widget _buildImage(icon) {
+    // Widget fallback = Image.asset(
+    //   "assets/images/app_logo.png",
+    //   fit: BoxFit.contain,
+    // );
+
+    Widget fallback = Image.network(
+      "https://${AppUrl.AppDomain}${icon}",
+      fit: BoxFit.contain,
+    );
+
+
+
+
+    final imageKey =
+        icon.split("/").last;
+
+    final spriteData = Common.spriteMap[imageKey.replaceAll(".png", "")];
+
+    if (spriteData != null) {
+      final spriteImage =
+      Common.sprites[spriteData.imageName];
+
+      if (spriteImage == null) {
+        return fallback;
+      }
+
+      return SizedBox(
+        height: MediaQuery.of(context).size.height*.07,
+        width:MediaQuery.of(context).size.width*.15,
+        child: RepaintBoundary(
+          child: CustomPaint(
+            painter: SpritePainter(
+              image: spriteImage,
+              x: spriteData.x,
+              y: spriteData.y,
+              width: spriteData.width ,
+              height: spriteData.height,
+            ),
+            child: const SizedBox.expand(),
+          ),
+        ),
+      );
+    }
+
+    return fallback;
+  }
+
 }

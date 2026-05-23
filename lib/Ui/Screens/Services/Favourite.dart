@@ -40,7 +40,7 @@ class _Favourite extends State<Favourite> {
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(
               Translations.of(context)!.favourite,
-                  () {
+              () {
                 Navigator.pop(context);
               },
             ),
@@ -74,60 +74,53 @@ class _Favourite extends State<Favourite> {
   }
 
   setFav(List<Service> data) {
-    final filteredData = data
-        .where((e) => e.isMainService == true )
-        .toList();
+    final filteredData = data.where((e) => e.isMainService == true).toList();
     double aspectRatio = .8;
-    int itemsCount=3;
+    int itemsCount = 3;
     if (MediaQuery.of(context).size.height < 500) {
       aspectRatio = 1.2;
-      itemsCount=2;
+      itemsCount = 2;
     }
-    if (filteredData.length==1) {
+    if (filteredData.length == 1) {
       aspectRatio = .5;
-      itemsCount=1;
+      itemsCount = 1;
     }
     return Container(
-      margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-      child: MediaQuery.removePadding(
-        context: context,
-        removeTop: true,
-        child:GridView(
-          physics: const ClampingScrollPhysics (),
-      shrinkWrap: true,
-      // itemCount: data.length,
-      padding: EdgeInsets.zero,
-      children: [
-        // render all the cards with *automatic child placement*
-        for (var i = 0; i < filteredData.length; i++)
-          Stack(
+        margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+        child: MediaQuery.removePadding(
+          context: context,
+          removeTop: true,
+          child: GridView(
+            physics: const ClampingScrollPhysics(),
+            shrinkWrap: true,
+            // itemCount: data.length,
+            padding: EdgeInsets.zero,
             children: [
-
-              Row(
-                children: [
-                  Expanded(
-                    child: FavouriteTile(filteredData[i])),
-
-                ],
-              ),
-
+              // render all the cards with *automatic child placement*
+              for (var i = 0; i < filteredData.length; i++)
+                Stack(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(child: FavouriteTile(filteredData[i])),
+                      ],
+                    ),
+                  ],
+                ),
             ],
+            // itemBuilder: (context, index) => CategoryTile(data[index]),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: itemsCount, childAspectRatio: aspectRatio),
           ),
-      ],
-      // itemBuilder: (context, index) => CategoryTile(data[index]),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: itemsCount, childAspectRatio: aspectRatio),
-    ),)
+        )
 
-      //   ListView.builder(
-      //       physics: const NeverScrollableScrollPhysics(),
-      //       shrinkWrap: true,
-      //       itemCount: data.length,
-      //       itemBuilder: (context, index) => FavouriteTile(data[index])),
-      // ),
+        //   ListView.builder(
+        //       physics: const NeverScrollableScrollPhysics(),
+        //       shrinkWrap: true,
+        //       itemCount: data.length,
+        //       itemBuilder: (context, index) => FavouriteTile(data[index])),
+        // ),
 
-
-    );
-
+        );
   }
 }

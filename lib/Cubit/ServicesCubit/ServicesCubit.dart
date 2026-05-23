@@ -50,7 +50,8 @@ import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Common.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import 'package:mogapayment/Datebase/Entity/Category.dart' as db;
+import '../../Datebase/DatebaseRepositry2.dart';
 import '../../Datebase/TransactionsDio.dart';
 import '../../Model/Response/ReportsResponse/PrintResponse.dart';
 import '../../Model/Response/ServicesResponse/MainPrintResponse.dart';
@@ -118,7 +119,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
   getLocalProviders(String categoryID, BuildContext context) async {
     try {
-      var response = await DataBaseRepositry.getProviders(categoryID);
+      var response = await DataBaseRepositry2.getProviders(categoryID);
 
       // if(response.isEmpty){
       // Common.speak("services_update_wait");
@@ -135,7 +136,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
   getLocalServices(String providerID, BuildContext context) async {
     try {
-      var response = await DataBaseRepositry.getServices(providerID);
+      var response = await DataBaseRepositry2.getServices(providerID);
       response.forEach((element) {
         // print('objectService::: ${element.nameAr}');
       });
@@ -154,7 +155,7 @@ class ServicesCubit extends Cubit<ServicesState> {
 
   getLocalParameters(String serviceID, BuildContext context, int serviceType) async {
         try {
-          var response = await DataBaseRepositry.getParameters(serviceID);
+          var response = await DataBaseRepositry2.getParameters(serviceID);
           print("getLocalParametersResponse: ${response.length}");
           if ((response.isEmpty && serviceType != 4)) {
               Common.speak("service_is_being_updated");
@@ -371,14 +372,14 @@ class ServicesCubit extends Cubit<ServicesState> {
 
         } else if (paymentResponse.code == 500) {
           UtilsFunctions.createToast(paymentResponse.message!);
-          PrintBody body =
-              PrintBody(transactionNumber: paymentBody.paymentBillInfo);
-          Progress.show(context);
-          BlocProvider.of<ReportsCubit>(context).PrintMogaResit(
-            context,
-            "V1",
-            body,
-          );
+          // PrintBody body =
+          //     PrintBody(transactionNumber: paymentBody.paymentBillInfo);
+          // Progress.show(context);
+          // BlocProvider.of<ReportsCubit>(context).PrintMogaResit(
+          //   context,
+          //   "V1",
+          //   body,
+          // );
         } else {
           UtilsFunctions.createToast(paymentResponse.message!);
           if (paymentResponse.message!.contains("Invalid Bill Type Code")) {
@@ -1732,7 +1733,7 @@ class ServicesCubit extends Cubit<ServicesState> {
     BuildContext context,
     int exceptionCase,
     int serviceVersion,
-    bool fieldsAutoUpdateEnabled,
+    bool fieldsAutoUpdateEnabled,ExceptionCase
   ) async {
     try {
       print("fieldsAutoUpdateEnabled $serviceID ::: $fieldsAutoUpdateEnabled");
@@ -1896,7 +1897,7 @@ if(utilityType.contains('Electricity')){
                 "",
                 -1,
                 serviceVersion,
-                fieldsAutoUpdateEnabled,
+                fieldsAutoUpdateEnabled,ExceptionCase
               ),
             ),
           );
@@ -1922,7 +1923,7 @@ if(utilityType.contains('Electricity')){
 
   updateFavServices(BuildContext context, bool isFav, String serviceID) async {
     try {
-      await DataBaseRepositry.updateFavService(isFav, serviceID);
+      await DataBaseRepositry2.updateFavService(isFav, serviceID);
       if (isFav) {
       } else {}
     } catch (e) {

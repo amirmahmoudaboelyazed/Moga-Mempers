@@ -453,10 +453,14 @@ class _ReportsCategory extends State<ReportsCategory> {
         img: "assets/images/search_by_number.png"));
     list.add(MainCategory(
         name: Translations.of(context)!.transactionsReports,
-        img: "assets/images/transactions_report.png"));
+        img: "assets/images/212-removebg-preview.png"));
+
     list.add(MainCategory(
-        name: Translations.of(context)!.billsReports,
-        img: "assets/images/bills_report.png"));
+        name: "طباعه برقم العمليه",
+        img: "assets/images/printById.png"));
+    // list.add(MainCategory(
+    //     name: Translations.of(context)!.billsReports,
+    //     img: "assets/images/bills_report.png"));
     list.add(MainCategory(
         name: Translations.of(context)!.pendingBills,
         img: "assets/images/pending_transactions_report.png"));

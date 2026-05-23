@@ -18,7 +18,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
 # version: +1
-version: 10.2.10+10.2.10
+version: 10.3.6+10.3.6
 
 environment:
   sdk: '>=2.16.2 <3.0.0'
@@ -55,29 +55,29 @@ dependencies:
   build_runner: ^1.10.3
   permission_handler: ^10.2.0
 #  flutter_simple_permissions: ^0.0.1
-  bluetooth_thermal_printer:
-  esc_pos_utils: ^1.1.0
+#  bluetooth_thermal_printer:
+#  esc_pos_utils: ^1.1.0
   screenshot: ^1.2.3
   url_launcher: ^6.0.3
   image_picker: ^0.8.5+3
 #  flutter_contacts: 1.1.7+1
-  path_provider: ^2.0.15
-  flutter_share: ^2.0.0
-  basic_utils: any
-  image_gallery_saver: ^1.7.1
-  uri_to_file: ^0.2.0
+#  path_provider: ^2.0.15
+#  flutter_share: ^2.0.0
+#  basic_utils: any
+#  image_gallery_saver: ^1.7.1
+#  uri_to_file: ^0.2.0
   share_plus: ^2.1.4
   random_password_generator: ^0.2.1
   device_info_plus:
   cached_network_image: any
-  image_downloader: ^0.31.0
-  dio: ^5.1.2
-  percent_indicator: ^4.2.3
+#  image_downloader: ^0.31.0
+#  dio: ^5.1.2
+#  percent_indicator: ^4.2.3
   restart_app:
   platform_device_id:
   sqflite:
-  badges:
-  carousel_slider: ^4.2.1
+#  badges:
+#  carousel_slider: ^4.2.1
   syncfusion_flutter_datagrid: 20.1.50
   audioplayers:
   qr_flutter: ^4.0.0
@@ -88,7 +88,10 @@ dependencies:
   flutter_typeahead : any
   signalr_core: ^1.1.0
   flutter_local_notifications: ^9.9.0
-  uuid: ^3.0.7
+#  uuid: ^3.0.7
+#  clay_containers:
+  flutter_neumorphic: ^3.2.0
+  syncfusion_flutter_core: 20.1.60
 #  qr_code_scanner: ^1.0.1
 #  super_easy_permissions: ^0.1.1
 #  permission_handler: ^8.3.0
@@ -173,42 +176,6 @@ flutter:
           weight: 300
         - asset: fonts/Cairo-SemiBold.ttf
           weight: 700
-    - family: Schools
-      fonts:
-        - asset: fonts/Schools.ttf
-
-    - family: light
-      fonts:
-        - asset: fonts/RobotoCondensed-LightItalic.ttf
-
-    - family: meduimRoboto
-      fonts:
-        - asset: fonts/RobotoCondensed-LightItalic.ttf
-
-    - family: boldIt
-      fonts:
-        - asset: fonts/RobotoCondensed-BoldItalic.ttf
-    - family: bold
-      fonts:
-        - asset: fonts/RobotoCondensed-Bold.ttf
-
-    - family: italic
-      fonts:
-        - asset: fonts/RobotoCondensed-Italic.ttf
 
 
-    - family: regular
-      fonts:
-        - asset: fonts/DelaGothicOne-Regular.ttf
-    - family: MarckScript
-      fonts:
-        - asset: fonts/MarckScript-Regular.ttf
-    - family: boldTajawal
-      fonts:
-        - asset: fonts/Tajawal-Bold.ttf
-    - family: medium
-      fonts:
-        - asset: fonts/Tajawal-Medium.ttf
-    - family: semibold
-      fonts:
-        - asset: fonts/URWGeometricArabic-SemiBold.ttf
+

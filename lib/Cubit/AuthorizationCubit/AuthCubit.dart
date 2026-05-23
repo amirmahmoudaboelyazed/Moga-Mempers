@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:isolate';
 
 import 'package:device_info_plus/device_info_plus.dart';
@@ -18,6 +19,7 @@ import 'package:mogapayment/Model/Response/ServicesResponse/ServicesListResponse
     as c2;
 import 'package:mogapayment/Repositry/AuthorizationRepositry.dart';
 import 'package:mogapayment/Repositry/ServicesRepositry.dart';
+import 'package:mogapayment/Ui/Screens/Authoriation/DownloadServices.dart';
 import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
 import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
@@ -26,6 +28,7 @@ import 'package:mogapayment/Utils/Common.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../Datebase/DatebaseRepositry2.dart';
 import '../../Model/Body/AuthorizationBody/CreateNewAccountBody.dart';
 import '../../Model/Response/AuthorizationResponse/AddressResponse.dart';
 import '../../Model/Response/AuthorizationResponse/AttachmentsResponse.dart';
@@ -33,8 +36,10 @@ import '../../Model/Response/AuthorizationResponse/CreateNewAccountResponse.dart
 import '../../Model/Response/ServicesResponse/ServicesListResponse.dart';
 import '../../Repositry/HomeRepositry.dart';
 import '../../Ui/Screens/Authoriation/ConfimCode.dart';
+import '../../Ui/Screens/Authoriation/DownloadPhotos.dart';
 import '../../Ui/Screens/Home/MainHome.dart';
 import '../../Ui/Utils/NetworkHelper.dart';
+import '../../Ui/Utils/ServicesProgress.dart';
 
 part 'AuthState.dart';
 
@@ -49,6 +54,7 @@ class AuthCubit extends Cubit<AuthState> {
     try {
       var response = await loginApi(loginBody);
       if (response.code == 200) {
+        Progress.dismiss();
         _prefs.setString(Common.OldMessage, loginBody.OldSmsCode!);
         saveUserPassword(
             loginBody.rememberMe, loginBody.userName, loginBody.password);
@@ -72,14 +78,14 @@ class AuthCubit extends Cubit<AuthState> {
           type="Mobile";
         }
         if(!type.contains("SUNMI")){
-          final networkHelper = NetworkHelper();
-          if (await networkHelper.isWifiConnected()) {
+          // final networkHelper = NetworkHelper();
+          // if (await networkHelper.isWifiConnected()) {
             await Common.platform.invokeMethod('update' + type, []);
-          } else {
-            UtilsFunctions.createToast(
-              "يجب تشغيل الواي فاي لتحديث التطبيق",
-            );
-          }
+          // } else {
+          //   UtilsFunctions.createToast(
+          //     "يجب تشغيل الواي فاي لتحديث التطبيق",
+          //   );
+          // }
 
         }else{
           UtilsFunctions.createToast("يجب تحديث التطبيق من الاستور");
@@ -99,6 +105,7 @@ class AuthCubit extends Cubit<AuthState> {
         }
       }
     } catch (e) {
+      log(e.toString());
       Progress.dismiss();
       // UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
@@ -114,20 +121,52 @@ class AuthCubit extends Cubit<AuthState> {
           c4.AccountInfoResponse.fromJson(json.decode(response.body));
       if (statusCode == 200) {
         SharedPreferences prefs = await SharedPreferences.getInstance();
-
+        var ImageDownloaded = prefs.getString(Common.ImageDownloaded) ?? "";
         prefs.setString(
             Common.UserCode, accountInfoResponse.data!.userCode.toString());
         print(accountInfoResponse.data!.userCode.toString());
         Progress.dismiss();
         Common.speak("welcome");
+        // ServicesProgress.dismiss();
+        // Common.speak("update_done");
+        // Navigator.pushAndRemoveUntil<dynamic>(
+        //   context,
+        //   MaterialPageRoute<dynamic>(
+        //     builder: (BuildContext context) => MainHome(),
+        //   ),
+        //       (route) => false,
+        // );
+
+
+
+        // ImageDownloaded == "ImageDownloaded"
+        //     ?
 
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
             builder: (BuildContext context) => MainHome(),
           ),
-          (route) => false,
+              (route) => false, //if you want to disable back feature set to false
         );
+
+
+        //     : Navigator.pushAndRemoveUntil<dynamic>(
+        //   context,
+        //   MaterialPageRoute<dynamic>(
+        //     builder: (BuildContext context) => DownloadPhotos(),
+        //   ),
+        //       (route) => false, //if you want to disable back feature set to false
+        // );
+
+
+        // Navigator.pushAndRemoveUntil<dynamic>(
+        //   context,
+        //   MaterialPageRoute<dynamic>(
+        //     builder: (BuildContext context) => MainHome(),
+        //   ),
+        //   (route) => false,
+        // );
       } else if (statusCode == 666) {
         Progress.dismiss();
         UtilsFunctions.createToast("يجب تحديث التطبيق");
@@ -224,10 +263,21 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   checkDatebase(BuildContext context, c1.Data loginData) async {
-    var response = await DataBaseRepositry.getCategories();
+    var response = await DataBaseRepositry2.getCategories();
     print('checkDatebase:: $response');
     if (response.isEmpty) {
-      updateApp(context, loginData);
+
+      // updateApp(context, loginData);
+      Navigator.pushAndRemoveUntil<dynamic>(
+        context,
+        MaterialPageRoute<dynamic>(
+          builder: (BuildContext context) => DownloadServices(loginData: loginData,),
+        ),
+            (route) => false,
+      );
+
+
+
     } else {
       saveUserData(context, loginData);
     }
@@ -359,83 +409,73 @@ class AuthCubit extends Cubit<AuthState> {
 
 
 
-  Future<void> runIsolate(c2.Data serviceData) async {
-    // showLoadingDialog(context); // عرض الديالوج
-    await Future.delayed(Duration(seconds: 1));
-    print("In Isolate Method Start Api");
-    // Create a ReceivePort to get data from the isolate
-    ReceivePort receivePort = ReceivePort();
+  // Future<void> runIsolate(c2.Data serviceData) async {
+  //   // showLoadingDialog(context); // عرض الديالوج
+  //   await Future.delayed(Duration(seconds: 1));
+  //   print("In Isolate Method Start Api");
+  //   // Create a ReceivePort to get data from the isolate
+  //   ReceivePort receivePort = ReceivePort();
+  //
+  //   // Spawn the isolate
+  //     await Isolate.spawn(storeIcons(serviceData), receivePort.sendPort);
+  //   // Navigator.pop(context); // إغلاق الديالوج
+  //
+  //   // Listen for the data from the isolate
+  //   receivePort.listen((data) {
+  //     print('The result is $data');
+  //     receivePort.close();
+  //   });
+  // }
 
-    // Spawn the isolate
-      await Isolate.spawn(storeIcons(serviceData), receivePort.sendPort);
-    // Navigator.pop(context); // إغلاق الديالوج
-
-    // Listen for the data from the isolate
-    receivePort.listen((data) {
-      print('The result is $data');
-      receivePort.close();
-    });
-  }
-
-  storeIcons(c2.Data data) async {
-    await DataBaseRepositry.updateServiceAndProviderData(
-        data.item!.providers!);
-  }
+  // storeIcons(c2.Data data) async {
+  //   await DataBaseRepositry.updateServiceAndProviderData(
+  //       data.item!.providers!);
+  // }
 
   Future<bool> removeAllData(BuildContext context) async {
     try {
-      bool deleteParameters =
-          await DataBaseRepositry.removeParametersFromDateBase();
-      if (deleteParameters) {
-        bool deleteProviders =
-            await DataBaseRepositry.removeProvidersFromDateBase();
-        if (deleteProviders) {
-          bool deleteServices =
-              await DataBaseRepositry.removeServicesFromDateBase();
-          if (deleteServices) {
-            bool deleteCategories =
-                await DataBaseRepositry.removeCategoriesFromDateBase();
-            if (deleteCategories) {
-              return true;
-            } else {
-              errorMessage(context);
-              return false;
-            }
-          } else {
-            errorMessage(context);
-            return false;
-          }
-        } else {
-          errorMessage(context);
-          return false;
-        }
-      } else {
-        errorMessage(context);
-        return false;
-      }
+      return  await DataBaseRepositry2.clearAllDatabase();
     } catch (e) {
       errorMessage(context);
       return false;
     }
   }
 
-  updateServices(
-      BuildContext context, c1.Data loginData, c2.Data servicesData) async {
+  // updateServices(
+  //     BuildContext context, c1.Data loginData, c2.Data servicesData) async {
+  //   try {
+  //     await DataBaseRepositry.storeData(servicesData, context);
+  //     SharedPreferences prefs = await SharedPreferences.getInstance();
+  //     prefs.setString(Common.Version, servicesData.version!.api!);
+  //     prefs.setInt(Common.LastServiceID, servicesData.lastServiceID!);
+  //     prefs.setInt(Common.ServiceListVersion, servicesData.serviceListVersion!);
+  //     print("servicesData.lastServiceID!: ${servicesData.lastServiceID!}");
+  //     runIsolate(servicesData);
+  //     saveUserData(context, loginData);
+  //   } catch (e) {
+  //     print("updateServicesException : " + e.toString());
+  //     errorMessage(context);
+  //   }
+  // }
+  updateServices(BuildContext context,c1.Data loginData, c2.Data servicesData) async {
     try {
-      await DataBaseRepositry.storeData(servicesData, context);
+      await DataBaseRepositry2.storeData(servicesData, context);
       SharedPreferences prefs = await SharedPreferences.getInstance();
-      prefs.setString(Common.Version, servicesData.version!.api!);
-      prefs.setInt(Common.LastServiceID, servicesData.lastServiceID!);
-      prefs.setInt(Common.ServiceListVersion, servicesData.serviceListVersion!);
-      print("servicesData.lastServiceID!: ${servicesData.lastServiceID!}");
-      runIsolate(servicesData);
+      prefs.setString(Common.Version, servicesData.version?.api ?? "");
+      prefs.setBool(Common.isNewServices, false);
       saveUserData(context, loginData);
+      if(servicesData.lastServiceID !=null){
+        prefs.setInt(Common.LastServiceID, servicesData.lastServiceID!);
+      }
+      if (servicesData.serviceListVersion != null) {
+        prefs.setInt(Common.ServiceListVersion, servicesData.serviceListVersion! );
+      }
+
+
     } catch (e) {
-      print("updateServicesException : " + e.toString());
       errorMessage(context);
     }
   }
-
   errorMessage(BuildContext context) {
     Progress.dismiss();
     UtilsFunctions.createToast(Translations.of(context)!.errUpdate);
@@ -446,8 +486,36 @@ class AuthCubit extends Cubit<AuthState> {
     prefs.setString(Common.AccessToken, data.accessToken!);
     prefs.setString(Common.RefreshToken, data.refreshToken!);
     prefs.setBool(Common.isLogin, true);
+
+
+    var ImageDownloaded = prefs.getString(Common.ImageDownloaded) ?? "";
+    prefs.setString(
+        Common.UserCode, data.UserCode.toString());
+    print(data.UserCode.toString());
+    // Progress.dismiss();
+    Common.speak("welcome");
+
+
+
+    // ImageDownloaded == "ImageDownloaded"
+    //     ?
+    Navigator.pushAndRemoveUntil<dynamic>(
+      context,
+      MaterialPageRoute<dynamic>(
+        builder: (BuildContext context) => MainHome(),
+      ),
+          (route) => false,
+    );
+    //     : Navigator.pushAndRemoveUntil<dynamic>(
+    //   context,
+    //   MaterialPageRoute<dynamic>(
+    //     builder: (BuildContext context) => DownloadPhotos(),
+    //   ),
+    //       (route) => false,
+    // );
+
     // prefs.setBool(Common.isDataSaved, true);
-    getAccountInfo(context);
+    // getAccountInfo(context);
   }
 
   createNewAccount(BuildContext context, CreateNewAccountBody body) async {

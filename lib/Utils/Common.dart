@@ -5,9 +5,10 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../Model/Body/AuthorizationBody/SpriteData.dart';
 import '../Model/Response/ServicesResponse/MainPrintResponse.dart';
 import 'Colors/HexColor.dart';
-
+import 'dart:ui' as ui;
 class Common {
   static const String LANGUAGE = 'language';
   static const String UserName = 'username';
@@ -29,9 +30,9 @@ class Common {
   static const String Version = 'version';
   static const String OldMessage = 'OldMessage';
   static const String StorageGranted = 'StorageGranted';
-  static  String version = 'V$VersionId  01-05-2026';
-  static  String VersionId = '10.2.10';
-  static const String AppVersion = '30';
+  static  String version = 'V$VersionId  22-05-2026';
+  static  String VersionId = '10.3.6';
+  static const String AppVersion = '36';
   static const String ServiceListVersion = 'ServiceListVersion';
   static const String LastServiceID = 'LastServiceID ';
   static const String isNewServices = 'isNewServices';
@@ -43,7 +44,7 @@ class Common {
   static const _removedServicesKey = "removed_services_cache";
   static const _removedProvidersKey = "removed_providers_cache";
   static const _removedCategoriesKey = "removed_categories_cache";
-
+  static String path = "";
   static const String Khales = 'KHALES';
   static const String Damen = 'DAMEN';
   static const String Fawry = 'FAWRY';
@@ -52,6 +53,11 @@ class Common {
   static const String PrintCM = 'printCM';
   static const String ReportsDisplay = 'ReportsDisplay';
   static const String appAlertVoice = 'AppAlertVoice';
+  static const String ImageDownloaded = 'ImageDownloaded';
+
+  static Map<String, SpriteData> spriteMap = {};
+  static Map<String, ui.Image> sprites = {};
+
 
   static const platform = MethodChannel('mogapay.flutter.dev/print');
 

@@ -1,19 +1,23 @@
 import 'dart:io';
 import 'dart:typed_data';
-
+import 'package:mogapayment/Ui/Screens/Services/ProvidersTest.dart' as ps;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mogapayment/Utils/Common.dart';
 import '../../../Cubit/HomeCubit/HomeCubit.dart';
 import '../../../Datebase/Entity/Category.dart';
+import '../../../Model/Response/ServicesResponse/ServicesListResponse.dart';
+import '../../../Utils/AppUrl.dart';
 import '../../../Utils/Language/translation_strings.dart';
 import '../../Utils/AppBarCustom.dart';
 import '../../Utils/NetworkErrorFullPage.dart';
 import '../../Utils/ProgressWidget.dart';
 import '../../Utils/UtilsFunctions.dart';
 import '../../Widgets/Home/CategoryTile.dart';
+import '../Services/Favourite.dart';
 import 'MainHome.dart';
 
 class Home extends StatefulWidget {
@@ -31,6 +35,7 @@ class _Home extends State<Home> {
   @override
   void initState() {
     super.initState();
+
     _loadLanguage();
   }
 
@@ -71,7 +76,7 @@ class _Home extends State<Home> {
               margin: EdgeInsets.fromLTRB(0, marginTop, 0, 0),
               child: AppBarCustom(
                 Translations.of(context)!.services,
-                    () {
+                () {
                   Navigator.push(
                     context,
                     MaterialPageRoute(builder: (_) => MainHome()),
@@ -87,8 +92,8 @@ class _Home extends State<Home> {
                   /// Background
                   Positioned.fill(
                     child: Image.asset(
-                      'assets/images/login_background.jpg',
-                      fit: BoxFit.cover,
+                      'assets/images/985761b2-44ea-4a5e-87ab-4c629955d84e.png',
+                      fit: BoxFit.fill,
                     ),
                   ),
 
@@ -137,31 +142,42 @@ class _Home extends State<Home> {
 
   /// 🔹 Grid
   Widget _buildCategoriesGrid(
-      List<Category> categories,
-      int crossAxisCount,
-      double aspectRatio,
-      ) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
-      child: GridView.builder(
-        physics: const ClampingScrollPhysics(),
-        itemCount: categories.length,
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: crossAxisCount,
-          childAspectRatio: aspectRatio,
-          mainAxisSpacing: 5,
-          crossAxisSpacing: 5,
-        ),
-        itemBuilder: (context, index) {
-          final category = categories[index];
+    List<Category> categories,
+    int crossAxisCount,
+    double aspectRatio,
+  ) {
+    return MediaQuery.removePadding(
+      context: context,
+      removeTop: true,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
+        child: GridView.builder(
+          addAutomaticKeepAlives: false,
+          addRepaintBoundaries: true,
+          cacheExtent: 1000,
+          physics: const ClampingScrollPhysics(),
+          itemCount: categories.length,
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: crossAxisCount,
+            childAspectRatio: aspectRatio,
+            mainAxisSpacing: 5,
+            crossAxisSpacing: 5,
+          ),
+          itemBuilder: (context, index) {
+            final category = categories[index];
 
-          return CategoryTile(
-            category: category,
-            width: tileWidth!,
-            height: tileHeight!,
-          );
-        },
+            return CategoryTile(
+              category: category,
+              width: tileWidth!,
+              height: tileHeight!,
+            );
+
+
+          },
+        ),
       ),
     );
   }
 }
+
+

@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:dio/dio.dart';
+// import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:mogapayment/Datebase/Datebase/datebase.dart';
 import 'package:mogapayment/Datebase/Entity/Category.dart';
@@ -64,55 +64,55 @@ class DataBaseRepositry {
   }
 
   // Enhanced data storage with proper error handling
-  static Future<bool> storeData(Data data, BuildContext context) async {
-    try {
-      if (data.item == null) {
-        print("Data item is null");
-        return false;
-      }
-
-      await _executeBatchOperation((database) async {
-        if (data.item!.categories != null) {
-          await storeCategories(data.item!.categories!);
-        }
-        if (data.item!.providers != null) {
-          await storeProviders(data.item!.providers!);
-        }
-        if (data.item!.services != null) {
-          await storeServices(data.item!.services!);
-        }
-        if (data.item!.parameters != null) {
-          await storeParameters(data.item!.parameters!);
-        }
-      });
-      return true;
-    } catch (e) {
-      print("storeData error: $e");
-      return false;
-    }
-  }
+  // static Future<bool> storeData(Data data, BuildContext context) async {
+  //   try {
+  //     if (data.item == null) {
+  //       print("Data item is null");
+  //       return false;
+  //     }
+  //
+  //     await _executeBatchOperation((database) async {
+  //       if (data.item!.categories != null) {
+  //         await storeCategories(data.item!.categories!);
+  //       }
+  //       if (data.item!.providers != null) {
+  //         await storeProviders(data.item!.providers!);
+  //       }
+  //       if (data.item!.services != null) {
+  //         await storeServices(data.item!.services!);
+  //       }
+  //       if (data.item!.parameters != null) {
+  //         await storeParameters(data.item!.parameters!);
+  //       }
+  //     });
+  //     return true;
+  //   } catch (e) {
+  //     print("storeData error: $e");
+  //     return false;
+  //   }
+  // }
 
   // Keep original method signature for backward compatibility
-  static storeDataOriginal(Data data, BuildContext context) async {
-    try {
-      await _executeBatchOperation((database) async {
-        if (data.item?.categories != null) {
-          await storeCategories(data.item!.categories!);
-        }
-        if (data.item?.providers != null) {
-          await storeProviders(data.item!.providers!);
-        }
-        if (data.item?.services != null) {
-          await storeServices(data.item!.services!);
-        }
-        if (data.item?.parameters != null) {
-          await storeParameters(data.item!.parameters!);
-        }
-      });
-    } catch (e) {
-      print("EX : $e");
-    }
-  }
+  // static storeDataOriginal(Data data, BuildContext context) async {
+  //   try {
+  //     await _executeBatchOperation((database) async {
+  //       if (data.item?.categories != null) {
+  //         await storeCategories(data.item!.categories!);
+  //       }
+  //       if (data.item?.providers != null) {
+  //         await storeProviders(data.item!.providers!);
+  //       }
+  //       if (data.item?.services != null) {
+  //         await storeServices(data.item!.services!);
+  //       }
+  //       if (data.item?.parameters != null) {
+  //         await storeParameters(data.item!.parameters!);
+  //       }
+  //     });
+  //   } catch (e) {
+  //     print("EX : $e");
+  //   }
+  // }
 
   static Future<bool> storePartialServiceData(Data data,
       BuildContext context) async {
@@ -171,118 +171,118 @@ class DataBaseRepositry {
   //   }
   // }
   // ✅ دالة رئيسية تشغّل الاتنين مع بعض (providers + services)
-  static Future<bool> updateServiceAndProviderData(
-      List<Providers> providers,) async {
-    try {
-      if (providers.isEmpty) {
-        print("Both providers and services lists are empty");
-        return false;
-      }
-
-      // 🔥 تنفيذ متوازي وآمن
-      final results = await Future.wait<bool>([
-        _safeExecute(() => updateProviderIcon(providers)),
-        // _safeExecute(() => updateServiceIcon(services)),
-      ]);
-
-      // ✅ لو واحدة منهم نجحت نرجّع true
-      return results.any((result) => result == true);
-    } catch (e) {
-      print("updateServiceAndProviderData error: $e");
-      return false;
-    }
-  }
-
-  // ✅ دالة آمنة لعزل الأخطاء داخل Future.wait
-  static Future<bool> _safeExecute(Future<bool> Function() task) async {
-    try {
-      return await task();
-    } catch (e) {
-      print("Safe execute error: $e");
-      return false;
-    }
-  }
+  // static Future<bool> updateServiceAndProviderData(
+  //     List<Providers> providers,) async {
+  //   try {
+  //     if (providers.isEmpty) {
+  //       print("Both providers and services lists are empty");
+  //       return false;
+  //     }
+  //
+  //     // 🔥 تنفيذ متوازي وآمن
+  //     final results = await Future.wait<bool>([
+  //       _safeExecute(() => updateProviderIcon(providers)),
+  //       // _safeExecute(() => updateServiceIcon(services)),
+  //     ]);
+  //
+  //     // ✅ لو واحدة منهم نجحت نرجّع true
+  //     return results.any((result) => result == true);
+  //   } catch (e) {
+  //     print("updateServiceAndProviderData error: $e");
+  //     return false;
+  //   }
+  // }
+  //
+  // // ✅ دالة آمنة لعزل الأخطاء داخل Future.wait
+  // static Future<bool> _safeExecute(Future<bool> Function() task) async {
+  //   try {
+  //     return await task();
+  //   } catch (e) {
+  //     print("Safe execute error: $e");
+  //     return false;
+  //   }
+  // }
 
   ///////////////// insert //////////////////////////
 
-  static Future<bool> storeCategories(List<Categories> categories) async {
-    try {
-      if (categories.isEmpty) {
-        print("Categories list is empty");
-        return false;
-      }
-
-      return await _executeInTransaction<bool>((database) async {
-        final categoriesDao = database.categoryDao;
-        List<Category> list = [];
-
-        for (final item in categories) {
-          try {
-            if (item.id == null || item.nameAr == null || item.icon == null) {
-              print("Skipping category with null values: ${item.id}");
-              continue;
-            }
-
-            String icon;
-            final ext = file_extension.extension(item.icon!);
-            final fileName = '${item.nameAr!}$ext';
-            final url = "https://${AppUrl.AppDomain}${item.icon}";
-
-            final file = await downloadAndCompressImage(url, fileName);
-            final iconPath = file?.path ?? "";
-
-            final category = Category(
-              item.id!,
-              item.nameAr!,
-              item.descriptionAr ?? "",
-              iconPath,
-              item.sort ?? 0,
-            );
-
-            list.add(category);
-            await categoriesDao.insertCategory(category);
-          } catch (e) {
-            print("Error processing category ${item.id}: $e");
-            continue;
-          }
-        }
-
-        return list.isNotEmpty;
-      });
-    } catch (e) {
-      print("storeCategories error: $e");
-      return false;
-    }
-  }
-
-  // Keep original method signature for backward compatibility
-  static storeCategoriesOriginal(List<Categories> categories) async {
-    await _executeBatchOperation((database) async {
-      final categoriesDao = database.categoryDao;
-      List<Category> list = [];
-      Category category;
-      for (int i = 0; i < categories.length; i++) {
-        try {
-          Categories item = categories.elementAt(i);
-          String icon;
-          final ext = file_extension.extension(item.icon ?? '');
-          final fileName = '${item.nameAr}$ext';
-          final url = "https://${AppUrl.AppDomain}${item.icon}";
-          final file = await downloadAndCompressImage(url, fileName);
-          final iconPath = file?.path ?? "";
-          category = Category(
-              item.id!, item.nameAr!, item.descriptionAr!, iconPath,
-              item.sort!);
-
-          list.add(category);
-          await categoriesDao.insertCategory(category);
-        } catch (e) {
-          print("Error processing category: $e");
-          continue;
-        }
-      }
-    });
-  }
+  // static Future<bool> storeCategories(List<Categories> categories) async {
+  //   try {
+  //     if (categories.isEmpty) {
+  //       print("Categories list is empty");
+  //       return false;
+  //     }
+  //
+  //     return await _executeInTransaction<bool>((database) async {
+  //       final categoriesDao = database.categoryDao;
+  //       List<Category> list = [];
+  //
+  //       for (final item in categories) {
+  //         try {
+  //           if (item.id == null || item.nameAr == null || item.icon == null) {
+  //             print("Skipping category with null values: ${item.id}");
+  //             continue;
+  //           }
+  //
+  //           String icon;
+  //           final ext = file_extension.extension(item.icon!);
+  //           final fileName = '${item.nameAr!}$ext';
+  //           final url = "https://${AppUrl.AppDomain}${item.icon}";
+  //
+  //           final file = await downloadAndCompressImage(url, fileName);
+  //           final iconPath = file?.path ?? "";
+  //
+  //           final category = Category(
+  //             item.id!,
+  //             item.nameAr!,
+  //             item.descriptionAr ?? "",
+  //             iconPath,
+  //             item.sort ?? 0,
+  //           );
+  //
+  //           list.add(category);
+  //           await categoriesDao.insertCategory(category);
+  //         } catch (e) {
+  //           print("Error processing category ${item.id}: $e");
+  //           continue;
+  //         }
+  //       }
+  //
+  //       return list.isNotEmpty;
+  //     });
+  //   } catch (e) {
+  //     print("storeCategories error: $e");
+  //     return false;
+  //   }
+  // }
+  //
+  // // Keep original method signature for backward compatibility
+  // static storeCategoriesOriginal(List<Categories> categories) async {
+  //   await _executeBatchOperation((database) async {
+  //     final categoriesDao = database.categoryDao;
+  //     List<Category> list = [];
+  //     Category category;
+  //     for (int i = 0; i < categories.length; i++) {
+  //       try {
+  //         Categories item = categories.elementAt(i);
+  //         String icon;
+  //         final ext = file_extension.extension(item.icon ?? '');
+  //         final fileName = '${item.nameAr}$ext';
+  //         final url = "https://${AppUrl.AppDomain}${item.icon}";
+  //         final file = await downloadAndCompressImage(url, fileName);
+  //         final iconPath = file?.path ?? "";
+  //         category = Category(
+  //             item.id!, item.nameAr!, item.descriptionAr!, iconPath,
+  //             item.sort!);
+  //
+  //         list.add(category);
+  //         await categoriesDao.insertCategory(category);
+  //       } catch (e) {
+  //         print("Error processing category: $e");
+  //         continue;
+  //       }
+  //     }
+  //   });
+  // }
 
   static Future<bool> storeProviders(List<Providers> providers) async {
     try {
@@ -623,16 +623,16 @@ class DataBaseRepositry {
               final extension = file_extension.extension(item.icon ?? "");
               final iconName = "${item.nameAr ?? "icon"}$extension";
 
-              final file = await saveImage(
-                "https://${AppUrl.AppDomain}${item.icon}",
-                iconName,
-              );
+              // final file = await saveImage(
+              //   "https://${AppUrl.AppDomain}${item.icon}",
+              //   iconName,
+              // );
 
               final category = Category(
                 item.id!,
                 item.nameAr!,
                 item.descriptionAr ?? "",
-                file?.path ?? item.icon ?? "",
+                item.icon ?? "",
                 item.sort ?? 0,
               );
 
@@ -686,16 +686,16 @@ class DataBaseRepositry {
               String iconName = "${item.nameAr!}$extension";
               String icon;
 
-              final file = await saveImage(
-                "https://${AppUrl.AppDomain}${item.icon}",
-                iconName,
-              );
+              // final file = await saveImage(
+              //   "https://${AppUrl.AppDomain}${item.icon}",
+              //   iconName,
+              // );
 
-              if (file != null) {
-                icon = file.path;
-              } else {
+              // if (file != null) {
+              //   icon = file.path;
+              // } else {
                 icon = item.icon!;
-              }
+
 
               final category = Category(
                 item.id!,
@@ -750,16 +750,16 @@ class DataBaseRepositry {
               String iconName = "${item.nameAr!}$extension";
               String icon;
 
-              final file = await saveImage(
-                "https://${AppUrl.AppDomain}${item.icon}",
-                iconName,
-              );
+              // final file = await saveImage(
+              //   "https://${AppUrl.AppDomain}${item.icon}",
+              //   iconName,
+              // );
 
-              if (file != null) {
-                icon = file.path;
-              } else {
+              // if (file != null) {
+              //   icon = file.path;
+              // } else {
                 icon = item.icon ?? "";
-              }
+              // }
 
               final provider = Provider(
                 item.id!,
@@ -992,8 +992,8 @@ class DataBaseRepositry {
             final fileName = '${item.nameAr}$ext';
             final url = "https://${AppUrl.AppDomain}${item.icon}";
 
-            final file = await saveImage(url, fileName);
-            final iconPath = file?.path ?? url;
+            // final file = await saveImage(url, fileName);
+            final iconPath = item.icon??"";
 
             await providersDao.updateProviderIcon(iconPath, "${item.id}");
             await servicesDao.updateServiceIcon(iconPath, "${item.id}");
@@ -1012,173 +1012,173 @@ class DataBaseRepositry {
     }
   }
 
-   static Future<bool> retrySaveProviderIconById({
-    required String providerId,
-    required String providerName,
-    required String iconUrl,
-  }) async {
-    try {
-      if (providerId.isEmpty || iconUrl.isEmpty || !iconUrl.startsWith('http')) {
-        return false;
-      }
-
-      return await _executeInTransaction<bool>((database) async {
-        final providersDao = database.providerDao;
-        final servicesDao = database.serviceDao;
-
-        // ✅ اسم ملف نظيف
-        final safeName =
-        providerName.replaceAll(RegExp(r'[^\w\.\-]'), '_');
-
-        final ext = file_extension.extension(iconUrl).isNotEmpty
-            ? file_extension.extension(iconUrl)
-            : '.png';
-
-        final fileName = '$providerName$ext';
-
-        final file = await saveImage(iconUrl, fileName);
-
-        // ✅ اتحفظ بنجاح
-        if (file != null && await file.exists()) {
-          await providersDao.updateProviderIcon(
-            file.path,
-            providerId,
-          );
-
-          await servicesDao.updateServiceIcon(
-            file.path,
-            providerId,
-          );
-
-          return true;
-        }
-
-        return false;
-      });
-    } catch (e) {
-      print("retrySaveProviderIconById error: $e");
-      return false;
-    }
-  }
+  //  static Future<bool> retrySaveProviderIconById({
+  //   required String providerId,
+  //   required String providerName,
+  //   required String iconUrl,
+  // }) async {
+  //   try {
+  //     if (providerId.isEmpty || iconUrl.isEmpty || !iconUrl.startsWith('http')) {
+  //       return false;
+  //     }
+  //
+  //     return await _executeInTransaction<bool>((database) async {
+  //       final providersDao = database.providerDao;
+  //       final servicesDao = database.serviceDao;
+  //
+  //       // ✅ اسم ملف نظيف
+  //       final safeName =
+  //       providerName.replaceAll(RegExp(r'[^\w\.\-]'), '_');
+  //
+  //       final ext = file_extension.extension(iconUrl).isNotEmpty
+  //           ? file_extension.extension(iconUrl)
+  //           : '.png';
+  //
+  //       final fileName = '$providerName$ext';
+  //
+  //       final file = await saveImage(iconUrl, fileName);
+  //
+  //       // ✅ اتحفظ بنجاح
+  //       if (file != null && await file.exists()) {
+  //         await providersDao.updateProviderIcon(
+  //           file.path,
+  //           providerId,
+  //         );
+  //
+  //         await servicesDao.updateServiceIcon(
+  //           file.path,
+  //           providerId,
+  //         );
+  //
+  //         return true;
+  //       }
+  //
+  //       return false;
+  //     });
+  //   } catch (e) {
+  //     print("retrySaveProviderIconById error: $e");
+  //     return false;
+  //   }
+  // }
 
   // ✅ دالة تحديث أيقونات الخدمات
-  static Future<bool> updateServiceIcon(List<Services> services) async {
-    try {
-      if (services.isEmpty) {
-        print("Services list is empty");
-        return false;
-      }
+  // static Future<bool> updateServiceIcon(List<Services> services) async {
+  //   try {
+  //     if (services.isEmpty) {
+  //       print("Services list is empty");
+  //       return false;
+  //     }
+  //
+  //     return await _executeInTransaction<bool>((database) async {
+  //       final servicesDao = database.serviceDao;
+  //       int updatedCount = 0;
+  //
+  //       for (final item in services) {
+  //         try {
+  //           if (item.id == null || item.nameAr == null || item.icon == null) {
+  //             print("Skipping service with null values: ${item.id}");
+  //             continue;
+  //           }
+  //
+  //           final extension = file_extension.extension(item.icon!);
+  //           final iconName = "${item.nameAr!}$extension";
+  //
+  //           final file = await saveImage(
+  //             "https://${AppUrl.AppDomain}${item.icon}",
+  //             iconName,
+  //           );
+  //
+  //           final iconPath = file?.path ?? "";
+  //
+  //           await servicesDao.updateServiceIcon(iconPath, "${item.id}");
+  //           updatedCount++;
+  //         } catch (e) {
+  //           print("Error updating service icon for ${item.id}: $e");
+  //           continue;
+  //         }
+  //       }
+  //
+  //       return updatedCount > 0;
+  //     });
+  //   } catch (e) {
+  //     print("updateServiceIcon error: $e");
+  //     return false;
+  //   }
+  // }
 
-      return await _executeInTransaction<bool>((database) async {
-        final servicesDao = database.serviceDao;
-        int updatedCount = 0;
 
-        for (final item in services) {
-          try {
-            if (item.id == null || item.nameAr == null || item.icon == null) {
-              print("Skipping service with null values: ${item.id}");
-              continue;
-            }
+  // static Future<File?> saveAndResizeImage(String url, String name) async {
+  //   try {
+  //     final response = await Dio().get<List<int>>(
+  //       url,
+  //       options: Options(
+  //         responseType: ResponseType.bytes,
+  //         receiveTimeout: const Duration(seconds: 30),
+  //         sendTimeout: const Duration(seconds: 30),
+  //       ),
+  //     );
+  //
+  //     if (response.statusCode != 200 || response.data == null) {
+  //       print("Failed to download image: ${response.statusCode}");
+  //       return null;
+  //     }
+  //
+  //     final imageBytes = response.data!;
+  //     final img.Image? originalImage = img.decodeImage(imageBytes);
+  //
+  //     if (originalImage == null) {
+  //       print("Failed to decode image");
+  //       return null;
+  //     }
+  //
+  //     final resizedImage = img.copyResize(originalImage, width: 100);
+  //     final directory = await getApplicationDocumentsDirectory();
+  //     final filePath = '${directory.path}/$name';
+  //     final file = File(filePath)
+  //       ..writeAsBytesSync(img.encodeJpg(resizedImage, quality: 70));
+  //
+  //     return file;
+  //   } catch (e) {
+  //     print("Image resize error: $e");
+  //     return null;
+  //   }
+  // }
 
-            final extension = file_extension.extension(item.icon!);
-            final iconName = "${item.nameAr!}$extension";
-
-            final file = await saveImage(
-              "https://${AppUrl.AppDomain}${item.icon}",
-              iconName,
-            );
-
-            final iconPath = file?.path ?? "";
-
-            await servicesDao.updateServiceIcon(iconPath, "${item.id}");
-            updatedCount++;
-          } catch (e) {
-            print("Error updating service icon for ${item.id}: $e");
-            continue;
-          }
-        }
-
-        return updatedCount > 0;
-      });
-    } catch (e) {
-      print("updateServiceIcon error: $e");
-      return false;
-    }
-  }
-
-
-  static Future<File?> saveAndResizeImage(String url, String name) async {
-    try {
-      final response = await Dio().get<List<int>>(
-        url,
-        options: Options(
-          responseType: ResponseType.bytes,
-          receiveTimeout: const Duration(seconds: 30),
-          sendTimeout: const Duration(seconds: 30),
-        ),
-      );
-
-      if (response.statusCode != 200 || response.data == null) {
-        print("Failed to download image: ${response.statusCode}");
-        return null;
-      }
-
-      final imageBytes = response.data!;
-      final img.Image? originalImage = img.decodeImage(imageBytes);
-
-      if (originalImage == null) {
-        print("Failed to decode image");
-        return null;
-      }
-
-      final resizedImage = img.copyResize(originalImage, width: 100);
-      final directory = await getApplicationDocumentsDirectory();
-      final filePath = '${directory.path}/$name';
-      final file = File(filePath)
-        ..writeAsBytesSync(img.encodeJpg(resizedImage, quality: 70));
-
-      return file;
-    } catch (e) {
-      print("Image resize error: $e");
-      return null;
-    }
-  }
-
-  static Future<File?> downloadAndCompressImage(String url,
-      String fileName) async {
-    try {
-      final dio = Dio();
-      final response = await dio.get<List<int>>(
-        url,
-        options: Options(
-          responseType: ResponseType.bytes,
-          receiveTimeout: const Duration(seconds: 30),
-          sendTimeout: const Duration(seconds: 30),
-        ),
-      );
-
-      if (response.statusCode == 200 && response.data != null) {
-        final image = img.decodeImage(response.data!);
-        if (image == null) {
-          print("Failed to decode image");
-          return null;
-        }
-
-        final compressed = img.encodeJpg(image, quality: 70);
-        final dir = await getApplicationDocumentsDirectory();
-        final filePath = file_extension.join(dir.path, fileName);
-
-        final file = File(filePath);
-        await file.writeAsBytes(compressed);
-        return file;
-      } else {
-        print("Failed to download image: ${response.statusCode}");
-      }
-    } catch (e) {
-      print("Error downloading/compressing: $e");
-    }
-    return null;
-  }
+  // static Future<File?> downloadAndCompressImage(String url,
+  //     String fileName) async {
+  //   try {
+  //     final dio = Dio();
+  //     final response = await dio.get<List<int>>(
+  //       url,
+  //       options: Options(
+  //         responseType: ResponseType.bytes,
+  //         receiveTimeout: const Duration(seconds: 30),
+  //         sendTimeout: const Duration(seconds: 30),
+  //       ),
+  //     );
+  //
+  //     if (response.statusCode == 200 && response.data != null) {
+  //       final image = img.decodeImage(response.data!);
+  //       if (image == null) {
+  //         print("Failed to decode image");
+  //         return null;
+  //       }
+  //
+  //       final compressed = img.encodeJpg(image, quality: 70);
+  //       final dir = await getApplicationDocumentsDirectory();
+  //       final filePath = file_extension.join(dir.path, fileName);
+  //
+  //       final file = File(filePath);
+  //       await file.writeAsBytes(compressed);
+  //       return file;
+  //     } else {
+  //       print("Failed to download image: ${response.statusCode}");
+  //     }
+  //   } catch (e) {
+  //     print("Error downloading/compressing: $e");
+  //   }
+  //   return null;
+  // }
 
   ///////////////////////////////////////
   static bool isNumeric(String? s) {
@@ -1249,6 +1249,19 @@ class DataBaseRepositry {
     } catch (e) {
       print("Error getting all providers: $e");
       return [];
+    }
+  }
+
+
+  static Future<String> getProvider(id) async {
+    try {
+      final database = await _getDatabase();
+      final providersDao = database.providerDao;
+      Provider? list = await providersDao.getProvider(id);
+      return list!.icon;
+    } catch (e) {
+      print("Error getting all providers: $e");
+      return "";
     }
   }
 
@@ -1520,41 +1533,41 @@ class DataBaseRepositry {
 
 
   //////// download image to local
-  static Future<File?> saveImage(String url, String imageName) async {
-    try {
-      if (url.isEmpty || imageName.isEmpty) {
-        print("URL or image name is empty");
-        return null;
-      }
-
-      final appStorage = await getApplicationDocumentsDirectory();
-      final File file = File('${appStorage.path}/$imageName');
-
-      final response = await Dio().get(
-        url,
-        options: Options(
-          responseType: ResponseType.bytes,
-          followRedirects: false,
-          receiveTimeout: const Duration(seconds: 30),
-          sendTimeout: const Duration(seconds: 30),
-        ),
-      );
-
-      if (response.statusCode != 200 || response.data == null) {
-        print("Failed to download image: ${response.statusCode}");
-        return null;
-      }
-
-      final raf = file.openSync(mode: FileMode.write);
-      raf.writeFromSync(response.data);
-      await raf.close();
-
-      return file;
-    } catch (e) {
-      print("Save Image Error: ${e.toString()}");
-      return null;
-    }
-  }
+  // static Future<File?> saveImage(String url, String imageName) async {
+  //   try {
+  //     if (url.isEmpty || imageName.isEmpty) {
+  //       print("URL or image name is empty");
+  //       return null;
+  //     }
+  //
+  //     final appStorage = await getApplicationDocumentsDirectory();
+  //     final File file = File('${appStorage.path}/$imageName');
+  //
+  //     final response = await Dio().get(
+  //       url,
+  //       options: Options(
+  //         responseType: ResponseType.bytes,
+  //         followRedirects: false,
+  //         receiveTimeout: const Duration(seconds: 30),
+  //         sendTimeout: const Duration(seconds: 30),
+  //       ),
+  //     );
+  //
+  //     if (response.statusCode != 200 || response.data == null) {
+  //       print("Failed to download image: ${response.statusCode}");
+  //       return null;
+  //     }
+  //
+  //     final raf = file.openSync(mode: FileMode.write);
+  //     raf.writeFromSync(response.data);
+  //     await raf.close();
+  //
+  //     return file;
+  //   } catch (e) {
+  //     print("Save Image Error: ${e.toString()}");
+  //     return null;
+  //   }
+  // }
 }
 
   // static Future<String> createFolder(String cow) async {

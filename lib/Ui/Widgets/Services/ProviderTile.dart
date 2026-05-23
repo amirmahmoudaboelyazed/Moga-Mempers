@@ -4,8 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:mogapayment/Datebase/Entity/Provider.dart';
 import 'package:mogapayment/Ui/Screens/Services/Services.dart';
 import 'package:mogapayment/Ui/Widgets/Services/ProviderImage.dart';
+import 'package:mogapayment/Utils/AppUrl.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
+import 'package:path_provider/path_provider.dart';
+
+import '../../../Utils/Common.dart';
+import '../Home/CategoryTile.dart';
 
 class ProviderTile extends StatefulWidget {
   Provider provider;
@@ -25,7 +30,18 @@ class _ProviderTile extends State<ProviderTile> {
   String categoryName;
 
   _ProviderTile(this.provider, this.categoryID, this.categoryName);
-
+  String path = "";
+  getPath() async {
+    final appDir = await getApplicationDocumentsDirectory();
+    setState(() {
+      path = appDir.path;
+    });
+  }
+  @override
+  void initState() {
+    super.initState();
+    getPath();
+  }
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -42,13 +58,14 @@ class _ProviderTile extends State<ProviderTile> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            ProviderImage(
-              icon: provider.icon,
-              providerId: provider.id,
-              name: provider.nameAr,
-              width: MediaQuery.of(context).size.width * .14,
-              height: MediaQuery.of(context).size.height * .08,
-            ),
+            _buildImage(provider),
+            // ProviderImage(
+            //   icon: "${Common.path}/${provider.icon.split("/").last}" ,
+            //   providerId: provider.id,
+            //   name: provider.nameAr,
+            //   width: MediaQuery.of(context).size.width * .14,
+            //   height: MediaQuery.of(context).size.height * .08,
+            // ),
             Container(
               alignment: Alignment.center,
               child: Text(
@@ -100,5 +117,52 @@ class _ProviderTile extends State<ProviderTile> {
                     provider.icon, provider.nameAr, categoryID, categoryName)));
       },
     );
+  }
+  Widget _buildImage(Provider provider) {
+    // Widget fallback = Image.asset(
+    //   "assets/images/app_logo.png",
+    //   fit: BoxFit.contain,
+    // );
+
+    Widget fallback = Image.network(
+      "https://${AppUrl.AppDomain}${provider.icon}",
+      fit: BoxFit.contain,
+    );
+
+
+
+
+    final imageKey =
+        provider.icon.split("/").last;
+
+    final spriteData = Common.spriteMap[imageKey.replaceAll(".png", "")];
+
+    if (spriteData != null) {
+      final spriteImage =
+      Common.sprites[spriteData.imageName];
+
+      if (spriteImage == null) {
+        return fallback;
+      }
+
+      return SizedBox(
+        height:MediaQuery.of(context).size.height * .08,
+        width: MediaQuery.of(context).size.width*.14,
+        child: RepaintBoundary(
+          child: CustomPaint(
+            painter: SpritePainter(
+              image: spriteImage,
+              x: spriteData.x,
+              y: spriteData.y,
+              width: spriteData.width ,
+              height: spriteData.height,
+            ),
+            child: const SizedBox.expand(),
+          ),
+        ),
+      );
+    }
+
+    return fallback;
   }
 }

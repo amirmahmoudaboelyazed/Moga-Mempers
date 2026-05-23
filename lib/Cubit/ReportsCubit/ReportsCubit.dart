@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
@@ -14,6 +15,7 @@ import 'package:mogapayment/Model/Response/ReportsResponse/CreditMovementsReport
 import 'package:mogapayment/Model/Response/ReportsResponse/PendingBillsResponse.dart';
 import 'package:mogapayment/Model/Response/ReportsResponse/PrintResponse.dart';
 import 'package:mogapayment/Repositry/ReportsRepositry.dart';
+import 'package:mogapayment/Repositry/ServicesRepositry.dart';
 import 'package:mogapayment/Ui/Screens/Authoriation/Login.dart';
 import 'package:mogapayment/Ui/Screens/Reports/ArchivedBillsReports/ArchivedBillsReportsResult.dart';
 import 'package:mogapayment/Ui/Screens/Reports/ArchivedCreditMovementsReport/ArchivedCreditMovementsReportResult.dart';
@@ -28,12 +30,14 @@ import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 import '../../Model/Body/ReportsBody/DailyCreditBody.dart';
 import '../../Model/Body/ReportsBody/DetailedReportBody.dart';
+import '../../Model/General/DetailsPayModel.dart';
 import '../../Model/Response/ReportsResponse/DailyCredit/DailyCreditResponse.dart';
 import '../../Model/Response/ReportsResponse/DetailedReportResponse.dart';
 import '../../Model/Response/ReportsResponse/GetMandoubRequestedCreditResponse.dart';
 import '../../Model/Response/ReportsResponse/MandoubRequestedCreditResults.dart';
 import '../../Model/Response/ReportsResponse/RequestedCreditMovementsDetialesResponse.dart';
 import '../../Model/Response/ReportsResponse/ResellerRequestedCreditReportResponse.dart';
+import '../../Model/Response/ServicesResponse/MainPrintResponse.dart';
 import '../../Ui/Screens/Reports/DetailedReport/DetailedReportResult.dart';
 import '../../Ui/Screens/SellersServices/TermBalance/ResellerRequestedCreditDetails.dart';
 import '../../Ui/Screens/SellersServices/TermBalance/ResellerRequestedCreditReportResult.dart';
@@ -235,12 +239,24 @@ class ReportsCubit extends Cubit<ReportsState> {
         log("response.body: ${response.body} ");
         CreditMovementsReportResponse creditMovementsReportResponse =
             CreditMovementsReportResponse.fromJson(json.decode(response.body));
+
+
         if (creditMovementsReportResponse.code == 200) {
+
+          creditMovementsReportResponse.data?.sort(
+                (a, b) => (b.transactionId ?? 0)
+                .compareTo(a.transactionId ?? 0),
+          );
+
           Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => CreditMovementsReportResult(
-                      creditMovementsReportResponse.data!, body.userCode)));
+            context,
+            MaterialPageRoute(
+              builder: (context) => CreditMovementsReportResult(
+                creditMovementsReportResponse.data!,
+                body.userCode,
+              ),
+            ),
+          );
         } else {
           UtilsFunctions.createToast(creditMovementsReportResponse.message!);
         }
@@ -337,7 +353,93 @@ class ReportsCubit extends Cubit<ReportsState> {
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
+  List<DetailsPayModel> getListDetailsPay(data) {
+    List<DetailsPayModel> list = [];
 
+
+      DetailsPayModel detailsPayModel = DetailsPayModel(
+          key: Translations().centerNumber,
+          value: "${data.userCode}",
+          isSeperator: false);
+      list.add(detailsPayModel);
+      detailsPayModel = DetailsPayModel(
+          key:  Translations().centerName,
+          value: "${data.fullName}",
+          isSeperator: false);
+
+      list.add(detailsPayModel);
+
+      detailsPayModel = DetailsPayModel(
+          key:  Translations().date,
+          value: data.date.toString(),
+          isSeperator: false);
+      list.add(detailsPayModel);
+      detailsPayModel = DetailsPayModel(
+          key:  Translations().time,
+          value: data.time.toString(),
+          isSeperator: false);
+      list.add(detailsPayModel);
+      detailsPayModel = DetailsPayModel(
+          key:  Translations().operNumber,
+          value: data.transactionId.toString(),
+          isSeperator: false);
+      list.add(detailsPayModel);
+
+      detailsPayModel = DetailsPayModel(
+          key:  Translations().refNumber,
+          value: data.refNumber.toString(),
+          isSeperator: false);
+      list.add(detailsPayModel);
+
+      detailsPayModel =
+          DetailsPayModel(key: "--", value: "", isSeperator: true);
+      list.add(detailsPayModel);
+
+
+    if (data.printServiceDetailes != null &&
+        data.printServiceDetailes!.isNotEmpty) {
+      for (int i = 0; i < data.printServiceDetailes!.length; i++) {
+        if (!data.printServiceDetailes!.elementAt(i).isSeperator!) {
+          DetailsPayModel detailsPayModel = DetailsPayModel(
+              key: data.printServiceDetailes!.elementAt(i).key,
+              value: data.printServiceDetailes!.elementAt(i).value,
+              isSeperator: data.printServiceDetailes!.elementAt(i).isSeperator);
+          list.add(detailsPayModel);
+        }
+      }
+    }
+
+    double total = data.amount! + data.serviceCost!;
+    String inString = total.toStringAsFixed(2); // '2.35'
+    double inDoubleTotal = double.parse(inString);
+     detailsPayModel =
+    DetailsPayModel(key: "", value: "", isSeperator: true);
+    list.add(detailsPayModel);
+
+    detailsPayModel = DetailsPayModel(
+        key:  Translations().amount,
+        value: data.amount.toString(),
+        isSeperator: false);
+    list.add(detailsPayModel);
+    detailsPayModel = DetailsPayModel(
+        key:  Translations().serviceCost,
+        value: data.serviceCost.toString(),
+        isSeperator: false);
+    list.add(detailsPayModel);
+
+    detailsPayModel = DetailsPayModel(
+        key:  Translations().totalAmount,
+        value: inString,
+        isSeperator: false);
+    list.add(detailsPayModel);
+    detailsPayModel =
+        DetailsPayModel(key: "true", value: "", isSeperator: true);
+    list.add(detailsPayModel);
+
+
+
+    return list;
+  }
   reportDetails(BuildContext context, String version, PrintBody body) async {
     try {
       http.Response response = await reportDetailsApi(version, body);
@@ -355,6 +457,141 @@ class ReportsCubit extends Cubit<ReportsState> {
                       CreditMovementsReportDetails(printResponse.data!)));
         } else {
           UtilsFunctions.createToast(printResponse.message!);
+        }
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
+      } else {
+        UtilsFunctions.createToast(statusCode.toString());
+      }
+    } catch (e) {
+      print("e" + e.toString());
+      Progress.dismiss();
+      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+    }
+  }
+  Future<void> _printToPos(data) async {
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    String s1 = "";
+    String s2 = "";
+    String type = androidInfo.brand;
+    print(type);
+    UtilsFunctions.createToast(type);
+    List<DetailsPayModel> list = getListDetailsPay(true);
+    List<List<String>> printCardList = [];
+    List<String> printList = [];
+
+    printList.add("/header/" + data.serviceName!);
+    printList
+        .add("${Translations().serviceCode} : ${data.serviceId}");
+
+
+    for (int i = 0; i < list.length; i++) {
+      if (list[i].key == "كود الشحن") {
+        printList.add(list[i].key!);
+        printList.add("/chargeCard/" +
+            " ${list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").endsWith("-") ? list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").substring(0, list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").length - 1) : list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-")}");
+      } else if (list[i].key == "العمولة") {
+      } else if (list[i].value!.contains("الاسم")) {
+        printList.add("${list[i].value}");
+      } else if (list[i].key == "--") {
+        printList.add("/line/");
+      } else if (list[i].isSeperator == true) {
+        // printList.add("/line/");
+      } else {
+        printList.add("${list[i].key} : ${list[i].value}");
+      }
+    }
+    printList.add("/center/" + "عمليه دفع ناجحه");
+    printList.add("/line/");
+
+
+    data.descriptionAr!.isEmpty ? null : printList.add(data.descriptionAr!);
+    printList.add("/center/" + "Powered by " + data.poweredByAr!);
+
+
+    printCardList.add(printList);
+
+
+
+    await Common.platform.invokeMethod(Common.Print + type, printCardList);
+  }
+
+  mainPrint(BuildContext context,transactionId) async {
+    try {
+      PrintBody body = PrintBody(transactionNumber: transactionId);
+      http.Response response = await mainPrintApi( body);
+      int statusCode = response.statusCode;
+      Progress.dismiss();
+      if (statusCode == 200) {
+        MainPrintResponse printResponse =
+        MainPrintResponse.fromJson(json.decode(response.body));
+        if (printResponse.code == 200) {
+          // String printBodyBase64 = Common.convertBodyToBase64(printResponse.data?.body);
+          // print('printBodyBase64:: ${printResponse.data}');
+
+          await Common.platform.invokeMethod(Common.PrintCM , {
+            "PrintBody": printResponse.data,
+          });
+
+        } else {
+          UtilsFunctions.createToast(printResponse.message!);
+        }
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+              (route) => false,
+        );
+      } else {
+        print(response.body);
+        UtilsFunctions.createToast(statusCode.toString());
+      }
+    } catch (e) {
+      print("e" + e.toString());
+      Progress.dismiss();
+      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+    }
+  }
+
+
+  printDetails(BuildContext context, String version, PrintBody body) async {
+    try {
+      http.Response response = await reportDetailsApi(version, body);
+      int statusCode = response.statusCode;
+
+      log(response.body);
+      if (statusCode == 200) {
+        PrintResponse printResponse =
+            PrintResponse.fromJson(json.decode(response.body));
+        if (printResponse.code == 200) {
+          if (printResponse.data!.isReprintDisabled!) {
+            Progress.dismiss();
+            UtilsFunctions.createToast(
+                'غير مسموح بطباعة هذه العملية');
+          } else {
+            Progress.dismiss();
+            var type =await Common.getMachineType();
+            if(type.contains('MobiWire')){
+              _printToPos(printResponse.data);
+            }else{
+              mainPrint(context,printResponse.data!.transactionId!);
+            }
+            // _getPrintDetails(data.transactionId!);
+          }
+        } else {
+          Progress.dismiss();
+          UtilsFunctions.createToast("غير مسموح بطباعة هذه العملية");
         }
       } else if (statusCode == 401) {
         Common.logout();

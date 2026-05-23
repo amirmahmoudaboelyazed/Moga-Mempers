@@ -91,7 +91,7 @@ public class MainActivity extends FlutterActivity implements Operations {
         waterDamenLib = new WaterDamenLib(this);
         damenVerifoneGasOperations = new DamenVerifoneGasOperations(this);
         damenSunmiGasOperations = new DamenSunmiGasOperations(this);
-//        khalesSunmiGasOperations = new KhalesSunmiGasOperations(this);
+       khalesSunmiGasOperations = new KhalesSunmiGasOperations(this);
 //        gasKhalesLib = new GasKhalesLib(this);
         initBindServiceFawry= new InitBindServiceFawry(this);
         // cm

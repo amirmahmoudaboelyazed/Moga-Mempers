@@ -1,5 +1,5 @@
-import 'package:badges/badges.dart';
-import 'package:badges/badges.dart' as badges;
+// import 'package:badges/badges.dart';
+// import 'package:badges/badges.dart' as badges;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -13,7 +13,8 @@ import '../Screens/Home/MainHome.dart';
 import '../Screens/Home/notifications/notifications_screen.dart';
 
 class MainHeader extends StatefulWidget {
-  bool isUpdate ;
+  bool isUpdate;
+
   MainHeader(this.isUpdate);
 
   @override
@@ -21,7 +22,8 @@ class MainHeader extends StatefulWidget {
 }
 
 class _MainHeader extends State<MainHeader> {
-  bool isUpdate ;
+  bool isUpdate;
+
   _MainHeader(this.isUpdate);
 
   @override
@@ -51,10 +53,10 @@ class _MainHeader extends State<MainHeader> {
           Image.asset(
             'assets/images/app_bar.png',
             width: screenWidth,
-            height: screenHeight<500?screenHeight*.25:110,
+            height: screenHeight < 500 ? screenHeight * .25 : 110,
             fit: BoxFit.fill,
           ),
-         /* Container(
+          /* Container(
             alignment: Alignment.centerRight,
             margin: const EdgeInsets.only(top:35,right: 80),
             child: InkWell(
@@ -110,7 +112,7 @@ class _MainHeader extends State<MainHeader> {
                 // ),
                 ),
           ),*/
-        /*  Container(
+          /*  Container(
             alignment: Alignment.centerRight,
             margin: const EdgeInsets.only(top: 35, right: 25),
             child: InkWell(
@@ -137,7 +139,7 @@ class _MainHeader extends State<MainHeader> {
           Padding(
             padding: const EdgeInsets.only(left: 8, right: 2, top: 5),
             child: BlocProvider(
-              create: (_) => HomeCubit()..getBalance(context,isUpdate),
+              create: (_) => HomeCubit()..getBalance(context, isUpdate),
               child: BlocConsumer<HomeCubit, HomeState>(
                 listener: (context, state) {},
                 builder: (context, state) {
@@ -148,7 +150,8 @@ class _MainHeader extends State<MainHeader> {
                   } else if (state is BalanceSuccessState) {
                     return InkWell(
                       onTap: () {
-                        BlocProvider.of<HomeCubit>(context).getBalance(context,isUpdate);
+                        BlocProvider.of<HomeCubit>(context)
+                            .getBalance(context, isUpdate);
                       },
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -181,7 +184,7 @@ class _MainHeader extends State<MainHeader> {
                               ),
 
                               // SizedBox(width: 70,),
-                             /* InkWell(
+                              /* InkWell(
                                 onTap: () {
                                   Navigator.push(
                                       context,
@@ -203,7 +206,6 @@ class _MainHeader extends State<MainHeader> {
                                 ))*/
                             ],
                           ),
-
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.start,
@@ -223,7 +225,8 @@ class _MainHeader extends State<MainHeader> {
                                     fontWeight: FontWeight.w700),
                               ),
                               Text(
-                                state.balanceResponse.data!.AirTimeCredit.toString(),
+                                state.balanceResponse.data!.AirTimeCredit
+                                    .toString(),
                                 style: TextStyle(
                                     color: GeneralColor.white,
                                     fontSize: FontSizeFile.xs_size,
@@ -231,7 +234,6 @@ class _MainHeader extends State<MainHeader> {
                               ),
                             ],
                           ),
-
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.start,
@@ -260,7 +262,6 @@ class _MainHeader extends State<MainHeader> {
                               ),
                             ],
                           ),
-
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.start,
@@ -280,7 +281,8 @@ class _MainHeader extends State<MainHeader> {
                                     fontWeight: FontWeight.w700),
                               ),
                               Text(
-                                state.balanceResponse.data!.cashCredit.toString(),
+                                state.balanceResponse.data!.cashCredit
+                                    .toString(),
                                 style: TextStyle(
                                     color: GeneralColor.white,
                                     fontSize: FontSizeFile.xs_size,
@@ -288,15 +290,14 @@ class _MainHeader extends State<MainHeader> {
                               ),
                             ],
                           ),
-
-
                         ],
                       ),
                     );
                   } else {
                     return InkWell(
                       onTap: () {
-                        BlocProvider.of<HomeCubit>(context).getBalance(context,isUpdate);
+                        BlocProvider.of<HomeCubit>(context)
+                            .getBalance(context, isUpdate);
                       },
                       child: SizedBox(
                         child: Icon(

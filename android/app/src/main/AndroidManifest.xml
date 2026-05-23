@@ -56,7 +56,7 @@
         android:allowBackup="true"
         android:extractNativeLibs="true"
         android:fullBackupOnly="false"
-        android:icon="@mipmap/launcher_icon"
+        android:icon="@drawable/app_logo"
         android:label="Moga Pay"
         android:requestLegacyExternalStorage="true">
         <activity

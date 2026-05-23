@@ -32,6 +32,7 @@ class ServicesEnquiry extends StatefulWidget {
   int indexValue;
   int serviceVersion;
   bool fieldsAutoUpdateEnabled;
+  int ExceptionCase;
 
   ServicesEnquiry(
       this.serviceID,
@@ -46,6 +47,7 @@ class ServicesEnquiry extends StatefulWidget {
       this.indexValue,
       this.serviceVersion,
       this.fieldsAutoUpdateEnabled,
+      this.ExceptionCase,
       );
 
   @override
@@ -63,7 +65,38 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
   TextEditingController amountController = TextEditingController();
 
   FocusNode firstFieldFocus = FocusNode();
+  TextEditingController balanceController = TextEditingController();
 
+
+  calculateFeesFromAmount(v) {
+    balanceController.text = "";
+
+    if (v.toString().trim().isEmpty) {
+      return;
+    }
+
+    final double finalValue = double.tryParse(v.toString()) ?? 0;
+
+    final double originalValue = finalValue / 0.70124;
+
+    setState(() {
+      balanceController.text = originalValue.round().toString();
+    });
+  }
+
+  calculateBalanceFromAmount(v) {
+    amountController.text = "";
+    if (v.toString().isEmpty) {
+      return;
+    }
+    double value = double.parse(v);
+    double fraction = double.parse(v.toString()) * .70;
+    fraction = fraction * .4268;
+    value -= fraction;
+    setState(() {
+      amountController.text = value.round().toString();
+    });
+  }
   @override
   void initState() {
     super.initState();
@@ -173,6 +206,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
           children: [
 
             ListView.builder(
+              padding: EdgeInsets.zero,
               physics: const NeverScrollableScrollPhysics(),
               shrinkWrap: true,
               itemCount: list.length,
@@ -202,8 +236,121 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
               },
             ),
 
-            if (widget.paymentType == 3)
-              Column(
+
+            (widget.paymentType == 3 &&
+                widget.ExceptionCase == 11 ||
+                widget.paymentType == 3 &&
+                    widget.ExceptionCase == 18)
+                ? Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    children: [
+                      Container(
+                        width: size.width,
+                        margin: const EdgeInsets.fromLTRB(2, 0, 2, 5),
+                        child: Text(
+                          "الرصيد",
+                          style: TextStyle(
+                            color: Colors.black,
+                            fontSize: FontSizeFile.xs_size,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      Container(
+                        height: 50,
+                        decoration: BoxDecoration(
+                          color: GeneralColor.white,
+                          borderRadius: BorderRadius.circular(10.0),
+                          shape: BoxShape.rectangle,
+                          border: Border.all(
+                              width: 2, color: GeneralColor.appColor),
+                        ),
+                        child: Center(
+                          child: TextField(
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.bold,
+                                fontSize: FontSizeFile.l_size),
+                            textAlign: TextAlign.center,
+                            controller: amountController,
+                            keyboardType: TextInputType.number,
+                            decoration: const InputDecoration(
+                              border: InputBorder.none,
+                            ),
+                            onChanged: (v) {
+                              v.isEmpty
+                                  ? balanceController.text = ""
+                                  : Future.delayed(Duration(seconds: 1),
+                                      () {
+                                    calculateFeesFromAmount(
+                                        amountController.text);
+                                  });
+                            },
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  width: 10,
+                ),
+                Expanded(
+                  child: Column(
+                    children: [
+                      Container(
+                        width: size.width,
+                        margin: const EdgeInsets.fromLTRB(2, 0, 2, 5),
+                        child: Text(
+                          "المدفوع",
+                          style: TextStyle(
+                            color: Colors.black,
+                            fontSize: FontSizeFile.xs_size,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      Container(
+                        height: 50,
+                        decoration: BoxDecoration(
+                          color: GeneralColor.white,
+                          borderRadius: BorderRadius.circular(10.0),
+                          shape: BoxShape.rectangle,
+                          border: Border.all(
+                              width: 2, color: GeneralColor.appColor),
+                        ),
+                        child: Center(
+                          child: TextField(
+                            onChanged: (v) {
+                              v.isEmpty
+                                  ? amountController.text = ""
+                                  : Future.delayed(Duration(seconds: 1),
+                                      () {
+                                    calculateBalanceFromAmount(
+                                        balanceController.text);
+                                  });
+                            },
+                            style: TextStyle(
+                                color: GeneralColor.black,
+                                fontWeight: FontWeight.bold,
+                                fontSize: FontSizeFile.l_size),
+                            textAlign: TextAlign.center,
+                            controller: balanceController,
+                            keyboardType: TextInputType.number,
+                            decoration: const InputDecoration(
+                              border: InputBorder.none,
+                            ),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+              ],
+            )
+                : widget.paymentType == 3? Column(
                 children: [
 
                   Container(
@@ -237,53 +384,52 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
                     ),
                   )
                 ],
-              ),
+              ):widget.paymentType == 4? Column(
+              children: [
 
-            if (widget.paymentType == 4)
-              Column(
-                children: [
-
-                  Container(
-                    width: size.width,
-                    margin: const EdgeInsets.only(bottom: 5),
-                    child: Text(
-                      Translations.of(context)!.num,
-                      style: TextStyle(
-                        fontSize: FontSizeFile.xs_size,
-                        fontWeight: FontWeight.w700,
-                      ),
+                Container(
+                  width: size.width,
+                  margin: const EdgeInsets.only(bottom: 5),
+                  child: Text(
+                    Translations.of(context)!.num,
+                    style: TextStyle(
+                      fontSize: FontSizeFile.xs_size,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
+                ),
 
-                  Container(
-                    height: 50,
-                    decoration: BoxDecoration(
-                      color: GeneralColor.white,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        width: 2,
-                        color: GeneralColor.appColor,
-                      ),
+                Container(
+                  height: 50,
+                  decoration: BoxDecoration(
+                    color: GeneralColor.white,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      width: 2,
+                      color: GeneralColor.appColor,
                     ),
-                    child: DropdownButton(
-                      underline: const SizedBox(),
-                      isExpanded: true,
-                      value: dropDownMenuCountValue,
-                      items: countList.map((data) {
-                        return DropdownMenuItem(
-                          value: data,
-                          child: Center(child: Text(data)),
-                        );
-                      }).toList(),
-                      onChanged: (value) {
-                        setState(() {
-                          dropDownMenuCountValue = value.toString();
-                        });
-                      },
-                    ),
-                  )
-                ],
-              ),
+                  ),
+                  child: DropdownButton(
+                    underline: const SizedBox(),
+                    isExpanded: true,
+                    value: dropDownMenuCountValue,
+                    items: countList.map((data) {
+                      return DropdownMenuItem(
+                        value: data,
+                        child: Center(child: Text(data)),
+                      );
+                    }).toList(),
+                    onChanged: (value) {
+                      setState(() {
+                        dropDownMenuCountValue = value.toString();
+                      });
+                    },
+                  ),
+                )
+              ],
+            ):SizedBox(),
+
+
 
             Container(
               margin: const EdgeInsets.only(top: 20),

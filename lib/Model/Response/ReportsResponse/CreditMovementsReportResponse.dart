@@ -79,6 +79,7 @@ String dataToJson(CreditMovementData data) => json.encode(data.toJson());
 class CreditMovementData {
   final int? userCode;
   final String? fullName;
+  final String? ServiceName;
   final String? phoneNumber;
   final int? id;
   final String? date;
@@ -96,7 +97,7 @@ class CreditMovementData {
   final String? message;
   final List<PrintServiceDetails>? printServiceDetailes;
   final String? approvalNumber;
-  final int? actionUserId;
+  final dynamic actionUserId;
   final int? userId;
   final int? transactionId;
   final String? transactionStatus;
@@ -104,6 +105,7 @@ class CreditMovementData {
   CreditMovementData({
     this.userCode,
     this.fullName,
+    this.ServiceName,
     this.phoneNumber,
     this.id,
     this.date,
@@ -131,6 +133,7 @@ class CreditMovementData {
     return CreditMovementData(
       userCode: json['UserCode'],
       fullName: json['FullName'],
+      ServiceName: json['ServiceName'],
       phoneNumber: json['PhoneNumber']?.toString(),
       id: json['Id'],
       date: json['Date'],
@@ -164,6 +167,7 @@ class CreditMovementData {
     return {
       'UserCode': userCode,
       'FullName': fullName,
+      'ServiceName': ServiceName,
       'PhoneNumber': phoneNumber,
       'Id': id,
       'Date': date,

@@ -2,9 +2,9 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:bluetooth_thermal_printer/bluetooth_thermal_printer.dart';
+// import 'package:bluetooth_thermal_printer/bluetooth_thermal_printer.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:esc_pos_utils/esc_pos_utils.dart';
+// import 'package:esc_pos_utils/esc_pos_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -871,21 +871,21 @@ class _CreditMovementsReportDetails
   }
 
   Future<void> getBluetooth() async {
-    final List? bluetooths = await BluetoothThermalPrinter.getBluetooths;
-    print("Print $bluetooths");
-    setState(() {
-      availableBluetoothDevices = bluetooths;
-    });
-    _showDevicesDialog();
+    // final List? bluetooths = await BluetoothThermalPrinter.getBluetooths;
+    // print("Print $bluetooths");
+    // setState(() {
+    //   availableBluetoothDevices = bluetooths;
+    // });
+    // _showDevicesDialog();
   }
 
   Future<void> setConnect(String mac) async {
-    final String? result = await BluetoothThermalPrinter.connect(mac);
-    if (result == "true") {
-      setState(() {
-        connected = true;
-      });
-    }
+    // final String? result = await BluetoothThermalPrinter.connect(mac);
+    // if (result == "true") {
+    //   setState(() {
+    //     connected = true;
+    //   });
+    // }
   }
 
   _showDevicesDialog() {
@@ -946,34 +946,34 @@ class _CreditMovementsReportDetails
   }
 
   Future<void> printTicket() async {
-    String? isConnected = await BluetoothThermalPrinter.connectionStatus;
-    if (isConnected == "true") {
-      List<int> bytes = await getTicket();
-      final result = await BluetoothThermalPrinter.writeBytes(bytes);
-      Navigator.of(context, rootNavigator: true).pop();
-
-      Navigator.pushAndRemoveUntil<dynamic>(
-        context,
-        MaterialPageRoute<dynamic>(
-          builder: (BuildContext context) => MainHome(),
-        ),
-        (route) => false,
-      );
-      print("Print $result");
-    } else {
-      print("Print Error");
-    }
+    // String? isConnected = await BluetoothThermalPrinter.connectionStatus;
+    // if (isConnected == "true") {
+    //   List<int> bytes = await getTicket();
+    //   final result = await BluetoothThermalPrinter.writeBytes(bytes);
+    //   Navigator.of(context, rootNavigator: true).pop();
+    //
+    //   Navigator.pushAndRemoveUntil<dynamic>(
+    //     context,
+    //     MaterialPageRoute<dynamic>(
+    //       builder: (BuildContext context) => MainHome(),
+    //     ),
+    //     (route) => false,
+    //   );
+    //   print("Print $result");
+    // } else {
+    //   print("Print Error");
+    // }
   }
 
   Future<List<int>> getTicket() async {
-    CapabilityProfile profile = await CapabilityProfile.load();
-    final generator = Generator(PaperSize.mm80, profile);
+    // CapabilityProfile profile = await CapabilityProfile.load();
+    // final generator = Generator(PaperSize.mm80, profile);
     List<int> bytes = [];
     //Print Image//
     final im.Image? image = im.decodeImage(_imageFile!);
     //////////////////////
-    bytes += generator.image(image!);
-    bytes += generator.feed(5);
+    // bytes += generator.image(image!);
+    // bytes += generator.feed(5);
     return bytes;
   }
 

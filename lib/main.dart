@@ -18,6 +18,8 @@ import 'package:sqflite/sqflite.dart';
 import 'Cubit/SellersCubit/sellers_cubit.dart';
 import 'Cubit/SettingsCubit/setting_cubit.dart';
 import 'Provider/ProviderAccount.dart';
+import 'Ui/Screens/Authoriation/DownloadServices.dart';
+import 'Ui/Screens/Home/MainHome.dart';
 import 'Utils/Colors/GeneralColor.dart';
 import 'Utils/Common.dart';
 import 'Utils/Language/translation.dart';
@@ -28,6 +30,7 @@ Future<void> main() async {
   HttpOverrides.global = MyHttpOverrides();
 
   WidgetsFlutterBinding.ensureInitialized();
+  await SpriteManager.init();
   // DefaultCacheManager().emptyCache();
   SharedPreferences _prefs = await SharedPreferences.getInstance();
   String language = _prefs.getString(Common.LANGUAGE) ?? 'ar';
@@ -97,6 +100,14 @@ class MyApp extends StatelessWidget {
               ),
             ],
             child: MaterialApp(
+              builder: (context, child) {
+                return MediaQuery(
+                  data: MediaQuery.of(context).copyWith(
+                    textScaleFactor: 0.9,
+                  ),
+                  child: child!,
+                );
+              },
               debugShowCheckedModeBanner: false,
               home: RestartWidget(
                 const Scaffold(),
@@ -172,6 +183,15 @@ class _RestartWidgetState extends State<RestartWidget> {
       key: key,
       child: ScopedModelDescendant<AppModel>(
           builder: (context, child, model) => MaterialApp(
+              builder: (context, child) {
+                return MediaQuery(
+                  data: MediaQuery.of(context).copyWith(
+
+                    textScaleFactor: 0.9,
+                  ),
+                  child: child!,
+                );
+              },
               locale: model.appLocal,
               theme: ThemeData(
                 fontFamily: 'Cairo',
@@ -195,6 +215,7 @@ class _RestartWidgetState extends State<RestartWidget> {
               debugShowCheckedModeBanner: false,
               title: "Moga Pay",
               home: Splash(isLogin),
+              // home: DownloadServices(),
               routes: routes)),
     );
   }

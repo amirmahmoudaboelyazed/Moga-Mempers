@@ -1,7 +1,8 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:carousel_slider/carousel_slider.dart';
+// import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,11 +12,13 @@ import 'package:mogapayment/Datebase/TransactionsDio.dart';
 import 'package:mogapayment/Model/General/MainCategory.dart';
 import 'package:mogapayment/Ui/Screens/Home/PersonalProfile.dart';
 import 'package:mogapayment/Ui/Screens/Settings/PrinterSettings.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
-
+import 'dart:ui' as ui;
 import '../../../Cubit/HomeCubit/HomeCubit.dart';
+import '../../../Model/Body/AuthorizationBody/SpriteData.dart';
 import '../../../Repositry/ServicesRepositry.dart';
 import '../../../Utils/AppUrl.dart';
 import '../../../Utils/Colors/GeneralColor.dart';
@@ -105,23 +108,17 @@ class _MainHome extends State<MainHome> {
   List<String> images = [];
   bool isUpdate=false;
 
-  Widget _imageView(String image) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 10, right: 10),
-      child: ClipRRect(
-        clipBehavior: Clip.antiAlias,
-        borderRadius: BorderRadius.circular(8),
-        child: CachedNetworkImage(imageUrl: "https://${AppUrl.AppDomain}${image}",
-            fit: BoxFit.fill),
-      ),
-    );
-  }
 
-  // Function to run isolate and receive data
+
+
+
+
+
 
   @override
   void initState() {
     super.initState();
+    getPath();
     getAllTransactions();
     getOffersList();
     setPermissions();
@@ -129,7 +126,12 @@ class _MainHome extends State<MainHome> {
     updateServiceList(context);
 
   }
-
+  getPath() async {
+    final appDir = await getApplicationDocumentsDirectory();
+    setState(() {
+      Common.path = appDir.path;
+    });
+  }
   void getSerial()async
   {
     var machineSerial=await Common.getMachineSerial();
@@ -139,7 +141,7 @@ class _MainHome extends State<MainHome> {
   @override
   Widget build(BuildContext context) {
     // Common.mainHomeContext == null ? Common.mainHomeContext = context : null;
-
+    print(MediaQuery.of(context).textScaleFactor);
     double screenHeight = MediaQuery.of(context).size.height;
     double aspectRatio =.9;
     int itemsCount=3;
@@ -155,136 +157,156 @@ class _MainHome extends State<MainHome> {
         // backgroundColor: GeneralColor.wGrey,
         body: Container(
           // color: GeneralColor.white,
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                MainHeader(isUpdate),
-                SizedBox(
-                  height: 10,
-                ),
-                offersResponse == null
-                    ? Padding(
-                  padding: const EdgeInsets.only(bottom: 20),
-                  child: Center(
-                    child: CircularProgressIndicator(
-                      color: GeneralColor.secondColor,
-                    ),
+          child: Column(
+            children: [
+              MainHeader(isUpdate),
+              SizedBox(
+                height: 10,
+              ),
+              offersResponse == null
+                  ? Padding(
+                padding: const EdgeInsets.only(bottom: 20),
+                child: Center(
+                  child: CircularProgressIndicator(
+                    color: GeneralColor.secondColor,
                   ),
-                )
-                    : offersResponse!.data!.isEmpty
-                    ? SizedBox()
-                    : SizedBox(
-                    height:30,
-                    child: ScrollingBanner(offersResponse!)),
+                ),
+              )
+                  : offersResponse!.data!.isEmpty
+                  ? SizedBox()
+                  : SizedBox(
+                  height:30,
+                  child: ScrollingBanner(offersResponse!)),
 
-               Stack(
+             Expanded(
+               child: Stack(
                  children: [
                    Positioned.fill(
                      child: Image.asset(
-                       "assets/images/login_background.jpg", // غير المسار حسب الصورة
-                       fit: BoxFit.cover,
+                       "assets/images/ttt.png",
+                       fit: BoxFit.fill,
                      ),
                    ),
                    Positioned.fill(
                      child: Container(
-                       color: Colors.white.withOpacity(0.9), // شيلها لو مش محتاج
+                       color: Colors.white.withOpacity(0.9),
                      ),
                    ),
-                   Column(
-                     children: [
-                       Container(
+                   SingleChildScrollView(
+                     child: Column(
+                       children: [
+                         Container(
 
-                         child: Padding(
-                           padding: const EdgeInsets.symmetric(horizontal: 20),
-                           child: Row(
-                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                             children: [
+                           child: Padding(
+                             padding: const EdgeInsets.symmetric(horizontal: 20),
+                             child: Row(
+                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                               children: [
 
-                               InkWell(
-                                 onTap: (){
-                                   Navigator.push(context,
-                                       MaterialPageRoute(builder: (context) => PersonalProfile()));
+                                 InkWell(
+                                   onTap: (){
+                                     Navigator.push(context,
+                                         MaterialPageRoute(builder: (context) => PersonalProfile()));
 
-                                 },
-                                 child: Image.asset(
-                                   'assets/images/my_account.png',
-                                   width: MediaQuery.of(context).size.width*.15,
-                                   height: MediaQuery.of(context).size.height*.17,
+                                   },
+                                   child: Image.asset(
+                                     'assets/images/my_account.png',
+                                     width: MediaQuery.of(context).size.width*.15,
+                                     height: MediaQuery.of(context).size.height*.17,
+                                   ),
                                  ),
-                               ),
 
-                               InkWell(
-                                 onTap: (){
-                                   moveToPrinterSettings();
+                                 InkWell(
+                                   onTap: (){
+                                     moveToPrinterSettings();
 
-                                 },
-                                 child: Image.asset(
-                                   'assets/images/app_settings.png',
-                                   width: MediaQuery.of(context).size.width*.15,
-                                   height: MediaQuery.of(context).size.height*.17,
+                                   },
+                                   child: Image.asset(
+                                     'assets/images/app_settings.png',
+                                     width: MediaQuery.of(context).size.width*.15,
+                                     height: MediaQuery.of(context).size.height*.17,
+                                   ),
                                  ),
-                               ),
 
-                               InkWell(
-                                 onTap: (){
-                                   Navigator.push(context,
-                                       MaterialPageRoute(builder: (context) => GoldenPoints()));
-                                 },
-                                 child: Image.asset(
-                                   'assets/images/my_points.png',
-                                   width: MediaQuery.of(context).size.width*.15,
-                                   height: MediaQuery.of(context).size.height*.17,
+                                 InkWell(
+                                   onTap: (){
+                                     Navigator.push(context,
+                                         MaterialPageRoute(builder: (context) => GoldenPoints()));
+                                   },
+                                   child: Image.asset(
+                                     'assets/images/my_points.png',
+                                     width: MediaQuery.of(context).size.width*.15,
+                                     height: MediaQuery.of(context).size.height*.17,
+                                   ),
                                  ),
-                               ),
 
-                             ],),
+                               ],),
+                           ),
                          ),
-                       ),
 
-                       Container(
-                         margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                         child: MediaQuery.removePadding(
-                           context: context,
-                           removeTop: true,
-                           child: GridView.builder(
-                             physics: const NeverScrollableScrollPhysics(),
-                             shrinkWrap: true,
-                             itemCount: data.length,
-                             itemBuilder: (context, index) =>
-                                 MainCategoryTile(data[index]),
-                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                               crossAxisCount: itemsCount,
-                               childAspectRatio: aspectRatio,
-                               mainAxisSpacing: 5,
-                               crossAxisSpacing: 5,
+                         Container(
+                           margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                           child: MediaQuery.removePadding(
+                             context: context,
+                             removeTop: true,
+                             child: GridView.builder(
+                               physics: const NeverScrollableScrollPhysics(),
+                               shrinkWrap: true,
+                               itemCount: data.length,
+                               itemBuilder: (context, index) =>
+                                   MainCategoryTile(data[index]),
+                               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                 crossAxisCount: itemsCount,
+                                 childAspectRatio: aspectRatio,
+                                 mainAxisSpacing: 5,
+                                 crossAxisSpacing: 5,
+                               ),
                              ),
                            ),
                          ),
-                       ),
-                       SizedBox(
-                         height: 5,
-                       ),
+                         SizedBox(
+                           height: 5,
+                         ),
 
-                       Center(
-                         child: Text(
-                           Common.version,
-                           style: TextStyle(
-                             fontWeight: FontWeight.w700,
-                             color: GeneralColor.secondColor,
-                             fontSize: FontSizeFile.m_size,
+                         Center(
+                           child: Text(
+                             Common.version,
+                             style: TextStyle(
+                               fontWeight: FontWeight.w700,
+                               color: GeneralColor.secondColor,
+                               fontSize: FontSizeFile.m_size,
+                             ),
                            ),
                          ),
-                       ),
-                       Row(
-                         children: [
-                           Expanded(
-                             child: FittedBox(
-                               fit: BoxFit.scaleDown,
-                               child: Padding(
-                                 padding: const EdgeInsets.symmetric(
-                                     vertical: 8.0, horizontal: 10),
+                         Row(
+                           children: [
+                             Expanded(
+                               child: FittedBox(
+                                 fit: BoxFit.scaleDown,
+                                 child: Padding(
+                                   padding: const EdgeInsets.symmetric(
+                                       vertical: 8.0, horizontal: 10),
+                                   child: Text(
+                                     "جميع الحقوق محفوظة لشركة موجة لخدمات الدفع الالكترونى ",
+                                     style: TextStyle(
+                                       fontWeight: FontWeight.w700,
+                                       color: GeneralColor.appColor,
+                                       fontSize: FontSizeFile.m_size,
+                                     ),
+                                     textAlign: TextAlign.center,
+                                   ),
+                                 ),
+                               ),
+                             ),
+                           ],
+                         ),
+                         Row(
+                           children: [
+                             Expanded(
+                               child: FittedBox(
+                                 fit: BoxFit.scaleDown,
                                  child: Text(
-                                   "جميع الحقوق محفوظة لشركة موجة لخدمات الدفع الالكترونى ",
+                                   " Powered By Mogapayment",
                                    style: TextStyle(
                                      fontWeight: FontWeight.w700,
                                      color: GeneralColor.appColor,
@@ -294,62 +316,44 @@ class _MainHome extends State<MainHome> {
                                  ),
                                ),
                              ),
-                           ),
-                         ],
-                       ),
-                       Row(
-                         children: [
-                           Expanded(
-                             child: FittedBox(
-                               fit: BoxFit.scaleDown,
-                               child: Text(
-                                 " Powered By Mogapayment",
-                                 style: TextStyle(
-                                   fontWeight: FontWeight.w700,
-                                   color: GeneralColor.appColor,
-                                   fontSize: FontSizeFile.m_size,
-                                 ),
-                                 textAlign: TextAlign.center,
-                               ),
-                             ),
-                           ),
-                         ],
-                       ),
-                     ],
+                           ],
+                         ),
+                       ],
+                     ),
                    )
 
 
                  ],
-               )
+               ),
+             )
 
-                // Container(
-                //   width: 250,
-                //   child: RoundedButton("writeElectricity", () async {
-                //     var result = await Common.platform
-                //         .invokeMethod('writeElectricityPAX')
-                //         .then((value) {
-                //       print(value["statusCode"]);
-                //       switch (value["statusCode"]) {
-                //         case 100:
-                //           insertIntoTransactionsDB("hgjjkhgjkj=", "kmlnk");
-                //           UtilsFunctions.createToast("WriteSuccess");
-                //           UtilsFunctions.createToast("تمت العملية بنجاح");
-                //           // Navigator.pushReplacement(
-                //           // context,
-                //           // MaterialPageRoute(
-                //           // builder: (context) => PaymentDetails(
-                //           // serviceID, serviceName, paymentResponse.data!)));
-                //           break;
-                //       }
-                //     }).catchError((onError) {
-                //       print(onError);
-                //     });
-                //
-                //     // await Common.platform.invokeMethod('writeElectricity', ["الشحنة","رقم الكارت","بيانات الكارت"]);
-                //   }, GeneralColor.appColor, GeneralColor.white),
-                // ),
-              ],
-            ),
+              // Container(
+              //   width: 250,
+              //   child: RoundedButton("writeElectricity", () async {
+              //     var result = await Common.platform
+              //         .invokeMethod('writeElectricityPAX')
+              //         .then((value) {
+              //       print(value["statusCode"]);
+              //       switch (value["statusCode"]) {
+              //         case 100:
+              //           insertIntoTransactionsDB("hgjjkhgjkj=", "kmlnk");
+              //           UtilsFunctions.createToast("WriteSuccess");
+              //           UtilsFunctions.createToast("تمت العملية بنجاح");
+              //           // Navigator.pushReplacement(
+              //           // context,
+              //           // MaterialPageRoute(
+              //           // builder: (context) => PaymentDetails(
+              //           // serviceID, serviceName, paymentResponse.data!)));
+              //           break;
+              //       }
+              //     }).catchError((onError) {
+              //       print(onError);
+              //     });
+              //
+              //     // await Common.platform.invokeMethod('writeElectricity', ["الشحنة","رقم الكارت","بيانات الكارت"]);
+              //   }, GeneralColor.appColor, GeneralColor.white),
+              // ),
+            ],
           ),
         ),
       ),
@@ -474,7 +478,7 @@ class _MainHome extends State<MainHome> {
       int statusCode = response.statusCode;
 
       if (statusCode == 200) {
-        Common.speak("retrieved_process");
+        // Common.speak("retrieved_process");
         insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", Common.Khales);
         // deleteFromTransactionsDB(PaymentBillInfo);
       } else if (statusCode == 401) {
@@ -502,7 +506,7 @@ class _MainHome extends State<MainHome> {
           await reversalDamenCardApi(PaymentBillInfo, chargeStatus);
       int statusCode = response.statusCode;
       if (statusCode == 200) {
-        Common.speak("retrieved_process");
+        // Common.speak("retrieved_process");
         deleteFromTransactionsDB(PaymentBillInfo);
         if (chargeStatus) {
           UtilsFunctions.createToast("تم كتابة الشحنة بنجاح");
@@ -547,7 +551,7 @@ class _MainHome extends State<MainHome> {
       int statusCode = response.statusCode;
 
       if (statusCode == 200) {
-        Common.speak("retrieved_process");
+        // Common.speak("retrieved_process");
         insertIntoTransactionsDB(PaymentBillInfo, "CancelSuccess", Common.Fawry);
         // deleteFromTransactionsDB(PaymentBillInfo);
       } else if (statusCode == 401) {
@@ -611,5 +615,61 @@ class ScrollingBanner extends StatelessWidget {
       pauseAfterRound: Duration(milliseconds: 500),
     );
 
+  }
+}
+
+
+
+class SpriteManager {
+  static Future<void> init() async {
+    await Future.wait([
+      _loadSprites(),
+      _loadJson(),
+    ]);
+  }
+
+  static Future<void> _loadSprites() async {
+    final spriteFiles = [
+      'sprite_sheet_1.webp',
+      'sprite_sheet_2.webp',
+      'sprite_sheet_3.webp',
+      'sprite_sheet_4.webp',
+      'sprite_sheet_5.webp',
+      'sprite_sheet_6.webp',
+
+    ];
+
+    for (final file in spriteFiles) {
+      Common.sprites[file] = await _loadUiImage(
+        'assets/images/$file',
+      );
+    }
+  }
+
+  static Future<void> _loadJson() async {
+    final jsonString = await rootBundle.loadString(
+      'assets/images/services_data.json',
+    );
+
+    final List data = json.decode(jsonString);
+
+    Common.spriteMap = {
+      for (final item in data)
+        item['ServiceName']: SpriteData.fromJson(item),
+    };
+  }
+
+  static Future<ui.Image> _loadUiImage(
+      String path,
+      ) async {
+    final data = await rootBundle.load(path);
+
+    final codec = await ui.instantiateImageCodec(
+      data.buffer.asUint8List(),
+    );
+
+    final frame = await codec.getNextFrame();
+
+    return frame.image;
   }
 }

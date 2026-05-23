@@ -276,7 +276,7 @@ class EmployeeDataSource extends DataGridSource {
                 context,
                 e.ExceptionCase,
                 e.ServiceVersion,
-                e.fieldsAutoUpdateEnabled,
+                e.fieldsAutoUpdateEnabled,e.ExceptionCase
 
               );
             },
@@ -299,7 +299,7 @@ class EmployeeDataSource extends DataGridSource {
                 context,
                 e.ExceptionCase,
                 e.ServiceVersion,
-                e.fieldsAutoUpdateEnabled,
+                e.fieldsAutoUpdateEnabled,e.ExceptionCase
 
               );
             },
