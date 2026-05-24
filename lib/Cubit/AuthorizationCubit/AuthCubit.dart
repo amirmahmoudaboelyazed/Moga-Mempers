@@ -7,7 +7,6 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
-import 'package:mogapayment/Datebase/DatebaseRepositry.dart';
 import 'package:mogapayment/Model/Body/AuthorizationBody/LoginBody.dart';
 import 'package:mogapayment/Model/Response/AuthorizationResponse/AddressResponse.dart'
     as c3;
@@ -33,13 +32,9 @@ import '../../Model/Body/AuthorizationBody/CreateNewAccountBody.dart';
 import '../../Model/Response/AuthorizationResponse/AddressResponse.dart';
 import '../../Model/Response/AuthorizationResponse/AttachmentsResponse.dart';
 import '../../Model/Response/AuthorizationResponse/CreateNewAccountResponse.dart';
-import '../../Model/Response/ServicesResponse/ServicesListResponse.dart';
 import '../../Repositry/HomeRepositry.dart';
 import '../../Ui/Screens/Authoriation/ConfimCode.dart';
-import '../../Ui/Screens/Authoriation/DownloadPhotos.dart';
 import '../../Ui/Screens/Home/MainHome.dart';
-import '../../Ui/Utils/NetworkHelper.dart';
-import '../../Ui/Utils/ServicesProgress.dart';
 
 part 'AuthState.dart';
 

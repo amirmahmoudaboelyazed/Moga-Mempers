@@ -1,15 +1,10 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mogapayment/Datebase/Dao/ProviderDao.dart';
 import 'package:mogapayment/Utils/AppUrl.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
-import 'package:floor/floor.dart';
+
 import '../../../Cubit/ServicesCubit/ServicesCubit.dart';
-import '../../../Datebase/Datebase/datebase.dart';
-import '../../../Datebase/DatebaseRepositry.dart';
 import '../../../Datebase/DatebaseRepositry2.dart';
 import '../../../Datebase/Entity/Service.dart';
 import '../../../Utils/Common.dart';

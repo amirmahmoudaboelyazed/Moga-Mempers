@@ -1,11 +1,9 @@
 package com.mogapayment;
 
-import android.content.Context;
 import android.util.Log;
 
 import com.efinance.eppclib.cardHandlers.CardResponse;
 import com.efinance.eppclib.cardHandlers.PrePaidCard;
-//import com.globaltronics.gtliba4.GTElectricityLib;
 
 import java.util.Objects;
 

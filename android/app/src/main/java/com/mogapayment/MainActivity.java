@@ -182,7 +182,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                     startCMReader(Constants.GAS);
                 }else {
                     handleElecLib = new HandleElecLib();
-                    if (call.method.contains("SUNMI")) {
+                    if (call.method.contains("SUNMI")||call.method.contains("PAX") || call.method.contains("qcom")) {
 
                         countDownLatch = new CountDownLatch(3);
                         damenSunmiGasOperations.setupSunmiApplication(countDownLatch);
@@ -230,7 +230,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                     String cardData = list.get(2);
                     Log.d("writeGas : ", cardId + charge);
 
-                    if (call.method.contains("SUNMI")) {
+                    if (call.method.contains("SUNMI")||call.method.contains("PAX") || call.method.contains("qcom")) {
 
                         Log.i("SunmiGas :", "writeSunmiGas");
                         damenSunmiGasOperations.writeDamenSunmiGasCharge(charge, cardId);

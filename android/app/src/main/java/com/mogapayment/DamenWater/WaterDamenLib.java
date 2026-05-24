@@ -2,6 +2,7 @@ package com.mogapayment.DamenWater;
 
 import android.util.Log;
 
+
 import com.efinance.eppclibwater.cardHandlers.CardResponse;
 import com.efinance.eppclibwater.cardHandlers.WPrePaidCard;
 import com.electrometer.khaless_water_handheld.ElectrometerWaterCPU;
@@ -29,7 +30,7 @@ public class WaterDamenLib {
         companyId = "";
         cardData = "";
         prePaidCard = null;
-
+        Log.d("initVariables ", "Inside Khales");
     }
 
     /**
