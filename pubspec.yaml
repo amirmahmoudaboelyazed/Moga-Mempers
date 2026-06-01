@@ -92,6 +92,9 @@ dependencies:
 #  clay_containers:
   flutter_neumorphic: ^3.2.0
   syncfusion_flutter_core: 20.1.60
+  printerpay:
+    #    path: /Applications/Utilities/Amir/Projects/Windows/Temp Projects/printerpay/
+    path: /Applications/Utilities/Amir/Projects/printerplugin/
 #  qr_code_scanner: ^1.0.1
 #  super_easy_permissions: ^0.1.1
 #  permission_handler: ^8.3.0

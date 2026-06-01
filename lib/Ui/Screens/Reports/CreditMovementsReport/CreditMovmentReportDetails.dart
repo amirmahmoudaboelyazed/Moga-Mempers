@@ -1,12 +1,15 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 // import 'package:bluetooth_thermal_printer/bluetooth_thermal_printer.dart';
 import 'package:device_info_plus/device_info_plus.dart';
+
 // import 'package:esc_pos_utils/esc_pos_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image/image.dart' as im;
 import 'package:mogapayment/Model/General/DetailsPayModel.dart';
@@ -19,6 +22,7 @@ import 'package:mogapayment/Utils/Common.dart';
 import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:printerpay/printerpay.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -52,6 +56,67 @@ class _CreditMovementsReportDetails
   _CreditMovementsReportDetails(this.data);
 
   final GlobalKey _key = GlobalKey();
+  PrinterPay printer = PrinterPay();
+  Future<void> _printToBluetooth() async {
+
+    List<List<String>> printCardList = [];
+    List<String> printList = [];
+    // SharedPreferences _prefs = await SharedPreferences.getInstance();
+    // String mac = _prefs.getString("MacAddress") ?? "";
+    //
+    // print(mac);
+    //
+    // mac.isNotEmpty ? printList.add("/macAddress/" + mac.split("#")[1]) : null;
+
+    ByteData data1 = await rootBundle.load("assets/images/blackLogo.png");
+    List<int> bytes = data1.buffer.asUint8List();
+    String base64Image = base64Encode(bytes);
+    printList.add("/logoBase64/" + base64Image);
+
+    List<DetailsPayModel> list = getListDetailsPay(true);
+
+    printList.add("/header/" + data.serviceName!);
+    printList
+        .add("${Translations.of(context)!.serviceCode} : ${data.serviceId}");
+
+    // printList.add("/line/");
+
+    for (int i = 0; i < list.length; i++) {
+      if (list[i].key == "كود الشحن") {
+        printList.add(list[i].key!);
+        printList.add("/chargeCard/" +
+            " ${list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").endsWith("-") ? list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").substring(0, list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").length - 1) : list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-")}");
+      } else if (list[i].key == "العمولة") {
+      } else if (list[i].value!.contains("الاسم")) {
+        printList.add("${list[i].value}");
+      } else if (list[i].key == "--") {
+        printList.add("/line/");
+      } else if (list[i].isSeperator == true) {
+        // printList.add("/line/");
+      } else {
+        printList.add("${list[i].key} : ${list[i].value}");
+      }
+    }
+    // data.refNumber!.isEmpty
+    //     ? null
+    //     : printList
+    //         .add("${Translations.of(context)!.refNumber} : ${data.refNumber}");
+    // printList.add("/line/");
+    printList.add("/center/" + "عمليه دفع ناجحه");
+    printList.add("/line/");
+
+    // data.refNumber!.isEmpty ? null : printList.add("/line/");
+
+    data.descriptionAr!.isEmpty ? null : printList.add(data.descriptionAr!);
+    // printList.add("/line/");
+    printList.add("/center/" + "Powered by " + data.poweredByAr!);
+    printCardList.add(printList);
+
+
+      printer.printByAndroid(printCardList);
+  }
+
+
 
   Future<void> _printToPos() async {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
@@ -346,6 +411,21 @@ class _CreditMovementsReportDetails
     await Common.platform.invokeMethod(Common.Print + type, printCardList);
   }
 
+  Future<bool> isMobile() async {
+    var type = await Common.getMachineType();
+
+    if (type.contains("Verifone") ||
+        type.contains("SUNMI") ||
+        type.contains("PAX") ||
+        type.contains("qcom") ||
+        type.contains("MobiWire") ||
+        type.contains("Ciontek")) {
+      return false;
+    } else {
+      return true;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     List<DetailsPayModel> listPrint = getListDetailsPay(true);
@@ -359,7 +439,7 @@ class _CreditMovementsReportDetails
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(
-             widget.title,
+              widget.title,
               () {
                 // Navigator.push(context,
                 //     MaterialPageRoute(builder: (context) => BillsReports()));
@@ -411,11 +491,18 @@ class _CreditMovementsReportDetails
                                           UtilsFunctions.createToast(
                                               'غير مسموح بطباعة هذه العملية');
                                         } else {
-                                          var type =await Common.getMachineType();
-                                          if(type.contains('MobiWire')){
+                                          var type =
+                                              await Common.getMachineType();
+                                          if (type.contains('MobiWire')) {
                                             _printToPos();
-                                          }else{
-                                            _getPrintDetails(data.transactionId!);
+                                          } else {
+                                            bool mobile = await isMobile();
+                                            if (mobile) {
+                                              _printToBluetooth();
+                                            } else {
+                                              _getPrintDetails(
+                                                  data.transactionId!);
+                                            }
                                           }
                                           // _getPrintDetails(data.transactionId!);
                                         }
@@ -1016,13 +1103,13 @@ class _CreditMovementsReportDetails
 
     await Share.shareFiles([imagePath.path]);
   }
+
   _getPrintDetails(int transactionId) {
     PrintBody body = PrintBody(transactionNumber: transactionId);
     Progress.show(context);
     BlocProvider.of<ServicesCubit>(context).mainPrint(
       context,
       body,
-
     );
   }
 // Future<bool> _hasAcceptedPermissions() async {
