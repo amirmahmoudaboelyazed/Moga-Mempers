@@ -531,7 +531,7 @@ class _BillsByID extends State<PrintByID> {
     BlocProvider.of<ReportsCubit>(context).reportDetails(
       context,
       "V1",
-      body,
+      body, Translations.of(context)!.transactionsReports
 
     );
   }

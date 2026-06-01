@@ -372,7 +372,7 @@ class _CreditMovementsReportsTile extends State<CreditMovementsReportsTile> {
     BlocProvider.of<ReportsCubit>(context).reportDetails(
       context,
       "V1",
-      body,
+      body, Translations.of(context)!.transactionsReports
 
     );
   }

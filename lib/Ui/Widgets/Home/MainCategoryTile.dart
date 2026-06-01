@@ -16,6 +16,7 @@ import '../../Screens/Reports/DailyCredit/DailyCredits.dart';
 import '../../Screens/Reports/DetailedReport/DetailedReport.dart';
 import '../../Screens/Reports/PendingBills.dart';
 import '../../Screens/Reports/PrintByID.dart';
+import '../../Screens/Reports/RePrintCardsReport/RePrintCardsReport.dart';
 import '../../Screens/Reports/ReportsCategory.dart';
 import '../../Screens/SellersServices/Agents/CreateNewAgentUnderAgent.dart';
 import '../../Screens/SellersServices/CreditTransfer/CreditTransfer.dart';
@@ -107,6 +108,11 @@ class _MainCategoryTile extends State<MainCategoryTile> {
           context,
           MaterialPageRoute(
               builder: (context) => PrintByID()));
+    }else if (name == "اعادة طباعة كروت") {
+      Navigator.push(
+          context,
+          MaterialPageRoute(
+              builder: (context) => RePrintCardsReport(userCode: '',)));
     } else if (name == Translations.of(context)!.billsReports) {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => BillsReports()));

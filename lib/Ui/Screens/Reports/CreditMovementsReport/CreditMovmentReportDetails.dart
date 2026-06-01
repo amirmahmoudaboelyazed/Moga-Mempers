@@ -31,8 +31,9 @@ import '../../SellersServices/Tickets/AddTicket.dart';
 
 class CreditMovementsReportDetails extends StatefulWidget {
   PrintResponseData data;
+  final String title;
 
-  CreditMovementsReportDetails(this.data);
+  CreditMovementsReportDetails(this.data, this.title);
 
   @override
   _CreditMovementsReportDetails createState() =>
@@ -358,7 +359,7 @@ class _CreditMovementsReportDetails
           Container(
             margin: EdgeInsets.fromLTRB(0, marginTop, 0, 10),
             child: AppBarCustom(
-              Translations.of(context)!.transactionsReports,
+             widget.title,
               () {
                 // Navigator.push(context,
                 //     MaterialPageRoute(builder: (context) => BillsReports()));

@@ -48,10 +48,10 @@ Future<http.Response> mainPrintApi(PrintBody body) async {
       body: bodyJson,
     );
 
-    // print("===== API Response =====");
-    // print("Status Code: ${response.statusCode}");
-    // print("Response Body: ${response.body}");
-    // print("========================");
+    log("===== API Response =====");
+    log("Status Code: ${response.statusCode}");
+    log("Response Body: ${response.body}");
+    log("========================");
 
     return response;
   } catch (e) {

@@ -458,12 +458,16 @@ class _ReportsCategory extends State<ReportsCategory> {
     list.add(MainCategory(
         name: "طباعه برقم العمليه",
         img: "assets/images/printById.png"));
+
+    list.add(MainCategory(
+        name: "اعادة طباعة كروت",
+        img: "assets/images/rePrint.png"));
     // list.add(MainCategory(
     //     name: Translations.of(context)!.billsReports,
     //     img: "assets/images/bills_report.png"));
-    list.add(MainCategory(
-        name: Translations.of(context)!.pendingBills,
-        img: "assets/images/pending_transactions_report.png"));
+    // list.add(MainCategory(
+    //     name: Translations.of(context)!.pendingBills,
+    //     img: "assets/images/pending_transactions_report.png"));
     list.add(MainCategory(
         name: Translations.of(context)!.RequestedCredit,
         img: "assets/images/credit_report.png"));
@@ -473,12 +477,12 @@ class _ReportsCategory extends State<ReportsCategory> {
     list.add(MainCategory(
         name: Translations.of(context)!.detailedReport,
         img: "assets/images/detailed_credit_report.png"));
-    list.add(MainCategory(
-        name: Translations.of(context)!.transactionsReportsArchived,
-        img: "assets/images/archived_transactions_report.png"));
-    list.add(MainCategory(
-        name: Translations.of(context)!.billsReportsArchived,
-        img: "assets/images/archived_bills_report.png"));
+    // list.add(MainCategory(
+    //     name: Translations.of(context)!.transactionsReportsArchived,
+    //     img: "assets/images/archived_transactions_report.png"));
+    // list.add(MainCategory(
+    //     name: Translations.of(context)!.billsReportsArchived,
+    //     img: "assets/images/archived_bills_report.png"));
 
     return list;
   }

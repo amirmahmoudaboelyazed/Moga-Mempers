@@ -39,6 +39,7 @@ import '../../Model/Response/ReportsResponse/RequestedCreditMovementsDetialesRes
 import '../../Model/Response/ReportsResponse/ResellerRequestedCreditReportResponse.dart';
 import '../../Model/Response/ServicesResponse/MainPrintResponse.dart';
 import '../../Ui/Screens/Reports/DetailedReport/DetailedReportResult.dart';
+import '../../Ui/Screens/Reports/RePrintCardsReport/RePrintCardsReportResult.dart';
 import '../../Ui/Screens/SellersServices/TermBalance/ResellerRequestedCreditDetails.dart';
 import '../../Ui/Screens/SellersServices/TermBalance/ResellerRequestedCreditReportResult.dart';
 
@@ -243,7 +244,31 @@ class ReportsCubit extends Cubit<ReportsState> {
 
         if (creditMovementsReportResponse.code == 200) {
 
-          creditMovementsReportResponse.data?.sort(
+          List<CreditMovementData>? filteredList =
+          creditMovementsReportResponse.data
+              ?.where((e) {
+
+            if (e.printServiceDetailes == null ||
+                e.printServiceDetailes!.isEmpty) {
+              return true;
+            }
+
+            String value = e.printServiceDetailes![0].value ?? "";
+
+            if (value == "خصم عدم تحقيق تارجت") {
+              return false;
+            }
+
+            if (value == "رسوم تعاقد على مكنه" &&
+                body.creditType == "2") {
+              return false;
+            }
+
+            return true;
+
+          }).toList();
+
+          filteredList?.sort(
                 (a, b) => (b.transactionId ?? 0)
                 .compareTo(a.transactionId ?? 0),
           );
@@ -252,7 +277,75 @@ class ReportsCubit extends Cubit<ReportsState> {
             context,
             MaterialPageRoute(
               builder: (context) => CreditMovementsReportResult(
-                creditMovementsReportResponse.data!,
+                filteredList!,
+                body.userCode,
+              ),
+            ),
+          );
+        } else {
+          UtilsFunctions.createToast(creditMovementsReportResponse.message!);
+        }
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+          (route) => false,
+        );
+      } else {
+        UtilsFunctions.createToast(response.body.toString());
+      }
+    } catch (e) {
+      print("e" + e.toString());
+      Progress.dismiss();
+      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+    }
+  }
+
+
+  getCardsMovementReports(BuildContext context, String version,
+      CreditMovementsReportBody body) async {
+    try {
+      http.Response response = await getCreditMovementsReportApi(version, body);
+      int statusCode = response.statusCode;
+      print(response.body);
+      Progress.dismiss();
+      if (statusCode == 200) {
+        log("response.body: ${response.body} ");
+        CreditMovementsReportResponse creditMovementsReportResponse =
+            CreditMovementsReportResponse.fromJson(json.decode(response.body));
+
+
+        if (creditMovementsReportResponse.code == 200) {
+
+          List<CreditMovementData> filteredList =
+              creditMovementsReportResponse.data?.where((item) {
+
+                return item.printServiceDetailes?.any((detail) {
+
+                  return detail.key
+                      ?.toLowerCase()
+                      .contains("كود الشحن".toLowerCase()) ??
+                      false;
+
+                }) ??
+                    false;
+
+              }).toList() ??
+                  [];
+
+          filteredList.sort(
+                (a, b) => (b.transactionId ?? 0)
+                .compareTo(a.transactionId ?? 0),
+          );
+
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => RePrintCardsReportResult(
+                filteredList,
                 body.userCode,
               ),
             ),
@@ -440,7 +533,7 @@ class ReportsCubit extends Cubit<ReportsState> {
 
     return list;
   }
-  reportDetails(BuildContext context, String version, PrintBody body) async {
+  reportDetails(BuildContext context, String version, PrintBody body,title) async {
     try {
       http.Response response = await reportDetailsApi(version, body);
       int statusCode = response.statusCode;
@@ -454,7 +547,7 @@ class ReportsCubit extends Cubit<ReportsState> {
               context,
               MaterialPageRoute(
                   builder: (context) =>
-                      CreditMovementsReportDetails(printResponse.data!)));
+                      CreditMovementsReportDetails(printResponse.data!,title)));
         } else {
           UtilsFunctions.createToast(printResponse.message!);
         }
@@ -664,7 +757,7 @@ class ReportsCubit extends Cubit<ReportsState> {
               context,
               MaterialPageRoute(
                   builder: (context) =>
-                      CreditMovementsReportDetails(printResponse.data!)));
+                      CreditMovementsReportDetails(printResponse.data!, Translations.of(context)!.transactionsReports)));
         } else {
           print("PrintMogaResit: ${printResponse.message}");
           UtilsFunctions.createToast(printResponse.message!);
@@ -704,7 +797,7 @@ class ReportsCubit extends Cubit<ReportsState> {
               context,
               MaterialPageRoute(
                   builder: (context) =>
-                      CreditMovementsReportDetails(printResponse.data!)));
+                      CreditMovementsReportDetails(printResponse.data!, Translations.of(context)!.transactionsReports)));
         } else {
           print("PrintMogaResit: ${printResponse.message}");
           UtilsFunctions.createToast(printResponse.message!);
