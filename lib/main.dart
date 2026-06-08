@@ -18,6 +18,7 @@ import 'package:sqflite/sqflite.dart';
 import 'Cubit/SellersCubit/sellers_cubit.dart';
 import 'Cubit/SettingsCubit/setting_cubit.dart';
 import 'Provider/ProviderAccount.dart';
+import 'Repositry/ApiClient.dart';
 import 'Ui/Screens/Authoriation/DownloadServices.dart';
 import 'Ui/Screens/Home/MainHome.dart';
 import 'Utils/Colors/GeneralColor.dart';
@@ -31,6 +32,8 @@ Future<void> main() async {
 
   WidgetsFlutterBinding.ensureInitialized();
   await SpriteManager.init();
+  ApiClient.init();
+
   // DefaultCacheManager().emptyCache();
   SharedPreferences _prefs = await SharedPreferences.getInstance();
   String language = _prefs.getString(Common.LANGUAGE) ?? 'ar';

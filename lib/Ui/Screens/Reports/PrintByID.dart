@@ -120,408 +120,408 @@ class _BillsByID extends State<PrintByID> {
                 ),
               ),
             ),
-            BlocBuilder<ReportsCubit, ReportsState>(
-              builder: (context, state) {
-                if (state is BillsByIDLoadState) {
-                  return ProgressWidget();
-                }
-                else if (state is BillsByIDSuccessState) {
-                  BillsByIdReportResponse billsByIDResponse=state.billsByIDResponse;
-                  return Expanded(
-                      child: ListView.builder(
-                        physics:  BouncingScrollPhysics(),
-                        shrinkWrap: true,
-                        itemCount: 1,
-                        itemBuilder: (context, index) =>InkWell(
-                          onTap: () {
-                            _getDetails(billsByIDResponse.data!.transactionId);
-                          },
-                          // child: state.billsByIDResponse.data!.
-                        child:  Card(
-                            shape: RoundedRectangleBorder(
-                              borderRadius:
-                              BorderRadius.circular(10.0),
-                            ),
-                            margin: const EdgeInsets.only(bottom: 5),
-                            child: Container(
-                              padding: const EdgeInsets.all(10),
-                              child: Column(
-                                children: [
-                                  Container(
-                                    margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                                    child: Row(
-                                      children: [
-                                        Container(
-                                          width: (screenWidth / 2) - 40,
-                                          child: Text(
-                                            Translations.of(context)!.serviceName,
-                                            style: TextStyle(
-                                                color: GeneralColor.black,
-                                                fontSize: FontSizeFile.xs_size,
-                                                fontWeight: FontWeight.bold),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                        Text(
-                                          ":",
-                                          style: TextStyle(
-                                            color: GeneralColor.black,
-                                            fontSize: FontSizeFile.xs_size,
-                                          ),
-                                          textAlign: TextAlign.center,
-                                        ),
-                                        Container(
-                                          width: (screenWidth / 2) - 40,
-                                          child: Text(
-                                            "${billsByIDResponse.data!.ServiceName}",
-                                            style: TextStyle(
-                                              color: GeneralColor.greyText,
-                                              fontSize: FontSizeFile.xs_size,
-                                            ),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Container(
-                                    margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                                    child: Row(
-                                      children: [
-                                        Container(
-                                          width: (screenWidth / 2) - 40,
-                                          child: Text(
-                                            Translations.of(context)!.operationID,
-                                            style: TextStyle(
-                                                color: GeneralColor.black,
-                                                fontSize: FontSizeFile.xs_size,
-                                                fontWeight: FontWeight.bold),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                        Text(
-                                          ":",
-                                          style: TextStyle(
-                                            color: GeneralColor.black,
-                                            fontSize: FontSizeFile.xs_size,
-                                          ),
-                                          textAlign: TextAlign.center,
-                                        ),
-                                        Container(
-                                          width: (screenWidth / 2) - 40,
-                                          child: Text(
-                                              "${billsByIDResponse.data!.transactionId}",
-                                            style: TextStyle(
-                                              color: GeneralColor.greyText,
-                                              fontSize: FontSizeFile.xs_size,
-                                            ),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Container(
-                                    margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                                    child: Row(
-                                      children: [
-                                        Container(
-                                          width: (screenWidth / 2) - 40,
-                                          child: Text(
-                                            Translations.of(context)!.date,
-                                            style: TextStyle(
-                                                color: GeneralColor.black,
-                                                fontSize: FontSizeFile.xs_size,
-                                                fontWeight: FontWeight.bold),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                        Text(
-                                          ":",
-                                          style: TextStyle(
-                                            color: GeneralColor.black,
-                                            fontSize: FontSizeFile.xs_size,
-                                          ),
-                                          textAlign: TextAlign.center,
-                                        ),
-                                        Container(
-                                          width: (screenWidth / 2) - 40,
-                                          child: Text(
-                                            "${billsByIDResponse.data!.time}  ${billsByIDResponse.data!.date}",
-                                            style: TextStyle(
-                                              color: GeneralColor.greyText,
-                                              fontSize: FontSizeFile.xs_size,
-                                            ),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-
-                                  Container(
-                                    margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                                    child: Row(
-                                      children: [
-                                        Container(
-                                          width: (screenWidth / 2) - 40,
-                                          child: Text(
-                                            Translations.of(context)!.balanceBefore,
-                                            style: TextStyle(
-                                                color: GeneralColor.black,
-                                                fontSize: FontSizeFile.xs_size,
-                                                fontWeight: FontWeight.bold),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                        Text(
-                                          ":",
-                                          style: TextStyle(
-                                            color: GeneralColor.black,
-                                            fontSize: FontSizeFile.xs_size,
-                                          ),
-                                          textAlign: TextAlign.center,
-                                        ),
-                                        Container(
-                                          width: (screenWidth / 2) - 40,
-                                          child: Text(
-                                            "${billsByIDResponse.data!.netBefore}",
-                                            style: TextStyle(
-                                              color: GeneralColor.greyText,
-                                              fontSize: FontSizeFile.xs_size,
-                                            ),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Container(
-                                    margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                                    child: Row(
-                                      children: [
-                                        Container(
-                                          width: (screenWidth / 2) - 40,
-                                          child: Text(
-                                            Translations.of(context)!.amount,
-                                            style: TextStyle(
-                                                color: GeneralColor.black,
-                                                fontSize: FontSizeFile.xs_size,
-                                                fontWeight: FontWeight.bold),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                        Text(
-                                          ":",
-                                          style: TextStyle(
-                                            color: GeneralColor.black,
-                                            fontSize: FontSizeFile.xs_size,
-                                          ),
-                                          textAlign: TextAlign.center,
-                                        ),
-                                        Container(
-                                          width: (screenWidth / 2) - 40,
-                                          child: Text(
-                                            "${billsByIDResponse.data!.amountInServiceProvider}",
-                                            style: TextStyle(
-                                              color: GeneralColor.greyText,
-                                              fontSize: FontSizeFile.xs_size,
-                                            ),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Container(
-                                    margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                                    child: Row(
-                                      children: [
-                                        Container(
-                                          width: (screenWidth / 2) - 40,
-                                          child: Text(
-                                            Translations.of(context)!.commission,
-                                            style: TextStyle(
-                                                color: GeneralColor.black,
-                                                fontSize: FontSizeFile.xs_size,
-                                                fontWeight: FontWeight.bold),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                        Text(
-                                          ":",
-                                          style: TextStyle(
-                                            color: GeneralColor.black,
-                                            fontSize: FontSizeFile.xs_size,
-                                          ),
-                                          textAlign: TextAlign.center,
-                                        ),
-                                        Container(
-                                          width: (screenWidth / 2) - 40,
-                                          child: Text(
-                                            "${billsByIDResponse.data!.serviceCost}",
-                                            style: TextStyle(
-                                              color: GeneralColor.greyText,
-                                              fontSize: FontSizeFile.xs_size,
-                                            ),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Container(
-                                    margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                                    child: Row(
-                                      children: [
-                                        Container(
-                                          width: (screenWidth / 2) - 40,
-                                          child: Text(
-                                            Translations.of(context)!.totalAmount,
-                                            style: TextStyle(
-                                                color: GeneralColor.black,
-                                                fontSize: FontSizeFile.xs_size,
-                                                fontWeight: FontWeight.bold),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                        Text(
-                                          ":",
-                                          style: TextStyle(
-                                            color: GeneralColor.black,
-                                            fontSize: FontSizeFile.xs_size,
-                                          ),
-                                          textAlign: TextAlign.center,
-                                        ),
-                                        Container(
-                                          width: (screenWidth / 2) - 40,
-                                          child: Text(
-                                            "${billsByIDResponse.data!.amount}",
-                                            style: TextStyle(
-                                              color: GeneralColor.greyText,
-                                              fontSize: FontSizeFile.xs_size,
-                                            ),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Container(
-                                    margin: const EdgeInsets.fromLTRB(0, 0, 0, 10),
-                                    child: Row(
-                                      children: [
-                                        Container(
-                                          width: (screenWidth / 2) - 40,
-                                          child: Text(
-                                            Translations.of(context)!.balanceAfter,
-                                            style: TextStyle(
-                                                color: GeneralColor.black,
-                                                fontSize: FontSizeFile.xs_size,
-                                                fontWeight: FontWeight.bold),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                        Text(
-                                          ":",
-                                          style: TextStyle(
-                                            color: GeneralColor.black,
-                                            fontSize: FontSizeFile.xs_size,
-                                          ),
-                                          textAlign: TextAlign.center,
-                                        ),
-                                        Container(
-                                          width: (screenWidth / 2) - 40,
-                                          child: Text(
-                                            "${billsByIDResponse.data!.netAfter}",
-                                            style: TextStyle(
-                                              color: GeneralColor.greyText,
-                                              fontSize: FontSizeFile.xs_size,
-                                            ),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Container(
-                                    margin: const EdgeInsets.fromLTRB(5, 10, 5, 0),
-                                    child: Container(
-                                      height: 40,
-                                      width: screenWidth/2 ,
-                                      decoration: BoxDecoration(
-                                        color: GeneralColor.appColor,
-                                        borderRadius: BorderRadius.circular(10.0),
-                                      ),
-                                      child: Material(
-                                        color: Colors.transparent,
-                                        child: InkWell(
-                                          onTap: () {
-                                            _getDetails(billsByIDResponse.data!.transactionId);
-                                          },
-                                          child: Center(
-                                            child: Text(Translations.of(context)!.print,
-                                                style: TextStyle(
-                                                  color: GeneralColor.white,
-                                                  fontSize: FontSizeFile.xs_size,
-                                                  fontWeight: FontWeight.w700,
-                                                )),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  // SizedBox(
-                                  //   width: screenWidth,
-                                  //   child: RoundedButton(
-                                  //     Translations.of(context)!.details,
-                                  //         () {
-                                  //           billsByIDResponse.data!.printServiceDetailes!.isEmpty? _getDetails(searchedOperationList[index].transactionId) : searchedOperationList[index].printServiceDetailes![0].value == "عملية تحويل رصيد" ||
-                                  //           searchedOperationList[index].printServiceDetailes![0].value!.contains(
-                                  //               "عملية تحويل رصيد من رصيد اجل لمندوب") ||
-                                  //           searchedOperationList[index].printServiceDetailes![0].value ==
-                                  //               "عملية ايداع رصيد" ||
-                                  //           searchedOperationList[index].printServiceDetailes![0].value!.contains("مكن") ||
-                                  //           (widget.userCode.isNotEmpty && widget.userCode != "0")
-                                  //           ? Navigator.push(
-                                  //           context,
-                                  //           MaterialPageRoute(
-                                  //               builder: (context) =>
-                                  //                   CreditMovementsReportTransferDetails(searchedOperationList[index])))
-                                  //           : _getDetails(searchedOperationList[index].transactionId);
-                                  //     },
-                                  //     GeneralColor.appColor,
-                                  //     GeneralColor.white,
-                                  //   ),
-                                  // ),
-                                ],
-                              ),
-                            ),
-                          )
-                    /*:
-                Center(
-                            child: Text(
-                              "لا يوجد عملية بهذا الرقم ",
-                              style: TextStyle(
-                                  color: GeneralColor.black,
-                                  fontSize: FontSizeFile.l_size,
-                                  fontWeight: FontWeight.bold),
-                              textAlign: TextAlign.center,
-                            ),
-                          ),*/
-                        )),
-                  );
-                  // ProfileTile(state.accountInfo.data!);
-                }
-
-                else if (state is BillsByIDErrorState) {
-                  UtilsFunctions.createToast(state.message);
-                  return NetworkErrorWidget();
-                } else {
-                  return Container();
-                }
-              },
-            )
+            // BlocBuilder<ReportsCubit, ReportsState>(
+            //   builder: (context, state) {
+            //     if (state is BillsByIDLoadState) {
+            //       return ProgressWidget();
+            //     }
+            //     else if (state is BillsByIDSuccessState) {
+            //       BillsByIdReportResponse billsByIDResponse=state.billsByIDResponse;
+            //       return Expanded(
+            //           child: ListView.builder(
+            //             physics:  BouncingScrollPhysics(),
+            //             shrinkWrap: true,
+            //             itemCount: 1,
+            //             itemBuilder: (context, index) =>InkWell(
+            //               onTap: () {
+            //                 _getDetails(billsByIDResponse.data!.transactionId);
+            //               },
+            //               // child: state.billsByIDResponse.data!.
+            //             child:  Card(
+            //                 shape: RoundedRectangleBorder(
+            //                   borderRadius:
+            //                   BorderRadius.circular(10.0),
+            //                 ),
+            //                 margin: const EdgeInsets.only(bottom: 5),
+            //                 child: Container(
+            //                   padding: const EdgeInsets.all(10),
+            //                   child: Column(
+            //                     children: [
+            //                       Container(
+            //                         margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+            //                         child: Row(
+            //                           children: [
+            //                             Container(
+            //                               width: (screenWidth / 2) - 40,
+            //                               child: Text(
+            //                                 Translations.of(context)!.serviceName,
+            //                                 style: TextStyle(
+            //                                     color: GeneralColor.black,
+            //                                     fontSize: FontSizeFile.xs_size,
+            //                                     fontWeight: FontWeight.bold),
+            //                                 textAlign: TextAlign.center,
+            //                               ),
+            //                             ),
+            //                             Text(
+            //                               ":",
+            //                               style: TextStyle(
+            //                                 color: GeneralColor.black,
+            //                                 fontSize: FontSizeFile.xs_size,
+            //                               ),
+            //                               textAlign: TextAlign.center,
+            //                             ),
+            //                             Container(
+            //                               width: (screenWidth / 2) - 40,
+            //                               child: Text(
+            //                                 "${billsByIDResponse.data!.ServiceName}",
+            //                                 style: TextStyle(
+            //                                   color: GeneralColor.greyText,
+            //                                   fontSize: FontSizeFile.xs_size,
+            //                                 ),
+            //                                 textAlign: TextAlign.center,
+            //                               ),
+            //                             ),
+            //                           ],
+            //                         ),
+            //                       ),
+            //                       Container(
+            //                         margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+            //                         child: Row(
+            //                           children: [
+            //                             Container(
+            //                               width: (screenWidth / 2) - 40,
+            //                               child: Text(
+            //                                 Translations.of(context)!.operationID,
+            //                                 style: TextStyle(
+            //                                     color: GeneralColor.black,
+            //                                     fontSize: FontSizeFile.xs_size,
+            //                                     fontWeight: FontWeight.bold),
+            //                                 textAlign: TextAlign.center,
+            //                               ),
+            //                             ),
+            //                             Text(
+            //                               ":",
+            //                               style: TextStyle(
+            //                                 color: GeneralColor.black,
+            //                                 fontSize: FontSizeFile.xs_size,
+            //                               ),
+            //                               textAlign: TextAlign.center,
+            //                             ),
+            //                             Container(
+            //                               width: (screenWidth / 2) - 40,
+            //                               child: Text(
+            //                                   "${billsByIDResponse.data!.transactionId}",
+            //                                 style: TextStyle(
+            //                                   color: GeneralColor.greyText,
+            //                                   fontSize: FontSizeFile.xs_size,
+            //                                 ),
+            //                                 textAlign: TextAlign.center,
+            //                               ),
+            //                             ),
+            //                           ],
+            //                         ),
+            //                       ),
+            //                       Container(
+            //                         margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+            //                         child: Row(
+            //                           children: [
+            //                             Container(
+            //                               width: (screenWidth / 2) - 40,
+            //                               child: Text(
+            //                                 Translations.of(context)!.date,
+            //                                 style: TextStyle(
+            //                                     color: GeneralColor.black,
+            //                                     fontSize: FontSizeFile.xs_size,
+            //                                     fontWeight: FontWeight.bold),
+            //                                 textAlign: TextAlign.center,
+            //                               ),
+            //                             ),
+            //                             Text(
+            //                               ":",
+            //                               style: TextStyle(
+            //                                 color: GeneralColor.black,
+            //                                 fontSize: FontSizeFile.xs_size,
+            //                               ),
+            //                               textAlign: TextAlign.center,
+            //                             ),
+            //                             Container(
+            //                               width: (screenWidth / 2) - 40,
+            //                               child: Text(
+            //                                 "${billsByIDResponse.data!.time}  ${billsByIDResponse.data!.date}",
+            //                                 style: TextStyle(
+            //                                   color: GeneralColor.greyText,
+            //                                   fontSize: FontSizeFile.xs_size,
+            //                                 ),
+            //                                 textAlign: TextAlign.center,
+            //                               ),
+            //                             ),
+            //                           ],
+            //                         ),
+            //                       ),
+            //
+            //                       Container(
+            //                         margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+            //                         child: Row(
+            //                           children: [
+            //                             Container(
+            //                               width: (screenWidth / 2) - 40,
+            //                               child: Text(
+            //                                 Translations.of(context)!.balanceBefore,
+            //                                 style: TextStyle(
+            //                                     color: GeneralColor.black,
+            //                                     fontSize: FontSizeFile.xs_size,
+            //                                     fontWeight: FontWeight.bold),
+            //                                 textAlign: TextAlign.center,
+            //                               ),
+            //                             ),
+            //                             Text(
+            //                               ":",
+            //                               style: TextStyle(
+            //                                 color: GeneralColor.black,
+            //                                 fontSize: FontSizeFile.xs_size,
+            //                               ),
+            //                               textAlign: TextAlign.center,
+            //                             ),
+            //                             Container(
+            //                               width: (screenWidth / 2) - 40,
+            //                               child: Text(
+            //                                 "${billsByIDResponse.data!.netBefore}",
+            //                                 style: TextStyle(
+            //                                   color: GeneralColor.greyText,
+            //                                   fontSize: FontSizeFile.xs_size,
+            //                                 ),
+            //                                 textAlign: TextAlign.center,
+            //                               ),
+            //                             ),
+            //                           ],
+            //                         ),
+            //                       ),
+            //                       Container(
+            //                         margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+            //                         child: Row(
+            //                           children: [
+            //                             Container(
+            //                               width: (screenWidth / 2) - 40,
+            //                               child: Text(
+            //                                 Translations.of(context)!.amount,
+            //                                 style: TextStyle(
+            //                                     color: GeneralColor.black,
+            //                                     fontSize: FontSizeFile.xs_size,
+            //                                     fontWeight: FontWeight.bold),
+            //                                 textAlign: TextAlign.center,
+            //                               ),
+            //                             ),
+            //                             Text(
+            //                               ":",
+            //                               style: TextStyle(
+            //                                 color: GeneralColor.black,
+            //                                 fontSize: FontSizeFile.xs_size,
+            //                               ),
+            //                               textAlign: TextAlign.center,
+            //                             ),
+            //                             Container(
+            //                               width: (screenWidth / 2) - 40,
+            //                               child: Text(
+            //                                 "${billsByIDResponse.data!.amountInServiceProvider}",
+            //                                 style: TextStyle(
+            //                                   color: GeneralColor.greyText,
+            //                                   fontSize: FontSizeFile.xs_size,
+            //                                 ),
+            //                                 textAlign: TextAlign.center,
+            //                               ),
+            //                             ),
+            //                           ],
+            //                         ),
+            //                       ),
+            //                       Container(
+            //                         margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+            //                         child: Row(
+            //                           children: [
+            //                             Container(
+            //                               width: (screenWidth / 2) - 40,
+            //                               child: Text(
+            //                                 Translations.of(context)!.commission,
+            //                                 style: TextStyle(
+            //                                     color: GeneralColor.black,
+            //                                     fontSize: FontSizeFile.xs_size,
+            //                                     fontWeight: FontWeight.bold),
+            //                                 textAlign: TextAlign.center,
+            //                               ),
+            //                             ),
+            //                             Text(
+            //                               ":",
+            //                               style: TextStyle(
+            //                                 color: GeneralColor.black,
+            //                                 fontSize: FontSizeFile.xs_size,
+            //                               ),
+            //                               textAlign: TextAlign.center,
+            //                             ),
+            //                             Container(
+            //                               width: (screenWidth / 2) - 40,
+            //                               child: Text(
+            //                                 "${billsByIDResponse.data!.serviceCost}",
+            //                                 style: TextStyle(
+            //                                   color: GeneralColor.greyText,
+            //                                   fontSize: FontSizeFile.xs_size,
+            //                                 ),
+            //                                 textAlign: TextAlign.center,
+            //                               ),
+            //                             ),
+            //                           ],
+            //                         ),
+            //                       ),
+            //                       Container(
+            //                         margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+            //                         child: Row(
+            //                           children: [
+            //                             Container(
+            //                               width: (screenWidth / 2) - 40,
+            //                               child: Text(
+            //                                 Translations.of(context)!.totalAmount,
+            //                                 style: TextStyle(
+            //                                     color: GeneralColor.black,
+            //                                     fontSize: FontSizeFile.xs_size,
+            //                                     fontWeight: FontWeight.bold),
+            //                                 textAlign: TextAlign.center,
+            //                               ),
+            //                             ),
+            //                             Text(
+            //                               ":",
+            //                               style: TextStyle(
+            //                                 color: GeneralColor.black,
+            //                                 fontSize: FontSizeFile.xs_size,
+            //                               ),
+            //                               textAlign: TextAlign.center,
+            //                             ),
+            //                             Container(
+            //                               width: (screenWidth / 2) - 40,
+            //                               child: Text(
+            //                                 "${billsByIDResponse.data!.amount}",
+            //                                 style: TextStyle(
+            //                                   color: GeneralColor.greyText,
+            //                                   fontSize: FontSizeFile.xs_size,
+            //                                 ),
+            //                                 textAlign: TextAlign.center,
+            //                               ),
+            //                             ),
+            //                           ],
+            //                         ),
+            //                       ),
+            //                       Container(
+            //                         margin: const EdgeInsets.fromLTRB(0, 0, 0, 10),
+            //                         child: Row(
+            //                           children: [
+            //                             Container(
+            //                               width: (screenWidth / 2) - 40,
+            //                               child: Text(
+            //                                 Translations.of(context)!.balanceAfter,
+            //                                 style: TextStyle(
+            //                                     color: GeneralColor.black,
+            //                                     fontSize: FontSizeFile.xs_size,
+            //                                     fontWeight: FontWeight.bold),
+            //                                 textAlign: TextAlign.center,
+            //                               ),
+            //                             ),
+            //                             Text(
+            //                               ":",
+            //                               style: TextStyle(
+            //                                 color: GeneralColor.black,
+            //                                 fontSize: FontSizeFile.xs_size,
+            //                               ),
+            //                               textAlign: TextAlign.center,
+            //                             ),
+            //                             Container(
+            //                               width: (screenWidth / 2) - 40,
+            //                               child: Text(
+            //                                 "${billsByIDResponse.data!.netAfter}",
+            //                                 style: TextStyle(
+            //                                   color: GeneralColor.greyText,
+            //                                   fontSize: FontSizeFile.xs_size,
+            //                                 ),
+            //                                 textAlign: TextAlign.center,
+            //                               ),
+            //                             ),
+            //                           ],
+            //                         ),
+            //                       ),
+            //                       Container(
+            //                         margin: const EdgeInsets.fromLTRB(5, 10, 5, 0),
+            //                         child: Container(
+            //                           height: 40,
+            //                           width: screenWidth/2 ,
+            //                           decoration: BoxDecoration(
+            //                             color: GeneralColor.appColor,
+            //                             borderRadius: BorderRadius.circular(10.0),
+            //                           ),
+            //                           child: Material(
+            //                             color: Colors.transparent,
+            //                             child: InkWell(
+            //                               onTap: () {
+            //                                 _getDetails(billsByIDResponse.data!.transactionId);
+            //                               },
+            //                               child: Center(
+            //                                 child: Text(Translations.of(context)!.print,
+            //                                     style: TextStyle(
+            //                                       color: GeneralColor.white,
+            //                                       fontSize: FontSizeFile.xs_size,
+            //                                       fontWeight: FontWeight.w700,
+            //                                     )),
+            //                               ),
+            //                             ),
+            //                           ),
+            //                         ),
+            //                       ),
+            //                       // SizedBox(
+            //                       //   width: screenWidth,
+            //                       //   child: RoundedButton(
+            //                       //     Translations.of(context)!.details,
+            //                       //         () {
+            //                       //           billsByIDResponse.data!.printServiceDetailes!.isEmpty? _getDetails(searchedOperationList[index].transactionId) : searchedOperationList[index].printServiceDetailes![0].value == "عملية تحويل رصيد" ||
+            //                       //           searchedOperationList[index].printServiceDetailes![0].value!.contains(
+            //                       //               "عملية تحويل رصيد من رصيد اجل لمندوب") ||
+            //                       //           searchedOperationList[index].printServiceDetailes![0].value ==
+            //                       //               "عملية ايداع رصيد" ||
+            //                       //           searchedOperationList[index].printServiceDetailes![0].value!.contains("مكن") ||
+            //                       //           (widget.userCode.isNotEmpty && widget.userCode != "0")
+            //                       //           ? Navigator.push(
+            //                       //           context,
+            //                       //           MaterialPageRoute(
+            //                       //               builder: (context) =>
+            //                       //                   CreditMovementsReportTransferDetails(searchedOperationList[index])))
+            //                       //           : _getDetails(searchedOperationList[index].transactionId);
+            //                       //     },
+            //                       //     GeneralColor.appColor,
+            //                       //     GeneralColor.white,
+            //                       //   ),
+            //                       // ),
+            //                     ],
+            //                   ),
+            //                 ),
+            //               )
+            //         /*:
+            //     Center(
+            //                 child: Text(
+            //                   "لا يوجد عملية بهذا الرقم ",
+            //                   style: TextStyle(
+            //                       color: GeneralColor.black,
+            //                       fontSize: FontSizeFile.l_size,
+            //                       fontWeight: FontWeight.bold),
+            //                   textAlign: TextAlign.center,
+            //                 ),
+            //               ),*/
+            //             )),
+            //       );
+            //       // ProfileTile(state.accountInfo.data!);
+            //     }
+            //
+            //     else if (state is BillsByIDErrorState) {
+            //       UtilsFunctions.createToast(state.message);
+            //       return NetworkErrorWidget();
+            //     } else {
+            //       return Container();
+            //     }
+            //   },
+            // )
           ],
         ));
   }

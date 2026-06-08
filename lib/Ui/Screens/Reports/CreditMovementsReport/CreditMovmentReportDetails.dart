@@ -112,8 +112,7 @@ class _CreditMovementsReportDetails
     printList.add("/center/" + "Powered by " + data.poweredByAr!);
     printCardList.add(printList);
 
-
-      printer.printByAndroid(printCardList);
+    printer.printByAndroid(printCardList);
   }
 
 

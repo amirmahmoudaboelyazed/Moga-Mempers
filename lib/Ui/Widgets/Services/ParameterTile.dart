@@ -251,65 +251,47 @@ class _ParameterTile extends State<ParameterTile> {
                             ? Colors.green
                             : GeneralColor.appColor),
                   ),
-                  child: Center(
-                    child: TypeAheadField(
-                      minCharsForSuggestions: 3,
-                      hideOnEmpty: true,
-                      hideOnLoading: true,
-                      textFieldConfiguration: TextFieldConfiguration(
-                        // autofocus: true,
-                        controller: controller,
-                        textAlign: TextAlign.center,
-                        maxLength: parameter.maxLength,
-                        keyboardType: textInputType,
-                        onChanged: (v) {
-                          _checkInput(v);
-                        },
+                  child: TypeAheadField(
 
-                        style: TextStyle(
-                          color: GeneralColor.black,
-                          fontWeight: FontWeight.bold,
-                          fontSize: FontSizeFile.l_size,
-                        ),
-                        decoration: const InputDecoration(
-                          border: InputBorder.none,
-                          counterText: "",
-                        ),
+                     autoFlipDirection: true,
+                    minCharsForSuggestions: 3,
+                    hideOnEmpty: true,
+                    hideOnLoading: true,
+                    textFieldConfiguration: TextFieldConfiguration(
+                      // autofocus: true,
+                      controller: controller,
+                      textAlign: TextAlign.center,
+                      maxLength: parameter.maxLength,
+                      keyboardType: textInputType,
+                      onChanged: (v) {
+                        _checkInput(v);
+                      },
+
+                      style: TextStyle(
+                        color: GeneralColor.black,
+                        fontWeight: FontWeight.bold,
+                        fontSize: FontSizeFile.l_size,
                       ),
-                      suggestionsCallback: (pattern) {
-                        return _suggestions
-                            .where((suggestion) => suggestion
-                                .toLowerCase()
-                                .contains(pattern.toLowerCase()))
-                            .toList();
-                      },
-                      itemBuilder: (context, suggestion) {
-                        return ListTile(
-                          title: Text(suggestion.toString()),
-                        );
-                      },
-                      onSuggestionSelected: (suggestion) {
-                        controller.text = suggestion.toString();
-                      },
+                      decoration: const InputDecoration(
+                        border: InputBorder.none,
+                        counterText: "",
+                      ),
                     ),
-                    /*child: TextField(
-                onChanged: _checkInput,
-                maxLength: parameter.maxLength,
-                // inputFormatters: <TextInputFormatter>[
-                //   FilteringTextInputFormatter.allow(RegExp("[0-9]")),
-                // ],
-                style: TextStyle(
-                    color: GeneralColor.black,
-                    fontWeight: FontWeight.bold,
-                    fontSize: FontSizeFile.l_size),
-                textAlign: TextAlign.center,
-                controller: controller,
-                keyboardType: textInputType,
-                decoration: const InputDecoration(
-                  counterText: "",
-                  border: InputBorder.none,
-                ),
-              ),*/
+                    suggestionsCallback: (pattern) {
+                      return _suggestions
+                          .where((suggestion) => suggestion
+                              .toLowerCase()
+                              .contains(pattern.toLowerCase()))
+                          .toList();
+                    },
+                    itemBuilder: (context, suggestion) {
+                      return ListTile(
+                        title: Text(suggestion.toString()),
+                      );
+                    },
+                    onSuggestionSelected: (suggestion) {
+                      controller.text = suggestion.toString();
+                    },
                   ),
                 ),
           // SizedBox(height: 8.0),

@@ -290,7 +290,7 @@ class AuthCubit extends Cubit<AuthState> {
   }
 //   Future<void> runIsolate(List<Providers> providers) async {
 //     if (providers.isEmpty) {
-//       debugPrint("⚠️ No providers to process");
+//       //debugPrint("⚠️ No providers to process");
 //       return;
 //     }
 //
@@ -316,7 +316,7 @@ class AuthCubit extends Cubit<AuthState> {
 //       // Listen to messages
 //       receivePort.listen((message) {
 //         if (message == 'done') {
-//           debugPrint("✅ تم الانتهاء من حفظ الصور بنجاح");
+//           //debugPrint("✅ تم الانتهاء من حفظ الصور بنجاح");
 //           receivePort.close();
 //           errorPort.close();
 //         }
@@ -324,7 +324,7 @@ class AuthCubit extends Cubit<AuthState> {
 //
 //       // Handle errors from isolate
 //       errorPort.listen((error) {
-//         debugPrint("❌ خطأ في العزلة: $error");
+//         //debugPrint("❌ خطأ في العزلة: $error");
 //         receivePort.close();
 //         errorPort.close();
 //         // You might want to add error handling logic here
@@ -339,7 +339,7 @@ class AuthCubit extends Cubit<AuthState> {
 //     } catch (e) {
 //       receivePort.close();
 //       errorPort.close();
-//       debugPrint("❌ فشل تشغيل العزلة: $e");
+//       //debugPrint("❌ فشل تشغيل العزلة: $e");
 //       rethrow;
 //     }
 //   }

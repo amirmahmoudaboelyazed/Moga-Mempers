@@ -3,6 +3,7 @@ import 'dart:developer';
 
 import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
 import 'package:mogapayment/Model/Body/ReportsBody/BillsReportsBody.dart';
@@ -27,6 +28,7 @@ import 'package:mogapayment/Ui/Utils/Progress.dart';
 import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Utils/Common.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
+import 'package:printerpay/printerpay.dart';
 
 import '../../Model/Body/ReportsBody/DailyCreditBody.dart';
 import '../../Model/Body/ReportsBody/DetailedReportBody.dart';
@@ -577,7 +579,7 @@ class ReportsCubit extends Cubit<ReportsState> {
     String type = androidInfo.brand;
     print(type);
     UtilsFunctions.createToast(type);
-    List<DetailsPayModel> list = getListDetailsPay(true);
+    List<DetailsPayModel> list = getListDetailsPay(data);
     List<List<String>> printCardList = [];
     List<String> printList = [];
 
@@ -656,7 +658,69 @@ class ReportsCubit extends Cubit<ReportsState> {
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
+  Future<bool> isMobile() async {
+    var type = await Common.getMachineType();
 
+    if (type.contains("Verifone") ||
+        type.contains("SUNMI") ||
+        type.contains("PAX") ||
+        type.contains("qcom") ||
+        type.contains("MobiWire") ||
+        type.contains("Ciontek")) {
+      return false;
+    } else {
+      return true;
+    }
+  }
+  PrinterPay printer = PrinterPay();
+  Future<void> _printToBluetooth(data) async {
+
+    List<List<String>> printCardList = [];
+    List<String> printList = [];
+
+
+    ByteData data1 = await rootBundle.load("assets/images/blackLogo.png");
+    List<int> bytes = data1.buffer.asUint8List();
+    String base64Image = base64Encode(bytes);
+    printList.add("/logoBase64/" + base64Image);
+
+    List<DetailsPayModel> list = getListDetailsPay(data);
+
+
+    printList.add("/header/" + data.serviceName!);
+    printList
+        .add("${Translations().serviceCode} : ${data.serviceId}");
+
+
+    for (int i = 0; i < list.length; i++) {
+      if (list[i].key == "كود الشحن") {
+        printList.add(list[i].key!);
+        printList.add("/chargeCard/" +
+            " ${list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").endsWith("-") ? list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").substring(0, list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").length - 1) : list[i].value!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-")}");
+      } else if (list[i].key == "العمولة") {
+      } else if (list[i].value!.contains("الاسم")) {
+        printList.add("${list[i].value}");
+      } else if (list[i].key == "--") {
+        printList.add("/line/");
+      } else if (list[i].isSeperator == true) {
+        // printList.add("/line/");
+      } else {
+        printList.add("${list[i].key} : ${list[i].value}");
+      }
+    }
+    printList.add("/center/" + "عمليه دفع ناجحه");
+    printList.add("/line/");
+
+
+    data.descriptionAr!.isEmpty ? null : printList.add(data.descriptionAr!);
+    printList.add("/center/" + "Powered by " + data.poweredByAr!);
+
+
+    printCardList.add(printList);
+
+
+    printer.printByAndroid(printCardList);
+  }
 
   printDetails(BuildContext context, String version, PrintBody body) async {
     try {
@@ -678,8 +742,12 @@ class ReportsCubit extends Cubit<ReportsState> {
             if(type.contains('MobiWire')){
               _printToPos(printResponse.data);
             }else{
+              bool mobile = await isMobile();
+              if (mobile) {
+                _printToBluetooth(printResponse.data);
+              } else {
               mainPrint(context,printResponse.data!.transactionId!);
-            }
+            }}
             // _getPrintDetails(data.transactionId!);
           }
         } else {

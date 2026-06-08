@@ -23,17 +23,17 @@ class DataBaseRepositry {
   static Future<AppDatabase> _getDatabase() async {
     try {
       if (!DatabaseProvider.isInitialized) {
-        print("Database not initialized, initializing now...");
+        // print("Database not initialized, initializing now...");
       }
       return await DatabaseProvider.database;
     } catch (e) {
-      print("Database access error: $e");
+      // print("Database access error: $e");
       // Try to reinitialize database
       try {
         await DatabaseProvider.closeDatabase();
         return await DatabaseProvider.database;
       } catch (reinitError) {
-        print("Database reinitialization failed: $reinitError");
+        // // print("Database reinitialization failed: $reinitError");
         rethrow;
       }
     }
@@ -46,7 +46,7 @@ class DataBaseRepositry {
       final database = await _getDatabase();
       return await operation(database);
     } catch (e) {
-      print("Transaction error: $e");
+      // // print("Transaction error: $e");
       rethrow;
     }
   }
@@ -58,7 +58,7 @@ class DataBaseRepositry {
       final database = await _getDatabase();
       await operation(database);
     } catch (e) {
-      print("Batch operation error: $e");
+      // // print("Batch operation error: $e");
       rethrow;
     }
   }
@@ -67,7 +67,7 @@ class DataBaseRepositry {
   // static Future<bool> storeData(Data data, BuildContext context) async {
   //   try {
   //     if (data.item == null) {
-  //       print("Data item is null");
+  //       // print("Data item is null");
   //       return false;
   //     }
   //
@@ -87,7 +87,7 @@ class DataBaseRepositry {
   //     });
   //     return true;
   //   } catch (e) {
-  //     print("storeData error: $e");
+  //     // print("storeData error: $e");
   //     return false;
   //   }
   // }
@@ -110,7 +110,7 @@ class DataBaseRepositry {
   //       }
   //     });
   //   } catch (e) {
-  //     print("EX : $e");
+  //     // print("EX : $e");
   //   }
   // }
 
@@ -118,7 +118,7 @@ class DataBaseRepositry {
       BuildContext context) async {
     try {
       if (data.item == null) {
-        print("Data item is null");
+        // // print("Data item is null");
         return false;
       }
 
@@ -132,7 +132,7 @@ class DataBaseRepositry {
       });
       return true;
     } catch (e) {
-      print("storePartialServiceData error: $e");
+      // // print("storePartialServiceData error: $e");
       return false;
     }
   }
@@ -150,14 +150,14 @@ class DataBaseRepositry {
         }
       });
     } catch (e) {
-      print("EXPartialData : $e");
+      // print("EXPartialData : $e");
     }
   }
 
   // static Future<bool> updateServiceAndProviderData(List<Providers> providers, List<Services> services) async {
   //   try {
   //     if (providers.isEmpty) {
-  //       print("Providers list is empty");
+  //       // print("Providers list is empty");
   //       return false;
   //     }
   //
@@ -166,7 +166,7 @@ class DataBaseRepositry {
   //     });
   //     return true;
   //   } catch (e) {
-  //     print("updateServiceAndProviderData error: $e");
+  //     // print("updateServiceAndProviderData error: $e");
   //     return false;
   //   }
   // }
@@ -175,7 +175,7 @@ class DataBaseRepositry {
   //     List<Providers> providers,) async {
   //   try {
   //     if (providers.isEmpty) {
-  //       print("Both providers and services lists are empty");
+  //       // print("Both providers and services lists are empty");
   //       return false;
   //     }
   //
@@ -188,7 +188,7 @@ class DataBaseRepositry {
   //     // ✅ لو واحدة منهم نجحت نرجّع true
   //     return results.any((result) => result == true);
   //   } catch (e) {
-  //     print("updateServiceAndProviderData error: $e");
+  //     // print("updateServiceAndProviderData error: $e");
   //     return false;
   //   }
   // }
@@ -198,7 +198,7 @@ class DataBaseRepositry {
   //   try {
   //     return await task();
   //   } catch (e) {
-  //     print("Safe execute error: $e");
+  //     // print("Safe execute error: $e");
   //     return false;
   //   }
   // }
@@ -208,7 +208,7 @@ class DataBaseRepositry {
   // static Future<bool> storeCategories(List<Categories> categories) async {
   //   try {
   //     if (categories.isEmpty) {
-  //       print("Categories list is empty");
+  //       // print("Categories list is empty");
   //       return false;
   //     }
   //
@@ -219,7 +219,7 @@ class DataBaseRepositry {
   //       for (final item in categories) {
   //         try {
   //           if (item.id == null || item.nameAr == null || item.icon == null) {
-  //             print("Skipping category with null values: ${item.id}");
+  //             // print("Skipping category with null values: ${item.id}");
   //             continue;
   //           }
   //
@@ -242,7 +242,7 @@ class DataBaseRepositry {
   //           list.add(category);
   //           await categoriesDao.insertCategory(category);
   //         } catch (e) {
-  //           print("Error processing category ${item.id}: $e");
+  //           // print("Error processing category ${item.id}: $e");
   //           continue;
   //         }
   //       }
@@ -250,7 +250,7 @@ class DataBaseRepositry {
   //       return list.isNotEmpty;
   //     });
   //   } catch (e) {
-  //     print("storeCategories error: $e");
+  //     // print("storeCategories error: $e");
   //     return false;
   //   }
   // }
@@ -277,7 +277,7 @@ class DataBaseRepositry {
   //         list.add(category);
   //         await categoriesDao.insertCategory(category);
   //       } catch (e) {
-  //         print("Error processing category: $e");
+  //         // print("Error processing category: $e");
   //         continue;
   //       }
   //     }
@@ -287,7 +287,7 @@ class DataBaseRepositry {
   static Future<bool> storeProviders(List<Providers> providers) async {
     try {
       if (providers.isEmpty) {
-        print("Providers list is empty");
+        // print("Providers list is empty");
         return false;
       }
 
@@ -298,7 +298,7 @@ class DataBaseRepositry {
         for (final item in providers) {
           try {
             if (item.id == null || item.nameAr == null) {
-              print("Skipping provider with null values: ${item.id}");
+              // print("Skipping provider with null values: ${item.id}");
               continue;
             }
 
@@ -314,7 +314,7 @@ class DataBaseRepositry {
             list.add(provider);
             await providersDao.insertProvider(provider);
           } catch (e) {
-            print("Error processing provider ${item.id}: $e");
+            // print("Error processing provider ${item.id}: $e");
             continue;
           }
         }
@@ -322,7 +322,7 @@ class DataBaseRepositry {
         return list.isNotEmpty;
       });
     } catch (e) {
-      print("storeProviders error: $e");
+      // print("storeProviders error: $e");
       return false;
     }
   }
@@ -345,7 +345,7 @@ class DataBaseRepositry {
           list.add(provider);
           await providersDao.insertProvider(provider);
         } catch (e) {
-          print(e.toString());
+          // print(e.toString());
         }
       }
     });
@@ -354,7 +354,7 @@ class DataBaseRepositry {
   static Future<bool> storeServices(List<Services> services) async {
     try {
       if (services.isEmpty) {
-        print("Services list is empty");
+        // print("Services list is empty");
         return false;
       }
 
@@ -366,7 +366,7 @@ class DataBaseRepositry {
           try {
             if (item.id == null || item.nameAr == null ||
                 item.serviceConfig == null) {
-              print("Skipping service with null values: ${item.id}");
+              // print("Skipping service with null values: ${item.id}");
               continue;
             }
 
@@ -396,7 +396,7 @@ class DataBaseRepositry {
             list.add(service);
             await servicesDao.insertService(service);
           } catch (e) {
-            print("Error processing service ${item.id}: $e");
+            // print("Error processing service ${item.id}: $e");
             continue;
           }
         }
@@ -404,7 +404,7 @@ class DataBaseRepositry {
         return list.isNotEmpty;
       });
     } catch (e) {
-      print("storeServices error: $e");
+      // print("storeServices error: $e");
       return false;
     }
   }
@@ -443,7 +443,7 @@ class DataBaseRepositry {
           list.add(service);
           await servicesDao.insertService(service);
         } catch (e) {
-          print("storeServices: ${e.toString()}");
+          // print("storeServices: ${e.toString()}");
         }
       }
     });
@@ -452,7 +452,7 @@ class DataBaseRepositry {
   static Future<bool> storeParameters(List<Parameters> parameters) async {
     try {
       if (parameters.isEmpty) {
-        print("Parameters list is empty");
+        // print("Parameters list is empty");
         return false;
       }
 
@@ -463,7 +463,7 @@ class DataBaseRepositry {
         for (final item in parameters) {
           try {
             if (item.id == null || item.nameAr == null) {
-              print("Skipping parameter with null values: ${item.id}");
+              // print("Skipping parameter with null values: ${item.id}");
               continue;
             }
 
@@ -480,7 +480,7 @@ class DataBaseRepositry {
             list.add(parameter);
             await parametersDao.insertParameter(parameter);
           } catch (e) {
-            print("Error processing parameter ${item.id}: $e");
+            // print("Error processing parameter ${item.id}: $e");
             continue;
           }
         }
@@ -492,7 +492,7 @@ class DataBaseRepositry {
         return list.isNotEmpty;
       });
     } catch (e) {
-      print("storeParameters error: $e");
+      // print("storeParameters error: $e");
       return false;
     }
   }
@@ -516,17 +516,17 @@ class DataBaseRepositry {
           try {
             list.add(parameter);
           } catch (ex) {
-            print("ParametersEx: ${ex.toString()}");
+            // print("ParametersEx: ${ex.toString()}");
             continue;
           }
           try {
             await parametersDao.insertParameter(parameter);
           } catch (ex) {
-            print("ParametersEx1: ${ex.toString()}");
+            // print("ParametersEx1: ${ex.toString()}");
             continue;
           }
         } catch (e) {
-          // print("ParametersEx2: ${e.toString()}");
+          // // print("ParametersEx2: ${e.toString()}");
         }
       }
       UtilsFunctions.createToast("Done");
@@ -540,7 +540,7 @@ class DataBaseRepositry {
   static Future<bool> storePartialData(Data data, BuildContext context) async {
     try {
       if (data.item == null) {
-        print("Data item is null");
+        // print("Data item is null");
         return false;
       }
 
@@ -566,7 +566,7 @@ class DataBaseRepositry {
 
       return isCat && isPro && isSer && isPara;
     } catch (e) {
-      print("storePartialData error: $e");
+      // print("storePartialData error: $e");
       return false;
     }
   }
@@ -574,7 +574,7 @@ class DataBaseRepositry {
   static Future<bool> storeUnsavedData(Data data, BuildContext context) async {
     try {
       if (data.item == null) {
-        print("Data item is null");
+        // print("Data item is null");
         return false;
       }
 
@@ -591,7 +591,7 @@ class DataBaseRepositry {
       });
       return true;
     } catch (e) {
-      print("storeUnsavedData error: $e");
+      // print("storeUnsavedData error: $e");
       return false;
     }
   }
@@ -600,7 +600,7 @@ class DataBaseRepositry {
       List<Categories> categories) async {
     try {
       if (categories.isEmpty) {
-        print("Categories list is empty");
+        // print("Categories list is empty");
         return false;
       }
 
@@ -612,7 +612,7 @@ class DataBaseRepositry {
         for (final item in categories) {
           try {
             if (item.id == null || item.nameAr == null) {
-              print("Skipping category with null values: ${item.id}");
+              //print("Skipping category with null values: ${item.id}");
               continue;
             }
 
@@ -639,22 +639,22 @@ class DataBaseRepositry {
               toInsert.add(category);
               anySaved = true;
             } else {
-              print("⏩ Category already exists: ${existing.id}");
+              //print("⏩ Category already exists: ${existing.id}");
             }
           } catch (e) {
-            print("⚠️ Failed to prepare category ${item.id}: $e");
+            //print("⚠️ Failed to prepare category ${item.id}: $e");
           }
         }
 
         if (toInsert.isNotEmpty) {
           await categoriesDao.insertCategories(toInsert);
-          print("✅ Inserted ${toInsert.length} categories in one transaction");
+          //print("✅ Inserted ${toInsert.length} categories in one transaction");
         }
 
         return anySaved;
       });
     } catch (e) {
-      print("storePartialCategories error: $e");
+      //print("storePartialCategories error: $e");
       return false;
     }
   }
@@ -663,7 +663,7 @@ class DataBaseRepositry {
   static Future<bool> storeOneCategory(List<Categories> categories) async {
     try {
       if (categories.isEmpty) {
-        print("Categories list is empty");
+        //print("Categories list is empty");
         return false;
       }
 
@@ -674,11 +674,11 @@ class DataBaseRepositry {
         for (final item in categories) {
           try {
             if (item.id == null || item.nameAr == null || item.icon == null) {
-              print("Skipping category with null values: ${item.id}");
+              //print("Skipping category with null values: ${item.id}");
               continue;
             }
 
-            print("New Category Id: ${item.id}");
+            //print("New Category Id: ${item.id}");
             Category? response = await isCategoryExist(item.id.toString());
 
             if (response == null) {
@@ -708,18 +708,18 @@ class DataBaseRepositry {
               await categoriesDao.insertCategory(category);
               isSaved = true;
             } else {
-              print("No Category Stored: ${response.id}");
+              //print("No Category Stored: ${response.id}");
               isSaved = false;
             }
           } catch (e) {
-            print("storeOneCategory error: ${e.toString()}");
+            //print("storeOneCategory error: ${e.toString()}");
             isSaved = false;
           }
         }
         return isSaved;
       });
     } catch (e) {
-      print("storeOneCategory error: $e");
+      //print("storeOneCategory error: $e");
       return false;
     }
   }
@@ -728,7 +728,7 @@ class DataBaseRepositry {
   static Future<bool> storeOneProvider(List<Providers> providers) async {
     try {
       if (providers.isEmpty) {
-        print("Providers list is empty");
+        //print("Providers list is empty");
         return false;
       }
 
@@ -739,7 +739,7 @@ class DataBaseRepositry {
         for (final item in providers) {
           try {
             if (item.id == null || item.nameAr == null) {
-              print("Skipping provider with null values: ${item.id}");
+              //print("Skipping provider with null values: ${item.id}");
               continue;
             }
 
@@ -773,18 +773,18 @@ class DataBaseRepositry {
               await providersDao.insertProvider(provider);
               isSaved = true;
             } else {
-              print("No Provider Stored: ${response.id}");
+              //print("No Provider Stored: ${response.id}");
               isSaved = false;
             }
           } catch (e) {
-            print("storeOneProviderEx: ${e.toString()}");
+            //print("storeOneProviderEx: ${e.toString()}");
             isSaved = false;
           }
         }
         return isSaved;
       });
     } catch (e) {
-      print("storeOneProvider error: $e");
+      //print("storeOneProvider error: $e");
       return false;
     }
   }
@@ -793,7 +793,7 @@ class DataBaseRepositry {
   static Future<bool> storeOneService(List<Services> services) async {
     try {
       if (services.isEmpty) {
-        print("Services list is empty");
+        //print("Services list is empty");
         return false;
       }
 
@@ -805,7 +805,7 @@ class DataBaseRepositry {
           try {
             if (item.id == null || item.nameAr == null ||
                 item.serviceConfig == null) {
-              print("Skipping service with null values: ${item.id}");
+              //print("Skipping service with null values: ${item.id}");
               continue;
             }
 
@@ -840,21 +840,21 @@ class DataBaseRepositry {
                 await servicesDao.insertService(newService);
                 isSaved = true;
               } catch (ex) {
-                print("storeServicesEx1: ${ex.toString()}");
+                //print("storeServicesEx1: ${ex.toString()}");
                 isSaved = false;
               }
             } else {
-              print("No Service Stored: ${service.id}");
+              //print("No Service Stored: ${service.id}");
             }
           } catch (e) {
-            print("storeOneService error: $e");
+            //print("storeOneService error: $e");
             isSaved = false;
           }
         }
         return isSaved;
       });
     } catch (e) {
-      print("storeOneService error: $e");
+      //print("storeOneService error: $e");
       return false;
     }
   }
@@ -862,7 +862,7 @@ class DataBaseRepositry {
   static Future<bool> storeNewParameter(List<Parameters> parameters) async {
     try {
       if (parameters.isEmpty) {
-        print("Parameters list is empty");
+        //print("Parameters list is empty");
         return false;
       }
 
@@ -873,7 +873,7 @@ class DataBaseRepositry {
         for (final item in parameters) {
           try {
             if (item.id == null || item.nameAr == null) {
-              print("Skipping parameter with null values: ${item.id}");
+              //print("Skipping parameter with null values: ${item.id}");
               continue;
             }
 
@@ -894,12 +894,12 @@ class DataBaseRepositry {
                 await parametersDao.insertParameter(newParameter);
                 isSaved = true;
               } catch (ex) {
-                print("ParametersEx1: ${ex.toString()}");
+                //print("ParametersEx1: ${ex.toString()}");
                 isSaved = false;
               }
             }
           } catch (e) {
-            print("ParametersEx2: ${e.toString()}");
+            //print("ParametersEx2: ${e.toString()}");
             isSaved = false;
           }
         }

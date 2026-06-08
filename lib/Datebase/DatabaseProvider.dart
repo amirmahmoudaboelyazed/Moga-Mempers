@@ -36,7 +36,7 @@ class DatabaseProvider {
       
       return _database!;
     } catch (e) {
-      print("Database initialization error: $e");
+      // print("Database initialization error: $e");
       _isInitializing = false;
       
       // Reject all waiting completers
@@ -57,10 +57,10 @@ class DatabaseProvider {
       if (_database != null) {
         await _database!.close();
         _database = null;
-        print("Database closed successfully");
+        // print("Database closed successfully");
       }
     } catch (e) {
-      print("Error closing database: $e");
+      // print("Error closing database: $e");
     }
   }
 

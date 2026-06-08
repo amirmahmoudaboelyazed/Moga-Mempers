@@ -294,9 +294,9 @@ class _MasrLifeInsuranceServicePayment
         CardCount: CardCount,
         serviceVersion: serviceVersion,
         billRefNumber: bilRefNumbers,);
-    debugPrint(
-      'PAYMENT BODY => ${jsonEncode(paymentBody.toJson())}',
-    );
+    //debugPrint(
+    //   'PAYMENT BODY => ${jsonEncode(paymentBody.toJson())}',
+    // );
     BlocProvider.of<ServicesCubit>(context).payServices(
         context, "V1", paymentBody, serviceID, serviceName, widget.cardType);
   }

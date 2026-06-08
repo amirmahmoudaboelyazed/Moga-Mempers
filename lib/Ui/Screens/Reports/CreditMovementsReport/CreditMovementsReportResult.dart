@@ -630,7 +630,38 @@ class EmployeeDataSource extends DataGridSource {
                               ),
                             ),
                           ],
-                        )
+                        ) ,
+
+                        // Row(
+                        //   children: [
+                        //     Expanded(
+                        //       child: FittedBox(
+                        //         fit: BoxFit.scaleDown,
+                        //         child: Text( "${"الرصيد قبل : "}${e.netBefore}",
+                        //             style: TextStyle(
+                        //                 color: e.transactionStatus == "مرفوضه" ||
+                        //                         e.transactionStatus == "مسترجعه"
+                        //                     ? Colors.red
+                        //                     : Colors.black)),
+                        //       ),
+                        //     ),
+                        //   ],
+                        // ),  Row(
+                        //   children: [
+                        //     Expanded(
+                        //       child: FittedBox(
+                        //         fit: BoxFit.scaleDown,
+                        //         child: Text( "${"الرصيد بعد : "}${e.netAfter}",
+                        //             style: TextStyle(
+                        //
+                        //                 color: e.transactionStatus == "مرفوضه" ||
+                        //                         e.transactionStatus == "مسترجعه"
+                        //                     ? Colors.red
+                        //                     : Colors.black)),
+                        //       ),
+                        //     ),
+                        //   ],
+                        // ),
                       ],
                     ),
                   )),

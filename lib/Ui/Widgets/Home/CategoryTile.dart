@@ -143,17 +143,18 @@ class _CategoryTileState extends State<CategoryTile> {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        if (widget.category.id ==26) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => pro.Providers(
-                widget.category.id.toString(),
-                widget.category.nameAr,
-              ),
-            ),
-          );
-        }else if (widget.category.nameAr !=
+        // if (widget.category.id ==26) {
+        //   Navigator.push(
+        //     context,
+        //     MaterialPageRoute(
+        //       builder: (context) => pro.Providers(
+        //         widget.category.id.toString(),
+        //         widget.category.nameAr,
+        //       ),
+        //     ),
+        //   );
+        // }else
+        if (widget.category.nameAr !=
             Translations.of(context)!.favourite) {
           Navigator.push(
             context,

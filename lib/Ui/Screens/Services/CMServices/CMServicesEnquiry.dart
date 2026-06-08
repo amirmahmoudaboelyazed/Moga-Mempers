@@ -109,7 +109,24 @@ class _CMServicesEnquiry extends State<CMServicesEnquiry> {
     print("inside CM Services");
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
-    return WillPopScope(
+    return categoryName=="NewProviders"?Column(
+      children: [
+        Container(
+          margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
+          width: mediaQuery.size.width / 2,
+          child: RoundedButton(
+            "أقرأ",
+                () {
+              Future.delayed(Duration(milliseconds: 500), () {
+                validate("V2");
+              });
+            },
+            GeneralColor.appColor,
+            GeneralColor.white,
+          ),
+        )
+      ],
+    ) :WillPopScope(
       onWillPop: () async {
         // Return false to disable the back button
         return false;
@@ -140,7 +157,7 @@ class _CMServicesEnquiry extends State<CMServicesEnquiry> {
                           "أقرأ",
                           () {
                             Future.delayed(Duration(milliseconds: 500), () {
-                              validate();
+                              validate("V1");
                             });
                           },
                           GeneralColor.appColor,
@@ -156,7 +173,7 @@ class _CMServicesEnquiry extends State<CMServicesEnquiry> {
     );
   }
 
-  validate() async {
+  validate(version) async {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     String type = androidInfo.brand;
@@ -187,12 +204,12 @@ class _CMServicesEnquiry extends State<CMServicesEnquiry> {
               MachineSerial: machineSerial,
               CardCount: '1');
 
-          debugPrint(
-            'ENQUIRY BODY => ${jsonEncode(cMRequestModel.toJson())}',
-          );
+          //debugPrint(
+          //   'ENQUIRY BODY => ${jsonEncode(cMRequestModel.toJson())}',
+          // );
           BlocProvider.of<ServicesCubit>(context).enquiryCMServices(
               context,
-              "V1",
+              version,
               cMRequestModel,
               serviceID,
               serviceName,

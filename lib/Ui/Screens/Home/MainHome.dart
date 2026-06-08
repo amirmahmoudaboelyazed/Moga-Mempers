@@ -61,13 +61,13 @@ class _MainHome extends State<MainHome> {
       });
     }).catchError((onError) {
       // getOffersList();
-      print("onError: $onError");
+      // //print("onError: $onError");
     });
   }
 
   updateServiceList(context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    print('lastServiceListVersion:: ${prefs.getInt(Common.ServiceListVersion)}');
+    // print('lastServiceListVersion:: ${prefs.getInt(Common.ServiceListVersion)}');
     isUpdate=prefs.getBool(Common.isNewServices) == null ? false : prefs.getBool(Common.isNewServices)!;
     Future.delayed(Duration(seconds: 1), ()  {
       if (!mounted) return;
@@ -135,13 +135,13 @@ class _MainHome extends State<MainHome> {
   void getSerial()async
   {
     var machineSerial=await Common.getMachineSerial();
-    print('machineSerial:: $machineSerial');
+    // print('machineSerial:: $machineSerial');
   }
 
   @override
   Widget build(BuildContext context) {
     // Common.mainHomeContext == null ? Common.mainHomeContext = context : null;
-    print(MediaQuery.of(context).textScaleFactor);
+    // print(MediaQuery.of(context).textScaleFactor);
     double screenHeight = MediaQuery.of(context).size.height;
     double aspectRatio =.9;
     int itemsCount=3;

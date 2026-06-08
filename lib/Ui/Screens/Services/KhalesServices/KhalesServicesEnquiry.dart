@@ -99,7 +99,72 @@ class _KhalesServicesEnquiry extends State<KhalesServicesEnquiry> {
     print("inside Khales Services");
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
-    return Scaffold(
+    return  categoryName=="NewProviders"?  Column(
+      children: [
+        cardId.isEmpty ? Text("") : Text("رقم الكارت"),
+        cardId.isEmpty ? Text("") : Text(cardId),
+        isRead ? CircularProgressIndicator() : SizedBox(),
+        cardId.isEmpty
+            ? Container(
+          margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
+          width: mediaQuery.size.width / 2,
+          child: RoundedButton(
+            "أقرأ",
+                () {
+              setState(() {
+                isRead = true;
+              });
+
+              Future.delayed(Duration(milliseconds: 500), () {
+                validate();
+              });
+            },
+            GeneralColor.appColor,
+            GeneralColor.white,
+          ),
+        )
+            : Container(
+          margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
+          width: mediaQuery.size.width / 2,
+          child: RoundedButton(
+            Translations.of(context)!.enquiry,
+                () async {
+              String? machineSerial =
+              await Common.getMachineSerial();
+
+              KhalesEnquiryBody enquiryBody = KhalesEnquiryBody(
+                // currentServiceProviderId: 0,
+                  inqueryAmount: "0",
+                  machineSerial: machineSerial,
+                  CardCount: '1',
+                  serviceId: serviceID,
+                  khalesCard: KhalesCard(
+                      billingAcct:widget.cardType!='Electricity'? companyId.isNotEmpty?'$companyId-$cardId':cardId:cardId,
+                      cardData: cardData,
+                      COMPANY_IDENTIFIER: companyId),
+
+                  serviceVersion: serviceVersion);
+
+              Progress.show(context);
+              BlocProvider.of<ServicesCubit>(context)
+                  .enquiryKhalesServices(
+                  context,
+                  "V2",
+                  enquiryBody ,
+                  serviceID,
+                  serviceName,
+                  paymentType,
+                  widget.cardType);
+              setState(() {
+                cardId="";
+              });
+            },
+            GeneralColor.appColor,
+            GeneralColor.white,
+          ),
+        ),
+      ],
+    ) :Scaffold(
       backgroundColor: GeneralColor.wGrey,
       body: Column(
         children: [
@@ -177,6 +242,8 @@ class _KhalesServicesEnquiry extends State<KhalesServicesEnquiry> {
                                         serviceName,
                                         paymentType,
                                         widget.cardType);
+
+
                               },
                               GeneralColor.appColor,
                               GeneralColor.white,

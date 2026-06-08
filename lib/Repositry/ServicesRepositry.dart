@@ -3,6 +3,9 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:dio/dio.dart';
+import 'package:dio/io.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:mogapayment/Model/Body/CMBody/CMEnquiryBody.dart';
 import 'package:mogapayment/Model/Body/CMBody/CMPaymentBody.dart';
@@ -25,7 +28,7 @@ import '../Model/Body/ServicesBody/SearchForServiceBody.dart';
 import '../Model/Response/ServicesResponse/CalculateFessResponse.dart';
 import '../Model/Response/ServicesResponse/CurrentServiceProviderResponse.dart';
 import '../Ui/Screens/Services/SearchByService.dart';
-
+import 'ApiClient.dart';
 
 /// New Print API
 Future<http.Response> mainPrintApi(PrintBody body) async {
@@ -36,11 +39,11 @@ Future<http.Response> mainPrintApi(PrintBody body) async {
     var bodyJson = jsonEncode(body);
 
     // هنا بنعمل print للـ request كامل
-    print("===== API Request =====");
-    print("URL: $uri");
-    print("Headers: $headers");
-    print("Body: $bodyJson");
-    print("=======================");
+    //print("===== API Request =====");
+    //print("URL: $uri");
+    //print("Headers: $headers");
+    //print("Body: $bodyJson");
+    //print("=======================");
 
     final response = await http.post(
       uri,
@@ -55,7 +58,7 @@ Future<http.Response> mainPrintApi(PrintBody body) async {
 
     return response;
   } catch (e) {
-    print("API Error: $e");
+    //print("API Error: $e");
     throw Exception("Error while fetching data");
   }
 }
@@ -88,7 +91,7 @@ Future<ServicesListResponse> getServicesListApi() async {
   try {
     var header = await Common.requestHeaderWithToken();
     var machineSerial = await Common.getMachineSerial();
-    print('machineSerial:: $machineSerial');
+    //print('machineSerial:: $machineSerial');
     return http
         .post(
       Uri(
@@ -128,8 +131,8 @@ Future<ServicesListResponse> getServiceBySearchTextApi(
         .then((http.Response response) async {
       final int statusCode = response.statusCode;
       //
-      // print("statusCodePartial**: " + statusCode.toString());
-      // print("resPartial**: " + response.body.toString());
+      // //print("statusCodePartial**: " + statusCode.toString());
+      // //print("resPartial**: " + response.body.toString());
 
       ServicesListResponse servicesListResponse =
           ServicesListResponse.fromJson(json.decode(response.body));
@@ -238,16 +241,20 @@ Future<ServicesListResponse> getUnsavedItemsApi(String itemId, int type) async {
 
 /// general Services Enquiry and Payment
 Future<http.Response> enquiryServicesApi(
-    String version, EnquiryBody enquiryBody) async {
+    String versionParam, EnquiryBody enquiryBody) async {
   try {
-    print(enquiryBody.currentServiceProviderId);
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    String version = prefs.getString(Common.Version) ?? "V1";
-    var url = "api/V1/Transactions/Inquiry";
-    var header = await Common.requestHeaderWithToken();
-    var machineSerial = await Common.getMachineSerial();
-    return http
-        .post(
+    // تشغيل جلب البيانات المحلية بالتوازي لتوفير الوقت
+    final results = await Future.wait([
+      Common.requestHeaderWithToken(),
+      Common.getMachineSerial(),
+    ]);
+
+    final Map<String, String> header = results[0] as Map<String, String>;
+    final String machineSerial = results[1] as String;
+
+    final url = "api/V1/Transactions/Inquiry";
+    final stopwatch = Stopwatch()..start();
+    var response= await http.post(
       Uri(
         scheme: "https",
         host: AppUrl.AppDomain,
@@ -258,23 +265,109 @@ Future<http.Response> enquiryServicesApi(
       ),
       body: json.encode(enquiryBody),
       headers: header,
-    )
-        .timeout(const Duration(seconds: 120), onTimeout: () {
-      return http.Response("Request Time Out", 408);
-    }).then((http.Response response) async {
-      final int statusCode = response.statusCode;
-      // print("body" + enquiryBody.toJson().toString());
-      //
-      print("statusCode: " + statusCode.toString());
-      print("enquiryServicesApiResponse: " + response.body.toString());
+    ).timeout(
+      const Duration(seconds: 30),
+      onTimeout: () => http.Response('{"message": "انتهت مهلة الاتصال بالخادم"}', 408),
+    );
+    stopwatch.stop();
 
-      // print(response.body);
-      return response;
-    });
+    // 3. طباعة الوقت المستغرق بالملّي ثانية في الـ Console
+    //debugPrint("⏱️ الريكوست خد وقت بالظبط: ${stopwatch.elapsedMilliseconds} مللي ثانية");
+    //debugPrint("⏱️ يعني بالثواني حوالي: ${(stopwatch.elapsedMilliseconds / 1000).toStringAsFixed(2)} ثانية");
+    return response;
+
   } catch (e) {
-    throw Exception("Error while fetching data");
+    //debugPrint("Enquiry API Exception: $e");
+    throw Exception("Error while fetching data: $e");
   }
 }
+
+
+
+
+Future<Response> enquiryServicesApi2(String versionParam, EnquiryBody enquiryBody) async {
+  try {
+
+
+    final String path = "api/V1/Transactions/Inquiry";
+     log(enquiryBody.toJson().toString());
+
+    // final sw = Stopwatch()..start();
+
+    final machineSerial = await Common.getMachineSerial();
+    // print("Serial: ${sw.elapsedMilliseconds}");
+
+    final response = await ApiClient.dio.post(
+      path,
+      data: enquiryBody.toJson(),
+
+      queryParameters: {
+        "machineSerial": machineSerial,
+      },
+    );
+
+    // print("API: ${sw.elapsedMilliseconds}");
+    // sw.stop();
+    // debugPrint("⏱️ بـ Dio الريكوست خد بالظبط: ${sw.elapsedMilliseconds} مللي ثانية");
+    // debugPrint(response.data.toString());
+    return response;
+
+  } on DioException catch (e) {
+    // debugPrint("Dio Enquiry Error: ${e.message} | Type: ${e.type}");
+    if (e.type == DioExceptionType.connectionTimeout || e.type == DioExceptionType.receiveTimeout) {
+      throw Exception("انتهت مهلة الاتصال بالخادم، يرجى المحاولة لاحقاً");
+    }
+    throw Exception("لا يمكن الوصول للمزود حالياً، شيك على الإنترنت");
+  } catch (e) {
+    // debugPrint("General API Exception: $e");
+    throw Exception("حدث خطأ أثناء جلب البيانات");
+  }
+}
+Future<Response> payServicesApi2(String version, PaymentBody paymentBody) async {
+  try {
+
+
+    final String path = "api/V1/Transactions/Payment";
+
+    // final sw = Stopwatch()..start();
+
+    final machineSerial = await Common.getMachineSerial();
+    // print("Serial: ${sw.elapsedMilliseconds}");
+
+    final response = await ApiClient.dio.post(
+      path,
+      data: paymentBody.toJson(),
+
+      queryParameters: {
+        "machineSerial": machineSerial,
+      },
+    );
+
+    // print("API: ${sw.elapsedMilliseconds}");
+    // sw.stop();
+    // debugPrint("⏱️ بـ Dio الريكوست خد بالظبط: ${sw.elapsedMilliseconds} مللي ثانية");
+    // debugPrint(response.data.toString());
+    return response;
+
+  } on DioException catch (e) {
+    debugPrint("Dio Enquiry Error: ${e.message} | Type: ${e.type}");
+    if (e.type == DioExceptionType.connectionTimeout || e.type == DioExceptionType.receiveTimeout) {
+      throw Exception("انتهت مهلة الاتصال بالخادم، يرجى المحاولة لاحقاً");
+    }
+    throw Exception("لا يمكن الوصول للمزود حالياً، شيك على الإنترنت");
+  } catch (e) {
+    debugPrint("General API Exception: $e");
+    throw Exception("حدث خطأ أثناء جلب البيانات");
+  }
+}
+
+
+
+
+
+
+
+
 
 Future<http.Response> payServicesApi(
     String version, PaymentBody paymentBody) async {
@@ -327,7 +420,8 @@ Future<CurrentServiceProviderResponse> getCurrentServiceProviderApi(
       Uri(
         scheme: "https",
         host: AppUrl.AppDomain,
-        path: "api/Services/GetCurrentServiceProvider/ServiceId/$serviceIed/MachineSerial/$machineSerial",
+        path:
+            "api/Services/GetCurrentServiceProvider/ServiceId/$serviceIed/MachineSerial/$machineSerial",
       ),
       headers: header,
     )

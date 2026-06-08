@@ -57,6 +57,7 @@
         android:extractNativeLibs="true"
         android:fullBackupOnly="false"
         android:icon="@drawable/app_logo"
+        android:usesCleartextTraffic="true"
         android:label="Moga Pay"
         android:requestLegacyExternalStorage="true">
         <service

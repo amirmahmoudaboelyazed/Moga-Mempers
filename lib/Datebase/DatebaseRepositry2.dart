@@ -18,7 +18,7 @@
 //       await storeServices(data.item!.services!);
 //       await storeParameters(data.item!.parameters!);
 //     } catch (e) {
-//       print("EX : $e");
+//       //print("EX : $e");
 //     }
 //   }
 //
@@ -111,7 +111,7 @@
 //         list.add(parameter);
 //         await parametersDao.insertParameter(parameter);
 //       } catch (e) {
-//         print(e);
+//         //print(e);
 //       }
 //     }
 //     UtilsFunctions.createToast("Done");
@@ -422,7 +422,7 @@ class DataBaseRepositry2 {
       UtilsFunctions.createToast("Done");
 
     } catch (e) {
-      print("STORE DATA ERROR: $e");
+      //print("STORE DATA ERROR: $e");
     }
   }
 
@@ -440,7 +440,7 @@ class DataBaseRepositry2 {
       return true;
 
     } catch (e) {
-      print("CLEAR DB ERROR: $e");
+      //print("CLEAR DB ERROR: $e");
       return false;
     }
   }

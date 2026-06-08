@@ -339,21 +339,23 @@ class ServicesCubit extends Cubit<ServicesState> {
 
   payServices(BuildContext context, String version, PaymentBody paymentBody,
       String serviceID, String serviceName, String cardType) async {
-    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
-    String type = androidInfo.brand;
+    // DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    // AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    // String type = androidInfo.brand;
     try {
       Progress.show(context);
-      http.Response response = await payServicesApi(version, paymentBody);
-      print(paymentBody);
-      int statusCode = response.statusCode;
-      print(statusCode);
-      print(response.body);
+     final response = await payServicesApi2(version, paymentBody);
+      // print(paymentBody);
+      final statusCode = response.statusCode;
+      // print(statusCode);
+      // print(response.body);
       Progress.dismiss();
       if (statusCode == 200) {
         print("Enter");
-        PaymentResponse paymentResponse =
-            PaymentResponse.fromJson(json.decode(response.body));
+        final localMap = Map<String, dynamic>.from(response.data);
+        final paymentResponse = PaymentResponse.fromJson(localMap);
+        // PaymentResponse paymentResponse =
+        //     PaymentResponse.fromJson(json.decode(response.body));
         if (paymentResponse.code == 200) {
           Common.speak("payment_success");
           // if(paymentBody.currentServiceProviderId=='23'||paymentBody.ReferenceNo.isNotEmpty ){
@@ -415,8 +417,9 @@ class ServicesCubit extends Cubit<ServicesState> {
             Translations.of(context)!.errorPleaseTryAgain);
 
       } else {
-        var parsed = json.decode(response.body);
-        UtilsFunctions.createToast(parsed["Message"]);
+        // var parsed = json.decode(response.body);
+        // UtilsFunctions.createToast(parsed["Message"]);
+        UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
       }
     } catch (e) {
       print("payServicesE: " + e.toString());
@@ -463,20 +466,38 @@ class ServicesCubit extends Cubit<ServicesState> {
             prefs.setBool(Common.isNewServices, true);
           }
           print("enquiryBody: ${khalesEnquiryBody.toString()}");
-          Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => KhalesServicesPayment(
-                      serviceID,
-                      serviceName,
-                      enquiryResponse.data!,
-                      // khalesEnquiryBody.currentServiceProviderId,
-                      paymentType,
-                      khalesEnquiryBody.khalesCard,
-                      khalesEnquiryBody.CardCount,
-                      cardType,
-                      khalesEnquiryBody.serviceVersion)));
-        } else if (enquiryResponse.code == 888) {
+
+          if(version=="V2"){
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) =>
+                        KhalesServicesPayment(
+                            serviceID,
+                            serviceName,
+                            enquiryResponse.data!,
+                            // khalesEnquiryBody.currentServiceProviderId,
+                            paymentType,
+                            khalesEnquiryBody.khalesCard,
+                            khalesEnquiryBody.CardCount,
+                            cardType,
+                            khalesEnquiryBody.serviceVersion)));
+          }else {
+            Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                    builder: (context) =>
+                        KhalesServicesPayment(
+                            serviceID,
+                            serviceName,
+                            enquiryResponse.data!,
+                            // khalesEnquiryBody.currentServiceProviderId,
+                            paymentType,
+                            khalesEnquiryBody.khalesCard,
+                            khalesEnquiryBody.CardCount,
+                            cardType,
+                            khalesEnquiryBody.serviceVersion)));
+          }} else if (enquiryResponse.code == 888) {
           UtilsFunctions.createToast("جاري تحديث بيانات الخدمة");
           Future.delayed(Duration(milliseconds: 1200), () {
             Common.speak("service_is_being_updated");
@@ -1154,18 +1175,34 @@ class ServicesCubit extends Cubit<ServicesState> {
                 enquiryResponse.data!.serviceListVersion!);
             prefs.setBool(Common.isNewServices, true);
           }
-          Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => FawryServicesPayment(
-                      serviceID,
-                      serviceName,
-                      enquiryResponse.data!,
-                      paymentType,
-                      fawryEnquiryBody.cardData!,
-                      cardType,
-                      fawryEnquiryBody.serviceVersion!)));
-        } else if (enquiryResponse.code == 888) {
+
+          if(version=="V2"){
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) =>
+                        FawryServicesPayment(
+                            serviceID,
+                            serviceName,
+                            enquiryResponse.data!,
+                            paymentType,
+                            fawryEnquiryBody.cardData!,
+                            cardType,
+                            fawryEnquiryBody.serviceVersion!)));
+          }else {
+            Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                    builder: (context) =>
+                        FawryServicesPayment(
+                            serviceID,
+                            serviceName,
+                            enquiryResponse.data!,
+                            paymentType,
+                            fawryEnquiryBody.cardData!,
+                            cardType,
+                            fawryEnquiryBody.serviceVersion!)));
+          } } else if (enquiryResponse.code == 888) {
           UtilsFunctions.createToast("جاري تحديث بيانات الخدمة");
           Future.delayed(Duration(milliseconds: 1200), () {
             Common.speak("service_is_being_updated");
@@ -1502,18 +1539,34 @@ class ServicesCubit extends Cubit<ServicesState> {
                 enquiryResponse.data!.serviceListVersion!);
             prefs.setBool(Common.isNewServices, true);
           }
-          Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => CMServicesPayment(
-                      serviceID,
-                      serviceName,
-                      enquiryResponse.data!,
-                      paymentType,
-                      cardType,
-                      cmEnquiryBody.serviceVersion,
-                      cmEnquiryBody.fields)));
-        } else if (enquiryResponse.code == 888) {
+
+          if(version=="V2"){
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) =>
+                        CMServicesPayment(
+                            serviceID,
+                            serviceName,
+                            enquiryResponse.data!,
+                            paymentType,
+                            cardType,
+                            cmEnquiryBody.serviceVersion,
+                            cmEnquiryBody.fields)));
+          }else {
+            Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                    builder: (context) =>
+                        CMServicesPayment(
+                            serviceID,
+                            serviceName,
+                            enquiryResponse.data!,
+                            paymentType,
+                            cardType,
+                            cmEnquiryBody.serviceVersion,
+                            cmEnquiryBody.fields)));
+          }} else if (enquiryResponse.code == 888) {
           UtilsFunctions.createToast("جاري تحديث بيانات الخدمة");
           Future.delayed(Duration(milliseconds: 1200), () {
             Common.speak("service_is_being_updated");
@@ -1745,7 +1798,7 @@ class ServicesCubit extends Cubit<ServicesState> {
         print('currentProviderID: $currentProviderID' );
         print('exceptionCase: $exceptionCase' );
 
-if(utilityType.contains('Electricity')){
+// if(utilityType.contains('Electricity')){
   Progress.show(context);
   final response =
   await getCurrentServiceProviderApi(serviceID);
@@ -1753,7 +1806,7 @@ if(utilityType.contains('Electricity')){
   Progress.dismiss();
   currentProviderID=
       response.data?.toString() ?? currentProviderID;
-}
+// }
         /// ===== CARD SERVICES =====
         if (currentProviderID == "8") {
           navigateToCardService(

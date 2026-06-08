@@ -105,7 +105,71 @@ class _DamenServicesEnquiry extends State<DamenServicesEnquiry> {
 
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
-    return Scaffold(
+    return categoryName=="NewProviders"?Column(
+      children: [
+        cardId.isEmpty ? Text("") : Text("رقم الكارت"),
+        cardId.isEmpty ? Text("") : Text(cardId),
+        isRead ? CircularProgressIndicator() : SizedBox(),
+        cardId.isEmpty
+            ? Container(
+          margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
+          width: mediaQuery.size.width / 2,
+          child: RoundedButton(
+            "أقرأ",
+                () {
+              setState(() {
+                isRead = true;
+              });
+
+              Future.delayed(Duration(milliseconds: 500), () {
+                validate();
+              });
+            },
+            GeneralColor.appColor,
+            GeneralColor.white,
+          ),
+        )
+            : Container(
+          margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
+          width: mediaQuery.size.width / 2,
+          child: RoundedButton(
+            Translations.of(context)!.enquiry,
+                () async {
+              String? deviceId =
+              await PlatformDeviceId.getDeviceId;
+
+              DamenEnquiryBody damenEnquiryBody =
+              DamenEnquiryBody(
+                // currentServiceProviderId: 0,
+                  inqueryAmount: "0",
+                  MachineSerial: deviceId ?? "0000",
+                  CardCount: '1',
+                  serviceId: serviceID,
+                  damenCard: DamenCard(
+                    gasData: GasData(
+                        CARD_ID: cardId,
+                        COMPANY_ID: companyId,
+                        CARD_BUFFER: cardData),
+                  ),
+                  serviceVersion: serviceVersion);
+
+              Progress.show(context);
+              BlocProvider.of<ServicesCubit>(context)
+                  .enquiryDamenServices(
+                  context,
+                  "V1",
+                  damenEnquiryBody,
+                  serviceID,
+                  serviceName,
+                  paymentType,
+                  widget.cardType);
+            },
+            GeneralColor.appColor,
+            GeneralColor.white,
+          ),
+        ),
+      ],
+    ) :Scaffold(
       backgroundColor: GeneralColor.wGrey,
       body: Column(
         children: [

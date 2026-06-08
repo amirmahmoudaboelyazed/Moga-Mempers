@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -6,10 +7,12 @@ import 'package:device_info_plus/device_info_plus.dart';
 // import 'package:esc_pos_utils/esc_pos_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image/image.dart' as im;
 import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:printerpay/printerpay.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -61,6 +64,216 @@ class _PaymentDetails extends State<PaymentDetails> {
       isCard = false;
     } else {
       isCard = true;
+    }
+  }
+
+  PrinterPay printer = PrinterPay();
+  Future<void> _printToBluetooth() async {
+
+    List<List<String>> printCardList = [];
+    List<String> printList = [];
+    List<DetailsPayModel> list = getListDetailsPay(true, data);
+
+    ByteData data1 = await rootBundle.load("assets/images/blackLogo.png");
+    List<int> bytes = data1.buffer.asUint8List();
+    String base64Image = base64Encode(bytes);
+    printList.add("/logoBase64/" + base64Image);
+    printList.add("/header/" + serviceName);
+
+    // printList.add("${Translations.of(context)!.serviceCode} : ${serviceID}");
+    // printList.add("/line/");
+    if ( isCard) {
+      for (var element in list) {
+        if (element.isSeperator == true && element.key == "--" && isCard) {
+          printList.add("/line/");
+          isCard
+              ? printList.add("${Translations.of(context)!.chargeCode} ")
+              : null;
+
+          isCard
+              ? printList.add("/chargeCard/" +
+              " ${data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").endsWith("-") ? data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").substring(0, data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").length - 1) : data.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-")}")
+              : null;
+
+          isCard
+              ? printList.add(
+              "${Translations.of(context)!.serial} : ${data.cardVM!.serial!}")
+              : null;
+          // printList.add("/line/");
+        } else if (element.isSeperator == true && element.key == "--") {
+          printList.add("/line/");
+        } else if (element.key! == "اسم المركز") {
+        } else if (element.key! == "رقم الحساب") {
+        } else if (element.key! == "القيمة") {
+        } else if (element.key! == "تكلفة الخدمة") {
+        } else if (element.key! == "الاجمالي") {
+        } else if (element.isSeperator == true) {
+        } else {
+          printList.add("${element.key!} : ${element.value!}");
+        }
+      }
+      // data.refTransactionNumber!.isEmpty
+      //     ? null
+      //     : printList.add(
+      //     "${Translations.of(context)!.refNumber} : ${data.refTransactionNumber}");
+
+      // printList.add("/line/");
+      // printList.add("/center/" + "عمليه دفع ناجحه");
+      // printList.add("/line/");
+      //
+      // // data.refTransactionNumber!.isEmpty ? null : printList.add("/line/");
+      //
+      printList.add("/line/");
+      data.printBill!.descriptionAr!.isEmpty
+          ? null
+          : printList.add(data.printBill!.descriptionAr!);
+      //
+      // printList.add("/line/");
+      // printList.add(
+      //     "/Network/" + "عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
+      //
+      // printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
+
+      /* data.printBill!.QRCodeValue == null || data.printBill!.QRCodeValue!.isEmpty
+        ? null
+        : await Common.toQrImageData(data.printBill!.QRCodeValue.toString())
+        .then((value) async {
+      printList.add("/base64Qr/" + value);
+    });*/
+
+      printCardList.add(printList);
+    }
+    else{
+      for (var element in list) {
+        if (element.isSeperator == true && element.key == "--") {
+          printList.add("/line/");
+        } else if (element.key! == "اسم المركز") {
+        } else if (element.isSeperator == true) {
+        } else {
+          printList.add("${element.key!} : ${element.value!}");
+        }
+      }
+      // data.refTransactionNumber!.isEmpty
+      //     ? null
+      //     : printList.add(
+      //     "${Translations.of(context)!.refNumber} : ${data.refTransactionNumber}");
+
+      // printList.add("/line/");
+      printList.add("/center/" + "عمليه دفع ناجحه");
+      printList.add("/line/");
+
+      // data.refTransactionNumber!.isEmpty ? null : printList.add("/line/");
+
+      data.printBill!.descriptionAr!.isEmpty
+          ? null
+          : printList.add(data.printBill!.descriptionAr!);
+
+      printList.add("/line/");
+      printList.add(
+          "/Network/" + "عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
+
+      printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
+
+      /* data.printBill!.QRCodeValue == null || data.printBill!.QRCodeValue!.isEmpty
+        ? null
+        : await Common.toQrImageData(data.printBill!.QRCodeValue.toString())
+        .then((value) async {
+      printList.add("/base64Qr/" + value);
+    });*/
+
+      printCardList.add(printList);
+    }
+
+/////////////////////////////
+    if (data.cardList != null || data.cardList!.isNotEmpty) {
+      for (int i = 0; i < data.cardList!.length; i++) {
+        var e = data.cardList![i];
+        List<DetailsPayModel> list = getListDetailsPay(true, e);
+
+        printList = [];
+        printList.add("/logoBase64/" + base64Image);
+        printList.add("/header/" + serviceName);
+
+        // printList.add("${Translations.of(context)!.serviceCode} : ${serviceID}");
+        // printList.add("/line/");
+
+        for (var element in list) {
+          if (element.isSeperator == true && element.key == "--" && isCard) {
+            printList.add("/line/");
+            isCard
+                ? printList.add("${Translations.of(context)!.chargeCode} ")
+                : null;
+
+            isCard
+                ? printList.add("/chargeCard/" +
+                " ${e.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").endsWith("-") ? e.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").substring(0, e.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-").length - 1) : e.cardVM!.code!.replaceAllMapped(RegExp(r".{4}"), (match) => "${match.group(0)}-")}")
+                : null;
+
+            isCard
+                ? printList.add(
+                "${Translations.of(context)!.serial} : ${e.cardVM!.serial!}")
+                : null;
+            // printList.add("/line/");
+          } else if (element.isSeperator == true && element.key == "--") {
+            printList.add("/line/");
+          } else if (element.key! == "اسم المركز") {
+          } else if (element.key! == "رقم الحساب") {
+          } else if (element.key! == "القيمة") {
+          } else if (element.key! == "تكلفة الخدمة") {
+          } else if (element.key! == "الاجمالي") {
+          } else if (element.isSeperator == true) {
+          } else {
+            printList.add("${element.key!} : ${element.value!}");
+          }
+        }
+        // e.refTransactionNumber!.isEmpty
+        //     ? null
+        //     : printList.add(
+        //         "${Translations.of(context)!.refNumber} : ${e.refTransactionNumber}");
+        // printList.add("/line/");
+        // printList.add("/center/" + "عمليه دفع ناجحه");
+        printList.add("/line/");
+
+        // e.refTransactionNumber!.isEmpty ? null : printList.add("/line/");
+
+        data.printBill!.descriptionAr!.isEmpty
+            ? null
+            : printList.add(data.printBill!.descriptionAr!);
+        // printList.add("/line/");
+        // printList.add("/Network/" +
+        //     "عند البطء في الشبكات قد يستغرق تنفيذ العملية 24 ساعة");
+        //
+        // printList.add("/center/" + "Powered by " + data.printBill!.poweredByAr!);
+
+        /*  e.printBill!.QRCodeValue == null ||
+            e.printBill!.QRCodeValue!.isEmpty
+            ? null
+            : await Common.toQrImageData(
+            e.printBill!.QRCodeValue.toString())
+            .then((value) async {
+          printList.add("/base64Qr/" + value);
+        });*/
+
+        printCardList.add(printList);
+      }
+    } else {}
+
+
+    printer.printByAndroid(printCardList);
+  }
+
+  Future<bool> isMobile() async {
+    var type = await Common.getMachineType();
+
+    if (type.contains("Verifone") ||
+        type.contains("SUNMI") ||
+        type.contains("PAX") ||
+        type.contains("qcom") ||
+        type.contains("MobiWire") ||
+        type.contains("Ciontek")) {
+      return false;
+    } else {
+      return true;
     }
   }
 
@@ -528,8 +741,13 @@ class _PaymentDetails extends State<PaymentDetails> {
                               if(type.contains('MobiWire')){
                                 _printToPos();
                               }else{
+                                bool mobile = await isMobile();
+                                if (mobile) {
+                                  _printToBluetooth();
+                                } else {
+
                                 _getPrintDetails(int.parse(data.transactionNumber!));
-                              }
+                              }}
                               // getPrinterType().then((value) async {
                               //   value == "bluetooth"
                               //       ? getBluetooth()

@@ -327,7 +327,7 @@ class _BelbaeyServiceEnquiry extends State<BelbaeyServiceEnquiry> {
               child: RoundedButton(
                 Translations.of(context)!.enquiry,
                 () {
-                  print("EnquiryOnTap");
+                  //print("EnquiryOnTap");
                   validate(list);
                 },
                 GeneralColor.appColor,
@@ -345,7 +345,7 @@ class _BelbaeyServiceEnquiry extends State<BelbaeyServiceEnquiry> {
     List<Fields> listFields = [];
     if (paymentType != 4) {
       for (int i = 0; i < list.length; i++) {
-        print("Parameter Min Length ${list[i].minLength}");
+        //print("Parameter Min Length ${list[i].minLength}");
         if (_controllers!.elementAt(i).text.isEmpty|| dropDownMenuCountValue.isEmpty) {
           UtilsFunctions.createToast(Translations.of(context)!.fillAllData);
           break;
@@ -379,9 +379,9 @@ class _BelbaeyServiceEnquiry extends State<BelbaeyServiceEnquiry> {
           serviceVersion: serviceVersion,);
 
       // enquiryBody.fields.forEach((element) {
-      //   // print(element.id);
-      //   print("element.key: ${element.key}");
-      //   print("element.value: ${element.value}");
+      //   // //print(element.id);
+      //   //print("element.key: ${element.key}");
+      //   //print("element.value: ${element.value}");
       // });
 
       Progress.show(context);
@@ -404,9 +404,9 @@ class _BelbaeyServiceEnquiry extends State<BelbaeyServiceEnquiry> {
           serviceVersion: serviceVersion,);
 
       enquiryBody.fields.forEach((element) {
-        // print(element.id);
-        print("element.key: ${element.key}");
-        print("element.value: ${element.value}");
+        // //print(element.id);
+        //print("element.key: ${element.key}");
+        //print("element.value: ${element.value}");
       });
 
       Progress.show(context);

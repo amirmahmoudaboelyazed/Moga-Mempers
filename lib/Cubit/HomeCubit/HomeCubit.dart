@@ -727,11 +727,13 @@ class HomeCubit extends Cubit<HomeState> {
   getBalance(BuildContext context, bool isUpdate) async {
     try {
       emit(BalanceLoadingState());
-      http.Response response = await getBalanceApi();
-      int statusCode = response.statusCode;
+     final response = await getBalanceApi();
+      final statusCode = response.statusCode;
       if (statusCode == 200) {
-        c3.BalanceResponse balanceResponse =
-            c3.BalanceResponse.fromJson(json.decode(response.body));
+        final localMap = Map<String, dynamic>.from(response.data);
+        final balanceResponse = c3.BalanceResponse.fromJson(localMap);
+        // c3.BalanceResponse balanceResponse =
+        //     c3.BalanceResponse.fromJson(json.decode(response.body));
         if (!isUpdate) {
           SharedPreferences prefs = await SharedPreferences.getInstance();
           double total=balanceResponse.data!.serviceCredit! + balanceResponse.data!.cashCredit! + balanceResponse.data!.AirTimeCredit!;

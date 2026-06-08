@@ -120,7 +120,83 @@ Future<void> init() async {
     print("inside Fawry Services");
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
-    return WillPopScope(
+    return categoryName=="NewProviders"?Column(
+      children: [
+        cardId.isEmpty ? Text("") : Text("رقم الكارت"),
+        cardId.isEmpty ? Text("") : Text(cardId),
+        isRead ? CircularProgressIndicator() : SizedBox(),
+        cardId.isEmpty
+            ? Container(
+          margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
+          width: mediaQuery.size.width / 2,
+          child: RoundedButton(
+            "أقرأ",
+                () async {
+              setState(() {
+                isRead = true;
+              });
+
+              await validate();
+              // Future.delayed(Duration(milliseconds: 500), () {
+              //   validate();
+              // });
+            },
+            GeneralColor.appColor,
+            GeneralColor.white,
+          ),
+        )
+            : Container(
+          margin: const EdgeInsets.fromLTRB(0, 50, 0, 10),
+          width: mediaQuery.size.width / 2,
+          child: RoundedButton(
+            Translations.of(context)!.enquiry,
+                () async {
+              String? machineSerial =
+              await Common.getMachineSerial();
+              FawryEnquiryBody fawryRequestModel =
+              FawryEnquiryBody(
+                  amount: "0",
+                  inqueryAmount: "0",
+                  paymentBillInfo: "0",
+                  serviceId: serviceID,
+                  machineSerial: machineSerial,
+                  cardData: CardData(
+                    billingAcct: cardId,
+                    cardMetadata: cardData,
+                    clientIdentifier: clientId,
+                    electricityCompany: companyId,
+                    ServiceType: serviceType!,
+
+                    eSCFBTList:
+                    eSCFBTList,
+                    fawryExtraBillingAcctKey:
+                    FawryExtraBillingAcctKey(
+                        key1: vendor,
+                        key2: sectorId,
+                        key3: meterId),
+                  ),
+                  serviceVersion: serviceVersion);
+
+              Progress.show(context);
+              BlocProvider.of<ServicesCubit>(context)
+                  .enquiryFawryServices(
+                  context,
+                  "V2",
+                  fawryRequestModel,
+                  serviceID,
+                  serviceName,
+                  paymentType,
+                  widget.cardType);
+              setState(() {
+                cardId="";
+              });
+            },
+            GeneralColor.appColor,
+            GeneralColor.white,
+          ),
+        ),
+      ],
+    ) :WillPopScope(
       onWillPop: () async {
         // Return false to disable the back button
         return false;
@@ -225,11 +301,11 @@ Future<void> init() async {
 
   List<ESCFBTList>? checkMeterFeedback(String feedback) {
     // Log feedback
-    debugPrint("** Feedback: $feedback");
+    //debugPrint("** Feedback: $feedback");
     // SharedPreferences prefs = await SharedPreferences.getInstance();
     if (feedback.length < 1024) {
       eSCFBTList.add(ESCFBTList(key: "ESCFBT01", value: feedback));
-      debugPrint("** Feedb length 1024: $feedback");
+      //debugPrint("** Feedb length 1024: $feedback");
     } else {
       int chunksNum = (feedback.length / 1024).ceil();
 
@@ -243,7 +319,7 @@ Future<void> init() async {
         }
 
         String chunkData = feedback.substring(previousChunkLength, chunkLength);
-        debugPrint("** Feedback: $meterFeedbackKey$chunkData");
+        //debugPrint("** Feedback: $meterFeedbackKey$chunkData");
 
         eSCFBTList.add(ESCFBTList(key: meterFeedbackKey, value: chunkData));
       }
