@@ -744,6 +744,7 @@ class _PaymentDetails extends State<PaymentDetails> {
                                 bool mobile = await isMobile();
                                 if (mobile) {
                                   _printToBluetooth();
+
                                 } else {
 
                                 _getPrintDetails(int.parse(data.transactionNumber!));

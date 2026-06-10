@@ -79,22 +79,37 @@ class ServicesCubit extends Cubit<ServicesState> {
     try {
       http.Response response = await mainPrintApi( body);
       int statusCode = response.statusCode;
-      Progress.dismiss();
+
       if (statusCode == 200) {
         MainPrintResponse printResponse =
         MainPrintResponse.fromJson(json.decode(response.body));
         if (printResponse.code == 200) {
           // String printBodyBase64 = Common.convertBodyToBase64(printResponse.data?.body);
-          print('printBodyBase64:: ${printResponse.data}');
+          // print('printBodyBase64:: ${printResponse.data}');
 
-          await Common.platform.invokeMethod(Common.PrintCM , {
-            "PrintBody": printResponse.data,
-          });
+          var type = await Common.getMachineType();
+          if (type == "SUNMI") {
+            String decodedJsonString = utf8.decode(base64.decode(printResponse.data!));
 
-        } else {
+            Map<String, dynamic> printMap = jsonDecode(decodedJsonString);
+
+            await Common.platform
+                .invokeMethod(Common.Print + type, printMap).then((value) {
+
+              Progress.dismiss();
+
+            });
+          } else {
+            Progress.dismiss();
+            await Common.platform.invokeMethod(Common.PrintCM, {
+              "PrintBody": printResponse.data,
+            });
+          }} else {
+          Progress.dismiss();
           UtilsFunctions.createToast(printResponse.message!);
         }
       } else if (statusCode == 401) {
+        Progress.dismiss();
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
@@ -104,6 +119,7 @@ class ServicesCubit extends Cubit<ServicesState> {
               (route) => false,
         );
       } else {
+        Progress.dismiss();
         print(response.body);
         UtilsFunctions.createToast(statusCode.toString());
       }

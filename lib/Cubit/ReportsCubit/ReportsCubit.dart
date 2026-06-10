@@ -599,7 +599,7 @@ class ReportsCubit extends Cubit<ReportsState> {
       PrintBody body = PrintBody(transactionNumber: transactionId);
       http.Response response = await mainPrintApi(body);
       int statusCode = response.statusCode;
-      Progress.dismiss();
+
       if (statusCode == 200) {
         MainPrintResponse printResponse =
             MainPrintResponse.fromJson(json.decode(response.body));
@@ -614,16 +614,23 @@ class ReportsCubit extends Cubit<ReportsState> {
             Map<String, dynamic> printMap = jsonDecode(decodedJsonString);
 
             await Common.platform
-                .invokeMethod(Common.Print + type, printMap);
+                .invokeMethod(Common.Print + type, printMap).then((value) {
+
+              Progress.dismiss();
+
+            });
           } else {
+            Progress.dismiss();
             await Common.platform.invokeMethod(Common.PrintCM, {
               "PrintBody": printResponse.data,
             });
           }
         } else {
+          Progress.dismiss();
           UtilsFunctions.createToast(printResponse.message!);
         }
       } else if (statusCode == 401) {
+        Progress.dismiss();
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
@@ -633,6 +640,7 @@ class ReportsCubit extends Cubit<ReportsState> {
           (route) => false,
         );
       } else {
+        Progress.dismiss();
         print(response.body);
         UtilsFunctions.createToast(statusCode.toString());
       }

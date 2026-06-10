@@ -52,7 +52,7 @@ Future<http.Response> mainPrintApi(PrintBody body) async {
     );
 
     log("===== API Response =====");
-    log("Status Code: ${response.statusCode}");
+    // log("Status Code: ${response.statusCode}");
     log("Response Body: ${response.body}");
     log("========================");
 
