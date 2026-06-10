@@ -96,7 +96,7 @@ public void setupSunmiApplication(CountDownLatch countDownLatch){
             }
         }
         try{
-            sewedyElectrometerModel = ElectrometerGas.getInstance(GasDamenContext, readCardOptV2).writeData(charge, cardId);
+            sewedyElectrometerModel = ElectrometerGas.getInstance(GasDamenContext, readCardOptV2).writeData(charge, returnedCardId);
 
             int iRet = sewedyElectrometerModel.getStatusCode();
 

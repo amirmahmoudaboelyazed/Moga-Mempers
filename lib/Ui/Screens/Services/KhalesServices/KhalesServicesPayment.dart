@@ -20,6 +20,7 @@ import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 class KhalesServicesPayment extends StatefulWidget {
+  String cardID;
   String serviceID;
   String serviceName;
   Data data;
@@ -33,6 +34,7 @@ class KhalesServicesPayment extends StatefulWidget {
   int serviceVersion;
 
   KhalesServicesPayment(
+    this.cardID,
     this.serviceID,
     this.serviceName,
     this.data,
@@ -47,6 +49,7 @@ class KhalesServicesPayment extends StatefulWidget {
 
   @override
   _KhalesServicesPayment createState() => _KhalesServicesPayment(
+      cardID,
       serviceID,
       serviceName,
       data,
@@ -57,6 +60,7 @@ class KhalesServicesPayment extends StatefulWidget {
 }
 
 class _KhalesServicesPayment extends State<KhalesServicesPayment> {
+  String cardID;
   String serviceID;
   String serviceName;
   Data data;
@@ -69,6 +73,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
   int serviceVersion;
 
   _KhalesServicesPayment(
+      this.cardID,
       this.serviceID,
       this.serviceName,
       this.data,
@@ -277,7 +282,7 @@ class _KhalesServicesPayment extends State<KhalesServicesPayment> {
          machineSerial: machineSerial
       );
       BlocProvider.of<ServicesCubit>(context).payKhalesServices(context, "V1",
-          khalesPaymentBody, serviceID, serviceName, widget.cardType);
+          khalesPaymentBody,cardID, serviceID, serviceName, widget.cardType);
 
 
   }

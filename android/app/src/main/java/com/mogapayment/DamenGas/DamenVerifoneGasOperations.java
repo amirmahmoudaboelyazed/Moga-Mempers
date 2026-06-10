@@ -73,7 +73,7 @@ public class DamenVerifoneGasOperations {
                 cardId = parts[1];
             }
         }
-        SewedyElectrometerModel sewedyElectrometerModel = electrometerVerifoneGas.writeData(charge, cardId);
+        SewedyElectrometerModel sewedyElectrometerModel = electrometerVerifoneGas.writeData(charge, returnedCardId);
 
         int iRet = sewedyElectrometerModel.getStatusCode();
 

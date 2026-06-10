@@ -1080,7 +1080,7 @@ packages:
   printerpay:
     dependency: "direct main"
     description:
-      path: "E:\\MogaProjects\\printerplugin\\"
+      path: "E:\\Moga\\FlutterProjects\\printerplugin\\"
       relative: false
     source: path
     version: "0.0.1"

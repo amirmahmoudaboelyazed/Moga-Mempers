@@ -28,32 +28,34 @@ class KhalesServicesEnquiry extends StatefulWidget {
   int serviceVersion;
 
   KhalesServicesEnquiry(
-      this.serviceID,
-      this.serviceName,
-      this.currentProviderID,
-      this.providerID,
-      this.providerName,
-      this.categoryID,
-      this.categoryName,
-      this.paymentType,
-      this.phone,
-      this.indexValue,
-      this.cardType,
-      this.serviceVersion,);
+    this.serviceID,
+    this.serviceName,
+    this.currentProviderID,
+    this.providerID,
+    this.providerName,
+    this.categoryID,
+    this.categoryName,
+    this.paymentType,
+    this.phone,
+    this.indexValue,
+    this.cardType,
+    this.serviceVersion,
+  );
 
   @override
   _KhalesServicesEnquiry createState() => _KhalesServicesEnquiry(
-      serviceID,
-      serviceName,
-      currentProviderID,
-      providerID,
-      providerName,
-      categoryID,
-      categoryName,
-      paymentType,
-      phone,
-      indexValue,
-      serviceVersion,);
+        serviceID,
+        serviceName,
+        currentProviderID,
+        providerID,
+        providerName,
+        categoryID,
+        categoryName,
+        paymentType,
+        phone,
+        indexValue,
+        serviceVersion,
+      );
 }
 
 class _KhalesServicesEnquiry extends State<KhalesServicesEnquiry> {
@@ -76,17 +78,19 @@ class _KhalesServicesEnquiry extends State<KhalesServicesEnquiry> {
   int serviceVersion;
 
   _KhalesServicesEnquiry(
-      this.serviceID,
-      this.serviceName,
-      this.currentProviderID,
-      this.providerID,
-      this.providerName,
-      this.categoryID,
-      this.categoryName,
-      this.paymentType,
-      this.phone,
-      this.indexValue,
-      this.serviceVersion,);
+    this.serviceID,
+    this.serviceName,
+    this.currentProviderID,
+    this.providerID,
+    this.providerName,
+    this.categoryID,
+    this.categoryName,
+    this.paymentType,
+    this.phone,
+    this.indexValue,
+    this.serviceVersion,
+  );
+
   @override
   void initState() {
     // TODO: implement initState
@@ -151,6 +155,7 @@ class _KhalesServicesEnquiry extends State<KhalesServicesEnquiry> {
                   context,
                   "V2",
                   enquiryBody ,
+                  cardId,
                   serviceID,
                   serviceName,
                   paymentType,
@@ -219,25 +224,31 @@ class _KhalesServicesEnquiry extends State<KhalesServicesEnquiry> {
                                 String? machineSerial =
                                     await Common.getMachineSerial();
 
-                                KhalesEnquiryBody enquiryBody = KhalesEnquiryBody(
-                                    // currentServiceProviderId: 0,
-                                    inqueryAmount: "0",
-                                    machineSerial: machineSerial,
-                                    CardCount: '1',
-                                    serviceId: serviceID,
-                                    khalesCard: KhalesCard(
-                                            billingAcct:widget.cardType!='Electricity'? companyId.isNotEmpty?'$companyId-$cardId':cardId:cardId,
+                                KhalesEnquiryBody enquiryBody =
+                                    KhalesEnquiryBody(
+                                        // currentServiceProviderId: 0,
+                                        inqueryAmount: "0",
+                                        machineSerial: machineSerial,
+                                        CardCount: '1',
+                                        serviceId: serviceID,
+                                        khalesCard: KhalesCard(
+                                            billingAcct:
+                                                widget.cardType != 'Electricity'
+                                                    ? companyId.isNotEmpty
+                                                        ? '$companyId-$cardId'
+                                                        : cardId
+                                                    : cardId,
                                             cardData: cardData,
                                             COMPANY_IDENTIFIER: companyId),
-
-                                serviceVersion: serviceVersion);
+                                        serviceVersion: serviceVersion);
 
                                 Progress.show(context);
                                 BlocProvider.of<ServicesCubit>(context)
                                     .enquiryKhalesServices(
                                         context,
                                         "V1",
-                                        enquiryBody ,
+                                        enquiryBody,
+                                        cardId,
                                         serviceID,
                                         serviceName,
                                         paymentType,
@@ -263,7 +274,7 @@ class _KhalesServicesEnquiry extends State<KhalesServicesEnquiry> {
     String type = androidInfo.brand;
     print('read${widget.cardType}' + type + Common.Khales);
     await Common.platform
-        .invokeMethod('read${widget.cardType}' + type+ Common.Khales)
+        .invokeMethod('read${widget.cardType}' + type + Common.Khales)
         .then((value) {
       setState(() {
         isRead = false;

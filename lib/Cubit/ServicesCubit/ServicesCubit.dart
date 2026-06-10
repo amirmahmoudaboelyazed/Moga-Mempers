@@ -435,6 +435,7 @@ class ServicesCubit extends Cubit<ServicesState> {
       BuildContext context,
       String version,
       KhalesEnquiryBody khalesEnquiryBody,
+      String cardID,
       String serviceID,
       String serviceName,
       int paymentType,
@@ -473,6 +474,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                 MaterialPageRoute(
                     builder: (context) =>
                         KhalesServicesPayment(
+                            cardID,
                             serviceID,
                             serviceName,
                             enquiryResponse.data!,
@@ -488,6 +490,7 @@ class ServicesCubit extends Cubit<ServicesState> {
                 MaterialPageRoute(
                     builder: (context) =>
                         KhalesServicesPayment(
+                            cardID,
                             serviceID,
                             serviceName,
                             enquiryResponse.data!,
@@ -547,6 +550,7 @@ class ServicesCubit extends Cubit<ServicesState> {
       BuildContext context,
       String version,
       KhalesPaymentBody khalesPaymentBody,
+      String cardID,
       String serviceID,
       String serviceName,
       String cardType) async {
@@ -598,12 +602,12 @@ class ServicesCubit extends Cubit<ServicesState> {
           } else {
             print("Enter KhalesData length: " +
                 "${paymentResponse.data!.khalesCardData!.length}");
-            print("Enter KhalesData[0]" +
+            print("cardID:- " +cardID+" :--: Enter KhalesData[0]:- "
                 "${paymentResponse.data!.khalesCardData![0]}");
             await Common.platform
                 .invokeMethod('write${cardType}' + type + Common.Khales, [
               paymentResponse.data!.khalesCardData![0],
-              khalesPaymentBody.khalesCard.billingAcct,
+              cardID,
               khalesPaymentBody.khalesCard.cardData
             ]).then((value) {
               print("Enter writeElectricity Response **** statusCode: " +
