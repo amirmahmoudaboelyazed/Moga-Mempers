@@ -149,6 +149,7 @@ dependencies {
 
     // Pax Pos Sdk
     implementation files('libs/NeptuneLiteApi_V3.17.00_20200805.jar')
+    implementation 'com.sunmi:printerlibrary:1.0.13'
 // zxing
     implementation("com.journeyapps:zxing-android-embedded:3.6.0") {
         exclude group: "com.google.zxing", module: "core"  // Exclude duplicate ZXing core

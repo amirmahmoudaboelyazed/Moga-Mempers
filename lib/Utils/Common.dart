@@ -49,7 +49,7 @@ class Common {
   static const String Damen = 'DAMEN';
   static const String Fawry = 'FAWRY';
   static const String CM = 'CM';
-  static const String Print = 'print';
+  static const String Print = 'printMoga';
   static const String PrintCM = 'printCM';
   static const String ReportsDisplay = 'ReportsDisplay';
   static const String appAlertVoice = 'AppAlertVoice';

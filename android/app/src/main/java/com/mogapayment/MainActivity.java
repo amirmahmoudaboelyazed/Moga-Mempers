@@ -32,6 +32,8 @@ import com.mogapayment.DamenWater.WaterDamenLib;
 import com.mogapayment.FawryServices.FawryServices;
 import com.mogapayment.FawryServices.InitBindServiceFawry;
 import com.mogapayment.KhalesGas.KhalesSunmiGasOperations;
+import com.mogapayment.SunmiPrinter.SunmiPrintHelper;
+import com.mogapayment.SunmiPrinter.SunmiPrintManager;
 import com.pax.dal.IDAL;
 import com.pax.neptunelite.api.NeptuneLiteUser;
 
@@ -92,6 +94,7 @@ public class MainActivity extends FlutterActivity implements Operations {
         damenVerifoneGasOperations = new DamenVerifoneGasOperations(this);
         damenSunmiGasOperations = new DamenSunmiGasOperations(this);
        khalesSunmiGasOperations = new KhalesSunmiGasOperations(this);
+        SunmiPrintHelper.getInstance().initSunmiPrinterService(this);
 //        gasKhalesLib = new GasKhalesLib(this);
         initBindServiceFawry= new InitBindServiceFawry(this);
         // cm
@@ -499,7 +502,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                     startCMPrinterInvoiceBase64(PrintBody);
 
                 }
-                else if (call.method.contains("print")) {
+                else if (call.method.contains("printMoga")) {
                     String type = "";
                     if (call.method.contains("Verifone")) {
                         type = "Verifone";
@@ -508,10 +511,53 @@ public class MainActivity extends FlutterActivity implements Operations {
                         type = "MobiWire";
                         startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
 
-                    } else if (call.method.contains("SUNMI")) {
-                        type = "Sunmi";
-                        Log.e("Sunmi Printer Call: ", "Sunmi");
-                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+                    } else if (call.method.contains("SUNMI") ) {
+//                        type = "Sunmi";
+//                        Log.e("Sunmi Printer Call: ", "Sunmi");
+//                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+
+
+                        SunmiPrintManager manager = new SunmiPrintManager(this);
+                        manager.init();
+
+
+
+
+                        manager.printFromJson((Map<String, Object>) call.arguments, new SunmiPrintManager.PrintCallback() {
+                            @Override
+                            public void onSuccess(int index) {
+                                Log.d("SUNMI", "Printed: " + index);
+                                pendingResult.success("MogaDialogClose");
+//                                loadingDialog.update("تم طباعة ");
+                            }
+
+                            @Override
+                            public void onError(String error) {
+                                pendingResult.success("MogaDialogClose");
+                                Log.d("SUNMI", "error: " + error);
+                                Toast.makeText(MainActivity.this, error, Toast.LENGTH_SHORT).show();
+                            }
+
+                            @Override
+                            public void onDone() {
+
+//                                Log.d("SUNMI", "onDone: " + "onDone");
+//                                loadingDialog.dismiss();
+//                                Toast.makeText(MainActivity.this, "تمت الطباعة", Toast.LENGTH_SHORT).show();
+////                                finish();
+                            }
+
+                            @Override
+                            public void onOutOfPaper(int index) {
+                                pendingResult.success("MogaDialogClose");
+                                Log.d("SUNMI", "onOutOfPaper: " + "onOutOfPaper");
+                                Toast.makeText(MainActivity.this, "Out of paper: " + index, Toast.LENGTH_SHORT).show();
+                            }
+                        });
+
+
+
+
 
                     } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
                         type = "Pax";

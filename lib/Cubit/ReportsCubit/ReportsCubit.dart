@@ -243,13 +243,9 @@ class ReportsCubit extends Cubit<ReportsState> {
         CreditMovementsReportResponse creditMovementsReportResponse =
             CreditMovementsReportResponse.fromJson(json.decode(response.body));
 
-
         if (creditMovementsReportResponse.code == 200) {
-
           List<CreditMovementData>? filteredList =
-          creditMovementsReportResponse.data
-              ?.where((e) {
-
+              creditMovementsReportResponse.data?.where((e) {
             if (e.printServiceDetailes == null ||
                 e.printServiceDetailes!.isEmpty) {
               return true;
@@ -261,18 +257,15 @@ class ReportsCubit extends Cubit<ReportsState> {
               return false;
             }
 
-            if (value == "رسوم تعاقد على مكنه" &&
-                body.creditType == "2") {
+            if (value == "رسوم تعاقد على مكنه" && body.creditType == "2") {
               return false;
             }
 
             return true;
-
           }).toList();
 
           filteredList?.sort(
-                (a, b) => (b.transactionId ?? 0)
-                .compareTo(a.transactionId ?? 0),
+            (a, b) => (b.transactionId ?? 0).compareTo(a.transactionId ?? 0),
           );
 
           Navigator.push(
@@ -306,7 +299,6 @@ class ReportsCubit extends Cubit<ReportsState> {
     }
   }
 
-
   getCardsMovementReports(BuildContext context, String version,
       CreditMovementsReportBody body) async {
     try {
@@ -319,28 +311,21 @@ class ReportsCubit extends Cubit<ReportsState> {
         CreditMovementsReportResponse creditMovementsReportResponse =
             CreditMovementsReportResponse.fromJson(json.decode(response.body));
 
-
         if (creditMovementsReportResponse.code == 200) {
-
           List<CreditMovementData> filteredList =
               creditMovementsReportResponse.data?.where((item) {
-
-                return item.printServiceDetailes?.any((detail) {
-
-                  return detail.key
-                      ?.toLowerCase()
-                      .contains("كود الشحن".toLowerCase()) ??
-                      false;
-
-                }) ??
-                    false;
-
-              }).toList() ??
+                    return item.printServiceDetailes?.any((detail) {
+                          return detail.key
+                                  ?.toLowerCase()
+                                  .contains("كود الشحن".toLowerCase()) ??
+                              false;
+                        }) ??
+                        false;
+                  }).toList() ??
                   [];
 
           filteredList.sort(
-                (a, b) => (b.transactionId ?? 0)
-                .compareTo(a.transactionId ?? 0),
+            (a, b) => (b.transactionId ?? 0).compareTo(a.transactionId ?? 0),
           );
 
           Navigator.push(
@@ -448,48 +433,46 @@ class ReportsCubit extends Cubit<ReportsState> {
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
+
   List<DetailsPayModel> getListDetailsPay(data) {
     List<DetailsPayModel> list = [];
 
+    DetailsPayModel detailsPayModel = DetailsPayModel(
+        key: Translations().centerNumber,
+        value: "${data.userCode}",
+        isSeperator: false);
+    list.add(detailsPayModel);
+    detailsPayModel = DetailsPayModel(
+        key: Translations().centerName,
+        value: "${data.fullName}",
+        isSeperator: false);
 
-      DetailsPayModel detailsPayModel = DetailsPayModel(
-          key: Translations().centerNumber,
-          value: "${data.userCode}",
-          isSeperator: false);
-      list.add(detailsPayModel);
-      detailsPayModel = DetailsPayModel(
-          key:  Translations().centerName,
-          value: "${data.fullName}",
-          isSeperator: false);
+    list.add(detailsPayModel);
 
-      list.add(detailsPayModel);
+    detailsPayModel = DetailsPayModel(
+        key: Translations().date,
+        value: data.date.toString(),
+        isSeperator: false);
+    list.add(detailsPayModel);
+    detailsPayModel = DetailsPayModel(
+        key: Translations().time,
+        value: data.time.toString(),
+        isSeperator: false);
+    list.add(detailsPayModel);
+    detailsPayModel = DetailsPayModel(
+        key: Translations().operNumber,
+        value: data.transactionId.toString(),
+        isSeperator: false);
+    list.add(detailsPayModel);
 
-      detailsPayModel = DetailsPayModel(
-          key:  Translations().date,
-          value: data.date.toString(),
-          isSeperator: false);
-      list.add(detailsPayModel);
-      detailsPayModel = DetailsPayModel(
-          key:  Translations().time,
-          value: data.time.toString(),
-          isSeperator: false);
-      list.add(detailsPayModel);
-      detailsPayModel = DetailsPayModel(
-          key:  Translations().operNumber,
-          value: data.transactionId.toString(),
-          isSeperator: false);
-      list.add(detailsPayModel);
+    detailsPayModel = DetailsPayModel(
+        key: Translations().refNumber,
+        value: data.refNumber.toString(),
+        isSeperator: false);
+    list.add(detailsPayModel);
 
-      detailsPayModel = DetailsPayModel(
-          key:  Translations().refNumber,
-          value: data.refNumber.toString(),
-          isSeperator: false);
-      list.add(detailsPayModel);
-
-      detailsPayModel =
-          DetailsPayModel(key: "--", value: "", isSeperator: true);
-      list.add(detailsPayModel);
-
+    detailsPayModel = DetailsPayModel(key: "--", value: "", isSeperator: true);
+    list.add(detailsPayModel);
 
     if (data.printServiceDetailes != null &&
         data.printServiceDetailes!.isNotEmpty) {
@@ -507,35 +490,32 @@ class ReportsCubit extends Cubit<ReportsState> {
     double total = data.amount! + data.serviceCost!;
     String inString = total.toStringAsFixed(2); // '2.35'
     double inDoubleTotal = double.parse(inString);
-     detailsPayModel =
-    DetailsPayModel(key: "", value: "", isSeperator: true);
+    detailsPayModel = DetailsPayModel(key: "", value: "", isSeperator: true);
     list.add(detailsPayModel);
 
     detailsPayModel = DetailsPayModel(
-        key:  Translations().amount,
+        key: Translations().amount,
         value: data.amount.toString(),
         isSeperator: false);
     list.add(detailsPayModel);
     detailsPayModel = DetailsPayModel(
-        key:  Translations().serviceCost,
+        key: Translations().serviceCost,
         value: data.serviceCost.toString(),
         isSeperator: false);
     list.add(detailsPayModel);
 
     detailsPayModel = DetailsPayModel(
-        key:  Translations().totalAmount,
-        value: inString,
-        isSeperator: false);
+        key: Translations().totalAmount, value: inString, isSeperator: false);
     list.add(detailsPayModel);
     detailsPayModel =
         DetailsPayModel(key: "true", value: "", isSeperator: true);
     list.add(detailsPayModel);
 
-
-
     return list;
   }
-  reportDetails(BuildContext context, String version, PrintBody body,title) async {
+
+  reportDetails(
+      BuildContext context, String version, PrintBody body, title) async {
     try {
       http.Response response = await reportDetailsApi(version, body);
       int statusCode = response.statusCode;
@@ -548,8 +528,8 @@ class ReportsCubit extends Cubit<ReportsState> {
           Navigator.push(
               context,
               MaterialPageRoute(
-                  builder: (context) =>
-                      CreditMovementsReportDetails(printResponse.data!,title)));
+                  builder: (context) => CreditMovementsReportDetails(
+                      printResponse.data!, title)));
         } else {
           UtilsFunctions.createToast(printResponse.message!);
         }
@@ -571,6 +551,7 @@ class ReportsCubit extends Cubit<ReportsState> {
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
+
   Future<void> _printToPos(data) async {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
@@ -584,9 +565,7 @@ class ReportsCubit extends Cubit<ReportsState> {
     List<String> printList = [];
 
     printList.add("/header/" + data.serviceName!);
-    printList
-        .add("${Translations().serviceCode} : ${data.serviceId}");
-
+    printList.add("${Translations().serviceCode} : ${data.serviceId}");
 
     for (int i = 0; i < list.length; i++) {
       if (list[i].key == "كود الشحن") {
@@ -607,35 +586,40 @@ class ReportsCubit extends Cubit<ReportsState> {
     printList.add("/center/" + "عمليه دفع ناجحه");
     printList.add("/line/");
 
-
     data.descriptionAr!.isEmpty ? null : printList.add(data.descriptionAr!);
     printList.add("/center/" + "Powered by " + data.poweredByAr!);
 
-
     printCardList.add(printList);
-
-
 
     await Common.platform.invokeMethod(Common.Print + type, printCardList);
   }
 
-  mainPrint(BuildContext context,transactionId) async {
+  mainPrint(BuildContext context, transactionId) async {
     try {
       PrintBody body = PrintBody(transactionNumber: transactionId);
-      http.Response response = await mainPrintApi( body);
+      http.Response response = await mainPrintApi(body);
       int statusCode = response.statusCode;
       Progress.dismiss();
       if (statusCode == 200) {
         MainPrintResponse printResponse =
-        MainPrintResponse.fromJson(json.decode(response.body));
+            MainPrintResponse.fromJson(json.decode(response.body));
         if (printResponse.code == 200) {
           // String printBodyBase64 = Common.convertBodyToBase64(printResponse.data?.body);
           // print('printBodyBase64:: ${printResponse.data}');
 
-          await Common.platform.invokeMethod(Common.PrintCM , {
-            "PrintBody": printResponse.data,
-          });
+          var type = await Common.getMachineType();
+          if (type == "SUNMI") {
+            String decodedJsonString = utf8.decode(base64.decode(printResponse.data!));
 
+            Map<String, dynamic> printMap = jsonDecode(decodedJsonString);
+
+            await Common.platform
+                .invokeMethod(Common.Print + type, printMap);
+          } else {
+            await Common.platform.invokeMethod(Common.PrintCM, {
+              "PrintBody": printResponse.data,
+            });
+          }
         } else {
           UtilsFunctions.createToast(printResponse.message!);
         }
@@ -646,7 +630,7 @@ class ReportsCubit extends Cubit<ReportsState> {
           MaterialPageRoute<dynamic>(
             builder: (BuildContext context) => Login(),
           ),
-              (route) => false,
+          (route) => false,
         );
       } else {
         print(response.body);
@@ -658,6 +642,7 @@ class ReportsCubit extends Cubit<ReportsState> {
       UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
     }
   }
+
   Future<bool> isMobile() async {
     var type = await Common.getMachineType();
 
@@ -672,12 +657,12 @@ class ReportsCubit extends Cubit<ReportsState> {
       return true;
     }
   }
-  PrinterPay printer = PrinterPay();
-  Future<void> _printToBluetooth(data) async {
 
+  PrinterPay printer = PrinterPay();
+
+  Future<void> _printToBluetooth(data) async {
     List<List<String>> printCardList = [];
     List<String> printList = [];
-
 
     ByteData data1 = await rootBundle.load("assets/images/blackLogo.png");
     List<int> bytes = data1.buffer.asUint8List();
@@ -686,11 +671,8 @@ class ReportsCubit extends Cubit<ReportsState> {
 
     List<DetailsPayModel> list = getListDetailsPay(data);
 
-
     printList.add("/header/" + data.serviceName!);
-    printList
-        .add("${Translations().serviceCode} : ${data.serviceId}");
-
+    printList.add("${Translations().serviceCode} : ${data.serviceId}");
 
     for (int i = 0; i < list.length; i++) {
       if (list[i].key == "كود الشحن") {
@@ -711,13 +693,10 @@ class ReportsCubit extends Cubit<ReportsState> {
     printList.add("/center/" + "عمليه دفع ناجحه");
     printList.add("/line/");
 
-
     data.descriptionAr!.isEmpty ? null : printList.add(data.descriptionAr!);
     printList.add("/center/" + "Powered by " + data.poweredByAr!);
 
-
     printCardList.add(printList);
-
 
     printer.printByAndroid(printCardList);
   }
@@ -734,20 +713,21 @@ class ReportsCubit extends Cubit<ReportsState> {
         if (printResponse.code == 200) {
           if (printResponse.data!.isReprintDisabled!) {
             Progress.dismiss();
-            UtilsFunctions.createToast(
-                'غير مسموح بطباعة هذه العملية');
+            UtilsFunctions.createToast('غير مسموح بطباعة هذه العملية');
           } else {
             Progress.dismiss();
-            var type =await Common.getMachineType();
-            if(type.contains('MobiWire')){
+            var type = await Common.getMachineType();
+            if (type.contains('MobiWire')) {
               _printToPos(printResponse.data);
-            }else{
+            } else {
               bool mobile = await isMobile();
               if (mobile) {
+
                 _printToBluetooth(printResponse.data);
               } else {
-              mainPrint(context,printResponse.data!.transactionId!);
-            }}
+                mainPrint(context, printResponse.data!.transactionId!);
+              }
+            }
             // _getPrintDetails(data.transactionId!);
           }
         } else {
@@ -824,8 +804,9 @@ class ReportsCubit extends Cubit<ReportsState> {
           Navigator.push(
               context,
               MaterialPageRoute(
-                  builder: (context) =>
-                      CreditMovementsReportDetails(printResponse.data!, Translations.of(context)!.transactionsReports)));
+                  builder: (context) => CreditMovementsReportDetails(
+                      printResponse.data!,
+                      Translations.of(context)!.transactionsReports)));
         } else {
           print("PrintMogaResit: ${printResponse.message}");
           UtilsFunctions.createToast(printResponse.message!);
@@ -864,8 +845,9 @@ class ReportsCubit extends Cubit<ReportsState> {
           Navigator.push(
               context,
               MaterialPageRoute(
-                  builder: (context) =>
-                      CreditMovementsReportDetails(printResponse.data!, Translations.of(context)!.transactionsReports)));
+                  builder: (context) => CreditMovementsReportDetails(
+                      printResponse.data!,
+                      Translations.of(context)!.transactionsReports)));
         } else {
           print("PrintMogaResit: ${printResponse.message}");
           UtilsFunctions.createToast(printResponse.message!);
