@@ -21,6 +21,7 @@ import 'package:platform_device_id/platform_device_id.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../Utils/AppUrl.dart';
 import '../../../Utils/Colors/HexColor.dart';
 import '../../../Utils/Common.dart';
 import '../../Utils/RoundInputFieldLogin.dart';
@@ -382,7 +383,7 @@ class _Login extends State<Login> {
                               // ),
 
                               Text(
-                                Common.version,
+                                '${Common.version}${AppUrl.AppDomain.contains("test") ? " - Test" : ""}',
                                 style: TextStyle(
                                     color: Colors.black,
                                     fontSize: FontSizeFile.m_size,

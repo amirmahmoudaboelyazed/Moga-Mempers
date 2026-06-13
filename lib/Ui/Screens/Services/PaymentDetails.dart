@@ -14,7 +14,8 @@ import 'package:mogapayment/Cubit/ServicesCubit/ServicesCubit.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:printerpay/printerpay.dart';
 import 'package:screenshot/screenshot.dart';
-import 'package:share_plus/share_plus.dart';
+import 'package:share_files_and_screenshot_widgets_plus/share_files_and_screenshot_widgets_plus.dart';
+// import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mogapayment/Utils/Common.dart';
 import '../../../Model/Body/ReportsBody/PrintBody.dart';
@@ -2115,26 +2116,29 @@ class _PaymentDetails extends State<PaymentDetails> {
   }
 
   saveAndShare() async {
-    await Permission.storage.request();
-    await Permission.accessMediaLocation.request();
-    // await Permission.manageExternalStorage.request();
-
-    RenderRepaintBoundary bound =
-        _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
-
-    ui.Image image = await bound.toImage(pixelRatio: 4.0);
-    ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.png);
-    Uint8List pngBytes = byteData!.buffer.asUint8List();
-    // final bytes =
-    //     await screenshotController.captureFromWidget(showDetails());
-    // if (bytes == null) return;
-
-    var directory = '/storage/emulated/0/Download';
-    File imagePath = File('$directory/$serviceName-${data.printBill!.refNumber.toString()}.png');
-    print(imagePath);
-    imagePath.writeAsBytes(pngBytes);
-
-    await Share.shareFiles([imagePath.path]);
+    ShareFilesAndScreenshotWidgets().shareScreenshot(
+        _key, 800, "Receipt", "Receipt.png", "image/png",
+        text: "تفاصيل إيصال الدفع من ${widget.serviceName}");
+    // await Permission.storage.request();
+    // await Permission.accessMediaLocation.request();
+    // // await Permission.manageExternalStorage.request();
+    //
+    // RenderRepaintBoundary bound =
+    //     _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
+    //
+    // ui.Image image = await bound.toImage(pixelRatio: 4.0);
+    // ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+    // Uint8List pngBytes = byteData!.buffer.asUint8List();
+    // // final bytes =
+    // //     await screenshotController.captureFromWidget(showDetails());
+    // // if (bytes == null) return;
+    //
+    // var directory = '/storage/emulated/0/Download';
+    // File imagePath = File('$directory/$serviceName-${data.printBill!.refNumber.toString()}.png');
+    // print(imagePath);
+    // imagePath.writeAsBytes(pngBytes);
+    //
+    // await Share.shareFiles([imagePath.path]);
   }
 
   _getPrintDetails(int transactionId) {

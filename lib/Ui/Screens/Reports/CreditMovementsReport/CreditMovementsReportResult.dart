@@ -437,7 +437,7 @@ class MyHomePageState extends State<MyHomePage> {
   @override
   void initState() {
     super.initState();
-    print("here");
+    // print("here");
   }
 
   @override
@@ -479,7 +479,44 @@ class MyHomePageState extends State<MyHomePage> {
   }
 
   List<GridColumn> get getColumns {
-    return <GridColumn>[
+    return Common.IsGomlaCashMerchant!?<GridColumn>[
+      GridColumn(
+          columnName: 'data',
+          width: 180,
+          label: Container(
+              color: GeneralColor.appColor,
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              alignment: Alignment.center,
+              child: const Text(
+                'البيانات',
+                style:
+                TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+              ))),
+      GridColumn(
+          columnName: 'value',
+          label: Container(
+              color: GeneralColor.appColor,
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              alignment: Alignment.center,
+              child: const Text(
+                'القيمة',
+                style:
+                TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+              ))),
+      GridColumn(
+          columnName: 'status',
+          label: Container(
+              color: GeneralColor.appColor,
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              alignment: Alignment.center,
+              child: const Text(
+                'الحالة',
+                style:
+                TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                overflow: TextOverflow.ellipsis,
+              ))),
+
+    ]: <GridColumn>[
       GridColumn(
           columnName: 'data',
           width: 180,
@@ -536,7 +573,7 @@ class EmployeeDataSource extends DataGridSource {
       {required List<CreditMovementData> employees,
       required BuildContext context,
       required String userCode}) {
-    buildDataGridRows(employees, context, userCode);
+    Common.IsGomlaCashMerchant!? buildDataGridRows2(employees, context, userCode) :buildDataGridRows(employees, context, userCode);
   }
 
   List<DataGridRow> _employeeData = [];
@@ -825,6 +862,242 @@ class EmployeeDataSource extends DataGridSource {
                     ),
                   )),
             ]))
+        .toList();
+  }
+
+
+  void buildDataGridRows2(
+      List<CreditMovementData> employees, context, userCode) {
+    _employeeData = employees
+        .map<DataGridRow>((e) => DataGridRow(cells: [
+      DataGridCell(
+          columnName: 'data',
+          value: InkWell(
+            onTap: () {
+              e.printServiceDetailes!.isEmpty
+                  ? _getDetails(e.transactionId, context)
+                  : e.printServiceDetailes![0].value ==
+                  "عملية تحويل رصيد" ||
+                  e.printServiceDetailes![0].value ==
+                      "عملية تخفيض رصيد" ||
+                  e.printServiceDetailes![0].value ==
+                      "عملية استرجاع رصيد" ||
+                  e.printServiceDetailes![0].value!.contains(
+                      "عملية تحويل رصيد من رصيد اجل لمندوب") ||
+                  e.printServiceDetailes![0].value ==
+                      "عملية ايداع رصيد" ||
+                  e.printServiceDetailes![0].value!
+                      .contains("مكن") ||
+                  e.transactionStatus == "مسترجعه" ||
+                  (userCode.isNotEmpty && userCode != "0")
+                  ? Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) =>
+                          CreditMovementsReportTransferDetails(
+                              e)))
+                  : _getDetails(e.transactionId, context);
+            },
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                e.transactionStatus == "مرفوضه" ||
+                    e.transactionStatus == "مسترجعه"
+                    ? Row(
+                  children: [
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                            "${e.printServiceDetailes!.isEmpty ? "-" : e.ServiceName == null ? e.printServiceDetailes![0].value : e.ServiceName}",
+                            style: TextStyle(
+                                decoration:
+                                TextDecoration.lineThrough,
+                                color: Colors.red)),
+                      ),
+                    ),
+                  ],
+                )
+                    : Row(
+                  children: [
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          "${e.printServiceDetailes!.isEmpty ? "-" : e.ServiceName == null ? e.printServiceDetailes![0].value : e.ServiceName}",
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                Text(
+                  "${e.time!.substring(0, 5)} ${e.date}",
+                  style: TextStyle(
+                      color: e.transactionStatus == "مرفوضه" ||
+                          e.transactionStatus == "مسترجعه"
+                          ? Colors.red
+                          : Colors.black),
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Center(
+                        child: Text( "${e.printServiceDetailes!.isEmpty ?e.transactionId :  e.printServiceDetailes!.length<3?e.transactionId : e.printServiceDetailes![2].value!.trim()}",
+                            style: TextStyle(
+                                color: e.transactionStatus == "مرفوضه" ||
+                                    e.transactionStatus == "مسترجعه"
+                                    ? Colors.red
+                                    : Colors.black)),
+                      ),
+                    ),
+                  ],
+                ) ,
+
+                // Row(
+                //   children: [
+                //     Expanded(
+                //       child: FittedBox(
+                //         fit: BoxFit.scaleDown,
+                //         child: Text( "${"الرصيد قبل : "}${e.netBefore}",
+                //             style: TextStyle(
+                //                 color: e.transactionStatus == "مرفوضه" ||
+                //                         e.transactionStatus == "مسترجعه"
+                //                     ? Colors.red
+                //                     : Colors.black)),
+                //       ),
+                //     ),
+                //   ],
+                // ),  Row(
+                //   children: [
+                //     Expanded(
+                //       child: FittedBox(
+                //         fit: BoxFit.scaleDown,
+                //         child: Text( "${"الرصيد بعد : "}${e.netAfter}",
+                //             style: TextStyle(
+                //
+                //                 color: e.transactionStatus == "مرفوضه" ||
+                //                         e.transactionStatus == "مسترجعه"
+                //                     ? Colors.red
+                //                     : Colors.black)),
+                //       ),
+                //     ),
+                //   ],
+                // ),
+              ],
+            ),
+          )),
+      DataGridCell(
+          columnName: 'value',
+          value: InkWell(
+            onTap: () {
+              e.printServiceDetailes!.isEmpty
+                  ? _getDetails(e.transactionId, context)
+                  : e.printServiceDetailes![0].value ==
+                  "عملية تحويل رصيد" ||
+                  e.printServiceDetailes![0].value ==
+                      "عملية تخفيض رصيد" ||
+                  e.printServiceDetailes![0].value ==
+                      "عملية استرجاع رصيد" ||
+                  e.printServiceDetailes![0].value!.contains(
+                      "عملية تحويل رصيد من رصيد اجل لمندوب") ||
+                  e.printServiceDetailes![0].value ==
+                      "عملية ايداع رصيد" ||
+                  e.printServiceDetailes![0].value!
+                      .contains("مكن") ||
+                  e.transactionStatus == "مسترجعه" ||
+                  (userCode.isNotEmpty && userCode != "0")
+                  ? Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) =>
+                          CreditMovementsReportTransferDetails(
+                              e)))
+                  : _getDetails(e.transactionId, context);
+            },
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          "${e.amountInServiceProvider}",
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 3,
+                ),
+                Center(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: GeneralColor.appColor,
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.only(
+                          left: 2, right: 2, top: 3, bottom: 3),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          "${e.serviceCost}",
+                          style: TextStyle(color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          )),
+      DataGridCell(
+          columnName: 'status',
+          value: InkWell(
+            onTap: () {
+              e.printServiceDetailes!.isEmpty
+                  ? _getDetails(e.transactionId, context)
+                  : e.printServiceDetailes![0].value ==
+                  "عملية تحويل رصيد" ||
+                  e.printServiceDetailes![0].value ==
+                      "عملية تخفيض رصيد" ||
+                  e.printServiceDetailes![0].value ==
+                      "عملية استرجاع رصيد" ||
+                  e.printServiceDetailes![0].value!.contains(
+                      "عملية تحويل رصيد من رصيد اجل لمندوب") ||
+                  e.printServiceDetailes![0].value ==
+                      "عملية ايداع رصيد" ||
+                  e.printServiceDetailes![0].value!
+                      .contains("مكن") ||
+                  e.transactionStatus == "مسترجعه" ||
+                  (userCode.isNotEmpty && userCode != "0")
+                  ? Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) =>
+                          CreditMovementsReportTransferDetails(
+                              e)))
+                  : _getDetails(e.transactionId, context);
+            },
+            child: Image.asset(
+              e.transactionStatus == "مرفوضه" ||
+                  e.transactionStatus == "مسترجعه"
+                  ? "assets/images/wrong.png"
+                  : e.transactionStatus == "معلقه" ||
+                  e.transactionStatus == "قيدالفحص"
+                  ? "assets/images/wait.png"
+                  : "assets/images/correct.png",
+              width: 30,
+              height: 30,
+            ),
+          )),
+
+    ]))
         .toList();
   }
 

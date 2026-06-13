@@ -16,6 +16,9 @@ import 'package:mogapayment/Model/Response/HomeResponse/AccountInfoResponse.dart
     as c4;
 import 'package:mogapayment/Model/Response/ServicesResponse/ServicesListResponse.dart'
     as c2;
+
+import 'package:mogapayment/Model/Response/HomeResponse/BalanceResponse.dart'
+as c5;
 import 'package:mogapayment/Repositry/AuthorizationRepositry.dart';
 import 'package:mogapayment/Repositry/ServicesRepositry.dart';
 import 'package:mogapayment/Ui/Screens/Authoriation/DownloadServices.dart';
@@ -108,94 +111,94 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  getAccountInfo(BuildContext context) async {
-    try {
-      http.Response response = await getAccountInfoApi();
-      int statusCode = response.statusCode;
-      c4.AccountInfoResponse accountInfoResponse =
-          c4.AccountInfoResponse.fromJson(json.decode(response.body));
-      if (statusCode == 200) {
-        SharedPreferences prefs = await SharedPreferences.getInstance();
-        var ImageDownloaded = prefs.getString(Common.ImageDownloaded) ?? "";
-        prefs.setString(
-            Common.UserCode, accountInfoResponse.data!.userCode.toString());
-        print(accountInfoResponse.data!.userCode.toString());
-        Progress.dismiss();
-        Common.speak("welcome");
-        // ServicesProgress.dismiss();
-        // Common.speak("update_done");
-        // Navigator.pushAndRemoveUntil<dynamic>(
-        //   context,
-        //   MaterialPageRoute<dynamic>(
-        //     builder: (BuildContext context) => MainHome(),
-        //   ),
-        //       (route) => false,
-        // );
-
-
-
-        // ImageDownloaded == "ImageDownloaded"
-        //     ?
-
-        Navigator.pushAndRemoveUntil<dynamic>(
-          context,
-          MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => MainHome(),
-          ),
-              (route) => false, //if you want to disable back feature set to false
-        );
-
-
-        //     : Navigator.pushAndRemoveUntil<dynamic>(
-        //   context,
-        //   MaterialPageRoute<dynamic>(
-        //     builder: (BuildContext context) => DownloadPhotos(),
-        //   ),
-        //       (route) => false, //if you want to disable back feature set to false
-        // );
-
-
-        // Navigator.pushAndRemoveUntil<dynamic>(
-        //   context,
-        //   MaterialPageRoute<dynamic>(
-        //     builder: (BuildContext context) => MainHome(),
-        //   ),
-        //   (route) => false,
-        // );
-      } else if (statusCode == 666) {
-        Progress.dismiss();
-        UtilsFunctions.createToast("يجب تحديث التطبيق");
-        DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-        AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
-        String type = androidInfo.brand;
-        if(!type.contains("Verifone") && !type.contains("MobiWire")&& !type.contains("SUNMI")){
-          type="Mobile";
-        }
-        print(type);
-        if(!type.contains("SUNMI")){
-          await Common.platform.invokeMethod('update' + type, []);
-        }else{
-          UtilsFunctions.createToast("يجب تحديث التطبيق من الاستور");
-        }
-      } else if (statusCode == 401) {
-        Common.logout();
-        Navigator.pushAndRemoveUntil<dynamic>(
-          context,
-          MaterialPageRoute<dynamic>(
-            builder: (BuildContext context) => Login(),
-          ),
-          (route) => false,
-        );
-      } else {
-        Progress.dismiss();
-        UtilsFunctions.createToast(accountInfoResponse.message!);
-      }
-    } catch (ex) {
-      Progress.dismiss();
-      // UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
-      UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
-    }
-  }
+  // getAccountInfo(BuildContext context) async {
+  //   try {
+  //     http.Response response = await getAccountInfoApi();
+  //     int statusCode = response.statusCode;
+  //     c4.AccountInfoResponse accountInfoResponse =
+  //         c4.AccountInfoResponse.fromJson(json.decode(response.body));
+  //     if (statusCode == 200) {
+  //       SharedPreferences prefs = await SharedPreferences.getInstance();
+  //       var ImageDownloaded = prefs.getString(Common.ImageDownloaded) ?? "";
+  //       prefs.setString(
+  //           Common.UserCode, accountInfoResponse.data!.userCode.toString());
+  //       print(accountInfoResponse.data!.userCode.toString());
+  //       Progress.dismiss();
+  //       Common.speak("welcome");
+  //       // ServicesProgress.dismiss();
+  //       // Common.speak("update_done");
+  //       // Navigator.pushAndRemoveUntil<dynamic>(
+  //       //   context,
+  //       //   MaterialPageRoute<dynamic>(
+  //       //     builder: (BuildContext context) => MainHome(),
+  //       //   ),
+  //       //       (route) => false,
+  //       // );
+  //
+  //
+  //
+  //       // ImageDownloaded == "ImageDownloaded"
+  //       //     ?
+  //
+  //       Navigator.pushAndRemoveUntil<dynamic>(
+  //         context,
+  //         MaterialPageRoute<dynamic>(
+  //           builder: (BuildContext context) => MainHome(),
+  //         ),
+  //             (route) => false, //if you want to disable back feature set to false
+  //       );
+  //
+  //
+  //       //     : Navigator.pushAndRemoveUntil<dynamic>(
+  //       //   context,
+  //       //   MaterialPageRoute<dynamic>(
+  //       //     builder: (BuildContext context) => DownloadPhotos(),
+  //       //   ),
+  //       //       (route) => false, //if you want to disable back feature set to false
+  //       // );
+  //
+  //
+  //       // Navigator.pushAndRemoveUntil<dynamic>(
+  //       //   context,
+  //       //   MaterialPageRoute<dynamic>(
+  //       //     builder: (BuildContext context) => MainHome(),
+  //       //   ),
+  //       //   (route) => false,
+  //       // );
+  //     } else if (statusCode == 666) {
+  //       Progress.dismiss();
+  //       UtilsFunctions.createToast("يجب تحديث التطبيق");
+  //       DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+  //       AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+  //       String type = androidInfo.brand;
+  //       if(!type.contains("Verifone") && !type.contains("MobiWire")&& !type.contains("SUNMI")){
+  //         type="Mobile";
+  //       }
+  //       print(type);
+  //       if(!type.contains("SUNMI")){
+  //         await Common.platform.invokeMethod('update' + type, []);
+  //       }else{
+  //         UtilsFunctions.createToast("يجب تحديث التطبيق من الاستور");
+  //       }
+  //     } else if (statusCode == 401) {
+  //       Common.logout();
+  //       Navigator.pushAndRemoveUntil<dynamic>(
+  //         context,
+  //         MaterialPageRoute<dynamic>(
+  //           builder: (BuildContext context) => Login(),
+  //         ),
+  //         (route) => false,
+  //       );
+  //     } else {
+  //       Progress.dismiss();
+  //       UtilsFunctions.createToast(accountInfoResponse.message!);
+  //     }
+  //   } catch (ex) {
+  //     Progress.dismiss();
+  //     // UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
+  //     UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+  //   }
+  // }
 
   resendCode(LoginBody loginBody, BuildContext context) async {
     try {
@@ -260,6 +263,7 @@ class AuthCubit extends Cubit<AuthState> {
   checkDatebase(BuildContext context, c1.Data loginData) async {
     var response = await DataBaseRepositry2.getCategories();
     print('checkDatebase:: $response');
+
     if (response.isEmpty) {
 
       // updateApp(context, loginData);
@@ -487,20 +491,70 @@ class AuthCubit extends Cubit<AuthState> {
     prefs.setString(
         Common.UserCode, data.UserCode.toString());
     print(data.UserCode.toString());
+
+
+    try {
+      final response = await getBalanceApi();
+      final statusCode = response.statusCode;
+      if (statusCode == 200) {
+        final localMap = Map<String, dynamic>.from(response.data);
+        final balanceResponse = c5.BalanceResponse.fromJson(localMap);
+
+        // Common.IsGomlaCashMerchant =
+        //     balanceResponse.data!.IsGomlaCashMerchant ?? false;
+
+        SharedPreferences prefs = await SharedPreferences.getInstance();
+        prefs.setBool("IsGomlaCashMerchant", balanceResponse.data!.IsGomlaCashMerchant ?? false);
+
+
+        Common.speak("welcome");
+
+
+
+        // ImageDownloaded == "ImageDownloaded"
+        //     ?
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => MainHome(),
+          ),
+              (route) => false,
+        );
+
+
+
+      } else if (statusCode == 401) {
+        Common.logout();
+        Navigator.pushAndRemoveUntil<dynamic>(
+          context,
+          MaterialPageRoute<dynamic>(
+            builder: (BuildContext context) => Login(),
+          ),
+              (route) => false,
+        );
+      } else {
+
+      }
+    } catch (ex) {
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     // Progress.dismiss();
-    Common.speak("welcome");
 
-
-
-    // ImageDownloaded == "ImageDownloaded"
-    //     ?
-    Navigator.pushAndRemoveUntil<dynamic>(
-      context,
-      MaterialPageRoute<dynamic>(
-        builder: (BuildContext context) => MainHome(),
-      ),
-          (route) => false,
-    );
     //     : Navigator.pushAndRemoveUntil<dynamic>(
     //   context,
     //   MaterialPageRoute<dynamic>(

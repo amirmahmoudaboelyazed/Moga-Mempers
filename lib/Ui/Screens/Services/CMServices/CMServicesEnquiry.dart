@@ -107,6 +107,7 @@ class _CMServicesEnquiry extends State<CMServicesEnquiry> {
   @override
   Widget build(BuildContext context) {
     print("inside CM Services");
+    print(serviceName);
     MediaQueryData mediaQuery = MediaQuery.of(context);
     double marginTop = mediaQuery.padding.top;
     return categoryName=="NewProviders"?Column(
@@ -197,6 +198,7 @@ class _CMServicesEnquiry extends State<CMServicesEnquiry> {
 
           CMEnquiryBody cMRequestModel = CMEnquiryBody(
               fields: listFields,
+              VersionID:Common.version,
               // currentServiceProviderId: 0,
               inqueryAmount: "0",
               serviceId: serviceID,

@@ -47,9 +47,10 @@ android {
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-build-configuration.
         //Store 21
 //        minSdkVersion 21
+        multiDexEnabled true
 
         minSdkVersion 16
-        targetSdkVersion 34
+        targetSdkVersion 36
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
         ndk {
@@ -117,6 +118,7 @@ dependencies {
     implementation files('libs/core-3.3.0.jar')
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'com.google.android.material:material:1.6.1'
 
     // Verifone Gas
     implementation files('libs/gas-verifonex990.aar')
@@ -137,7 +139,7 @@ dependencies {
 
     // Khales and Damen Sunmi Gas
     implementation files('libs/efinance_gas.aar')
-    implementation files('libs/PayLib-release-1.4.45.aar')
+    implementation files('libs/PayLib-release-1.4.57.aar')
     implementation files('libs/PayLib-release-1.4.45-sources.jar')
 
     // Sunmi
@@ -147,8 +149,13 @@ dependencies {
       //Damen water
 //    implementation files('libs/damen_water_handheld.aar')
 
+
+    //NFC
+//    implementation files('libs/FawryNFC_1.4.0_27082023_release.aar')
+    implementation files('libs/utilities-2.3.4.aar')
+
     // Pax Pos Sdk
-    implementation files('libs/NeptuneLiteApi_V3.17.00_20200805.jar')
+    implementation files('libs/NeptuneLiteApi_V4.02.00_20230921.jar')
     implementation 'com.sunmi:printerlibrary:1.0.13'
 // zxing
     implementation("com.journeyapps:zxing-android-embedded:3.6.0") {

@@ -132,7 +132,8 @@ class _FavouriteTile extends State<FavouriteTile> {
       context,
       service.ExceptionCase,
       service.ServiceVersion,
-      service.fieldsAutoUpdateEnabled,service.ExceptionCase
+      service.fieldsAutoUpdateEnabled,service.ExceptionCase,
+        service.isNFCService
     );
   }
 }

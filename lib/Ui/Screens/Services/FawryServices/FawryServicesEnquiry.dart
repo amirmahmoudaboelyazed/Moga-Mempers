@@ -159,6 +159,7 @@ Future<void> init() async {
                   inqueryAmount: "0",
                   paymentBillInfo: "0",
                   serviceId: serviceID,
+                  VersionID:Common.version,
                   machineSerial: machineSerial,
                   cardData: CardData(
                     billingAcct: cardId,
@@ -186,7 +187,7 @@ Future<void> init() async {
                   serviceID,
                   serviceName,
                   paymentType,
-                  widget.cardType);
+                  widget.cardType,"","");
               setState(() {
                 cardId="";
               });
@@ -258,6 +259,7 @@ Future<void> init() async {
                                           paymentBillInfo: "0",
                                           serviceId: serviceID,
                                           machineSerial: machineSerial,
+                                          VersionID:Common.version,
                                           cardData: CardData(
                                             billingAcct: cardId,
                                             cardMetadata: cardData,
@@ -284,7 +286,7 @@ Future<void> init() async {
                                           serviceID,
                                           serviceName,
                                           paymentType,
-                                          widget.cardType);
+                                          widget.cardType,"","");
                                 },
                                 GeneralColor.appColor,
                                 GeneralColor.white,
@@ -367,7 +369,6 @@ Future<void> init() async {
       print(value["statusCode"]);
       print(value["cardId"]);
       print(value["cardData"]);
-      print("message : " + value["message"]);
       switch (value["statusCode"]) {
         case 200:
           setState(() {

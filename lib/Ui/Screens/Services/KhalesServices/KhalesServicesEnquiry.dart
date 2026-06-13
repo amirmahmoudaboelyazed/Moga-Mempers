@@ -95,7 +95,7 @@ class _KhalesServicesEnquiry extends State<KhalesServicesEnquiry> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    Common.speak("insert_card");
+     Common.speak("insert_card");
   }
 
   @override
@@ -139,6 +139,7 @@ class _KhalesServicesEnquiry extends State<KhalesServicesEnquiry> {
               KhalesEnquiryBody enquiryBody = KhalesEnquiryBody(
                 // currentServiceProviderId: 0,
                   inqueryAmount: "0",
+                  VersionID:Common.version,
                   machineSerial: machineSerial,
                   CardCount: '1',
                   serviceId: serviceID,
@@ -229,6 +230,7 @@ class _KhalesServicesEnquiry extends State<KhalesServicesEnquiry> {
                                         // currentServiceProviderId: 0,
                                         inqueryAmount: "0",
                                         machineSerial: machineSerial,
+                                        VersionID:Common.version,
                                         CardCount: '1',
                                         serviceId: serviceID,
                                         khalesCard: KhalesCard(

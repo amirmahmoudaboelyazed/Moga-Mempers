@@ -30,9 +30,9 @@ class Common {
   static const String Version = 'version';
   static const String OldMessage = 'OldMessage';
   static const String StorageGranted = 'StorageGranted';
-  static  String version = 'V$VersionId  07-06-2026';
-  static  String VersionId = '10.3.8';
-  static const String AppVersion = '38';
+  static  String version = 'V$VersionId  29-07-2026';
+  static  String VersionId = '10.4.4';
+  static const String AppVersion = '44';
   static const String ServiceListVersion = 'ServiceListVersion';
   static const String LastServiceID = 'LastServiceID ';
   static const String isNewServices = 'isNewServices';
@@ -54,6 +54,7 @@ class Common {
   static const String ReportsDisplay = 'ReportsDisplay';
   static const String appAlertVoice = 'AppAlertVoice';
   static const String ImageDownloaded = 'ImageDownloaded';
+  static  bool ? IsGomlaCashMerchant ;
 
   static Map<String, SpriteData> spriteMap = {};
   static Map<String, ui.Image> sprites = {};

@@ -133,7 +133,8 @@ class _ServiceTile extends State<ServiceTile> {
             context,
             service.ExceptionCase,
             service.ServiceVersion,
-            service.fieldsAutoUpdateEnabled,service.ExceptionCase
+            service.fieldsAutoUpdateEnabled,service.ExceptionCase,
+            service.isNFCService
         );
 
       },

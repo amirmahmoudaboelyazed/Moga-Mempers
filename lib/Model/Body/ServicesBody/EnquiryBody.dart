@@ -14,6 +14,7 @@ class EnquiryBody {
   String inqueryAmount;
   String MachineSerial;
   String CardCount;
+  String VersionID;
 
   dynamic serviceId;
   // KhalesElectricityCard khalesElectricityCard;
@@ -25,6 +26,7 @@ class EnquiryBody {
     required this.inqueryAmount,
     required this.MachineSerial,
     required this.CardCount,
+    required this.VersionID,
 
     required this.serviceId,
     // required this.khalesElectricityCard,
@@ -37,6 +39,7 @@ class EnquiryBody {
     inqueryAmount: json["InqueryAmount"],
     MachineSerial: json["MachineSerial"],
     CardCount: json["CardCount"],
+    VersionID: json["VersionID"],
 
     serviceId: json["ServiceId"],
     // khalesElectricityCard: KhalesElectricityCard.fromJson(json["KhalesElectricityCard"]),
@@ -49,6 +52,7 @@ class EnquiryBody {
     "InqueryAmount": inqueryAmount,
     "MachineSerial": MachineSerial,
     "CardCount": CardCount,
+    "VersionID": VersionID,
 
     "ServiceId": serviceId,
     // "KhalesElectricityCard": khalesElectricityCard.toJson(),

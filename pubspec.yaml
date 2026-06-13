@@ -18,7 +18,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
 # version: +1
-version: 10.3.8+10.3.8
+version: 10.4.4+10.4.4
 
 environment:
   sdk: '>=2.16.2 <3.0.0'
@@ -41,12 +41,13 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.2
   shared_preferences: ^2.0.11
+  share_files_and_screenshot_widgets_plus: 1.0.4
   intl:
   scoped_model: ^2.0.0-nullsafety.0
   overlay_support: ^1.2.1
   fluttertoast: ^8.0.8
   provider: ^6.0.0
-  http_client: ^1.4.2
+#  http_client: ^1.4.2
   http: ^0.13.4
   bloc: ^8.0.3
   flutter_bloc: ^8.0.1
@@ -66,7 +67,7 @@ dependencies:
 #  basic_utils: any
 #  image_gallery_saver: ^1.7.1
 #  uri_to_file: ^0.2.0
-  share_plus: ^2.1.4
+#  share_plus: ^2.1.4
   random_password_generator: ^0.2.1
   device_info_plus:
   cached_network_image: any
@@ -82,7 +83,7 @@ dependencies:
   audioplayers:
   qr_flutter: ^4.0.0
   flutter_native_contact_picker: ^0.0.4
-  device_info: ^2.0.0
+#  device_info: ^2.0.0
   connectivity_plus: ^2.3.3
   marquee: ^2.2.3
   flutter_typeahead: ^4.8.0
@@ -92,6 +93,8 @@ dependencies:
 #  clay_containers:
   flutter_neumorphic: ^3.2.0
   syncfusion_flutter_core: 20.1.60
+  lottie:
+  nfc_manager:
   printerpay:
     #    path: /Applications/Utilities/Amir/Projects/Windows/Temp Projects/printerpay/
     path: E:\MogaProjects\printerplugin\

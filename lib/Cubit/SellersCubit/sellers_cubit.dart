@@ -151,11 +151,15 @@ class SellersCubit extends Cubit<SellersState> {
   getGoldenPoints(BuildContext context) async {
     try {
       emit(SellerGoldenPointsLoadState());
-      http.Response response = await getGoldenPointsApi();
-      int statusCode = response.statusCode;
+      var response = await getGoldenPointsApi();
+      final statusCode = response.statusCode;
       if (statusCode == 200) {
-        GoldenPointsCreditResponse pointsCreditResponse =
-            GoldenPointsCreditResponse.fromJson(json.decode(response.body));
+
+        final localMap = Map<String, dynamic>.from(response.data);
+        final pointsCreditResponse =GoldenPointsCreditResponse.fromJson(localMap);
+
+        // GoldenPointsCreditResponse pointsCreditResponse =
+        //     GoldenPointsCreditResponse.fromJson(json.decode(response.body));
         emit(SellerGoldenPointsSuccessState(pointsCreditResponse));
       } else if (statusCode == 401) {
         Common.logout();

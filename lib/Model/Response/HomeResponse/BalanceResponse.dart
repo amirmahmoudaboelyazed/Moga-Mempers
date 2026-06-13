@@ -74,6 +74,7 @@ class Data {
     double? RequestedCashCredit,
     double? AirTimeCredit,
     double? RequestedAirTimeCredit,
+    bool? IsGomlaCashMerchant,
   }) {
     _serviceCredit = serviceCredit;
     _cashCredit = cashCredit;
@@ -81,6 +82,7 @@ class Data {
     _RequestedCashCredit = RequestedCashCredit;
     _AirTimeCredit = AirTimeCredit;
     _RequestedAirTimeCredit = RequestedAirTimeCredit;
+    _IsGomlaCashMerchant = IsGomlaCashMerchant;
   }
 
   Data.fromJson(dynamic json) {
@@ -90,6 +92,7 @@ class Data {
     _RequestedCashCredit = json['RequestedCashCredit'];
     _AirTimeCredit = json['AirTimeCredit'];
     _RequestedAirTimeCredit = json['RequestedAirTimeCredit'];
+    _IsGomlaCashMerchant = json['IsGomlaCashMerchant'];
   }
 
   double? _serviceCredit;
@@ -98,6 +101,7 @@ class Data {
   double? _RequestedServiceCredit;
   double? _AirTimeCredit;
   double? _RequestedAirTimeCredit;
+  bool? _IsGomlaCashMerchant;
 
   Data copyWith({
     double? serviceCredit,
@@ -106,6 +110,7 @@ class Data {
     double? RequestedServiceCredit,
     double? AirTimeCredit,
     double? RequestedAirTimeCredit,
+    bool? IsGomlaCashMerchant,
   }) =>
       Data(
         serviceCredit: serviceCredit ?? _serviceCredit,
@@ -114,6 +119,7 @@ class Data {
         RequestedServiceCredit: RequestedServiceCredit ?? _RequestedServiceCredit,
         AirTimeCredit: AirTimeCredit ?? _AirTimeCredit,
         RequestedAirTimeCredit: RequestedAirTimeCredit ?? _RequestedAirTimeCredit,
+        IsGomlaCashMerchant: IsGomlaCashMerchant ?? _IsGomlaCashMerchant,
       );
 
   double? get serviceCredit => _serviceCredit;
@@ -126,6 +132,7 @@ class Data {
 
   double? get AirTimeCredit => _AirTimeCredit;
   double? get RequestedAirTimeCredit => _RequestedAirTimeCredit;
+  bool? get IsGomlaCashMerchant => _IsGomlaCashMerchant;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -135,6 +142,7 @@ class Data {
     map['RequestedCashCredit'] = _RequestedCashCredit;
     map['AirTimeCredit'] = _AirTimeCredit;
     map['RequestedAirTimeCredit'] = _RequestedAirTimeCredit;
+    map['IsGomlaCashMerchant'] = _IsGomlaCashMerchant;
     return map;
   }
 }

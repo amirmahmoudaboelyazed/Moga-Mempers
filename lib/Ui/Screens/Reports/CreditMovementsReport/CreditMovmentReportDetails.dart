@@ -12,6 +12,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image/image.dart' as im;
+import 'package:mogapayment/Cubit/ReportsCubit/ReportsCubit.dart';
 import 'package:mogapayment/Model/General/DetailsPayModel.dart';
 import 'package:mogapayment/Model/Response/ReportsResponse/PrintResponse.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
@@ -24,7 +25,8 @@ import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:printerpay/printerpay.dart';
 import 'package:screenshot/screenshot.dart';
-import 'package:share_plus/share_plus.dart';
+import 'package:share_files_and_screenshot_widgets_plus/share_files_and_screenshot_widgets_plus.dart';
+// import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../Cubit/ServicesCubit/ServicesCubit.dart';
@@ -1081,34 +1083,18 @@ class _CreditMovementsReportDetails
   }
 
   saveAndShare() async {
-    await Permission.storage.request();
-    await Permission.accessMediaLocation.request();
-    // await Permission.manageExternalStorage.request();
-
-    RenderRepaintBoundary bound =
-        _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
-
-    ui.Image image = await bound.toImage(pixelRatio: 4.0);
-    ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.png);
-    Uint8List pngBytes = byteData!.buffer.asUint8List();
-    // final bytes =
-    //     await screenshotController.captureFromWidget(showDetails());
-    // if (bytes == null) return;
-
-    var directory = '/storage/emulated/0/Download';
-    File imagePath = File('$directory/${data.serviceName!}.png');
-    print(imagePath);
-    imagePath.writeAsBytes(pngBytes);
-
-    await Share.shareFiles([imagePath.path]);
+    ShareFilesAndScreenshotWidgets().shareScreenshot(
+        _key, 800, "Receipt", "Receipt.png", "image/png",
+        text: "تفاصيل إيصال الدفع  ");
   }
 
   _getPrintDetails(int transactionId) {
     PrintBody body = PrintBody(transactionNumber: transactionId);
     Progress.show(context);
-    BlocProvider.of<ServicesCubit>(context).mainPrint(
+    BlocProvider.of<ReportsCubit>(context).printDetails(
       context,
-      body,
+      "V1",
+      body
     );
   }
 // Future<bool> _hasAcceptedPermissions() async {

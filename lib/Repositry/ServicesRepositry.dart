@@ -31,36 +31,131 @@ import '../Ui/Screens/Services/SearchByService.dart';
 import 'ApiClient.dart';
 
 /// New Print API
-Future<http.Response> mainPrintApi(PrintBody body) async {
+Future<Response> mainPrintApi(PrintBody body) async {
+
   try {
-    var urlPath = "api/V1/Transactions/PrintV2";
-    var headers = await Common.requestHeaderWithToken();
-    var uri = Uri(scheme: "https", host: AppUrl.AppDomain, path: urlPath);
-    var bodyJson = jsonEncode(body);
+    final String path = "api/V1/Transactions/PrintV2";
+    final machineSerial = await Common.getMachineSerial();
+    final response = await ApiClient.dio.post(
+      path,
+      data: body.toJson(),
 
-    // هنا بنعمل print للـ request كامل
-    //print("===== API Request =====");
-    //print("URL: $uri");
-    //print("Headers: $headers");
-    //print("Body: $bodyJson");
-    //print("=======================");
-
-    final response = await http.post(
-      uri,
-      headers: headers,
-      body: bodyJson,
+      queryParameters: {
+        "machineSerial": machineSerial,
+      },
     );
-
-    log("===== API Response =====");
-    // log("Status Code: ${response.statusCode}");
-    log("Response Body: ${response.body}");
-    log("========================");
+    print(response.statusCode);
 
     return response;
+
+  } on DioException catch (e) {
+    if (e.type == DioExceptionType.connectionTimeout || e.type == DioExceptionType.receiveTimeout) {
+      throw Exception("انتهت مهلة الاتصال بالخادم، يرجى المحاولة لاحقاً");
+    }
+    throw Exception("لا يمكن الوصول للمزود حالياً، شيك على الإنترنت");
   } catch (e) {
-    //print("API Error: $e");
-    throw Exception("Error while fetching data");
+    print(e);
+    throw Exception("حدث خطأ أثناء جلب البيانات");
   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+  // try {
+  //   var urlPath = "api/V1/Transactions/PrintV2";
+  //   var headers = await Common.requestHeaderWithToken();
+  //   var uri = Uri(scheme: "https", host: AppUrl.AppDomain, path: urlPath);
+  //   var bodyJson = jsonEncode(body);
+  //
+  //
+  //
+  //   final response = await http.post(
+  //     uri,
+  //     headers: headers,
+  //     body: bodyJson,
+  //   );
+  //
+  //   log("===== API Response =====");
+  //   // log("Status Code: ${response.statusCode}");
+  //   log("Response Body: ${response.body}");
+  //   log("========================");
+  //
+  //   return response;
+  // } catch (e) {
+  //   throw Exception("Error while fetching data");
+  // }
+}
+Future<Response> mainPrintForReportsApi(PrintBody body) async {
+
+  try {
+    final String path = "api/V1/Transactions/PrintV3";
+    final machineSerial = await Common.getMachineSerial();
+    final response = await ApiClient.dio.post(
+      path,
+      data: body.toJson(),
+
+      queryParameters: {
+        "machineSerial": machineSerial,
+      },
+    );
+    print(response.statusCode);
+
+    return response;
+
+  } on DioException catch (e) {
+    if (e.type == DioExceptionType.connectionTimeout || e.type == DioExceptionType.receiveTimeout) {
+      throw Exception("انتهت مهلة الاتصال بالخادم، يرجى المحاولة لاحقاً");
+    }
+    throw Exception("لا يمكن الوصول للمزود حالياً، شيك على الإنترنت");
+  } catch (e) {
+    print(e);
+    throw Exception("حدث خطأ أثناء جلب البيانات");
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+  // try {
+  //   var urlPath = "api/V1/Transactions/PrintV2";
+  //   var headers = await Common.requestHeaderWithToken();
+  //   var uri = Uri(scheme: "https", host: AppUrl.AppDomain, path: urlPath);
+  //   var bodyJson = jsonEncode(body);
+  //
+  //
+  //
+  //   final response = await http.post(
+  //     uri,
+  //     headers: headers,
+  //     body: bodyJson,
+  //   );
+  //
+  //   log("===== API Response =====");
+  //   // log("Status Code: ${response.statusCode}");
+  //   log("Response Body: ${response.body}");
+  //   log("========================");
+  //
+  //   return response;
+  // } catch (e) {
+  //   throw Exception("Error while fetching data");
+  // }
 }
 
 /// Electricity logs Api ////
@@ -88,31 +183,59 @@ Future<http.Response> createLogApi(CreateLogBody createLogBody) async {
 /// End ///
 ///
 Future<ServicesListResponse> getServicesListApi() async {
-  try {
-    var header = await Common.requestHeaderWithToken();
-    var machineSerial = await Common.getMachineSerial();
-    //print('machineSerial:: $machineSerial');
-    return http
-        .post(
-      Uri(
-        scheme: "https",
-        host: AppUrl.AppDomain,
-        path: "api/Services/GetServiceList",
-        queryParameters: {
-          "machineSerial": machineSerial,
-        },
-      ),
-      headers: header,
-    )
-        .then((http.Response response) async {
-      ServicesListResponse servicesListResponse =
-          ServicesListResponse.fromJson(json.decode(response.body));
 
-      return servicesListResponse;
-    });
+
+  try {
+    final String path = "api/Services/GetServiceList";
+    final machineSerial = await Common.getMachineSerial();
+    final response = await ApiClient.dio.post(
+      path,
+      // data: loginBody.toJson(),
+
+      queryParameters: {
+        "machineSerial": machineSerial,
+      },
+    );
+    print(response.statusCode);
+    final localMap = Map<String, dynamic>.from(response.data);
+    final servicesResponse = ServicesListResponse.fromJson(localMap);
+    return servicesResponse;
+
+  } on DioException catch (e) {
+    if (e.type == DioExceptionType.connectionTimeout || e.type == DioExceptionType.receiveTimeout) {
+      throw Exception("انتهت مهلة الاتصال بالخادم، يرجى المحاولة لاحقاً");
+    }
+    throw Exception("لا يمكن الوصول للمزود حالياً، شيك على الإنترنت");
   } catch (e) {
-    throw Exception("Error while fetching data");
+    print(e);
+    throw Exception("حدث خطأ أثناء جلب البيانات");
   }
+
+  // try {
+  //   var header = await Common.requestHeaderWithToken();
+  //   var machineSerial = await Common.getMachineSerial();
+  //   //print('machineSerial:: $machineSerial');
+  //   return http
+  //       .post(
+  //     Uri(
+  //       scheme: "https",
+  //       host: AppUrl.AppDomain,
+  //       path: "api/Services/GetServiceList",
+  //       queryParameters: {
+  //         "machineSerial": machineSerial,
+  //       },
+  //     ),
+  //     headers: header,
+  //   )
+  //       .then((http.Response response) async {
+  //     ServicesListResponse servicesListResponse =
+  //         ServicesListResponse.fromJson(json.decode(response.body));
+  //
+  //     return servicesListResponse;
+  //   });
+  // } catch (e) {
+  //   throw Exception("Error while fetching data");
+  // }
 }
 
 Future<ServicesListResponse> getServiceBySearchTextApi(

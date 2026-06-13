@@ -2,11 +2,7 @@ package com.mogapayment;
 
 import static android.Manifest.permission.READ_PHONE_STATE;
 import static com.mogapayment.ElectricityKhalesLibVeri.READ_ELEC_CARD_CMD;
-import static com.mogapayment.ElectricityKhalesLibVeri.READ_GAS_CARD_CMD;
-import static com.mogapayment.ElectricityKhalesLibVeri.READ_WATER_CARD_CMD;
 import static com.mogapayment.ElectricityKhalesLibVeri.WRITE_ELEC_CARD_CMD;
-import static com.mogapayment.ElectricityKhalesLibVeri.WRITE_GAS_CARD_CMD;
-import static com.mogapayment.ElectricityKhalesLibVeri.WRITE_WATER_CARD_CMD;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -23,6 +19,9 @@ import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
+import com.fawry.nfc.NFC.Main.NFCFawry;
+import com.fawry.nfc.NFC.interfaces.NFCReadCallbackResponse;
+import com.fawry.nfc.NFC.models.FawryWrapperResponse;
 import com.journeyapps.barcodescanner.CaptureActivity;
 import com.mogapayment.CM.CMResponseModel;
 import com.mogapayment.CM.JsonParserUtil;
@@ -32,29 +31,38 @@ import com.mogapayment.DamenWater.WaterDamenLib;
 import com.mogapayment.FawryServices.FawryServices;
 import com.mogapayment.FawryServices.InitBindServiceFawry;
 import com.mogapayment.KhalesGas.KhalesSunmiGasOperations;
+import com.mogapayment.NFC.FawryService;
+import com.mogapayment.NFC.FeedBackResponse;
+import com.mogapayment.NFC.NFCReadCallback1;
+import com.mogapayment.PaxPrinter.PaxPrintManager;
 import com.mogapayment.SunmiPrinter.SunmiPrintHelper;
 import com.mogapayment.SunmiPrinter.SunmiPrintManager;
-import com.pax.dal.IDAL;
-import com.pax.neptunelite.api.NeptuneLiteUser;
+import com.mogapayment.VerifonePrinter.PrinterVerifone;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
 
 import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.plugin.common.MethodChannel;
 
-public class MainActivity extends FlutterActivity implements Operations {
+public class MainActivity extends FlutterActivity implements Operations, FawryService.FawryCallable, NFCReadCallback1 {
     private static final String TAG = "MogaMainActivity";
     static int REQUEST_PHONE_STATE = 1;
     private static final int QR_REQUEST_CODE = 101;
+    private static final int ZaynElc_REQUEST_CODE = 250;
     HandleElecLib handleElecLib;
     HandleFawryLib handleFawryLib;
     int returnedStatusCode = 0;
     MethodChannel.Result pendingResult;
+    private static int TYPE = 0;
+    private FawryService fawryService;
+    ArrayList<FeedBackResponse> properties;
     private static final String CHANNEL = "mogapay.flutter.dev/print";
     ElectricityKhalesLib electricityKhalesLib;
     WaterKhalesLib waterKhalesLib;
@@ -93,20 +101,51 @@ public class MainActivity extends FlutterActivity implements Operations {
         waterDamenLib = new WaterDamenLib(this);
         damenVerifoneGasOperations = new DamenVerifoneGasOperations(this);
         damenSunmiGasOperations = new DamenSunmiGasOperations(this);
-       khalesSunmiGasOperations = new KhalesSunmiGasOperations(this);
+        khalesSunmiGasOperations = new KhalesSunmiGasOperations(this);
         SunmiPrintHelper.getInstance().initSunmiPrinterService(this);
 //        gasKhalesLib = new GasKhalesLib(this);
-        initBindServiceFawry= new InitBindServiceFawry(this);
+        initBindServiceFawry = new InitBindServiceFawry(this);
         // cm
 
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), CHANNEL).setMethodCallHandler((call, result) -> {
             this.pendingResult = result;
 
-            // Electricity Functions
-            if (call.method.contains("readElectricity")) {
+            if (call.method.contains("Electricity")) {
+                TYPE = 1;
+            } else if (call.method.contains("Water")) {
+                TYPE = 2;
+            } else if (call.method.contains("Gas")) {
+                TYPE = 3;
+            }
+
+
+            if (call.method.contains("NFC")) {
+
+                if (call.method.contains("Electricity") || call.method.contains("Water") || call.method.contains("Gas")) {
+
+
+                    if (call.method.contains("read")) {
+
+                        init();
+                        readElectricity();
+
+                    } else if (call.method.contains("write")) {
+                        ArrayList<String> list = (ArrayList<String>) call.arguments;
+                        String cardData = list.get(0);
+                        String cardMetaData = list.get(1);
+                        String originalBillingAccount = list.get(2);
+                        Log.d("write : ", cardData + cardMetaData);
+
+                        writeElectricity(cardData, cardMetaData, originalBillingAccount);
+                    }
+
+                }
+
+
+            } else if (call.method.contains("readElectricity")) {
                 if (call.method.contains(Constants.CM)) {
                     startCMReader(Constants.ELECTRICITY);
-                }else {
+                } else {
                     handleElecLib = new HandleElecLib();
                     if (call.method.contains("Verifone")) {
                         if (call.method.contains(Constants.Khales)) {
@@ -118,7 +157,7 @@ public class MainActivity extends FlutterActivity implements Operations {
 //                            handleFawryLib = new HandleFawryLib();
                             new Handler().postDelayed(() -> {
                                 fawryServices = new FawryServices(this, 1);
-                            },500);
+                            }, 500);
 
 //                        fawryServices.readCardMetaData();
 
@@ -128,21 +167,35 @@ public class MainActivity extends FlutterActivity implements Operations {
                         if (call.method.contains(Constants.Khales)) {
                             handleElecLib = new HandleElecLib();
                             electricityKhalesLib.inquiryEFinanceElectricity();
+                        } else if (call.method.contains(Constants.Fawry)) {
+
+
+                            openZaynForReading("Electricity");
+
+
+                        }
+
+                    } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
+                        if (call.method.contains(Constants.Fawry)) {
+
+
+                            openPaxElcForReading("Electricity");
+
+
                         }
 
                     }
                 }
 
 
-            }
-            else if (call.method.contains("writeElectricity")) {
+            } else if (call.method.contains("writeElectricity")) {
 
                 if (call.method.contains(Constants.CM)) {
 
                     Map<String, Object> args = (Map<String, Object>) call.arguments;
                     int transactionId = (int) args.get("transactionId");
                     startCMWriter(transactionId);
-                }else {
+                } else {
                     ArrayList<String> list = (ArrayList<String>) call.arguments;
                     handleElecLib = new HandleElecLib();
 
@@ -161,18 +214,38 @@ public class MainActivity extends FlutterActivity implements Operations {
                             new Handler().postDelayed(() -> {
                                 fawryServices = new FawryServices(this, 5);
                                 fawryServices.writeCardCharge(charge, cardData);
-                            },500);
+                            }, 500);
 
                             // count down try with one and try read
 //                                        CountDownLatch countDownLatch = new CountDownLatch(1);
 //                                        fawryServices.initializeFawryUtilities(countDownLatch);
 
 
+                        }
+                    } else if (call.method.contains("SUNMI")) {
+
+                        if (call.method.contains(Constants.Khales)) {
+                            electricityKhalesLib.writeElectricityCharge(cardId, charge);
+                        } else if (call.method.contains(Constants.Fawry)) {
+
+
+                            openZaynForWriting(charge, cardData, "Electricity");
 
 
                         }
-                    } else if (call.method.contains("SUNMI")) {
-                        electricityKhalesLib.writeElectricityCharge(cardId, charge);
+
+
+                    } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
+
+                        if (call.method.contains(Constants.Fawry)) {
+
+
+                            openPaxElcForWriting(charge, cardData, "Electricity");
+
+
+                        }
+
+
                     }
                 }
 
@@ -183,48 +256,80 @@ public class MainActivity extends FlutterActivity implements Operations {
             else if (call.method.contains("readGas")) {
                 if (call.method.contains(Constants.CM)) {
                     startCMReader(Constants.GAS);
-                }else {
-                    handleElecLib = new HandleElecLib();
-                    if (call.method.contains("SUNMI")||call.method.contains("PAX") || call.method.contains("qcom")) {
+                } else {
+                    if (call.method.contains(Constants.Fawry) && call.method.contains("SUNMI")) {
 
-                        countDownLatch = new CountDownLatch(3);
-                        damenSunmiGasOperations.setupSunmiApplication(countDownLatch);
-                        new Handler().postDelayed(() -> {
-                            try {
-                                Log.i("SunmiGas :", "readCardMetadata");
-                                damenSunmiGasOperations.inquirySunmiDamenGas();
 
-                            } catch (Exception e) {
-                                e.printStackTrace();
-                                Log.i("SunmiGas :", e.getMessage());
-                            }
+                        openZaynForReading("Gas");
 
-                        }, 5000);
 
-                    } else if (call.method.contains("Verifone")) {
-                        if (call.method.contains(Constants.Khales)) {
-                            Log.e("VerifoneReadGas: ", "Khales");
-                        damenVerifoneGasOperations.inquiryDamenGas();
+                    } else if (call.method.contains(Constants.Fawry) && (call.method.contains("PAX") || call.method.contains("qcom"))) {
+                        openPaxElcForReading("Gas");
+
+                    } else {
+
+
+                        handleElecLib = new HandleElecLib();
+                        if (call.method.contains("SUNMI") || call.method.contains("PAX") || call.method.contains("qcom")) {
+
+                            countDownLatch = new CountDownLatch(3);
+                            damenSunmiGasOperations.setupSunmiApplication(countDownLatch);
+                            new Handler().postDelayed(() -> {
+                                try {
+                                    Log.i("SunmiGas :", "readCardMetadata");
+                                    damenSunmiGasOperations.inquirySunmiDamenGas();
+
+                                } catch (Exception e) {
+                                    e.printStackTrace();
+                                    Log.i("SunmiGas :", e.getMessage());
+                                }
+
+                            }, 5000);
+
+                        } else if (call.method.contains("Verifone")) {
+                            if (call.method.contains(Constants.Khales)) {
+                                Log.e("VerifoneReadGas: ", "Khales");
+                                damenVerifoneGasOperations.inquiryDamenGas();
 //                            electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_GAS_CARD_CMD, "");
-                        } else if (call.method.contains(Constants.Damen)) {
-                            Log.e("VerifoneReadGas: ", "Damen");
-                            damenVerifoneGasOperations.inquiryDamenGas();
-                        } else if (call.method.contains(Constants.Fawry)) {
-                            Log.e("VerifoneReadGas: ", "Fawry");
-                            new Handler().postDelayed(() -> fawryServices = new FawryServices(this, 3),500);
+                            } else if (call.method.contains(Constants.Damen)) {
+                                Log.e("VerifoneReadGas: ", "Damen");
+                                damenVerifoneGasOperations.inquiryDamenGas();
+                            } else if (call.method.contains(Constants.Fawry)) {
+                                Log.e("VerifoneReadGas: ", "Fawry");
+                                new Handler().postDelayed(() -> fawryServices = new FawryServices(this, 3), 500);
 //                            fawryServices = new FawryServices(this, 3);
 
+                            }
                         }
                     }
                 }
 
-            }
-            else if (call.method.contains("writeGas")) {
+            } else if (call.method.contains("writeGas")) {
                 if (call.method.contains(Constants.CM)) {
                     Map<String, Object> args = (Map<String, Object>) call.arguments;
                     int transactionId = (int) args.get("transactionId");
                     startCMWriter(transactionId);
-                }else {
+                } else if (call.method.contains(Constants.Fawry) && call.method.contains("SUNMI")) {
+                    ArrayList<String> list = (ArrayList<String>) call.arguments;
+                    handleElecLib = new HandleElecLib();
+                    String charge = list.get(0);
+                    String cardId = list.get(1);
+                    String cardData = list.get(2);
+
+                    openZaynForWriting(charge, cardData, "Gas");
+
+
+                } else if (call.method.contains(Constants.Fawry) && (call.method.contains("PAX") || call.method.contains("qcom"))) {
+                    ArrayList<String> list = (ArrayList<String>) call.arguments;
+                    handleElecLib = new HandleElecLib();
+                    String charge = list.get(0);
+                    String cardId = list.get(1);
+                    String cardData = list.get(2);
+
+                    openPaxElcForWriting(charge, cardData, "Gas");
+
+
+                } else {
                     ArrayList<String> list = (ArrayList<String>) call.arguments;
 
                     handleElecLib = new HandleElecLib();
@@ -233,32 +338,28 @@ public class MainActivity extends FlutterActivity implements Operations {
                     String cardData = list.get(2);
                     Log.d("writeGas : ", cardId + charge);
 
-                    if (call.method.contains("SUNMI")||call.method.contains("PAX") || call.method.contains("qcom")) {
+                    if (call.method.contains("SUNMI") || call.method.contains("PAX") || call.method.contains("qcom")) {
 
                         Log.i("SunmiGas :", "writeSunmiGas");
                         damenSunmiGasOperations.writeDamenSunmiGasCharge(charge, cardId);
 
 
-
-                    }
-                    else if (call.method.contains("Verifone")) {
+                    } else if (call.method.contains("Verifone")) {
                         if (call.method.contains(Constants.Khales)) {
                             Log.e("VerifoneWriteGas: ", "Khales");
-                        damenVerifoneGasOperations.writeGasCharge(charge, cardId);
+                            damenVerifoneGasOperations.writeGasCharge(charge, cardId);
 //                            electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_GAS_CARD_CMD, charge);
-                        }
-                        else if (call.method.contains(Constants.Damen)) {
+                        } else if (call.method.contains(Constants.Damen)) {
                             Log.e("VerifoneWriteGas: ", "Damen");
                             damenVerifoneGasOperations.writeGasCharge(charge, cardId);
-                        }
-                        else if (call.method.contains(Constants.Fawry)) {
+                        } else if (call.method.contains(Constants.Fawry)) {
                             Log.e("VerifoneWriteGas: ", "Fawry");
                             Log.d("writeFawryGas : ", charge + cardId + cardData);
 //                            fawryServices = new FawryServices(this, 5);
                             new Handler().postDelayed(() -> {
                                 fawryServices = new FawryServices(this, 5);
                                 fawryServices.writeCardCharge(charge, cardData);
-                            },500);
+                            }, 500);
 
 
                         }
@@ -270,12 +371,24 @@ public class MainActivity extends FlutterActivity implements Operations {
             else if (call.method.contains("readWater")) {
                 if (call.method.contains(Constants.CM)) {
                     startCMReader(Constants.WATER);
-                }else {
+                } else if (call.method.contains(Constants.Fawry) && call.method.contains("SUNMI")) {
+
+
+                    openZaynForReading("Water");
+
+
+                } else if (call.method.contains(Constants.Fawry) && (call.method.contains("PAX") || call.method.contains("qcom"))) {
+
+
+                    openPaxElcForReading("Water");
+
+
+                } else {
                     handleElecLib = new HandleElecLib();
                     if (call.method.contains("Verifone")) {
                         if (call.method.contains(Constants.Khales)) {
                             Log.e("VerifoneReadWater: ", "Khales");
-                        waterDamenLib.inquiryEFinanceWater();
+                            waterDamenLib.inquiryEFinanceWater();
 //                            electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, READ_WATER_CARD_CMD, "");
                         } else if (call.method.contains(Constants.Damen)) {
                             Log.e("VerifoneReadWater: ", "Damen");
@@ -284,24 +397,42 @@ public class MainActivity extends FlutterActivity implements Operations {
                             Log.e("VerifoneReadWater: ", "Fawry");
 //                            handleFawryLib = new HandleFawryLib();
 //                            fawryServices = new FawryServices(this, 2);
-                            new Handler().postDelayed(() -> fawryServices = new FawryServices(this, 2),500);
+                            new Handler().postDelayed(() -> fawryServices = new FawryServices(this, 2), 500);
 
                         }
-                    }
-                    else if (call.method.contains("SUNMI")) {
+                    } else if (call.method.contains("SUNMI")) {
                         waterKhalesLib.inquiryEFinanceWater();
                     }
                 }
 
 
-            }
-            else if (call.method.contains("writeWater")) {
+            } else if (call.method.contains("writeWater")) {
 
                 if (call.method.contains(Constants.CM)) {
                     Map<String, Object> args = (Map<String, Object>) call.arguments;
                     int transactionId = (int) args.get("transactionId");
                     startCMWriter(transactionId);
-                }else {
+                } else if (call.method.contains(Constants.Fawry) && call.method.contains("SUNMI")) {
+                    ArrayList<String> list = (ArrayList<String>) call.arguments;
+                    handleElecLib = new HandleElecLib();
+                    String charge = list.get(0);
+                    String cardId = list.get(1);
+                    String cardData = list.get(2);
+
+                    openZaynForWriting(charge, cardData, "Water");
+
+
+                } else if (call.method.contains(Constants.Fawry) && (call.method.contains("PAX") || call.method.contains("qcom"))) {
+                    ArrayList<String> list = (ArrayList<String>) call.arguments;
+                    handleElecLib = new HandleElecLib();
+                    String charge = list.get(0);
+                    String cardId = list.get(1);
+                    String cardData = list.get(2);
+
+                    openPaxElcForWriting(charge, cardData, "Water");
+
+
+                } else {
                     ArrayList<String> list = (ArrayList<String>) call.arguments;
                     handleElecLib = new HandleElecLib();
                     String charge = list.get(0);
@@ -313,18 +444,18 @@ public class MainActivity extends FlutterActivity implements Operations {
                         if (call.method.contains(Constants.Khales)) {
                             Log.e("VerifoneWriteWater: ", "Khales");
                             CurrentData.getInstance().setUnifiedCardcharge(charge);
-                        waterDamenLib.writeWaterCharge(cardId, charge);
+                            waterDamenLib.writeWaterCharge(cardId, charge);
 //                            electricityKhalesLibVeri.navigate2_ELEC_WATER_LIB(MainActivity.this, WRITE_WATER_CARD_CMD, charge);
                         } else if (call.method.contains(Constants.Damen)) {
                             Log.e("VerifoneWriteWater: ", "Damen");
-                            waterDamenLib.writeWaterCharge(cardId,charge);
+                            waterDamenLib.writeWaterCharge(cardId, charge);
                         } else if (call.method.contains(Constants.Fawry)) {
                             Log.e("VerifoneWriteWater: ", "Fawry");
                             Log.d("writeFawryWater : ", charge + cardId + cardData);
                             new Handler().postDelayed(() -> {
                                 fawryServices = new FawryServices(this, 5);
                                 fawryServices.writeCardCharge(charge, cardData);
-                            },500);
+                            }, 500);
 //                            fawryServices = new FawryServices(this, 5);
 //                            fawryServices.writeCardCharge(charge, cardData);
 
@@ -425,7 +556,7 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                 Log.e("Device serial number: ", serial);
 
-                    pendingResult.success(serial);
+                pendingResult.success(serial);
 
 
                 System.out.println(serial + "");
@@ -486,8 +617,7 @@ public class MainActivity extends FlutterActivity implements Operations {
             // Fawry Functions
             else if (call.method.contains("UnBindFAWRY")) {
                 initBindServiceFawry.unbind();
-            }
-            else if (call.method.contains("BindFAWRY")) {
+            } else if (call.method.contains("BindFAWRY")) {
                 initBindServiceFawry.bind_FAWRY_Service();
             }
 
@@ -498,20 +628,63 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                     Map<String, Object> args = (Map<String, Object>) call.arguments;
                     String PrintBody = (String) args.get("PrintBody");
-                    Log.e( "PrintBody: ", PrintBody);
+                    Log.e("PrintBody: ", PrintBody);
                     startCMPrinterInvoiceBase64(PrintBody);
 
-                }
-                else if (call.method.contains("printMoga")) {
+                } else if (call.method.contains("printMoga")) {
                     String type = "";
                     if (call.method.contains("Verifone")) {
-                        type = "Verifone";
-                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+//                        type = "Verifone";
+//                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+
+                        PrinterVerifone printer =
+                                PrinterVerifone.getInstance(MainActivity.this);
+
+                        printer.init(new PrinterVerifone.InitCallback() {
+
+                            @Override
+                            public void onReady() {
+
+                                printer.printFromJson(
+                                        (Map<String, Object>) call.arguments,
+                                        new PrinterVerifone.PrintCallback() {
+
+                                            @Override
+                                            public void onSuccess() {
+                                                // تمت الطباعة
+                                            }
+
+                                            @Override
+                                            public void onError(String error) {
+
+                                                System.out.println(error);
+
+                                                MainActivity.this.runOnUiThread(() -> {
+                                                    Toast.makeText(
+                                                            MainActivity.this,
+                                                            error,
+                                                            Toast.LENGTH_SHORT
+                                                    ).show();
+                                                });
+                                            }
+                                        }
+                                );
+                            }
+
+                            @Override
+                            public void onError(String error) {
+                                // فشل الاتصال بالطابعة
+                            }
+                        });
+
+
+
+
                     } else if (call.method.contains("MobiWire")) {
                         type = "MobiWire";
                         startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
 
-                    } else if (call.method.contains("SUNMI") ) {
+                    } else if (call.method.contains("SUNMI")) {
 //                        type = "Sunmi";
 //                        Log.e("Sunmi Printer Call: ", "Sunmi");
 //                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
@@ -519,8 +692,6 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                         SunmiPrintManager manager = new SunmiPrintManager(this);
                         manager.init();
-
-
 
 
                         manager.printFromJson((Map<String, Object>) call.arguments, new SunmiPrintManager.PrintCallback() {
@@ -556,12 +727,44 @@ public class MainActivity extends FlutterActivity implements Operations {
                         });
 
 
-
-
-
                     } else if (call.method.contains("PAX") || call.method.contains("qcom")) {
-                        type = "Pax";
-                        startUpdatePrintApp(MainActivity.this, "Print", (ArrayList<ArrayList<String>>) call.arguments, "moga", type);
+
+                        PaxPrintManager manager = new PaxPrintManager(this);
+                        manager.init();
+
+
+                        manager.printFromJson((Map<String, Object>) call.arguments, new PaxPrintManager.PrintCallback() {
+                            @Override
+                            public void onSuccess(int index) {
+                                Log.d("Pax", "Printed: " + index);
+                                pendingResult.success("MogaDialogClose");
+//                                loadingDialog.update("تم طباعة ");
+                            }
+
+                            @Override
+                            public void onError(String error) {
+                                pendingResult.success("MogaDialogClose");
+                                Log.d("Pax", "error: " + error);
+                                Toast.makeText(MainActivity.this, error, Toast.LENGTH_SHORT).show();
+                            }
+
+                            @Override
+                            public void onDone() {
+
+//                                Log.d("SUNMI", "onDone: " + "onDone");
+//                                loadingDialog.dismiss();
+//                                Toast.makeText(MainActivity.this, "تمت الطباعة", Toast.LENGTH_SHORT).show();
+////                                finish();
+                            }
+
+                            @Override
+                            public void onOutOfPaper(int index) {
+                                pendingResult.success("MogaDialogClose");
+                                Log.d("Pax", "onOutOfPaper: " + "onOutOfPaper");
+                                Toast.makeText(MainActivity.this, "Out of paper: " + index, Toast.LENGTH_SHORT).show();
+                            }
+                        });
+
 
                     } else if (call.method.contains("Ciontek")) {
                         type = "Ciontek";
@@ -573,8 +776,7 @@ public class MainActivity extends FlutterActivity implements Operations {
 
                     }
 
-                }
-                else if (call.method.contains("update")) {
+                } else if (call.method.contains("update")) {
                     Toast.makeText(MainActivity.this, "جاري التحديث ", Toast.LENGTH_SHORT).show();
                     String type = "";
                     if (call.method.contains("MobiWire")) {
@@ -599,8 +801,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                         startUpdatePrintApp(MainActivity.this, "Update", (ArrayList<ArrayList<String>>) call.arguments, "", type);
                     }
 
-                }
-                else if (call.method.contains("SelfUpdatePrinter")) {
+                } else if (call.method.contains("SelfUpdatePrinter")) {
 
                     Toast.makeText(MainActivity.this, "جاري تنزيل  تطبيق الطباعة ", Toast.LENGTH_SHORT).show();
                     String type = "";
@@ -625,8 +826,7 @@ public class MainActivity extends FlutterActivity implements Operations {
                         type = "Mobile";
                         startUpdatePrintApp(MainActivity.this, "SelfUpdatePrinter", (ArrayList<ArrayList<String>>) call.arguments, "", type);
                     }
-                }
-                else {
+                } else {
 
                     result.notImplemented();
                 }
@@ -634,6 +834,301 @@ public class MainActivity extends FlutterActivity implements Operations {
         });
 
     }
+
+
+
+    //NFC
+
+    private void init() {
+        String model = Build.BRAND;
+        fawryService = new FawryService(this, TYPE, this, model);
+
+    }
+
+    void writeElectricity(String cardData, String cardMetaData, String originalBillingAccount) {
+
+        fawryService.writeCharge(cardData, cardMetaData, originalBillingAccount);
+
+    }
+
+    void readElectricity() {
+
+        Executors.newSingleThreadExecutor().execute(() -> {
+                    countDownLatch = new CountDownLatch(1);
+                    fawryService.verifyPermission();
+                    NFCFawry fawryUtilities = fawryService.setupFawryUtilitiesSunmi(countDownLatch);
+                    try {
+                        countDownLatch.await();
+                    } catch (InterruptedException e) {
+                        Log.i("fawry Interrupted :", e.getMessage());
+                        e.printStackTrace();
+                    }
+                    Log.i("fawry readCarddata :", "readCardMetadata");
+
+                    if (fawryUtilities != null) {
+                        fawryService.readCardMetadataSunmi();
+//                    } else {
+//                        readElectricity();
+                    }
+                }
+        );
+
+    }
+
+
+    private String safe(String value) {
+        return value != null ? value : "";
+    }
+
+    @Override
+    public void readSuccess(NFCReadCallbackResponse utilitiesEntity) {
+        String identifierId = safe(utilitiesEntity.getBilingAccount());
+        String vendor = safe(utilitiesEntity.getCompanyVendor());
+        String clientIdentifier = safe(utilitiesEntity.getClientIdentifier());
+        String companyIdentifier = safe(utilitiesEntity.getCompanyIdentifier());
+        String metadata = safe(utilitiesEntity.getCardMetadata());
+        String sectorIdentifier = safe(utilitiesEntity.getSectorIdentifier());
+        String meterIdentifier = safe(utilitiesEntity.getMeterIdentifier());
+
+        properties = new ArrayList<>();
+
+        if (utilitiesEntity.getESCFBT01() != null) {
+            properties.add(new FeedBackResponse("ESCFBT01", utilitiesEntity.getESCFBT01()));
+        }
+        if (utilitiesEntity.getESCFBT02() != null) {
+            properties.add(new FeedBackResponse("ESCFBT02", utilitiesEntity.getESCFBT02()));
+        }
+        if (utilitiesEntity.getESCFBT03() != null) {
+            properties.add(new FeedBackResponse("ESCFBT03", utilitiesEntity.getESCFBT03()));
+        }
+        if (utilitiesEntity.getESCFBT04() != null) {
+            properties.add(new FeedBackResponse("ESCFBT04", utilitiesEntity.getESCFBT04()));
+        }
+
+
+        Map<String, Object> map = new HashMap<>();
+        map.put("statusCode", 200);
+        map.put("ClientIdentifier", clientIdentifier);
+        map.put("ElectrictyCompany", companyIdentifier == null ? "" : companyIdentifier);
+        map.put("CardMetadata", metadata);
+        map.put("billingAcct", identifierId);
+
+        ArrayList<Map<String, String>> list = new ArrayList<>();
+        for (FeedBackResponse feedBackResponse : properties) {
+            Map<String, String> map2 = new HashMap<>();
+            map2.put("Key", feedBackResponse.getKey());
+            map2.put("Value", feedBackResponse.getValue());
+            list.add(map2);
+        }
+
+        map.put("ESCFBTList", list);
+        map.put("KEY1", vendor);
+        map.put("KEY2", sectorIdentifier);
+        map.put("KEY3", meterIdentifier);
+        map.put("message", "Read Success");
+
+        pendingResult.success(map);
+    }
+
+
+    @Override
+    public void readFail(String e) {
+        String message = "";
+        if (Objects.equals(e, "CHARGE_EXIST")) {
+            message = "الكارت مشحون بالفعل ..يرجي وضع الكارت في العداد اولا ..واعادة شحنه علي الماكينة";
+        } else if (Objects.equals(e, "UNSUPPORTED_CARD")) {
+            message = "يوجد مشكله بالكارت او الكارت غير موجود , " + e;
+        } else {
+            message = e;
+        }
+        Map<String, Object> map = new HashMap<>();
+        map.put("statusCode", 300);
+        map.put("message", message);
+        pendingResult.success(map);
+
+    }
+
+    @Override
+    public void writeSuccess(FawryWrapperResponse status) {
+        Map<String, Object> map = new HashMap<>();
+        map.put("statusCode", 100);
+        pendingResult.success(map);
+    }
+
+    @Override
+    public void writeFail() {
+        Map<String, Object> map = new HashMap<>();
+        map.put("statusCode", -1);
+        pendingResult.success(map);
+
+    }
+
+    private void checkMeterFeedback(String feedback) {
+        properties = new ArrayList<>();
+        Log.e("** Feedback", feedback);
+        if (feedback.length() < 1024) {
+            properties.add(new FeedBackResponse("ESCFBT01", feedback));
+            Log.e("** Feedb length 1024 ", feedback);
+
+        } else {
+            Log.e("** Feedback", feedback);
+
+            int chunksNum;
+
+            if (feedback.length() % 1024 == 0)
+                chunksNum = feedback.length() / 1024;
+            else {
+                chunksNum = (feedback.length() / 1024) + 1;
+            }
+
+            for (int i = 1; i <= chunksNum; i++) {
+
+                String meterFeedbackKey = "ESCFBT0";
+                meterFeedbackKey += i;
+                int chunkLength = i * 1024;
+                int previousChunkLength = (i - 1) * 1024;
+                if (chunkLength > feedback.length())
+                    chunkLength = feedback.length();
+
+                String chunkData = feedback.substring(previousChunkLength, chunkLength);
+                Log.e("** Feedback", meterFeedbackKey + chunkData);
+
+                properties.add(new FeedBackResponse(meterFeedbackKey, chunkData));
+
+
+            }
+        }
+
+
+    }
+
+    @Override
+    public void onStartReadNFCCard() {
+
+    }
+
+    @Override
+    public void onCardNotSupported() {
+
+    }
+
+    @Override
+    public void onCardReadError(Exception... var1) {
+
+    }
+
+    @Override
+    public void onChargeExist() {
+
+    }
+
+    @Override
+    public void onSuccessReadNFCCard(NFCReadCallbackResponse var1) {
+
+    }
+
+    @Override
+    public void onUnifiedCardDetection(boolean var1) {
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    private void openZaynForReading(String serviceType) {
+        try {
+            // نستخدم الأكشن المخصص المسجل في مانيفست زين
+            Intent intent = new Intent("com.zainpay.egypt.action.OPEN_CARD_ACTIVITY");
+            intent.setPackage("com.zainpay.egypt");
+
+            intent.putExtra("action", "read");
+            intent.putExtra("type", serviceType); // (Electricity / Water / Gas)
+
+            startActivityForResult(intent, ZaynElc_REQUEST_CODE);
+        } catch (Exception e) {
+            if (pendingResult != null) {
+                pendingResult.error("ERROR", "تطبيق زين غير مثبت أو لا يدعم هذه العملية: " + e.getMessage(), null);
+                pendingResult = null;
+            }
+        }
+    }
+
+    private void openZaynForWriting(String cardData, String cardMetaData, String serviceType) {
+        try {
+            Intent intent = new Intent("com.zainpay.egypt.action.OPEN_CARD_ACTIVITY");
+            intent.setPackage("com.zainpay.egypt");
+
+            intent.putExtra("action", "write");
+            intent.putExtra("type", serviceType);
+            intent.putExtra("cardData", cardData);
+            intent.putExtra("cardMetaData", cardMetaData);
+
+            startActivityForResult(intent, ZaynElc_REQUEST_CODE);
+        } catch (Exception e) {
+            if (pendingResult != null) {
+                pendingResult.error("ERROR", "تطبيق زين غير مثبت أو لا يدعم هذه العملية: " + e.getMessage(), null);
+                pendingResult = null;
+            }
+        }
+    }
+
+
+    private void openPaxElcForReading(String serviceType) {
+        try {
+            // نستخدم الأكشن المخصص المسجل في مانيفست زين
+            Intent intent = new Intent("com.pioneers.onpay.action.OPEN_CARD_ACTIVITY");
+            intent.setPackage("com.pioneers.onpay");
+
+            intent.putExtra("action", "read");
+            intent.putExtra("type", serviceType); // (Electricity / Water / Gas)
+
+            startActivityForResult(intent, ZaynElc_REQUEST_CODE);
+        } catch (Exception e) {
+            if (pendingResult != null) {
+                pendingResult.error("ERROR", "تطبيق زين غير مثبت أو لا يدعم هذه العملية: " + e.getMessage(), null);
+                pendingResult = null;
+            }
+        }
+    }
+
+    private void openPaxElcForWriting(String cardData, String cardMetaData, String serviceType) {
+        try {
+            Intent intent = new Intent("com.pioneers.onpay.action.OPEN_CARD_ACTIVITY");
+            intent.setPackage("com.pioneers.onpay");
+
+            intent.putExtra("action", "write");
+            intent.putExtra("type", serviceType);
+            intent.putExtra("cardData", cardData);
+            intent.putExtra("cardMetaData", cardMetaData);
+
+            startActivityForResult(intent, ZaynElc_REQUEST_CODE);
+        } catch (Exception e) {
+            if (pendingResult != null) {
+                pendingResult.error("ERROR", "تطبيق زين غير مثبت أو لا يدعم هذه العملية: " + e.getMessage(), null);
+                pendingResult = null;
+            }
+        }
+    }
+
 
     private void startCMReader(String readServiceType) {
 
@@ -662,6 +1157,7 @@ public class MainActivity extends FlutterActivity implements Operations {
             t.printStackTrace();
         }
     }
+
     private void startCMPrinterInvoiceBase64(String printBody) {
 
         Intent intent = new Intent(Constants.PRINT_INVOICE_ACTION);
@@ -671,7 +1167,7 @@ public class MainActivity extends FlutterActivity implements Operations {
         intent.putExtra(Constants.AUTH, Constants.AUTH_VALUE);
 
         try {
-            startActivityForResult(intent,Constants.OPERATION_PRINT_REQUEST_CODE);
+            startActivityForResult(intent, Constants.OPERATION_PRINT_REQUEST_CODE);
         } catch (Throwable t) {
             t.printStackTrace();
             Toast.makeText(this, "Failed to launch print base64 invoice", Toast.LENGTH_SHORT).show();
@@ -813,6 +1309,7 @@ public class MainActivity extends FlutterActivity implements Operations {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+
         if (requestCode == 10) {
             if (resultCode == RESULT_OK) {
                 Log.d("TAG", "onActivityResult: user accepted the (un)install");
@@ -830,14 +1327,14 @@ public class MainActivity extends FlutterActivity implements Operations {
             }
         } else if (requestCode == Constants.OPERATION_READ_REQUEST_CODE) {
             if (resultCode == RESULT_OK) {
-              String resultData=  data.getStringExtra(Constants.READ_CARD_RESULT);
+                String resultData = data.getStringExtra(Constants.READ_CARD_RESULT);
                 CMResponseModel model = JsonParserUtil.parseJson(resultData);
                 if (resultData != null) {
                     Map<String, Object> map = new HashMap<>();
-                    if (model.getSt()==0){
+                    if (model.getSt() == 0) {
                         map.put("statusCode", model.getSt());
                         map.put("cardData", model.getData());
-                    }else if (model.getSt()==2){
+                    } else if (model.getSt() == 2) {
                         map.put("statusCode", model.getSt());
                         map.put("message", model.getSMS());
                     }
@@ -845,34 +1342,137 @@ public class MainActivity extends FlutterActivity implements Operations {
                 }
             }
 
-        }else if (requestCode == Constants.OPERATION_WRITE_REQUEST_CODE) {
+        } else if (requestCode == Constants.OPERATION_WRITE_REQUEST_CODE) {
             if (resultCode == RESULT_OK) {
-                String resultData=  data.getStringExtra(Constants.WRITE_CARD_RESULT);
+                String resultData = data.getStringExtra(Constants.WRITE_CARD_RESULT);
                 CMResponseModel model = JsonParserUtil.parseJson(resultData);
                 if (resultData != null) {
-                    Log.e( "onActivityResult: ",resultData.toString() );
+                    Log.e("onActivityResult: ", resultData.toString());
                     Map<String, Object> map = new HashMap<>();
                     if (model != null) {
-                        if (model.getSt()==0){
+                        if (model.getSt() == 0) {
                             map.put("statusCode", 100);
-                        }else {
+                        } else {
                             map.put("statusCode", model.getSt());
                             map.put("message", model.getSMS());
                         }
                         pendingResult.success(map);
                     }
-                }else {
-                    Log.e( "onActivityResult: ","No Write Response" );
+                } else {
+                    Log.e("onActivityResult: ", "No Write Response");
                 }
 
             }
-        }else if (requestCode == Constants.OPERATION_PRINT_REQUEST_CODE) {
-                    Map<String, Object> map = new HashMap<>();
-                            map.put("statusCode", 100);
-                        pendingResult.success(map);
+        } else if (requestCode == Constants.OPERATION_PRINT_REQUEST_CODE) {
+            Map<String, Object> map = new HashMap<>();
+            map.put("statusCode", 100);
+            pendingResult.success(map);
 
         }
+        // =======================================================
+        // 🌟 الجزء الجديد الخاص بتطبيق زين (ZaynElc_REQUEST_CODE = 250)
+        // =======================================================
+        else if (requestCode == ZaynElc_REQUEST_CODE) {
+            if (pendingResult == null) return;
+
+            // 1. لو المستخدم عمل Back أو العملية فشلت/أُلغيت داخل تطبيق زين
+            if (resultCode != RESULT_OK) {
+                Map<String, Object> errorMap = new HashMap<>();
+                errorMap.put("statusCode", 300);
+                errorMap.put("message", "تم إلغاء العملية أو الضغط على زر الرجوع");
+                pendingResult.success(errorMap);
+                pendingResult = null;
+                return;
+            }
+
+            // 2. لو مفيش Intent رجع
+            if (data == null) {
+                Map<String, Object> errorMap = new HashMap<>();
+                errorMap.put("statusCode", 300);
+                errorMap.put("message", "العملية تمت ولكن لم يتم إرجاع أي بيانات من تطبيق Moga Elc");
+                pendingResult.success(errorMap);
+                pendingResult = null;
+                return;
+            }
+
+            Bundle bundle = data.getExtras();
+            if (bundle != null) {
+                Map<String, Object> resultMap = new HashMap<>();
+                for (String key : bundle.keySet()) {
+                    resultMap.put(key, bundle.get(key));
+                }
+                pendingResult.success(resultMap);
+            } else {
+                Map<String, Object> errorMap = new HashMap<>();
+                errorMap.put("statusCode", 300);
+                errorMap.put("message", "فشل استقبال البيانات (Bundle Is Empty)");
+                pendingResult.success(errorMap);
+            }
+            pendingResult = null;
+        }
     }
+//    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+//        super.onActivityResult(requestCode, resultCode, data);
+//        if (requestCode == 10) {
+//            if (resultCode == RESULT_OK) {
+//                Log.d("TAG", "onActivityResult: user accepted the (un)install");
+//            } else if (resultCode == RESULT_CANCELED) {
+//                Log.d("TAG", "onActivityResult: user canceled the (un)install");
+//            } else if (resultCode == RESULT_FIRST_USER) {
+//                Log.d("TAG", "onActivityResult: failed to (un)install");
+//            }
+//        } else if (requestCode == QR_REQUEST_CODE && data != null) {
+//            String qrCode = data.getStringExtra("SCAN_RESULT");
+//
+//            if (this.pendingResult != null) {
+//                this.pendingResult.success(qrCode != null ? qrCode : "No QR code found");
+//                this.pendingResult = null;
+//            }
+//        } else if (requestCode == Constants.OPERATION_READ_REQUEST_CODE) {
+//            if (resultCode == RESULT_OK) {
+//              String resultData=  data.getStringExtra(Constants.READ_CARD_RESULT);
+//                CMResponseModel model = JsonParserUtil.parseJson(resultData);
+//                if (resultData != null) {
+//                    Map<String, Object> map = new HashMap<>();
+//                    if (model.getSt()==0){
+//                        map.put("statusCode", model.getSt());
+//                        map.put("cardData", model.getData());
+//                    }else if (model.getSt()==2){
+//                        map.put("statusCode", model.getSt());
+//                        map.put("message", model.getSMS());
+//                    }
+//                    pendingResult.success(map);
+//                }
+//            }
+//
+//        }else if (requestCode == Constants.OPERATION_WRITE_REQUEST_CODE) {
+//            if (resultCode == RESULT_OK) {
+//                String resultData=  data.getStringExtra(Constants.WRITE_CARD_RESULT);
+//                CMResponseModel model = JsonParserUtil.parseJson(resultData);
+//                if (resultData != null) {
+//                    Log.e( "onActivityResult: ",resultData.toString() );
+//                    Map<String, Object> map = new HashMap<>();
+//                    if (model != null) {
+//                        if (model.getSt()==0){
+//                            map.put("statusCode", 100);
+//                        }else {
+//                            map.put("statusCode", model.getSt());
+//                            map.put("message", model.getSMS());
+//                        }
+//                        pendingResult.success(map);
+//                    }
+//                }else {
+//                    Log.e( "onActivityResult: ","No Write Response" );
+//                }
+//
+//            }
+//        }else if (requestCode == Constants.OPERATION_PRINT_REQUEST_CODE) {
+//                    Map<String, Object> map = new HashMap<>();
+//                            map.put("statusCode", 100);
+//                        pendingResult.success(map);
+//
+//        }
+//    }
 
     @Override
     public void onRequestPermissionsResult(int requestCode,

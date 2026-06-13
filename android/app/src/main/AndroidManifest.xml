@@ -35,6 +35,14 @@
     <uses-permission android:name="com.sunmi.perm.CONTACTLESS_CARD" />
 
 
+
+    <uses-permission android:name="com.pax.permission.ICC" />
+    <uses-permission android:name="com.pax.permission.PICC" />
+    <uses-permission android:name="com.pax.permission.MAGCARD" />
+    <uses-permission android:name="com.pax.permission.PRINTER" />
+    <uses-permission android:name="com.pax.permission.UPDATE_APP" />
+    <uses-permission android:name="android.permission.NFC"/>
+
     <!--    <uses-permission android:name="com.sunmi.perm.LED" />-->
     <!--    <uses-permission android:name="com.sunmi.perm.MSR" />-->
     <!--    <uses-permission android:name="com.sunmi.perm.ICC" />-->
@@ -48,9 +56,11 @@
     <uses-sdk  tools:overrideLibrary="com.efinance.eppclib,com.example.iskrawater,
     com.center.khaless_water_handheld,com.efinance.eppclibwater,com.vfi.smartpos.deviceservice,
     com.electrometer.gas,io.github.ponnamkarthik.toast.fluttertoast,com.sunmi.library,
-    com.electrometer.gas_verifonex990,com.electrometer.gas,
-    com.journeyapps.barcodescanner,net.touchcapture.qr.flutterqr" />
-
+    com.electrometer.gas_verifonex990,com.electrometer.gas,com.twwm.share_files_and_screenshot_widgets,
+    com.journeyapps.barcodescanner,net.touchcapture.qr.flutterqr,com.fawry.nfc" />
+    <queries>
+        <package android:name="com.zainpay.egypt" />
+    </queries>
     <application
         android:name=".BasicClass"
         android:allowBackup="true"

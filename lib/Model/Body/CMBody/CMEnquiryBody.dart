@@ -10,6 +10,7 @@ class CMEnquiryBody {
   String inqueryAmount;
   String MachineSerial;
   String CardCount;
+  String VersionID;
   dynamic serviceId;
   int serviceVersion;
 
@@ -19,6 +20,7 @@ class CMEnquiryBody {
     required this.inqueryAmount,
     required this.MachineSerial,
     required this.CardCount,
+    required this.VersionID,
     required this.serviceId,
     required this.serviceVersion,
   });
@@ -29,6 +31,7 @@ class CMEnquiryBody {
     inqueryAmount: json["InqueryAmount"],
     MachineSerial: json["MachineSerial"],
     CardCount: json["CardCount"],
+    VersionID: json["VersionID"],
     serviceId: json["ServiceId"],
     serviceVersion: json["ServiceVersion"],
   );
@@ -39,6 +42,7 @@ class CMEnquiryBody {
     "InqueryAmount": inqueryAmount,
     "MachineSerial": MachineSerial,
     "CardCount": CardCount,
+    "VersionID": VersionID,
     "ServiceId": serviceId,
     "ServiceVersion": serviceVersion,
   };

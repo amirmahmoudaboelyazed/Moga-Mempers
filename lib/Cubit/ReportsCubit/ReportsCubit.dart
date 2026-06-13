@@ -40,6 +40,7 @@ import '../../Model/Response/ReportsResponse/MandoubRequestedCreditResults.dart'
 import '../../Model/Response/ReportsResponse/RequestedCreditMovementsDetialesResponse.dart';
 import '../../Model/Response/ReportsResponse/ResellerRequestedCreditReportResponse.dart';
 import '../../Model/Response/ServicesResponse/MainPrintResponse.dart';
+import '../../Ui/Screens/Reports/CreditMovementsReport/CreditMovmentReportForCashDetails.dart';
 import '../../Ui/Screens/Reports/DetailedReport/DetailedReportResult.dart';
 import '../../Ui/Screens/Reports/RePrintCardsReport/RePrintCardsReportResult.dart';
 import '../../Ui/Screens/SellersServices/TermBalance/ResellerRequestedCreditDetails.dart';
@@ -62,14 +63,19 @@ class ReportsCubit extends Cubit<ReportsState> {
   getCreditMovementReportsNew(
       BuildContext context, CreditMovementsReportNewBody body) async {
     try {
-      http.Response response = await getCreditMovementsReportNewApi(body);
-      int statusCode = response.statusCode;
-      print(response.body);
+      var response = await getCreditMovementsReportNewApi(body);
+      final statusCode = response.statusCode;
+      // print(response.body);
       Progress.dismiss();
       if (statusCode == 200) {
-        log("response.body: ${response.body} ");
-        CreditMovementsReportResponse creditMovementsReportResponse =
-            CreditMovementsReportResponse.fromJson(json.decode(response.body));
+        // log("response.body: ${response.body} ");
+        // CreditMovementsReportResponse creditMovementsReportResponse =
+        //     CreditMovementsReportResponse.fromJson(json.decode(response.body));
+
+        final localMap = Map<String, dynamic>.from(response.data);
+        final creditMovementsReportResponse =
+            CreditMovementsReportResponse.fromJson(localMap);
+
         if (creditMovementsReportResponse.code == 200) {
           // Navigator.push(
           //     context,
@@ -89,7 +95,8 @@ class ReportsCubit extends Cubit<ReportsState> {
           (route) => false,
         );
       } else {
-        UtilsFunctions.createToast(response.body.toString());
+        UtilsFunctions.createToast(
+            Translations.of(context)!.errorPleaseTryAgain);
       }
     } catch (e) {
       print("e" + e.toString());
@@ -234,14 +241,15 @@ class ReportsCubit extends Cubit<ReportsState> {
   getCreditMovementReports(BuildContext context, String version,
       CreditMovementsReportBody body) async {
     try {
-      http.Response response = await getCreditMovementsReportApi(version, body);
-      int statusCode = response.statusCode;
-      print(response.body);
+      var response = await getCreditMovementsReportApi(version, body);
+      final statusCode = response.statusCode;
+      // print(response.body);
       Progress.dismiss();
       if (statusCode == 200) {
-        log("response.body: ${response.body} ");
-        CreditMovementsReportResponse creditMovementsReportResponse =
-            CreditMovementsReportResponse.fromJson(json.decode(response.body));
+        // log("response.body: ${response.body} ");
+        final localMap = Map<String, dynamic>.from(response.data);
+        final creditMovementsReportResponse =
+            CreditMovementsReportResponse.fromJson(localMap);
 
         if (creditMovementsReportResponse.code == 200) {
           List<CreditMovementData>? filteredList =
@@ -290,7 +298,8 @@ class ReportsCubit extends Cubit<ReportsState> {
           (route) => false,
         );
       } else {
-        UtilsFunctions.createToast(response.body.toString());
+        UtilsFunctions.createToast(
+            Translations.of(context)!.errorPleaseTryAgain);
       }
     } catch (e) {
       print("e" + e.toString());
@@ -302,14 +311,14 @@ class ReportsCubit extends Cubit<ReportsState> {
   getCardsMovementReports(BuildContext context, String version,
       CreditMovementsReportBody body) async {
     try {
-      http.Response response = await getCreditMovementsReportApi(version, body);
-      int statusCode = response.statusCode;
-      print(response.body);
+      var response = await getCreditMovementsReportApi(version, body);
+      final statusCode = response.statusCode;
+      // print(response.body);
       Progress.dismiss();
       if (statusCode == 200) {
-        log("response.body: ${response.body} ");
-        CreditMovementsReportResponse creditMovementsReportResponse =
-            CreditMovementsReportResponse.fromJson(json.decode(response.body));
+        final localMap = Map<String, dynamic>.from(response.data);
+        final creditMovementsReportResponse =
+            CreditMovementsReportResponse.fromJson(localMap);
 
         if (creditMovementsReportResponse.code == 200) {
           List<CreditMovementData> filteredList =
@@ -350,7 +359,8 @@ class ReportsCubit extends Cubit<ReportsState> {
           (route) => false,
         );
       } else {
-        UtilsFunctions.createToast(response.body.toString());
+        UtilsFunctions.createToast(
+            Translations.of(context)!.errorPleaseTryAgain);
       }
     } catch (e) {
       print("e" + e.toString());
@@ -525,11 +535,19 @@ class ReportsCubit extends Cubit<ReportsState> {
         PrintResponse printResponse =
             PrintResponse.fromJson(json.decode(response.body));
         if (printResponse.code == 200) {
-          Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => CreditMovementsReportDetails(
-                      printResponse.data!, title)));
+          if (Common.IsGomlaCashMerchant!) {
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => CreditMovementsReportForCashDetails(
+                        printResponse.data!, title)));
+          } else {
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => CreditMovementsReportDetails(
+                        printResponse.data!, title)));
+          }
         } else {
           UtilsFunctions.createToast(printResponse.message!);
         }
@@ -594,30 +612,46 @@ class ReportsCubit extends Cubit<ReportsState> {
     await Common.platform.invokeMethod(Common.Print + type, printCardList);
   }
 
+  Map<String, dynamic> base64ToJsonStepByStep(String base64String) {
+    // Step 1: Decode Base64 string into a list of bytes
+    List<int> bytes = base64Decode(base64String);
+
+    // Step 2: Convert the bytes into a normal UTF-8 string
+    String jsonString = utf8.decode(bytes);
+
+    // Step 3: Parse the string into a Dart Map
+    Map<String, dynamic> jsonMap = jsonDecode(jsonString);
+
+    return jsonMap;
+  }
+
   mainPrint(BuildContext context, transactionId) async {
     try {
       PrintBody body = PrintBody(transactionNumber: transactionId);
-      http.Response response = await mainPrintApi(body);
-      int statusCode = response.statusCode;
+      var response = await mainPrintForReportsApi(body);
+      final statusCode = response.statusCode;
 
       if (statusCode == 200) {
-        MainPrintResponse printResponse =
-            MainPrintResponse.fromJson(json.decode(response.body));
+        final localMap = Map<String, dynamic>.from(response.data);
+        log(localMap.toString());
+        final printResponse = MainPrintResponse.fromJson(localMap);
+        // MainPrintResponse printResponse =
+        //     MainPrintResponse.fromJson(json.decode(response.body));
         if (printResponse.code == 200) {
           // String printBodyBase64 = Common.convertBodyToBase64(printResponse.data?.body);
           // print('printBodyBase64:: ${printResponse.data}');
 
           var type = await Common.getMachineType();
-          if (type == "SUNMI") {
-            String decodedJsonString = utf8.decode(base64.decode(printResponse.data!));
+          if (type == "SUNMI" || type == "PAX" || type == "qcom" || type == "Verifone") {
+            // String decodedJsonString = utf8.decode(base64.decode(printResponse.data!));
 
-            Map<String, dynamic> printMap = jsonDecode(decodedJsonString);
+            // Map<String, dynamic> printMap = jsonDecode(decodedJsonString);
 
             await Common.platform
-                .invokeMethod(Common.Print + type, printMap).then((value) {
-
+                .invokeMethod(Common.Print + type,
+                    base64ToJsonStepByStep(printResponse.data!))
+                .then((value) {
               Progress.dismiss();
-
             });
           } else {
             Progress.dismiss();
@@ -641,7 +675,7 @@ class ReportsCubit extends Cubit<ReportsState> {
         );
       } else {
         Progress.dismiss();
-        print(response.body);
+        // print(response.body);
         UtilsFunctions.createToast(statusCode.toString());
       }
     } catch (e) {
@@ -730,7 +764,7 @@ class ReportsCubit extends Cubit<ReportsState> {
             } else {
               bool mobile = await isMobile();
               if (mobile) {
-
+                // mainPrint(context, printResponse.data!.transactionId!);
                 _printToBluetooth(printResponse.data);
               } else {
                 mainPrint(context, printResponse.data!.transactionId!);

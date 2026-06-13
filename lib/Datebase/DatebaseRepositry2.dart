@@ -458,6 +458,20 @@ class DataBaseRepositry2 {
 
     return favList;
   }
+
+
+  static Future<List<Service>> getAllServices() async {
+    final database =
+    await $FloorAppDatabase.databaseBuilder('app_database.db').build();
+    final servicesDao = database.serviceDao;
+    List<Service> list = await servicesDao.getAllServices();
+
+
+    return list;
+  }
+
+
+
   static Future<List<Category>> getCategories() async {
     final db = await DBProvider.database;
     return db.categoryDao.getCategories();

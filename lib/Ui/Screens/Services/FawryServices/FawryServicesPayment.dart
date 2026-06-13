@@ -38,6 +38,8 @@ class FawryServicesPayment extends StatefulWidget {
   CardData cardData;
   String cardType;
   int serviceVersion;
+  String ElcCardtype;
+  String serviceCat;
 
   FawryServicesPayment(
       this.serviceID,
@@ -47,6 +49,8 @@ class FawryServicesPayment extends StatefulWidget {
       this.cardData,
       this.cardType,
       this.serviceVersion,
+      this.ElcCardtype,
+      this.serviceCat,
       );
 
   @override
@@ -230,7 +234,7 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
       _isClicked = true; // 👈 مهم
 
       BlocProvider.of<ServicesCubit>(context).payFawryServices(context, "V1",
-          fawryPaymentBody, serviceID, serviceName, widget.cardType);
+          fawryPaymentBody, serviceID, serviceName, widget.cardType,widget.ElcCardtype,widget.serviceCat);
     } else {
       UtilsFunctions.createToast("قيمة غير متاحة");
     }
@@ -503,7 +507,7 @@ class _FawryServicesPayment extends State<FawryServicesPayment> {
           Navigator.pushAndRemoveUntil<dynamic>(
             context,
             MaterialPageRoute<dynamic>(
-              builder: (BuildContext context) => Home(),
+              builder: (BuildContext context) => MainHome(),
             ),
                 (route) => false,
           );

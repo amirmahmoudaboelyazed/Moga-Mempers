@@ -9,27 +9,54 @@ import 'package:mogapayment/Model/Response/HomeResponse/AppInfoResponse.dart';
 import '../Model/Response/HomeResponse/NotificationsResponse.dart';
 import 'ApiClient.dart';
 
-Future<http.Response> getAccountInfoApi() async {
-  try {
+Future<Response> getAccountInfoApi() async {
 
-    var url ="api/Account/GetAccountInfo";
-    var header = await Common.requestHeaderWithToken();
-    return http
-        .post(
-      Uri(
-          scheme: "https",
-          host: AppUrl.AppDomain,
-          path: url),
-      headers: header,
-    )
-        .then((http.Response response) async {
-      print("statusCode" + response.statusCode.toString());
-      print("res" + response.body.toString());
-      return response;
-    });
+
+  try {
+    final String path = "api/Account/GetAccountInfo";
+    final machineSerial = await Common.getMachineSerial();
+    final response = await ApiClient.dio.post(
+      path,
+      // data: body.toJson(),
+
+      queryParameters: {
+        "machineSerial": machineSerial,
+      },
+    );
+
+    return response;
+
+  } on DioException catch (e) {
+    if (e.type == DioExceptionType.connectionTimeout || e.type == DioExceptionType.receiveTimeout) {
+      throw Exception("انتهت مهلة الاتصال بالخادم، يرجى المحاولة لاحقاً");
+    }
+    throw Exception("لا يمكن الوصول للمزود حالياً، شيك على الإنترنت");
   } catch (e) {
-    throw Exception("Error while fetching data");
+    print(e);
+    throw Exception("حدث خطأ أثناء جلب البيانات");
   }
+
+
+  // try {
+  //
+  //   var url ="api/Account/GetAccountInfo";
+  //   var header = await Common.requestHeaderWithToken();
+  //   return http
+  //       .post(
+  //     Uri(
+  //         scheme: "https",
+  //         host: AppUrl.AppDomain,
+  //         path: url),
+  //     headers: header,
+  //   )
+  //       .then((http.Response response) async {
+  //     print("statusCode" + response.statusCode.toString());
+  //     print("res" + response.body.toString());
+  //     return response;
+  //   });
+  // } catch (e) {
+  //   throw Exception("Error while fetching data");
+  // }
 }
 Future<Response> getBalanceApi() async {
   try {

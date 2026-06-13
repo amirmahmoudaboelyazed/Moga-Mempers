@@ -20,16 +20,12 @@ public class SunmiPrintManager  {
         this.context = context;
     }
 
-    // =========================
-    // INIT
-    // =========================
+
     public void init() {
         SunmiPrintHelper.getInstance().initSunmiPrinterService(context);
     }
 
-    // =========================
-    // ENTRY POINT
-    // =========================
+
     public void printFromJson(Map<String, Object> json, PrintCallback callback) {
 
         try {
@@ -40,9 +36,7 @@ public class SunmiPrintManager  {
         }
     }
 
-    // =========================
-    // SINGLE PRINT
-    // =========================
+
     private void printSingle(JSONObject data, PrintCallback callback) {
 
         try {
@@ -74,94 +68,7 @@ public class SunmiPrintManager  {
         }
     }
 
-    // =========================
-    // BUILD BITMAP FROM JSON
-    // =========================
-//    private Bitmap buildBitmap(JSONObject obj) throws Exception {
-//        Bitmap src = BitmapFactory.decodeResource(context.getResources(), R.drawable.newimage);
-//
-//        int finalWidth = src.getWidth() - 90;
-//        Bitmap bm = Bitmap.createBitmap(finalWidth, 3000, Bitmap.Config.ARGB_8888);
-//
-//        Canvas canvas = new Canvas(bm);
-//        TextUtilsSunmi textUtils = new TextUtilsSunmi(canvas, context);
-//        textUtils.initCanvas(bm);
-//        textUtils.setStaticFont();
-//
-//        int startY = 20;
-//        int maxHeightHeader = 0;
-//
-//        Paint paint = new Paint();
-//        paint.setAntiAlias(true);
-//
-//
-//        int qrSize = 220;
-//        float qrX = 0;
-//        Bitmap qrBitmap = null;
-//
-//        if (obj.has("qr")) {
-//            String qrValue = obj.optString("qr", "");
-//            if (!qrValue.isEmpty()) {
-//                qrBitmap = generateQRCode(qrValue, qrSize, qrSize);
-//                if (qrBitmap != null) {
-//                    qrX = finalWidth - qrBitmap.getWidth() - 50;
-//
-//                    canvas.drawBitmap(qrBitmap, qrX, startY, paint);
-//                    maxHeightHeader = qrBitmap.getHeight();
-//                }
-//            }
-//        }
-//
-//        if (obj.has("logo")) {
-//            Bitmap logo = decodeBase64(obj.optString("logo"));
-//            if (logo != null) {
-//                int logoWidth = 200;
-//                int logoHeight = (logo.getHeight() * logoWidth) / logo.getWidth();
-//                Bitmap resizedLogo = Bitmap.createScaledBitmap(logo, logoWidth, 190, true);
-//
-//
-//                int spaceBetween = 50;
-//                float logoX = qrX - resizedLogo.getWidth() - spaceBetween;
-//
-//                if (logoX < 30) {
-//                    logoX = 30;
-//                }
-//
-//                canvas.drawBitmap(resizedLogo, logoX, startY, paint);
-//
-//                maxHeightHeader = Math.max(maxHeightHeader, resizedLogo.getHeight());
-//            }
-//        }
-//
-//        int y = startY + maxHeightHeader;
-//
-//        // ================= الـ BODY =================
-//        JSONArray body = obj.getJSONArray("body");
-//        for (int i = 0; i < body.length(); i++) {
-//            JSONArray row = body.getJSONArray(i);
-//
-//
-//
-//            for (int j = 0; j < row.length(); j++) {
-//                JSONObject item = row.getJSONObject(j);
-//                String text = item.optString("text", "");
-//                String dir = item.optString("dir", "center");
-//                int size = parseSize(item.optString("size", "20"));
-//
-//                if ("center".equals(dir)) {
-//                    textUtils.setTextSize(size);
-//                    textUtils.drawTextCenterSunmi(text, y);
-//                } else {
-//                    textUtils.setTextSize(size);
-//                    textUtils.drawTextRight(text, y);
-//                }
-//                y += size + 15;
-//            }
-//        }
-//
-////        y += 30;
-//        return Bitmap.createBitmap(bm, 0, 0, finalWidth, Math.min(y, bm.getHeight()));
-//    }
+
 
     private Bitmap buildBitmap(JSONObject obj) throws Exception {
         Bitmap src = BitmapFactory.decodeResource(context.getResources(), R.drawable.newimage);
@@ -246,11 +153,9 @@ public class SunmiPrintManager  {
                 y += size + 15;
             }
 
-            // أضف مسافة إضافية بين نهاية العملية الحالية وبداية العملية القادمة (الهيدر الجديد)
-            y += 10;
         }
 
-        return Bitmap.createBitmap(bm, 0, 0, finalWidth, Math.min(y, bm.getHeight()));
+        return Bitmap.createBitmap(bm, 0, 0, finalWidth,y);
     }
 
 

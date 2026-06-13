@@ -20,7 +20,7 @@ import 'package:mogapayment/Utils/FontSizeFile.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:screenshot/screenshot.dart';
-import 'package:share_plus/share_plus.dart';
+// import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../Cubit/ServicesCubit/ServicesCubit.dart';
@@ -969,7 +969,7 @@ class _ArchivedCreditMovmentReportDetails
     print(imagePath);
     imagePath.writeAsBytes(pngBytes);
 
-    await Share.shareFiles([imagePath.path]);
+    // await Share.shareFiles([imagePath.path]);
   }
 
   _getPrintDetails(int transactionId) {

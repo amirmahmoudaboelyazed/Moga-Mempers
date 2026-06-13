@@ -161,25 +161,27 @@ class _ParameterTile extends State<ParameterTile> {
                         ),
                         onTap: () async {
                           Permission permission = Permission.contacts;
-                          permission.request();
+                          await permission.request();
                           Contact? contact =
                               await _contactPicker.selectContact();
 
-                          setState(() {
-                            _contact = contact;
-                            controller.text = _contact!.phoneNumbers![0];
-                            if (controller.text.isNotEmpty) {
-                              controller.text = controller.text
-                                  .replaceAll(" ", "")
-                                  .replaceAll(".", "")
-                                  .replaceAll("-", "")
-                                  .replaceAll("+2", "")
-                                  .replaceAll("+", "");
-                              if (controller.text.startsWith("002")) {
-                                controller.text = controller.text.substring(2);
-                              }
+                          if (contact != null &&
+                              contact.phoneNumbers != null &&
+                              contact.phoneNumbers!.isNotEmpty) {
+                            String phoneNum = contact.phoneNumbers![0];
+                            // Keep only digits
+                            phoneNum = phoneNum.replaceAll(RegExp(r'\D'), '');
+                            // Normalise Egyptian numbers
+                            if (phoneNum.startsWith("20") && phoneNum.length == 12) {
+                              phoneNum = phoneNum.substring(1);
+                            } else if (phoneNum.startsWith("0020") && phoneNum.length == 14) {
+                              phoneNum = phoneNum.substring(3);
                             }
-                          });
+                            setState(() {
+                              _contact = contact;
+                              controller.text = phoneNum;
+                            });
+                          }
                         },
                       )
                     : Container(),

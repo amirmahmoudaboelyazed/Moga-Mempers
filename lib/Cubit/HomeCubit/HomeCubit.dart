@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -41,8 +42,6 @@ class HomeCubit extends Cubit<HomeState> {
   static HomeCubit get(context) => BlocProvider.of(context);
   List<Service> searchedList = [];
 
-
-
 //////get all services /////////
   getAllServices(BuildContext context, id) async {
     try {
@@ -76,7 +75,6 @@ class HomeCubit extends Cubit<HomeState> {
       emit(FavouritesErrorState(ex.toString()));
     }
   }
-
 
   //////////////// Update Fav ////////////////////
 
@@ -171,8 +169,7 @@ class HomeCubit extends Cubit<HomeState> {
       var response = await getServiceBySearchTextApi(serviceBody);
       print("ServiceBySearchText.code: ${response.code}");
 
-
-      if (response.code == 200&& response.data != null) {
+      if (response.code == 200 && response.data != null) {
         final data = response.data!;
 
         // print('ServiceBySearchCategories: ${response.data!.item!.categories!.first.nameAr}');
@@ -180,26 +177,24 @@ class HomeCubit extends Cubit<HomeState> {
         // print('ServiceBySearchServices: ${response.data!.item!.services!.first.nameAr}');
         // print('ServiceBySearchParameters: ${response.data!.item!.parameters!.first.nameAr}');
         saveSearchedService(context, data);
-
       } else if (response.code == 404) {
         ServicesProgress.dismiss();
         UtilsFunctions.createToast("الخدمة غير متاحة حاليًا");
-
       } else if (response.code == 401) {
         ServicesProgress.dismiss();
         UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
       } else if (response.code == 500) {
         ServicesProgress.dismiss();
-        UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+        UtilsFunctions.createToast(
+            Translations.of(context)!.errorPleaseTryAgain);
       } else {
-
         Common.logout();
         Navigator.pushAndRemoveUntil<dynamic>(
           context,
           MaterialPageRoute<dynamic>(
             builder: (BuildContext context) => Login(),
           ),
-              (route) => false,
+          (route) => false,
         );
       }
     } catch (e) {
@@ -248,8 +243,10 @@ class HomeCubit extends Cubit<HomeState> {
     try {
       var response = await getPartialServicesListApi(serviceID, isBulk);
       print("response.code: ${response.code}");
-      print("response.data.removedCategories!: ${response.data!.removedCategories}");
-      print("response.data.removedProviders!: ${response.data!.removedProviders}");
+      print(
+          "response.data.removedCategories!: ${response.data!.removedCategories}");
+      print(
+          "response.data.removedProviders!: ${response.data!.removedProviders}");
 
       if (response.code == 200) {
         final data = response.data!;
@@ -304,7 +301,8 @@ class HomeCubit extends Cubit<HomeState> {
         UtilsFunctions.createToast(Translations.of(context)!.userNotFound);
       } else if (response.code == 500) {
         ServicesProgress.dismiss();
-        UtilsFunctions.createToast(Translations.of(context)!.errorPleaseTryAgain);
+        UtilsFunctions.createToast(
+            Translations.of(context)!.errorPleaseTryAgain);
       } else {
         ServicesProgress.dismiss();
         Common.logout();
@@ -313,7 +311,7 @@ class HomeCubit extends Cubit<HomeState> {
           MaterialPageRoute<dynamic>(
             builder: (BuildContext context) => Login(),
           ),
-              (route) => false,
+          (route) => false,
         );
       }
     } catch (e) {
@@ -322,7 +320,6 @@ class HomeCubit extends Cubit<HomeState> {
       UtilsFunctions.createToast(e.toString());
     }
   }
-
 
   getUnsavedItems(BuildContext context, String itemId, int type) async {
     ServicesProgress.show(context);
@@ -468,7 +465,7 @@ class HomeCubit extends Cubit<HomeState> {
       //   return false;
       // }
 
-      return  await DataBaseRepositry2.clearAllDatabase();
+      return await DataBaseRepositry2.clearAllDatabase();
     } catch (e) {
       errorMessage(context);
       return false;
@@ -507,18 +504,21 @@ class HomeCubit extends Cubit<HomeState> {
       return false;
     }
   }
-  updateServices(BuildContext context, serviceListResponse.Data servicesData) async {
+
+  updateServices(
+      BuildContext context, serviceListResponse.Data servicesData) async {
     try {
       await DataBaseRepositry2.storeData(servicesData, context);
       SharedPreferences prefs = await SharedPreferences.getInstance();
-          prefs.setString(Common.Version, servicesData.version?.api ?? "");
-          prefs.setBool(Common.isNewServices, false);
-          if(servicesData.lastServiceID !=null){
-            prefs.setInt(Common.LastServiceID, servicesData.lastServiceID!);
-          }
-          if (servicesData.serviceListVersion != null) {
-            prefs.setInt(Common.ServiceListVersion, servicesData.serviceListVersion! );
-          }
+      prefs.setString(Common.Version, servicesData.version?.api ?? "");
+      prefs.setBool(Common.isNewServices, false);
+      if (servicesData.lastServiceID != null) {
+        prefs.setInt(Common.LastServiceID, servicesData.lastServiceID!);
+      }
+      if (servicesData.serviceListVersion != null) {
+        prefs.setInt(
+            Common.ServiceListVersion, servicesData.serviceListVersion!);
+      }
 
       // ServicesProgress.dismiss();
       Common.speak("update_done");
@@ -527,7 +527,7 @@ class HomeCubit extends Cubit<HomeState> {
         MaterialPageRoute<dynamic>(
           builder: (BuildContext context) => MainHome(),
         ),
-            (route) => false,
+        (route) => false,
       );
       // Navigator.pushAndRemoveUntil<dynamic>(
       //   context,
@@ -540,13 +540,6 @@ class HomeCubit extends Cubit<HomeState> {
       errorMessage(context);
     }
   }
-
-
-
-
-
-
-
 
   // updateServices(
   //     BuildContext context,
@@ -600,7 +593,8 @@ class HomeCubit extends Cubit<HomeState> {
   //   }
   // }
 
-  saveSearchedService(BuildContext context, serviceListResponse.Data data) async {
+  saveSearchedService(
+      BuildContext context, serviceListResponse.Data data) async {
     try {
       final item = data.item;
       final hasData = item != null &&
@@ -621,7 +615,7 @@ class HomeCubit extends Cubit<HomeState> {
           MaterialPageRoute<dynamic>(
             builder: (BuildContext context) => MainHome(),
           ),
-              (route) => false,
+          (route) => false,
         );
       } else {
         ServicesProgress.dismiss();
@@ -634,7 +628,6 @@ class HomeCubit extends Cubit<HomeState> {
       errorMessage(context);
     }
   }
-
 
   updateUnsavedData(
       BuildContext context, serviceListResponse.Data servicesData) async {
@@ -696,11 +689,14 @@ class HomeCubit extends Cubit<HomeState> {
   getAccountInfo(BuildContext context) async {
     try {
       emit(AccountInfoLoadState());
-      http.Response response = await getAccountInfoApi();
-      int statusCode = response.statusCode;
+      var response = await getAccountInfoApi();
+      final statusCode = response.statusCode;
       if (statusCode == 200) {
-        c2.AccountInfoResponse accountInfoResponse =
-            c2.AccountInfoResponse.fromJson(json.decode(response.body));
+        final localMap = Map<String, dynamic>.from(response.data);
+        final accountInfoResponse = c2.AccountInfoResponse.fromJson(localMap);
+
+        // c2.AccountInfoResponse accountInfoResponse =
+        //     c2.AccountInfoResponse.fromJson(json.decode(response.body));
         emit(AccountInfoSuccessState(accountInfoResponse));
       } else if (statusCode == 401) {
         Common.logout();
@@ -720,27 +716,31 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-
-
   /////////////// Balance //////////////////////
 
   getBalance(BuildContext context, bool isUpdate) async {
     try {
       emit(BalanceLoadingState());
-     final response = await getBalanceApi();
+      final response = await getBalanceApi();
       final statusCode = response.statusCode;
       if (statusCode == 200) {
         final localMap = Map<String, dynamic>.from(response.data);
+        log(localMap.toString());
         final balanceResponse = c3.BalanceResponse.fromJson(localMap);
+
+        // Common.IsGomlaCashMerchant =
+        //     balanceResponse.data!.IsGomlaCashMerchant ?? false;
         // c3.BalanceResponse balanceResponse =
         //     c3.BalanceResponse.fromJson(json.decode(response.body));
         if (!isUpdate) {
           SharedPreferences prefs = await SharedPreferences.getInstance();
-          double total=balanceResponse.data!.serviceCredit! + balanceResponse.data!.cashCredit! + balanceResponse.data!.AirTimeCredit!;
-          prefs.setDouble(Common.CurrentServiceBalance, balanceResponse.data!.serviceCredit!);
-          if (total< 500) {
-            if (prefs.getDouble(Common.CurrentBalance) !=
-                total) {
+          double total = balanceResponse.data!.serviceCredit! +
+              balanceResponse.data!.cashCredit! +
+              balanceResponse.data!.AirTimeCredit!;
+          prefs.setDouble(Common.CurrentServiceBalance,
+              balanceResponse.data!.serviceCredit!);
+          if (total < 500) {
+            if (prefs.getDouble(Common.CurrentBalance) != total) {
               Future.delayed(Duration(milliseconds: 1500), () {
                 Common.speak("low_balance");
                 prefs.setDouble(Common.CurrentBalance, total);

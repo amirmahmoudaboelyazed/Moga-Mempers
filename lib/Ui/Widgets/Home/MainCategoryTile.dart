@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mogapayment/Ui/Screens/Home/Home.dart';
 import 'package:mogapayment/Ui/Screens/Services/Favourite.dart';
+import 'package:mogapayment/Ui/Screens/Services/ProvidersForCashMerchants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import 'package:mogapayment/Model/Response/HomeResponse/BalanceResponse.dart'
+as c3;
+import '../../../Cubit/HomeCubit/HomeCubit.dart';
 import '../../../Model/General/MainCategory.dart';
+import '../../../Repositry/HomeRepositry.dart';
 import '../../../Utils/Colors/GeneralColor.dart';
 import '../../../Utils/Common.dart';
 import '../../../Utils/FontSizeFile.dart';
@@ -50,18 +54,18 @@ class _MainCategoryTile extends State<MainCategoryTile> {
         child: Directionality(
           textDirection: TextDirection.rtl, // For RTL languages like Arabic
           child: Container(
-              width: MediaQuery.of(context).size.width*.20,
-              height: MediaQuery.of(context).size.height*.22,
+              width: MediaQuery.of(context).size.width * .20,
+              height: MediaQuery.of(context).size.height * .22,
               decoration: BoxDecoration(
-                border: Border.all(width:1, color: GeneralColor.appColor),
+                border: Border.all(width: 1, color: GeneralColor.appColor),
                 borderRadius: BorderRadius.circular(15.0),
               ),
               margin: const EdgeInsets.fromLTRB(5, 0, 5, 5),
               child: Center(
                 child: Image.asset(
                   mainCategory.img!,
-                  width: MediaQuery.of(context).size.width*.17,
-                  height: MediaQuery.of(context).size.height*.17,
+                  width: MediaQuery.of(context).size.width * .17,
+                  height: MediaQuery.of(context).size.height * .17,
                   fit: BoxFit.fill,
                 ),
               )),
@@ -71,18 +75,67 @@ class _MainCategoryTile extends State<MainCategoryTile> {
         });
   }
 
-  onTap(String name) {
+  onTap(String name) async {
     if (name == Translations.of(context)!.services) {
-      Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+      if (Common.IsGomlaCashMerchant != null) {
+        if (Common.IsGomlaCashMerchant == true) {
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => ProvidersForCashMerchants()));
+        } else {
+          Navigator.push(
+              context, MaterialPageRoute(builder: (context) => Home()));
+        }
+      } else {
+        try {
+          final response = await getBalanceApi();
+          final statusCode = response.statusCode;
+          if (statusCode == 200) {
+            final localMap = Map<String, dynamic>.from(response.data);
+            final balanceResponse = c3.BalanceResponse.fromJson(localMap);
+            setState(() {
+              Common.IsGomlaCashMerchant =
+                  balanceResponse.data!.IsGomlaCashMerchant ?? false;
+            });
+
+            if (Common.IsGomlaCashMerchant == true) {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => ProvidersForCashMerchants()));
+            } else {
+              Navigator.push(
+                  context, MaterialPageRoute(builder: (context) => Home()));
+            }
+          } else if (statusCode == 401) {
+            Common.logout();
+            Navigator.pushAndRemoveUntil<dynamic>(
+              context,
+              MaterialPageRoute<dynamic>(
+                builder: (BuildContext context) => Login(),
+              ),
+              (route) => false,
+            );
+          } else {
+            Navigator.push(
+                context, MaterialPageRoute(builder: (context) => Home()));
+          }
+        } catch (ex) {
+          Navigator.push(
+              context, MaterialPageRoute(builder: (context) => Home()));
+        }
+
+      }
     } else if (name == 'تقاريري') {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => ReportsCategory()));
-    }else if (name == Translations.of(context)!.favourite) {
+    } else if (name == Translations.of(context)!.favourite) {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => Favourite()));
     } else if (name == Translations.of(context)!.transferBalance) {
-      Navigator.push(
-          context, MaterialPageRoute(builder: (context) => CreditTransferCategory()));
+      Navigator.push(context,
+          MaterialPageRoute(builder: (context) => CreditTransferCategory()));
     } else if (name == Translations.of(context)!.sellersServices) {
       Navigator.push(context,
           MaterialPageRoute(builder: (context) => SellersServicesCategory()));
@@ -102,17 +155,16 @@ class _MainCategoryTile extends State<MainCategoryTile> {
               builder: (context) => CreditMovementsReport(
                     userCode: '',
                   )));
-    }
-    else if (name == "طباعه برقم العمليه") {
+    } else if (name == "طباعه برقم العمليه") {
+      Navigator.push(
+          context, MaterialPageRoute(builder: (context) => PrintByID()));
+    } else if (name == "اعادة طباعة كروت") {
       Navigator.push(
           context,
           MaterialPageRoute(
-              builder: (context) => PrintByID()));
-    }else if (name == "اعادة طباعة كروت") {
-      Navigator.push(
-          context,
-          MaterialPageRoute(
-              builder: (context) => RePrintCardsReport(userCode: '',)));
+              builder: (context) => RePrintCardsReport(
+                    userCode: '',
+                  )));
     } else if (name == Translations.of(context)!.billsReports) {
       Navigator.push(
           context, MaterialPageRoute(builder: (context) => BillsReports()));

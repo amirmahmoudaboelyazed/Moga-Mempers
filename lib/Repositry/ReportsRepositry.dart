@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'package:dio/dio.dart';
 import 'package:http/http.dart' as http;
 import 'package:mogapayment/Model/Body/ReportsBody/BillsReportsBody.dart';
 import 'package:mogapayment/Model/Body/ServicesBody/CreateLogBody.dart';
@@ -13,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../Model/Body/ReportsBody/DailyCreditBody.dart';
 import '../Model/Body/ReportsBody/DetailedReportBody.dart';
+import 'ApiClient.dart';
 
 
 /// Moga New Reports With Paging ///
@@ -36,23 +38,58 @@ Future<http.Response> getBillsReportsNewApi( BillsReportsNewBody billsReportsBod
   }
 }
 
-Future<http.Response> getCreditMovementsReportNewApi( CreditMovementsReportNewBody body) async {
-  try {
-    var url = "api/V2/Reports/GetCreditMovementsReport";
+Future<Response> getCreditMovementsReportNewApi( CreditMovementsReportNewBody body) async {
 
-    var header = await Common.requestHeaderWithToken();
-    return http
-        .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
-      body: json.encode(body),
-      headers: header,
-    )
-        .then((http.Response response) async {
-      return response;
-    });
+  try {
+    final String path = "api/V2/Reports/GetCreditMovementsReport";
+    final machineSerial = await Common.getMachineSerial();
+    final response = await ApiClient.dio.post(
+      path,
+      data: body.toJson(),
+
+      queryParameters: {
+        "machineSerial": machineSerial,
+      },
+    );
+
+    return response;
+
+  } on DioException catch (e) {
+    if (e.type == DioExceptionType.connectionTimeout || e.type == DioExceptionType.receiveTimeout) {
+      throw Exception("انتهت مهلة الاتصال بالخادم، يرجى المحاولة لاحقاً");
+    }
+    throw Exception("لا يمكن الوصول للمزود حالياً، شيك على الإنترنت");
   } catch (e) {
-    throw Exception("Error while fetching data");
+    print(e);
+    throw Exception("حدث خطأ أثناء جلب البيانات");
   }
+
+
+
+
+
+
+
+
+
+
+
+  // try {
+  //   var url = "api/V2/Reports/GetCreditMovementsReport";
+  //
+  //   var header = await Common.requestHeaderWithToken();
+  //   return http
+  //       .post(
+  //     Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+  //     body: json.encode(body),
+  //     headers: header,
+  //   )
+  //       .then((http.Response response) async {
+  //     return response;
+  //   });
+  // } catch (e) {
+  //   throw Exception("Error while fetching data");
+  // }
 }
 /// End ///
 
@@ -101,26 +138,29 @@ Future<http.Response> getArchivedBillsReportsApi(
   }
 }
 
-Future<http.Response> getCreditMovementsReportApi(String version, CreditMovementsReportBody body) async {
+Future<Response> getCreditMovementsReportApi(String version, CreditMovementsReportBody body) async {
   try {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    String version=   prefs.getString(Common.Version)??"V1";
-    print(version);
-    var url = "api/V1/Reports/GetCreditMovementsReport";
+    final String path = "api/V1/Reports/GetCreditMovementsReport";
+    final machineSerial = await Common.getMachineSerial();
+    final response = await ApiClient.dio.post(
+      path,
+      data: body.toJson(),
 
-    var header = await Common.requestHeaderWithToken();
-    return http
-        .post(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
-      body: json.encode(body),
-      headers: header,
-    )
-        .then((http.Response response) async {
-      final int statusCode = response.statusCode;
-      return response;
-    });
+      queryParameters: {
+        "machineSerial": machineSerial,
+      },
+    );
+
+    return response;
+
+  } on DioException catch (e) {
+    if (e.type == DioExceptionType.connectionTimeout || e.type == DioExceptionType.receiveTimeout) {
+      throw Exception("انتهت مهلة الاتصال بالخادم، يرجى المحاولة لاحقاً");
+    }
+    throw Exception("لا يمكن الوصول للمزود حالياً، شيك على الإنترنت");
   } catch (e) {
-    throw Exception("Error while fetching data");
+    print(e);
+    throw Exception("حدث خطأ أثناء جلب البيانات");
   }
 }
 

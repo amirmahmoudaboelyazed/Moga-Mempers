@@ -16,6 +16,7 @@ import 'package:mogapayment/Ui/Utils/UtilsFunctions.dart';
 import 'package:mogapayment/Ui/Widgets/Services/ParameterTile.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
+import '../../../Utils/Common.dart';
 import '../../../Utils/FontSizeFile.dart';
 import '../../../Utils/PhoneStorage.dart';
 
@@ -559,6 +560,7 @@ class _ServicesEnquiry extends State<ServicesEnquiry> {
 
     /// BUILD BODY
     EnquiryBody enquiryBody = EnquiryBody(
+      VersionID:Common.version,
       fields: listFields,
       MachineSerial: deviceId ?? "0000",
       currentServiceProviderId: isDynamic

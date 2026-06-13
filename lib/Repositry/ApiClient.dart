@@ -13,6 +13,9 @@ class ApiClient {
       baseUrl: "https://${AppUrl.AppDomain}/",
       responseType: ResponseType.json,
       validateStatus: (status) => status! < 600,
+      connectTimeout: const Duration(minutes: 3),
+      receiveTimeout: const Duration(minutes: 3),
+      sendTimeout: const Duration(minutes: 3),
     ),
   );
 

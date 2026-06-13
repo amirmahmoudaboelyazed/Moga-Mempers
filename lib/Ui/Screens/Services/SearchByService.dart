@@ -276,7 +276,8 @@ class EmployeeDataSource extends DataGridSource {
                 context,
                 e.ExceptionCase,
                 e.ServiceVersion,
-                e.fieldsAutoUpdateEnabled,e.ExceptionCase
+                e.fieldsAutoUpdateEnabled,e.ExceptionCase,
+                  e.isNFCService
 
               );
             },
@@ -299,7 +300,8 @@ class EmployeeDataSource extends DataGridSource {
                 context,
                 e.ExceptionCase,
                 e.ServiceVersion,
-                e.fieldsAutoUpdateEnabled,e.ExceptionCase
+                e.fieldsAutoUpdateEnabled,e.ExceptionCase,
+                  e.isNFCService
 
               );
             },

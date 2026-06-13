@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mogapayment/Ui/Utils/AppBarCustom.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
+import 'package:mogapayment/Utils/Common.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
 import '../../../Model/General/MainCategory.dart';
@@ -455,11 +456,11 @@ class _ReportsCategory extends State<ReportsCategory> {
         name: Translations.of(context)!.transactionsReports,
         img: "assets/images/212-removebg-preview.png"));
 
-    list.add(MainCategory(
+    Common.IsGomlaCashMerchant!?null :  list.add(MainCategory(
         name: "طباعه برقم العمليه",
         img: "assets/images/printById.png"));
 
-    list.add(MainCategory(
+    Common.IsGomlaCashMerchant!?null :   list.add(MainCategory(
         name: "اعادة طباعة كروت",
         img: "assets/images/rePrint.png"));
     // list.add(MainCategory(
@@ -468,13 +469,13 @@ class _ReportsCategory extends State<ReportsCategory> {
     // list.add(MainCategory(
     //     name: Translations.of(context)!.pendingBills,
     //     img: "assets/images/pending_transactions_report.png"));
-    list.add(MainCategory(
+    Common.IsGomlaCashMerchant!?null :  list.add(MainCategory(
         name: Translations.of(context)!.RequestedCredit,
         img: "assets/images/credit_report.png"));
     list.add(MainCategory(
         name: Translations.of(context)!.dailyCredit,
         img: "assets/images/daily_credit_report.png"));
-    list.add(MainCategory(
+  Common.IsGomlaCashMerchant!?null : list.add(MainCategory(
         name: Translations.of(context)!.detailedReport,
         img: "assets/images/detailed_credit_report.png"));
     // list.add(MainCategory(

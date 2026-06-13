@@ -16,6 +16,8 @@ import 'package:mogapayment/Ui/Widgets/Services/ParameterTile.dart';
 import 'package:mogapayment/Utils/Colors/GeneralColor.dart';
 import 'package:mogapayment/Utils/Language/translation_strings.dart';
 
+import '../../../../Utils/Common.dart';
+
 
 class BelbaeyServiceEnquiry extends StatefulWidget {
   String serviceID;
@@ -368,6 +370,7 @@ class _BelbaeyServiceEnquiry extends State<BelbaeyServiceEnquiry> {
       }
       EnquiryBody enquiryBody = EnquiryBody(
           fields: listFields,
+        VersionID:Common.version,
           MachineSerial: deviceId ?? "0000",
           // currentServiceProviderId: int.parse(currentProviderID),
           currentServiceProviderId: 0,
@@ -393,6 +396,7 @@ class _BelbaeyServiceEnquiry extends State<BelbaeyServiceEnquiry> {
 
       EnquiryBody enquiryBody = EnquiryBody(
           fields: listFields,
+        VersionID:Common.version,
           MachineSerial: deviceId ?? "0000",
           // currentServiceProviderId: int.parse(currentProviderID),
           currentServiceProviderId: 0,

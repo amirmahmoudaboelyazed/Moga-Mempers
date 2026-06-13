@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:mogapayment/Model/Body/SellersBody/airTimeTransfer.dart';
@@ -22,8 +23,10 @@ import '../Model/Response/SellersResponse/merchant_list_response.dart';
 import '../Model/Response/Tickets/ticket_types.dart';
 import '../Utils/AppUrl.dart';
 import '../Utils/Common.dart';
+import 'ApiClient.dart';
 
-Future<http.Response> createNewAgentApi(CreateNewAgentUnderAgentBody body) async {
+Future<http.Response> createNewAgentApi(
+    CreateNewAgentUnderAgentBody body) async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version = prefs.getString(Common.Version) ?? "V1";
@@ -93,25 +96,44 @@ Future<BanksResponse> getBanksApi() async {
 
 Future<CreditResponse> getCreditApi() async {
   try {
-    var url = "api/V1/Credit/GetAll";
-    var header = await Common.requestHeaderWithToken();
-    return http
-        .get(
-      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
-      headers: header,
-    )
-        .then((http.Response response) async {
-      print("statusCode" + response.statusCode.toString());
-      print("res" + response.body.toString());
-      // UtilsFunctions.createToast(response.body.toString());
+    final String path = "api/V1/Credit/GetAll";
+    final response = await ApiClient.dio.get(
+      path,
 
-      CreditResponse creditResponse =
-          CreditResponse.fromJson(json.decode(response.body));
-      return creditResponse;
-    });
+    );
+    final localMap = Map<String, dynamic>.from(response.data);
+    final creditResponse = CreditResponse.fromJson(localMap);
+    return creditResponse;
+  } on DioException catch (e) {
+    if (e.type == DioExceptionType.connectionTimeout ||
+        e.type == DioExceptionType.receiveTimeout) {
+      throw Exception("انتهت مهلة الاتصال بالخادم، يرجى المحاولة لاحقاً");
+    }
+    throw Exception("لا يمكن الوصول للمزود حالياً، شيك على الإنترنت");
   } catch (e) {
-    throw Exception("Error while fetching data");
+    throw Exception("حدث خطأ أثناء جلب البيانات");
   }
+
+  // try {
+  //   var url = "api/V1/Credit/GetAll";
+  //   var header = await Common.requestHeaderWithToken();
+  //   return http
+  //       .get(
+  //     Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+  //     headers: header,
+  //   )
+  //       .then((http.Response response) async {
+  //     print("statusCode" + response.statusCode.toString());
+  //     print("res" + response.body.toString());
+  //     // UtilsFunctions.createToast(response.body.toString());
+  //
+  //     CreditResponse creditResponse =
+  //         CreditResponse.fromJson(json.decode(response.body));
+  //     return creditResponse;
+  //   });
+  // } catch (e) {
+  //   throw Exception("Error while fetching data");
+  // }
 }
 
 Future<http.Response> addDepositApi(AddDepositBody body) async {
@@ -163,6 +185,7 @@ Future<http.Response> transferCreditApi(TransferBody body) async {
     throw Exception("Error while fetching data");
   }
 }
+
 //////////////////// transfer air time credit /////////////
 Future<http.Response> airTimeCreditTransferApi(AirTimeTransferBody body) async {
   try {
@@ -235,7 +258,6 @@ Future<http.Response> getDepositsReportApi(GetDepositBody body) async {
   }
 }
 
-
 Future<CreditResponse> getAllDepositStatusApi() async {
   try {
     var url = "api/V1/Bank/Deposit/GetAllDepositStatus";
@@ -258,7 +280,6 @@ Future<CreditResponse> getAllDepositStatusApi() async {
     throw Exception("Error while fetching data");
   }
 }
-
 
 ///////////////////// Tickets //////////////////
 
@@ -380,7 +401,7 @@ Future<ResellerAssignMachineDetails> getMachineDetailsApi(id) async {
       final int statusCode = response.statusCode;
 
       ResellerAssignMachineDetails details =
-      ResellerAssignMachineDetails.fromJson(json.decode(response.body));
+          ResellerAssignMachineDetails.fromJson(json.decode(response.body));
       return details;
     });
   } catch (e) {
@@ -388,53 +409,50 @@ Future<ResellerAssignMachineDetails> getMachineDetailsApi(id) async {
   }
 }
 
-  /// Link Api Companies With QR ///
+/// Link Api Companies With QR ///
 
-  Future<GetLoggedSessionsResponse> getLinkedDevicesApi() async {
-    try {
-      var url = "api/account/GetLoggedSessions";
-      var header = await Common.requestHeaderWithToken();
-      return http
-          .get(
-        Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
-        headers: header,
-      )
-          .then((http.Response response) async {
-        final int statusCode = response.statusCode;
+Future<GetLoggedSessionsResponse> getLinkedDevicesApi() async {
+  try {
+    var url = "api/account/GetLoggedSessions";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .get(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
 
-        GetLoggedSessionsResponse details =
-        GetLoggedSessionsResponse.fromJson(json.decode(response.body));
-        return details;
-      });
-    } catch (e) {
-      throw Exception("Error while fetching data");
-    }
+      GetLoggedSessionsResponse details =
+          GetLoggedSessionsResponse.fromJson(json.decode(response.body));
+      return details;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
   }
-    Future<LinkWebDeviceResponse> linkNewDeviceApi(String QrCode) async {
-      try {
-        var body = {
-          "QRCodeValue": QrCode
+}
 
-        };
-        var url = "api/account/LinkWebDevice";
-        var header = await Common.requestHeaderWithToken();
-        return http
-            .post(
-          Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
-          body: json.encode(body),
-          headers: header,
-        )
-            .then((http.Response response) async {
-          final int statusCode = response.statusCode;
-          LinkWebDeviceResponse details =
+Future<LinkWebDeviceResponse> linkNewDeviceApi(String QrCode) async {
+  try {
+    var body = {"QRCodeValue": QrCode};
+    var url = "api/account/LinkWebDevice";
+    var header = await Common.requestHeaderWithToken();
+    return http
+        .post(
+      Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
+      body: json.encode(body),
+      headers: header,
+    )
+        .then((http.Response response) async {
+      final int statusCode = response.statusCode;
+      LinkWebDeviceResponse details =
           LinkWebDeviceResponse.fromJson(json.decode(response.body));
-          return details;
-
-        });
-      } catch (e) {
-        throw Exception("Error while fetching data");
-      }
-    }
+      return details;
+    });
+  } catch (e) {
+    throw Exception("Error while fetching data");
+  }
+}
 
 Future<http.Response> logoutDeviceApi(LinkedDevicesData data) async {
   try {
@@ -442,7 +460,6 @@ Future<http.Response> logoutDeviceApi(LinkedDevicesData data) async {
       "Id": data.id,
       "BrowserName": data.browserName,
       "Platform": data.platform,
-
     };
     var url = "api/account/LogoutWebSession";
     var header = await Common.requestHeaderWithToken();
@@ -451,9 +468,9 @@ Future<http.Response> logoutDeviceApi(LinkedDevicesData data) async {
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
       body: json.encode(body),
       headers: header,
-    ).then((http.Response response) async {
+    )
+        .then((http.Response response) async {
       return response;
-
     });
   } catch (e) {
     throw Exception("Error while fetching data");
@@ -467,12 +484,11 @@ Future<http.Response> getWebTempCodeApi() async {
     return http
         .get(
       Uri(scheme: "https", host: AppUrl.AppDomain, path: url),
-
       headers: header,
-    ).then((http.Response response) async {
+    )
+        .then((http.Response response) async {
       print("res" + response.body.toString());
       return response;
-
     });
   } catch (e) {
     throw Exception("Error while fetching data");
@@ -481,34 +497,60 @@ Future<http.Response> getWebTempCodeApi() async {
 
 /// Seller Golden Points Apis ///
 
-Future<http.Response> getGoldenPointsApi() async {
+Future<Response> getGoldenPointsApi() async {
   try {
+    final String path = "api/GoldenPoints/GetGoldenPointsCredit";
+    final machineSerial = await Common.getMachineSerial();
+    final response = await ApiClient.dio.get(
+      path,
+      // data: body.toJson(),
 
-    var url ="api/GoldenPoints/GetGoldenPointsCredit";
-    var header = await Common.requestHeaderWithToken();
-    return http
-        .get(
-      Uri(
-          scheme: "https",
-          host: AppUrl.AppDomain,
-          path: url),
-      headers: header,
-    )
-        .then((http.Response response) async {
-      print("statusCode" + response.statusCode.toString());
-      print("res" + response.body.toString());
-      return response;
-    });
+      queryParameters: {
+        "machineSerial": machineSerial,
+      },
+    );
+
+    return response;
+  } on DioException catch (e) {
+    if (e.type == DioExceptionType.connectionTimeout ||
+        e.type == DioExceptionType.receiveTimeout) {
+      throw Exception("انتهت مهلة الاتصال بالخادم، يرجى المحاولة لاحقاً");
+    }
+    throw Exception("لا يمكن الوصول للمزود حالياً، شيك على الإنترنت");
   } catch (e) {
-    throw Exception("Error while fetching data");
+    print(e);
+    throw Exception("حدث خطأ أثناء جلب البيانات");
   }
+
+  // try {
+  //
+  //   var url ="api/GoldenPoints/GetGoldenPointsCredit";
+  //   var header = await Common.requestHeaderWithToken();
+  //   return http
+  //       .get(
+  //     Uri(
+  //         scheme: "https",
+  //         host: AppUrl.AppDomain,
+  //         path: url),
+  //     headers: header,
+  //   )
+  //       .then((http.Response response) async {
+  //     print("statusCode" + response.statusCode.toString());
+  //     print("res" + response.body.toString());
+  //     return response;
+  //   });
+  // } catch (e) {
+  //   throw Exception("Error while fetching data");
+  // }
 }
 
-Future<http.Response> transferGoldenPointsApi(int pointsOffersId,int categoryId) async {
+Future<http.Response> transferGoldenPointsApi(
+    int pointsOffersId, int categoryId) async {
   try {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String version = prefs.getString(Common.Version) ?? "V1";
-    var url = "api/GoldenPoints/CreateNewTransferGoldenPoint/PointsOffersId/$pointsOffersId/CategoryId/$categoryId";
+    var url =
+        "api/GoldenPoints/CreateNewTransferGoldenPoint/PointsOffersId/$pointsOffersId/CategoryId/$categoryId";
     var header = await Common.requestHeaderWithToken();
     return http
         .post(
@@ -527,7 +569,8 @@ Future<http.Response> transferGoldenPointsApi(int pointsOffersId,int categoryId)
   }
 }
 
-Future<http.Response> getGoldenPointsCreditMovementsReportApi(GetGoldenPointsReportsBody body) async {
+Future<http.Response> getGoldenPointsCreditMovementsReportApi(
+    GetGoldenPointsReportsBody body) async {
   try {
     var url = "api/GoldenPoints/GetGoldenPointsCreditMovementsReport";
 
